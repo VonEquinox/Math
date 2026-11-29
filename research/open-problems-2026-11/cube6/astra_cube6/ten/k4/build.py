@@ -1,0 +1,7 @@
+from pathlib import Path
+P=Path('../../small')
+s=(P/'cycle_transfer.cpp').read_text().replace('local3-raw7-14.dat','local3-raw10-19.dat').replace('m==7035','m==766').replace('p(gg[c.g]&s.inner)!=4','p(gg[c.g]&s.inner)!=6').replace('cycle414','K4-19');Path('transfer.cpp').write_text(s)
+s=(P/'marked_three_split.py').read_text().replace('local3-raw7-14.dat','local3-raw10-19.dat').replace('(40,7035)','(40,766)').replace('sum(axis=1)==14','sum(axis=1)==19').replace('six7.graphs','six10.graphs').replace("for l in open('warm7.ids.w'):","for l in []:");a=s.index("closed={");b=s.index(';tc=',a);s=s[:a]+'closed=set()'+s[b:];s=s.replace('or any(m&t==t for t in tc)','or c>16 or c<9').replace('(mm&m).bit_count()==4','(mm&m).bit_count()==6').replace('six7-col1','six10-col1').replace('h=18-c','h=25-c').replace(']) *18',']) *25').replace('63*int(Y.max())*18','63*int(Y.max())*25');Path('split.py').write_text(s)
+s=(P/'mixed_search.cpp').read_text();k=s.index('  T=rows.size();');s=s[:k]+'''  assert(K==10&&M==25);for(auto [bw,bc]:vector<pair<int,int>>{{59,1},{44,0}}){vector<int>z;for(int j=0;j<n;j++){int w=10*sz(AS[ids[j]]&layer[1])+2*sz(AS[ids[j]]&layer[2])+sz(AS[ids[j]]&layer[3]);if(w<=bw)z.push_back(j);}if(!z.empty())add(z,0,bc);}
+'''+s[k:];Path('mixed10.cpp').write_text(s)
+s=(P/'shard_group.py').read_text().replace("p/prog,'7','18','six7'","p/prog,'10','25','six10'");Path('shard.py').write_text(s)

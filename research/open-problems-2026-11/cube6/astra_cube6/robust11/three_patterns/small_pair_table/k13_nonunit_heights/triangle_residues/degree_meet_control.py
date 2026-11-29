@@ -1,0 +1,8 @@
+from pathlib import Path
+from itertools import combinations
+import sys,subprocess
+p=Path(__file__).resolve().parent;d=Path(sys.argv[1]);src=Path(sys.argv[2])
+s=src.read_text();a=s.index('int main(int ac,char**av)');s=s[:a]+'''int main(){init();pre("'''+str(p.parent/'native_layers/ternary_parity.txt')+'''",nullptr);preAtoms();preSwap();Quota::prep();PJoint::prep();PJoint::starprep();QBridge::prep();while(cin>>name>>k>>h){for(int&i:cnt)cin>>i;setup();for(int&i:W0)cin>>i;Rem=W0;atom.clear();zz.clear();for(int j=0;j<cnt[4];j++){int t;cin>>t;atom.push_back({4,t});Rem[t]--;}for(int j=0;j<cnt[5];j++){int t;cin>>t;zz.push_back(t);}assert(cin);PJoint::initPrice(W0,k);FastOwner::DI::run();cout<<"COMPLETE "<<name<<' '<<(got?"YES":"NO")<<" P "<<P<<" native-D-join "<<FastOwner::DI::hits<<" orientations "<<orient<<endl;}return 0;}'''
+f=d.with_suffix('.cpp');f.write_text(s);subprocess.run(['g++','-std=c++17','-O1','-mpopcnt',str(f),'-o',str(d)],check=True)
+T=list(combinations(range(7),3));A=[tuple(map(int,l.split()))for l in(p/'plant0.native').read_text().splitlines()];ty=lambda r:sorted([1-i for i in r if i!=1],reverse=True);D=[T.index(tuple(i for i,x in enumerate(r)if x<=0))for r in A if ty(r)==[3,1,1]];E=[T.index(tuple(i for i,x in enumerate(r)if x<=0))for r in A if ty(r)==[2,2,1]];Y=[T.index(tuple(i for i,x in enumerate(r)if x==0))for r in A if ty(r)==[2,1,1,1]];W=[sum(sum(r[t]for t in tri)==1 for r in A)-20+D.count(j)+E.count(j)for j,tri in enumerate(T)];assert len(D)==5 and len(E)==5 and len(Y)==10
+data=' '.join(map(str,[(p/'plant0.jobs').read_text().strip(),*W,*sorted(E),*sorted(Y)]))+'\n';q=subprocess.run([str(d)],input=data,capture_output=True,text=True);assert q.returncode==0,q.stderr;(p/'degreemeet-positive20.log').write_text(q.stdout)

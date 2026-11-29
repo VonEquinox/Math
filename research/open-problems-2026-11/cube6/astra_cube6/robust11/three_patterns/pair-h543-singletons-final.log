@@ -1,0 +1,3 @@
+actual h 5 (all one/two positive singleton branches, native upper count) [(6, 0), (6, 0)] PASS all seven singleton cuts hit exactly k=11 times.
+actual h 4 (all one/two positive singleton branches, native upper count) [(8, 0), (8, 0)] PASS all seven singleton cuts hit exactly k=11 times.
+actual h 3 (all one/two positive singleton branches, native upper count) [(10, 22), (10, 22)] PASS all seven singleton cuts hit exactly k=11 times.

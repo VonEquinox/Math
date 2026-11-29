@@ -1,0 +1,5 @@
+#include<bits/stdc++.h>
+#include"native_orientation.hpp"
+using namespace std;int main(){mt19937 rng(373618);int num=0,no=0;long long nodes=0;for(int h=0;h<500;h++){array<int,128>g{},hi{},Q{};vector<int>F;for(int u=1;u<128;u++)if(__builtin_popcount((unsigned)u)==4)F.push_back(u);int p=5+rng()%11;vector<pair<int,int>>E;for(int i=0;i<7;i++)for(int j=i+1;j<7;j++)E.push_back({i,j});shuffle(E.begin(),E.end(),rng);for(int k=0;k<25-p;k++){int f;do{f=F[rng()%F.size()];}while(Q[f]>=2);vector<int>v;for(int i=0;i<7;i++)if(f>>i&1)v.push_back(i);int neg=v[rng()%4];Q[f]++;for(int x=1;x<128;x++)if(__builtin_popcount((unsigned)x)<=3)g[x]+=__builtin_popcount((unsigned)(x&f))-2*(x>>neg&1)==1;}
+ for(int x=1;x<128;x++)if(__builtin_popcount((unsigned)x)<=3){hi[x]=rng()%5;g[x]+=hi[x];for(int i=0;i<p;i++)g[x]+=((x>>E[i].first)^(x>>E[i].second))&1;}
+ orientation::Check A;assert(A.solve(p,g,hi,Q));nodes+=A.calls;num++;g[7]++;orientation::Check X;assert(!X.solve(p,g,hi,Q));nodes+=X.calls;no++;}cout<<"PASS "<<num<<" native planted true orientations and "<<no<<" single-triple perturbed impossibilities; DFS nodes "<<nodes<<endl;}

@@ -1,0 +1,18 @@
+// Enumerate ALL integer column-orbit size histograms for a fixed exact cut graph;
+// no invariant solution assumption. Vertex-orbit sums are exact for each orbit.
+// Optional maximum of 2 individual nonunits uses the separately replayed theorem.
+// Enforce only 60-scaled elementary harmonic budget, so no dependency on the newer 4/3 bound.
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;int pc(U x){return __builtin_popcountll(x);}struct Block{int w;vector<int>v,ids;};int main(int ac,char**av){ifstream f(av[1]);int g,h,n,m;f>>g>>h>>n>>m;vector<int>dem(n);for(int&i:dem)f>>i;vector<U>L(n);for(U&i:L)f>>i;vector<Block>blocks;for(int j=0;j<m;j++){int a,c;f>>a>>c;Block b{a,vector<int>(n),vector<int>(c)};for(int&x:b.v)f>>x;for(int&x:b.ids)f>>x;blocks.push_back(move(b));}int maxbad=ac>3?atoi(av[3]):2;
+ // Bad first, then unit. Rank by the few singletons/pairs of most useful cuts.
+ stable_sort(blocks.begin(),blocks.end(),[&](auto&a,auto&b){if((a.w<60)!=(b.w<60))return a.w<60;I:;double sa=0,sb=0;for(int i=0;i<n;i++){sa+=a.v[i]*dem[i]/double(pc(L[i]));sb+=b.v[i]*dem[i]/double(pc(L[i]));}return sa>sb;});int firstunit=0;while(firstunit<m&&blocks[firstunit].w<60)firstunit++;
+ vector<vector<int>>w;vector<int>active;for(int i=0;i<n;i++)if(dem[i])active.push_back(i);if(active.size()<=7){int nn=active.size();for(int s=1;s<(1<<nn);s++){vector<int>y(n);for(int r=0;r<nn;r++)if(s>>r&1)y[active[r]]=1;w.push_back(y);}}
+ else{for(int i:active){vector<int>y(n);y[i]=1;w.push_back(y);}for(int l=1;l<10;l++){vector<int>y(n);for(int i=0;i<n;i++)if(dem[i]>=l)y[i]=1;w.push_back(y);}}
+ for(int a=0;a<m;a++){vector<int>y(n);for(int i=0;i<n;i++)if(dem[i]*5>h*blocks[a].v[i]*4)y[i]=1;w.push_back(y);}sort(w.begin(),w.end());w.erase(unique(w.begin(),w.end()),w.end());int p=w.size();vector<vector<int>>val(m,vector<int>(p)),upper(m+1,vector<int>(p)),un(m+1,vector<int>(p));vector<int>d(p);for(int j=0;j<p;j++){d[j]=inner_product(w[j].begin(),w[j].end(),dem.begin(),0);for(int i=m-1;i>=0;i--){val[i][j]=inner_product(w[j].begin(),w[j].end(),blocks[i].v.begin(),0);upper[i][j]=max(upper[i+1][j],val[i][j]);un[i][j]=max(un[i+1][j],blocks[i].w==60?val[i][j]:0);}}
+ // Necessary cone cuts, quickest first. Dropping cuts only broadens the domain.
+ vector<int>order(p);iota(order.begin(),order.end(),0);sort(order.begin(),order.end(),[&](int i,int j){return double(d[i])/max(1,upper[0][i])>double(d[j])/max(1,upper[0][j]);});if(order.size()>25)order.resize(25);
+ vector<int>sel,cur(p);unsigned long long visit=0,kept=0;ofstream out(av[2]);auto dfs=[&](auto&&s,int st,int rem,int bad,int deficit)->void{visit++;if(deficit>30||bad>maxbad)return;if(bad==maxbad)st=max(st,firstunit);if(rem&&st==m)return;
+ for(int r:order){int qb=maxbad-bad;int cap=cur[r]+min(rem,qb)*upper[st][r]+(rem-min(rem,qb))*un[st][r];if(cap<d[r])return;}
+ if(!rem){vector<int>v(n);for(int j:sel)for(int i=0;i<n;i++)v[i]+=blocks[j].v[i];for(int i=0;i<n;i++)if(v[i]<dem[i])return;map<int,int>cnt;for(int j:sel)cnt[j]++;out<<g<<' '<<kept++<<' '<<cnt.size();for(auto[j,q]:cnt)out<<' '<<j<<' '<<q<<' '<<blocks[j].ids.size();for(auto[j,q]:cnt)for(int x:blocks[j].ids)out<<' '<<x;out<<'\n';return;}
+ for(int j=st;j<m;j++){bool stop=false;for(int k:order)if(cur[k]+rem*upper[j][k]<d[k]){stop=true;break;}if(stop)break;sel.push_back(j);for(int k:order)cur[k]+=val[j][k];s(s,j,rem-1,bad+(blocks[j].w<60),deficit+60-blocks[j].w);for(int k:order)cur[k]-=val[j][k];sel.pop_back();}}
+ ;dfs(dfs,0,h,0,0);cout<<"graph "<<g<<" slots "<<h<<" max nonunits "<<maxbad<<" transitive orbits "<<m<<" regional quota vectors "<<p<<" exact traversal nodes "<<visit<<" surviving integral orbit-count strata "<<kept<<endl;}

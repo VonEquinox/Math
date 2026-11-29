@@ -1,0 +1,4 @@
+PASS scale 4 sha256 694157b0e61141e703c2d76fa1bb83906682ef87754c628e809dfa2c1d51cf3e true sheets 128 distinct 61 compressed orbits 31 full hist [(0, 2), (52, 118), (56, 6), (58, 2)]
+PASS scale 6 sha256 642563460c68a63602b0a088e4ffab992334c3ef1aee50daa1e15407b3cc0955 true sheets 192 distinct 82 compressed orbits 40 full hist [(0, 2), (78, 118), (84, 6), (87, 2)]
+PASS signed native integer table for the missing primitive integral class = 6x witness minus 4x witness; positive 136 negative 72
+Any even d>=4: d=4t or d=6+4t, t>=0. No other positive d: odd has a nonintegral target, 2 is the independent signed-cut obstruction.

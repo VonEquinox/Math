@@ -1,0 +1,8 @@
+/* Only genuine affirmative outputs; solve exact containment of all still-tight points by <=2 further planes, given a physical base cover. */
+#include <bits/stdc++.h>
+using namespace std;using W=unsigned long long;struct R{int d,c[7];W m;};int main(int ac,char**av){vector<R>A;ifstream cf(av[1]);R r;int a[6];W dummy;while(cf>>r.d){for(int&i:a)cf>>i;cf>>dummy;do{r.c[6]=2*r.d;for(int i=0;i<6;i++){r.c[i]=a[i];r.c[6]-=a[i];}r.m=0;int s[64]={};for(int v=1;v<64;v++){s[v]=s[v&(v-1)]+a[__builtin_ctz(v)];if(s[v]==r.d)r.m|=1ull<<v;}A.push_back(r);}while(next_permutation(a,a+6));}assert(A.size()==223559);int n=A.size(),chunks=(n+63)/64;vector<vector<W>>b(64,vector<W>(chunks));for(int i=0;i<n;i++)for(W z=A[i].m;z;z&=z-1)b[__builtin_ctzll(z)][i>>6]|=1ull<<(i%64);
+ int id,k,nrows,more,st,q;W needs,force;ifstream f(av[2]);while(f>>id>>k>>nrows>>more>>st>>q>>needs>>force){int u=-1,v=-1;vector<W> ok(chunks,~0ull);if(st)for(int l=0;l<chunks;l++)ok[l]&=~b[q][l];for(W v=force;v;v&=v-1)for(int l=0;l<chunks;l++)ok[l]&=b[__builtin_ctzll(v)][l];int lower=(__builtin_popcountll(needs)+1)/2;
+ auto find=[&](W must)->int{int d[64],m=0;for(;must;must&=must-1)d[m++]=__builtin_ctzll(must);for(int l=0;l<chunks;l++){W z=ok[l];for(int j=0;z&&j<m;j++)z&=b[d[j]][l];if(z){int y=64*l+__builtin_ctzll(z);if(y<n)return y;}}return -1;};
+ if(more==1)v=find(needs);else{assert(more==2);for(int i=0;i<n;i++){if(st&&(A[i].m>>q&1)||(A[i].m&force)!=force)continue;W mask=A[i].m&needs;if(__builtin_popcountll(mask)<lower)continue;v=find(needs^mask);if(v>=0){u=i;break;}}}
+ cout<<id<<' '<<u<<' '<<v;for(int i:{u,v})if(i>=0){cout<<' '<<A[i].d;for(int x:A[i].c)cout<<' '<<x;}cout<<endl;
+ }}

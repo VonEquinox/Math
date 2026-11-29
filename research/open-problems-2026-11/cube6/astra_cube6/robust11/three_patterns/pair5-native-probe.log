@@ -1,0 +1,53 @@
+group 48 [0, 1, 2] h 2 status 2 nodes None
+group 48 [0, 1, 2] h 3 status 2 nodes None
+group 48 [0, 1, 2] h 4 status 2 nodes None
+group 48 [0, 1, 2] h 5 status 2 nodes None
+group 48 [0, 1, 2] h 0 status 2 nodes None
+group 48 [0, 1, 2] h 1 status 2 nodes None
+group 8 [0, 1] h 2 status 2 nodes None
+group 8 [0, 1] h 3 status 2 nodes None
+group 8 [0, 1] h 4 status 2 nodes None
+group 8 [0, 1] h 5 status 2 nodes None
+group 8 [0, 1] h 0 status 2 nodes None
+group 8 [0, 1] h 1 status 2 nodes None
+group 4 [0, 3] h 2 status 2 nodes None
+group 4 [0, 3] h 3 status 2 nodes None
+group 4 [0, 3] h 4 status 0 nodes 1
+VERIFIED 4
+group 4 [0, 3] h 5 status 2 nodes None
+group 4 [0, 3] h 0 status 2 nodes None
+group 4 [0, 3] h 1 status 2 nodes None
+group 6 [0, 4] h 2 status 2 nodes None
+group 6 [0, 4] h 3 status 2 nodes None
+group 6 [0, 4] h 5 status 2 nodes None
+group 6 [0, 4] h 0 status 2 nodes None
+group 6 [0, 4] h 1 status 2 nodes None
+group 2 [5] h 2 status 2 nodes None
+group 2 [5] h 3 status 2 nodes None
+group 2 [5] h 5 status 2 nodes None
+group 2 [5] h 0 status 2 nodes None
+group 2 [5] h 1 status 2 nodes None
+group 2 [0] h 2 status 1 nodes None
+group 2 [0] h 3 status 2 nodes None
+group 2 [0] h 5 status 2 nodes None
+group 2 [0] h 0 status 1 nodes None
+group 2 [0] h 1 status 2 nodes None
+group 2 [3] h 2 status 1 nodes None
+group 2 [3] h 3 status 2 nodes None
+group 2 [3] h 5 status 2 nodes None
+group 2 [3] h 0 status 2 nodes None
+group 2 [3] h 1 status 2 nodes None
+group 2 [2] h 2 status 0 nodes 71
+VERIFIED 2
+group 2 [2] h 3 status 1 nodes None
+group 2 [2] h 5 status 1 nodes None
+group 2 [2] h 0 status 1 nodes None
+group 2 [2] h 1 status 1 nodes None
+group 3 [4] h 3 status 2 nodes None
+group 3 [4] h 5 status 0 nodes 1
+VERIFIED 5
+group 3 [4] h 0 status 2 nodes None
+group 3 [4] h 1 status 2 nodes None
+group 1 [] h 3 status 1 nodes None
+group 1 [] h 0 status 1 nodes None
+group 1 [] h 1 status 1 nodes None

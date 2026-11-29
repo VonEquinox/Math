@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std;int main(int n,char**a){assert(n==2);ifstream f(a[1]);int k;f>>k;vector<vector<int>>X(k);for(auto&z:X){int m;f>>m;z.resize(m);for(int&j:z)f>>j;}string s;long long nums=0,tot=0;while(getline(cin,s)){auto i=s.rfind(' ');assert(i!=string::npos);int j=stoi(s.substr(i+1))-64;assert(j>=0&&j<k);s.resize(i);for(int t:X[j]){cout<<s<<' '<<64+t<<'\n';tot++;}nums++;}cerr<<nums<<" exact signed representatives expanded to "<<tot<<" true labelled placements"<<endl;}

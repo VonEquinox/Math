@@ -1,0 +1,11 @@
+signed-native 839-5 finished tiers [0] count 85403 / 96137 source ['signed839d5-indexop-tier0.log']
+signed-native 839-6 finished tiers [0, 1, 2, 3, 4] count 6147 / 6147 source ['signed839d6-tier0.log', 'signed839d6-tier1.log', 'signed839d6-tier2.log', 'signed839d6-tier3.log', 'signed839d6-lean-tier4.log']
+signed-native 849-4 finished tiers [2] count 149 / 12909 source ['signed-fibres-incident-849-4-tier2.log']
+signed-native 849-5 finished tiers [0, 1, 2] count 1093 / 1093 source ['signed-fibres-incident-849-5-tier0.log', 'signed-fibres-incident-849-5-tier1.log', 'signed-fibres-incident-849-5-tier2.log']
+signed-native 889-7 finished tiers [-1] count 149 / 149 source ['signed-fibres-889-7.log']
+signed-native 893-5 finished tiers [0, 1] count 1194 / 1194 source ['signed-fibres-incident-893-5-tier0.log', 'signed-fibres-incident-893-5-tier1.log']
+signed-native 893-6 finished tiers [0, 1] count 114 / 114 source ['signed-fibres-incident-893-6-tier0.log', 'signed-fibres-incident-893-6-tier1.log']
+signed-native 924-2 finished tiers [-1] count 37902 / 37902 source ['signed-fibres-924-2.log']
+signed-native 924-3 finished tiers [-1] count 6425 / 6425 source ['signed-fibres-924-3.log']
+signed-native 924-4 finished tiers [-1] count 1006 / 1006 source ['signed-fibres-924-4.log']
+PASS completed signed native d-suites 8

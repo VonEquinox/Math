@@ -1,0 +1,6 @@
+#define EMBED_JOIN
+#include "mod3_sig.cpp"
+int main(){setup();initMaps();size_t nonempty=0,whole=0,proposed=0;int n=0;
+ for(int y:{1,2,3,6,7,14})for(int task=0;task<5;task++){O q{};q.x=1;q.y=y;q.B=task%3+1;q.C=task==4?19:12;q.s=0;II ty=task==0?II{4,4}:task==1?II{1,2}:task==2?II{0,4}:task==3?II{1,1,4}:II{1,4,4};vector<int>G;for(int g=0;g<(int)pg.size();g++){int a=pg[g][1],b=pg[g][y];if((a==1&&b==y)||(a==y&&b==1))G.push_back(g);}auto getcanon=[&](const II&h){II best=h,im;sort(best.begin(),best.end());for(int g:G){im.clear();for(int x:h)im.push_back((x&~255)|cp[g][x>>8][x&255]);sort(im.begin(),im.end());if(im<best)best=im;}return best;};set<II>ref,got;V Y{};for(int s:U63)Y[s]=11-(s==q.x)-(s==q.y);
+ streamMarked(ty,q,[&](const II&h){V F{};for(int v:h)for(int s:cm[v>>8][v&255].on)F[s]++;int lo=0,hi=0;for(int i=0;i<7;i++){int w=fw(F,127^(1<<i))-fw(Y,127^(1<<i))-q.B+q.C;if(w%2)return;int a=max(0,-w/2),b=min(q.B,q.C-w/2);if(a>b)return;lo+=a;hi+=b;}if(lo<=2*q.B&&hi>=2*q.B){assert(h==getcanon(h));ref.insert(h);}});
+ streamSig(ty,q,[&](const II&h){proposed++;got.insert(getcanon(h));});assert(ref==got);nonempty+=!got.empty();whole+=got.size();n++;}cout<<"PASS fixed mark/signature quotient vs direct genuine high-column orbits "<<n<<" problems, "<<nonempty<<" nonempty, "<<whole<<" true orbits and "<<proposed<<" lifted representatives"<<endl;}

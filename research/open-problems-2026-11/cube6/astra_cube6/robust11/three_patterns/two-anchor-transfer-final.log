@@ -1,0 +1,7 @@
+PASS n 3 {'double': 6}
+PASS n 4 {'bad': 7, 'double': 16}
+PASS n 5 {'bad': 37, 'double': 49}
+PASS n 6 {'bad': 166, 'double': 156}
+PASS n 7 {'bad': 693, 'double': 519}
+PASS n 8 {'bad': 2808, 'double': 1779}
+PASS n 9 {'bad': 11191, 'double': 6255}

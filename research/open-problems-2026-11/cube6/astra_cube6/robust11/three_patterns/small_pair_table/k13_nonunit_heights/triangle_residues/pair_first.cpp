@@ -1,0 +1,14 @@
+// Directly generate ternary THREE-layer surplus from actual high normals and signed TWO-layer surplus.
+// This stage has absolutely NO enumeration of actual 2111, cuts, or edge colour lifts.
+#define main original_main_pairfirst
+#include "../native_layers/atoms_parity.cpp"
+#undef main
+namespace PF{
+constexpr U64 A=(U64(1)<<35)-1;struct V{U64 x=0,y=0;};inline V plus(V a,V b){U64 u=A^(a.x|a.y),v=A^(b.x|b.y);return {(u&b.x)|(a.x&v)|(a.y&b.y),(u&b.y)|(a.y&v)|(a.x&b.x)};}
+V C[462],ec[21];vector<int>kinds,pick;vector<vector<int>> eperm;long long leaves,small;int best;vector<int>lastpick;
+void prep(){for(int r=0;r<462;r++){auto &a=rr[r];for(int ti=0;ti<35;ti++){int v=a.T[ti];for(int e:te[ti])v-=a.P[e]+a.S[edgeP[e][0]]+a.S[edgeP[e][1]];v=(v%3+3)%3;if(v==1)C[r].x|=U64(1)<<ti;if(v==2)C[r].y|=U64(1)<<ti;for(int e:te[ti])ec[e].x|=U64(1)<<ti;}if(a.type>=5)assert(!C[r].x&&!C[r].y);}int gi=0;I7 p{0,1,2,3,4,5,6};do{I7 pi;for(int i=0;i<7;i++)pi[p[i]]=i;vector<int>x;for(int e=0;e<21;e++)x.push_back(ep[pi[edgeP[e][0]]][pi[edgeP[e][1]]]);eperm.push_back(x);gi++;}while(next_permutation(p.begin(),p.end()));assert(gi==5040);}
+void recur0(int i,int lo,V v){if(i==kinds.size()){leaves++;int u=__builtin_popcountll(v.x)+2*__builtin_popcountll(v.y);if(u<best){best=u;lastpick=pick;}if(u<=T&&(T-u)%3==0)small++;return;}int t=kinds[i],n=t==7?21:fam[t].size();for(int j=lo;j<n;j++){int r=t==7?j:fam[t][j];pick.push_back(r);recur0(i+1,i+1<kinds.size()&&kinds[i+1]==t?j:0,plus(v,t==7?ec[j]:C[r]));pick.pop_back();}}
+void rec(int i,int lo,V v,vector<int>const&G){if(G.size()<=1||i==kinds.size()){recur0(i,lo,v);return;}int t=kinds[i],n=t==7?21:fam[t].size();for(int j=lo;j<n;j++){int r=t==7?j:fam[t][j];bool ok=true;for(int g:G)if((t==7?eperm[g][r]:act[g][r])<r){ok=false;break;}if(!ok)continue;vector<int>H;for(int g:G)if((t==7?eperm[g][r]:act[g][r])==r)H.push_back(g);pick.push_back(r);rec(i+1,i+1<kinds.size()&&t==kinds[i+1]?j:0,plus(v,t==7?ec[j]:C[r]),H);pick.pop_back();}}
+void run(){kinds.clear();int co[8]{};for(int i=0;i<=4;i++)co[i]=cnt[i];co[7]=P+(h-k+60)%3;vector<int>order;for(int i:{0,1,2,3,4,7})if(co[i])order.push_back(i);sort(order.begin(),order.end(),[&](int a,int b){int na=a==7?21:fam[a].size(),nb=b==7?21:fam[b].size();return make_pair(na-min(co[a],5)*1.3,a)<make_pair(nb-min(co[b],5)*1.3,b);});for(int t:order)for(int j=0;j<co[t];j++)kinds.push_back(t);V m;int val=(-k%3+3)%3;if(val==1)m.x=A;if(val==2)m.y=A;leaves=small=0;best=100;rec(0,0,m,rootG);cout<<"REAL PAIR-TO-TRIANGLE "<<name<<" T "<<T<<" P "<<P<<" true or symmetry-duplicate assignments "<<leaves<<" minimum "<<best<<" potentials passing necessary T "<<small<<" representative";for(int r:lastpick)cout<<' '<<r;cout<<endl;}
+}
+int main(int ac,char**av){init();PF::prep();ifstream f(av[1]);while(f>>name>>k>>h){for(int &i:cnt)f>>i;assert(f);setup();PF::run();}}

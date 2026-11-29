@@ -1,0 +1,13 @@
+B 0 Counter({'unconditionally-ungated': 6, 'analytic': 4})
+B 1 Counter({'unconditionally-ungated': 10, 'analytic': 5})
+B 2 Counter({'unconditionally-ungated': 6, 'analytic': 2})
+B 3 Counter({'unconditionally-ungated': 8, 'analytic': 6})
+B 4 Counter({'unconditionally-ungated': 5, 'analytic': 2})
+B 5 Counter({'gamma-gated': 8, 'analytic': 5})
+B 6 native upper, lower recursion ['0', '0']
+B 7 native upper, lower recursion ['0', '0']
+B 8 native upper, lower recursion ['0', '0']
+whole native or shape totals Counter({'unconditionally-ungated': 35, 'analytic': 24, 'gamma-gated': 8, 'entire_B_by_original_native': 3})
+shapes/high reps/labelled/marked/high matches/full fourth/DFS {'unconditionally-ungated': [35, 368328, 73992485, 106280701, 6041445, 3014, 7143], 'gamma-gated': [8, 1012, 124140, 17401, 29122, 59, 164]}
+open 0 []
+PASS all actual h 4 unrestricted 27 systems excluded

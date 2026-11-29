@@ -1,0 +1,4 @@
+PASS nine unrestricted tight high-count cases T=11,P=4 [827, 832, 849, 862, 872, 880, 893, 903, 919]
+PASS raw final-type 849-d3 all 78 ternary colours; last raw colour also all 82 physical +3 lift orbits, orbit multiplicities total 630
+PASS independent cross representation: 122859 signed orbits -> 111 in last residue (its labelled orbit315), all actual oriented completions 0
+PASS global h=8 positive pool still empty; exact mixed 1199/1199 pure 246/263; surviving shape T in [13, 15, 17, 19] P≤3

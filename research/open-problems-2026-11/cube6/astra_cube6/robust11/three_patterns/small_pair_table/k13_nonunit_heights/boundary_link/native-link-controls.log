@@ -1,0 +1,16 @@
+PASS exhaustive true triple multisets weight 0 labelled configurations 1 distinct boundary inputs 1
+PASS exhaustive true triple multisets weight 1 labelled configurations 35 distinct boundary inputs 35
+PASS exhaustive true triple multisets weight 2 labelled configurations 630 distinct boundary inputs 630
+PASS exhaustive true triple multisets weight 3 labelled configurations 7770 distinct boundary inputs 7770
+PASS exhaustive true triple multisets weight 4 labelled configurations 73815 distinct boundary inputs 73227
+PASS planted physical weight 5 exact admissible completions 1
+PASS planted physical weight 6 exact admissible completions 1
+PASS planted physical weight 8 exact admissible completions 1
+PASS planted physical weight 10 exact admissible completions 17
+PASS planted physical weight 12 exact admissible completions 103
+PASS planted physical weight 14 exact admissible completions 14
+PASS planted physical weight 16 exact admissible completions 429
+PASS planted physical weight 18 exact admissible completions 4476
+PASS planted physical weight 19 exact admissible completions 2371
+PASS planted physical weight 21 exact admissible completions 91097
+PASS planted physical weight 23 exact admissible completions 1142201

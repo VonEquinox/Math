@@ -1,0 +1,30 @@
+PASS native upper: 27 origin-avoiding hyperplanes; 63 cover counts {10: 3, 11: 40, 12: 20} D = 3 losses [((2,), 1), ((1,), 1), ((1, 2), 1)]
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 28 all distinct type vectors 7
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 64 all distinct type vectors 17
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 110 all distinct type vectors 31
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 158 all distinct type vectors 45
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 198 all distinct type vectors 57
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 236 all distinct type vectors 70
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 276 all distinct type vectors 82
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 298 all distinct type vectors 89
+native layer table [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete labels for mark decorations {(1, False): 7, (1, True): 42, (2, False): 21, (2, True): 105, (3, False): 42, (6, False): 105, (7, False): 105, (14, False): 140} matching signed type profiles 288 all distinct type vectors 88
+p 13 all signed questions 198 finished native input coverage 192 breakdown {'native-emitted full integer terminal': 192, 'previous all-p: no positive singleton': 4, 'previous all-p: mixed triples B=0 or 5': 2}
+p 13 all signed questions 198 finished native input coverage 136 breakdown {'previous all-p: no positive singleton': 50, 'previous all-p: mixed triples B=0 or 5': 12, 'native-emitted full integer terminal': 136}
+p 14 all signed questions 236 finished native input coverage 142 breakdown {'previous all-p: no positive singleton': 58, 'previous all-p: mixed triples B=0 or 5': 20, 'native-emitted full integer terminal': 142, 'free lower count via exact link': 16}
+complete signed graph-orbit mass 15 41 graphs 32 signed types 8938 marked instances 22790880 labelled equivalent systems
+terminal ledger 8938 of 8938 closed; remaining 0 in 0 graphs and 0 signed types; certified terminal nodes 7419149
+remaining graph census {}
+remaining signed types {}
+p 15 complete original signed families 276 resolution {'no positive singleton': 66, 'mixed budget 0/5 excluded': 20, 'unrestricted noncut-low spectra': 40, 'native fixed spectra': 121, 'all genuine cut graphs by intersection shadows': 29}
+all genuine fixed graph/mark rows 8938 literal visited 8938 uncovered even including global spectral certificates 0 unclosed graph classes 0 of 41 still signed []
+open by graph {}
+open by signed type {}
+complete signed graph-orbit mass 16 21 graphs 208 signed types 84429 marked instances 245571732 labelled equivalent systems
+terminal ledger 84429 of 84429 closed; remaining 0 in 0 graphs and 0 signed types; certified terminal nodes 8598576
+remaining graph census {}
+remaining signed types {}
+p 16 complete original signed families 298 resolution {'no positive singleton': 70, 'mixed budget 0/5 excluded': 20, 'unrestricted noncut-low spectra': 40, 'all genuine cut graphs by intersection shadows': 168}
+all genuine fixed graph/mark rows 84429 literal visited 84429 uncovered even including global spectral certificates 0 unclosed graph classes 0 of 21 still signed []
+open by graph {}
+open by signed type {}
+PASS FINAL DEFICIT 3 witness plus coverage ledger. See the proof pages for indispensable nonunit, lower-cut, and upper-cut lemmas and fresh replay commands; not an all-tree re-execution.

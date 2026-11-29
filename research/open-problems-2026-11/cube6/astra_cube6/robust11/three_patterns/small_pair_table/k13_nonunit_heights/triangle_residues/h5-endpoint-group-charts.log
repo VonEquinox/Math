@@ -1,0 +1,237 @@
+chart native 2 (0, '0') primitive dimensions 63 399 min anchor potential 2
+chart native 2 (0, 'S2') primitive dimensions 47 267 min anchor potential 2
+chart native 2 (1, '0') primitive dimensions 47 267 min anchor potential 2
+chart native 2 (1, 'S2') primitive dimensions 35 176 min anchor potential 2
+chart native 3 (0, '0') primitive dimensions 63 399 min anchor potential -1
+chart native 3 (0, 'S2') primitive dimensions 47 267 min anchor potential -1
+chart native 3 (0, 'S3') primitive dimensions 31 151 min anchor potential -1
+chart native 3 (1, '0') primitive dimensions 47 267 min anchor potential -1
+chart native 3 (1, 'S2') primitive dimensions 35 176 min anchor potential -1
+chart native 3 (1, 'S3') primitive dimensions 23 97 min anchor potential -1
+chart native 0 (0, '0') primitive dimensions 63 399 min anchor potential -28
+chart native 0 (0, 'S2') primitive dimensions 47 267 min anchor potential -28
+chart native 0 (0, 'S3') primitive dimensions 31 151 min anchor potential -28
+chart native 4 (0, '0') primitive dimensions 63 399 min anchor potential -37
+chart native 4 (0, 'S2') primitive dimensions 47 267 min anchor potential -37
+chart native 4 (0, 'S3') primitive dimensions 31 151 min anchor potential -37
+chart native 4 (1, '0') primitive dimensions 47 267 min anchor potential -37
+chart native 4 (1, 'S2') primitive dimensions 35 176 min anchor potential -37
+chart native 4 (1, 'S3') primitive dimensions 23 97 min anchor potential -37
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 109
+signed native chart closest (not positive) (6, 4, (0, '0')) 91
+signed native chart closest (not positive) (8, 0, (0, 'S2')) 384
+signed native chart closest (not positive) (8, 0, (0, 'S2')) 29
+signed native chart closest (not positive) (8, 3, (1, '0')) 108
+signed native chart closest (not positive) (8, 4, (1, '0')) 35
+signed native chart closest (not positive) (4, 3, (1, '0')) 49
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 209
+signed native chart closest (not positive) (6, 0, (0, '0')) 128
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 381
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 57
+signed native chart closest (not positive) (4, 3, (0, 'S2')) 88
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 45
+signed native chart closest (not positive) (6, 3, (0, '0')) 214
+signed native chart closest (not positive) (4, 3, (0, '0')) 306
+signed native chart closest (not positive) (4, 4, (1, '0')) 167
+signed native chart closest (not positive) (4, 0, (0, '0')) 106
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 144
+signed native chart closest (not positive) (8, 4, (0, 'S2')) 18
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 46
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 288
+signed native chart closest (not positive) (4, 4, (0, '0')) 111
+signed native chart closest (not positive) (4, 0, (0, 'S2')) 103
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 387
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 59
+signed native chart closest (not positive) (4, 0, (0, '0')) 53
+signed native chart closest (not positive) (4, 2, (1, '0')) 178
+signed native chart closest (not positive) (4, 3, (0, 'S2')) 39
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 242
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 219
+signed native chart closest (not positive) (8, 2, (0, '0')) 175
+signed native chart closest (not positive) (4, 0, (0, 'S2')) 38
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 762
+signed native chart closest (not positive) (8, 2, (0, 'S2')) 161
+signed native chart closest (not positive) (6, 2, (0, '0')) 457
+signed native chart closest (not positive) (8, 2, (0, '0')) 100
+signed native chart closest (not positive) (4, 2, (0, '0')) 761
+signed native chart closest (not positive) (8, 2, (1, '0')) 183
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 277
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 108
+signed native chart closest (not positive) (4, 3, (0, '0')) 78
+signed native chart closest (not positive) (8, 4, (1, '0')) 23
+signed native chart closest (not positive) (6, 3, (0, 'S2')) 57
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 324
+signed native chart closest (not positive) (6, 3, (0, 'S3')) 73
+signed native chart closest (not positive) (4, 4, (1, '0')) 60
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 751
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 69
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 156
+signed native chart closest (not positive) (8, 0, (0, '0')) 843
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 715
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 216
+signed native chart closest (not positive) (8, 4, (0, '0')) 408
+signed native chart closest (not positive) (8, 3, (0, '0')) 272
+signed native chart closest (not positive) (4, 2, (0, '0')) 220
+signed native chart closest (not positive) (6, 4, (0, '0')) 56
+signed native chart closest (not positive) (8, 4, (0, '0')) 142
+signed native chart closest (not positive) (8, 0, (0, '0')) 183
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 65
+signed native chart closest (not positive) (8, 0, (0, 'S2')) 20
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 167
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 13
+signed native chart closest (not positive) (4, 2, (1, '0')) 104
+signed native chart closest (not positive) (8, 3, (0, '0')) 28
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 165
+signed native chart closest (not positive) (8, 4, (0, 'S2')) 14
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 148
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 109
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 33
+signed native chart closest (not positive) (8, 3, (1, '0')) 74
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 238
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 32
+signed native chart closest (not positive) (8, 4, (1, '0')) 17
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 117
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 44
+signed native chart closest (not positive) (8, 4, (0, '0')) 18
+signed native chart closest (not positive) (6, 2, (0, '0')) 193
+signed native chart closest (not positive) (8, 3, (1, '0')) 50
+signed native chart closest (not positive) (6, 0, (0, '0')) 127
+signed native chart closest (not positive) (4, 4, (0, 'S2')) 139
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 55
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 78
+signed native chart closest (not positive) (8, 3, (0, '0')) 21
+signed native chart closest (not positive) (6, 0, (0, '0')) 116
+signed native chart closest (not positive) (4, 4, (0, '0')) 30
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 237
+signed native chart closest (not positive) (4, 3, (0, '0')) 50
+signed native chart closest (not positive) (6, 3, (0, 'S3')) 39
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 179
+signed native chart closest (not positive) (8, 4, (1, '0')) 8
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 10
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 76
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 17
+signed native chart closest (not positive) (8, 3, (1, '0')) 19
+signed native chart closest (not positive) (6, 3, (0, '0')) 173
+signed native chart closest (not positive) (8, 2, (1, '0')) 152
+signed native chart closest (not positive) (8, 2, (0, '0')) 37
+signed native chart closest (not positive) (4, 3, (0, '0')) 29
+signed native chart closest (not positive) (8, 2, (0, 'S2')) 69
+signed native chart closest (not positive) (8, 0, (0, '0')) 34
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 210
+signed native chart closest (not positive) (4, 4, (0, 'S2')) 40
+signed native chart closest (not positive) (6, 3, (0, '0')) 96
+signed native chart closest (not positive) (4, 3, (1, '0')) 43
+signed native chart closest (not positive) (6, 0, (0, '0')) 56
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 45
+signed native chart closest (not positive) (8, 2, (0, 'S2')) 35
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 134
+signed native chart closest (not positive) (8, 0, (0, '0')) 31
+signed native chart closest (not positive) (6, 3, (0, 'S2')) 27
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 31
+signed native chart closest (not positive) (4, 3, (0, 'S2')) 20
+signed native chart closest (not positive) (4, 2, (1, 'S2')) 24
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 42
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 37
+signed native chart closest (not positive) (8, 2, (1, '0')) 110
+signed native chart closest (not positive) (6, 3, (0, 'S3')) 36
+signed native chart closest (not positive) (8, 4, (0, '0')) 10
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 23
+signed native chart closest (not positive) (6, 3, (0, '0')) 60
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 25
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 12
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 60
+signed native chart closest (not positive) (8, 3, (1, '0')) 12
+signed native chart closest (not positive) (6, 2, (0, '0')) 111
+signed native chart closest (not positive) (4, 3, (1, '0')) 31
+signed native chart closest (not positive) (4, 4, (1, '0')) 49
+group chart run 999 candidates with an integral residue 39
+signed native chart closest (not positive) (8, 2, (1, '0')) 44
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 18
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 75
+signed native chart closest (not positive) (8, 2, (0, 'S2')) 14
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 59
+signed native chart closest (not positive) (6, 3, (0, 'S3')) 9
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 48
+signed native chart closest (not positive) (8, 0, (0, '0')) 20
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 36
+signed native chart closest (not positive) (6, 3, (0, 'S3')) 7
+signed native chart closest (not positive) (4, 2, (0, '0')) 91
+signed native chart closest (not positive) (4, 0, (0, '0')) 52
+signed native chart closest (not positive) (4, 4, (1, '0')) 40
+signed native chart closest (not positive) (8, 2, (1, '0')) 30
+signed native chart closest (not positive) (8, 0, (0, '0')) 16
+signed native chart closest (not positive) (6, 4, (0, '0')) 49
+signed native chart closest (not positive) (4, 3, (1, 'S2')) 24
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 22
+signed native chart closest (not positive) (6, 4, (0, '0')) 36
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 28
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 26
+signed native chart closest (not positive) (8, 0, (0, '0')) 12
+signed native chart closest (not positive) (4, 4, (1, '0')) 35
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 36
+signed native chart closest (not positive) (6, 3, (0, '0')) 39
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 29
+signed native chart closest (not positive) (6, 2, (0, '0')) 71
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 60
+group chart run 1999 candidates with an integral residue 39
+signed native chart closest (not positive) (4, 0, (0, '0')) 45
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 92
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 34
+signed native chart closest (not positive) (4, 2, (1, '0')) 99
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 75
+signed native chart closest (not positive) (6, 0, (0, '0')) 48
+signed native chart closest (not positive) (8, 0, (0, 'S2')) 11
+group chart run 2999 candidates with an integral residue 39
+signed native chart closest (not positive) (8, 3, (0, '0')) 5
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 39
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 38
+signed native chart closest (not positive) (4, 4, (0, 'S2')) 31
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 18
+signed native chart closest (not positive) (6, 0, (0, '0')) 43
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 11
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 8
+group chart run 3999 candidates with an integral residue 39
+signed native chart closest (not positive) (4, 2, (1, '0')) 92
+signed native chart closest (not positive) (4, 0, (0, 'S2')) 28
+signed native chart closest (not positive) (4, 2, (1, '0')) 49
+signed native chart closest (not positive) (4, 4, (1, '0')) 33
+signed native chart closest (not positive) (6, 3, (0, 'S2')) 25
+signed native chart closest (not positive) (6, 0, (0, 'S3')) 24
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 17
+signed native chart closest (not positive) (4, 0, (0, 'S2')) 18
+signed native chart closest (not positive) (6, 2, (0, 'S2')) 32
+signed native chart closest (not positive) (6, 2, (0, '0')) 55
+signed native chart closest (not positive) (8, 3, (0, 'S2')) 9
+signed native chart closest (not positive) (8, 2, (1, '0')) 9
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 33
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 21
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 29
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 53
+signed native chart closest (not positive) (4, 2, (0, '0')) 88
+group chart run 5999 candidates with an integral residue 39
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 43
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 25
+signed native chart closest (not positive) (4, 0, (0, '0')) 43
+signed native chart closest (not positive) (6, 0, (0, '0')) 41
+signed native chart closest (not positive) (4, 4, (1, 'S2')) 12
+signed native chart closest (not positive) (4, 2, (0, '0')) 72
+signed native chart closest (not positive) (6, 4, (0, 'S2')) 21
+signed native chart closest (not positive) (6, 0, (0, 'S2')) 24
+group chart run 7999 candidates with an integral residue 39
+signed native chart closest (not positive) (4, 2, (0, 'S2')) 37
+signed native chart closest (not positive) (6, 0, (0, '0')) 40
+signed native chart closest (not positive) (4, 3, (1, '0')) 25
+signed native chart closest (not positive) (6, 3, (0, 'S2')) 19
+signed native chart closest (not positive) (8, 4, (0, 'S2')) 13
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 6
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 6
+signed native chart closest (not positive) (8, 4, (0, 'S2')) 8
+signed native chart closest (not positive) (6, 4, (0, 'S3')) 11
+signed native chart closest (not positive) (8, 2, (1, 'S2')) 14
+signed native chart closest (not positive) (8, 2, (0, '0')) 34
+signed native chart closest (not positive) (6, 3, (0, '0')) 33
+group chart run 9999 candidates with an integral residue 39
+signed native chart closest (not positive) (8, 3, (1, '0')) 11
+group chart run 10999 candidates with an integral residue 39
+signed native chart closest (not positive) (8, 4, (1, 'S2')) 5
+signed native chart closest (not positive) (8, 3, (1, 'S2')) 5

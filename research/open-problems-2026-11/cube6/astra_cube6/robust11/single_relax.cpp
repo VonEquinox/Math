@@ -1,0 +1,11 @@
+// Near-miss question specific to f(6,11): single chosen vertex may receive 10 hits, rest at least 11.
+// Both low-harmonic-price cases still force only the 462 unit columns. Enumerate no solutions unless all layers complete.
+#include<bits/stdc++.h>
+using namespace std;int V[3][35],n[3],S[64],ta[7],off=0,failv;long long total=0,pass=0,withAB=0;array<long long,8>by{};set<vector<int>>sig;int maxs=0;int spectral[7];void chk(){total++;int Y[7],ys=0;for(int i=0;i<7;i++){int t=-11;for(int u=0;u<off;u++){int s=abs(S[u]);int sign=S[u]<0?-1:1;t+=sign*((__builtin_popcount((unsigned)(s&~(1<<i)))&1)?-1:1);}ys+=t;Y[i]=t;}bool yes=false,yes2=false;for(int A=0;A<=min(5,-ys/30);A++)for(int n32=0;35*n32+30*A<=-ys;n32++){
+ int cost=-ys-30*A-35*n32;if(cost%10)continue;array<int,7>aa;bool ok=true;int tot=0;for(int i=0;i<7;i++){int s=(Y[i]+4*A+5*n32)%10;s=(s+10)%10;if(s%2){ok=false;break;}int a=(5-s/2)%5;aa[i]=a;tot+=a;}
+ if(!ok||tot>A||(A-tot)%5)continue;yes=true; // Nonnegative six-Walsh lifts, try genuine signed 3->2 arcs, others 41/221 need nonnegative capacity.
+ function<void(int,int,array<int,7>)> rec=[&](int k,int next,array<int,7>cur){if(yes2)return;if(!k){for(int i=0;i<7;i++)if(cur[i]<Y[i]||(cur[i]-Y[i])%10)return;yes2=true;return;}for(int p=next;p<42;p++){int a=p/6,b=p%6;b+=b>=a;auto g=cur;for(int j=0;j<7;j++)g[j]+=j==a?-15:j==b?5:-5;rec(k-1,p,g);}};
+ if(A==tot){array<int,7>g;for(int i=0;i<7;i++)g[i]=-4*A-2*aa[i];rec(n32,0,g);}else assert(!"unexpected per-label extra five");}
+ if(yes){pass++;by[off]++;}if(yes2){withAB++;if(withAB<=5){cout<<"example ";for(int i=0;i<off;i++)cout<<S[i]<<' ';cout<<'\n';}}}
+void go(int k,int start,int remPair,int remTriple){if(!remPair&&!remTriple){chk();return;}int layer=remPair?1:2;for(int j=start;j<n[layer];j++){int u=V[layer][j];if(u==failv)continue;S[off++]=u;if(remPair)go(k+1,remPair==1?0:j,remPair-1,remTriple);else go(k+1,j,0,remTriple-1);off--;}}
+int main(int ac,char**av){for(int u=1;u<128;u++){int k=__builtin_popcount((unsigned)u)-1;if(k<3)V[k][n[k]++]=u;}int w=atoi(av[1]);int j=w==1?3:2;failv=(1<<j)-1;S[0]=-failv;off=1;int L=3+w;for(int b=0;2*b<=L;b++)go(0,0,b,L-2*b);cout<<"point harmonic weight /60="<<w<<" all signed defect candidates (fixed negative point) "<<total<<" using modulo ten "<<pass<<" complete sixth upper lift "<<withAB<<endl;}

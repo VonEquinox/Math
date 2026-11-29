@@ -1,0 +1,18 @@
+dimension 1 signatures 1
+0..1: 0 - 0 τ; prices (Fraction(0, 1),)
+dimension 2 signatures 1
+0..2/3: 0 - 0 τ; prices (Fraction(0, 1),)
+dimension 3 signatures 3
+0..3/7: 1 - 4/3 τ; prices (Fraction(1, 3), Fraction(0, 1))
+3/7..6/11: 2 - 11/3 τ; prices (Fraction(2, 3), Fraction(1, 3))
+dimension 4 signatures 7
+0..3/10: 1 - 0 τ; prices (Fraction(0, 1), Fraction(0, 1))
+3/10..2/5: 5/2 - 5 τ; prices (Fraction(1, 2), Fraction(1, 4))
+2/5..12/25: 3 - 25/4 τ; prices (Fraction(3, 4), Fraction(1, 4))
+dimension 5 signatures 26
+0..30/107: 1 - 0 τ; prices (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+30/107..10/29: 5/2 - 107/20 τ; prices (Fraction(7, 20), Fraction(3, 20), Fraction(1, 10))
+10/29..78/199: 23/8 - 103/16 τ; prices (Fraction(1, 2), Fraction(3, 16), Fraction(1, 16))
+78/199..3/7: 16/5 - 109/15 τ; prices (Fraction(3, 5), Fraction(1, 5), Fraction(1, 15))
+3/7..60/137: 4 - 137/15 τ; prices (Fraction(4, 5), Fraction(1, 5), Fraction(2, 15))
+PASS dimensions 1,2,3,4,5; integer enumeration + exact rational endpoint certificates

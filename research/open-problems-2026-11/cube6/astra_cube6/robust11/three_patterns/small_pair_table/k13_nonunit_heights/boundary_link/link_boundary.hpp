@@ -1,0 +1,21 @@
+#pragma once
+#include <array>
+#include <cassert>
+#include <vector>
+#include <algorithm>
+#include <cstdint>
+#include <numeric>
+namespace LinkBound {
+using U=uint32_t;using W=uint64_t;using D=std::array<int,7>;using TT=std::array<int,35>;struct Cat{W mult;U degree;uint16_t odd;};using Tab=std::array<std::vector<Cat>,64>;inline Tab memo[7][13];inline bool made[7][13];inline Tab const& get(int n,int t){assert(n>=5&&n<=6&&t>=0&&t<=12);auto&tb=memo[n][t];if(made[n][t])return tb;made[n][t]=true;int E=0;uint32_t dp[15],par[15];for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){dp[E]=(1u<<(5*i))+(1u<<(5*j));par[E++]=(1u<<i)|(1u<<j);}int count=0;auto f=[&](auto&&self,int j,int k,W m,U d,U q,U a)->void{if(!k){tb[a].push_back({m,d,(uint16_t)q});count++;return;}for(int v=j;v<E;v++)self(self,v,k-1,m+(W(1)<<(v*4)),d+dp[v],q^(1u<<v),a^par[v]);};f(f,0,t,0,0,0,0);long long bin=1;for(int j=1;j<=t;j++)bin=bin*(E+j-1)/j;assert(count==bin);return tb;}
+struct Shape{int n,E,WV[6],Rix[6],Tix[15],Eix[15],qE=-1,qV=-1;};
+struct Geometry{int ep[7][7]{},tid[128]{},E1[21]{},E2[21]{},ts[35]{};Shape s[128][7];Geometry(){int e=0,t=0;for(int i=0;i<7;i++)for(int j=i+1;j<7;j++){ep[i][j]=ep[j][i]=e;E1[e]=i;E2[e++]=j;}for(int i=0;i<7;i++)for(int j=i+1;j<7;j++)for(int k=j+1;k<7;k++){int x=(1<<i)|(1<<j)|(1<<k);ts[t]=x;tid[x]=t++;}for(int v=0;v<128;v++)if(__builtin_popcount(v)>=6)for(int r=0;r<7;r++)if(v>>r&1){auto &a=s[v][r];a.E=a.n=0;for(int i=0;i<7;i++)if(i!=r&&(v>>i&1)){int j=a.n++;a.WV[j]=i;a.Rix[j]=ep[i][r];if((i|r)==1&&(i!=r))a.qV=j;}for(int i=0;i<a.n;i++)for(int j=i+1;j<a.n;j++){int ii=a.WV[i],jj=a.WV[j],u=a.E++;a.Eix[u]=ep[ii][jj];a.Tix[u]=tid[(1<<r)|(1<<ii)|(1<<jj)];if(ii==0&&jj==1)a.qE=u;}}}};inline Geometry geom;
+template<class CB> struct Engine{CB& cb;TT vals{};int bound;uint64_t tiers[3]{};void five(int v,D const&td,int t,U A,int qspent){if(t<0)return;int w[5],n=0;for(int i=0;i<7;i++)if(v>>i&1)w[n++]=i;assert(n==5);int d[5],m[10]={},e0[10],e1[10],ei[5][5],tx[10],qe=-1;for(int i=0;i<5;i++){d[i]=t-td[w[i]];if(d[i]<0)return;}int ue=0,parDegree[5]{};for(int i=0;i<5;i++)for(int j=i+1;j<5;j++){
+ int u=ue++,E=geom.ep[w[i]][w[j]],t0=geom.tid[v^(1<<w[i])^(1<<w[j])];e0[u]=i;e1[u]=j;ei[i][j]=ei[j][i]=u;tx[u]=t0;m[u]=((A>>E)&1)^((t-d[i]-d[j])&1);parDegree[i]+=m[u];parDegree[j]+=m[u];if(w[i]==0&&w[j]==1)qe=u;}
+ if(qe>=0&&qspent+t-d[e0[qe]]-d[e1[qe]]+m[qe]>bound)return;
+ int ds=0;for(int i=0;i<5;i++){int a=d[i]-parDegree[i];if(a<0||(a&1))return;ds+=(d[i]=a/2);}if(ds%2||2*(*std::max_element(d,d+5))>ds)return;tiers[2]++;
+ auto f=[&](auto&&self,int i)->void{while(i<5&&!d[i])i++;if(i==5){int sum=qspent;for(int j=0;j<10;j++){vals[tx[j]]=m[j];if((geom.ts[tx[j]]&3)==3)sum+=m[j];}if(sum<=bound)cb(vals);for(int j=0;j<10;j++)vals[tx[j]]=0;return;}
+  int s=d[i],cap=0;for(int j=i+1;j<5;j++)cap+=d[j];if(cap<s)return;d[i]=0;auto row=[&](auto&&rr,int j,int rem)->void{if(!rem){self(self,i+1);return;}if(j>=5||rem>cap)return;int u=ei[i][j],bak=cap;cap-=d[j];int lo=std::max(0,rem-cap),hi=std::min(rem,d[j]);for(int a=lo;a<=hi;a++){d[j]-=a;m[u]+=2*a;rr(rr,j+1,rem-a);m[u]-=2*a;d[j]+=a;}cap=bak;};row(row,i+1,s);d[i]=s;};f(f,0);}
+ void peel(int v,D&td,int t,U A,int qspent,int n){if(n==5){five(v,td,t,A,qspent);return;}int r=-1;for(int i=0;i<7;i++)if(v>>i&1){if(td[i]<0||td[i]>t)return;if(r<0||td[i]<td[r])r=i;}auto const&z=geom.s[v][r];int k=td[r],rem=t-k;assert(k<=12);int par=0;U high=0,low=0,guard=0;for(int i=0;i<z.n;i++){int u=z.WV[i];par|=((A>>z.Rix[i])&1)<<i;guard|=16u<<(i*5);high|=(16+std::min(k,td[u]))<<(i*5);low|=std::max(0,td[u]-rem)<<(i*5);}
+ for(auto const&c:get(z.n,k)[par]){if(((high-c.degree)&guard)!=guard||(((guard+c.degree)-low)&guard)!=guard)continue;int dQ=qspent;if(z.qE>=0)dQ+=(c.mult>>(4*z.qE))&15;if(z.qV>=0)dQ+=(c.degree>>(5*z.qV))&31;if(dQ>bound)continue;for(int i=0;i<z.n;i++)td[z.WV[i]]-=(c.degree>>(5*i))&31;U B=A;for(auto h=c.odd;h;h&=h-1)B^=1u<<z.Eix[__builtin_ctz(h)];W f=c.mult;for(int j=0;j<z.E;j++,f>>=4)vals[z.Tix[j]]=f&15;tiers[7-n]++;peel(v^(1<<r),td,rem,B,dQ,n-1);for(int j=0;j<z.E;j++)vals[z.Tix[j]]=0;for(int i=0;i<z.n;i++)td[z.WV[i]]+=(c.degree>>(5*i))&31;}}
+ void run(D d,int t,U A,int maxq){bound=maxq;assert(t>=0&&t<=23&&std::accumulate(d.begin(),d.end(),0)==3*t);peel(127,d,t,A,0,7);}};
+}

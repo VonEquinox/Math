@@ -1,0 +1,11 @@
+// Classify B first. Recover ALL unmarked E and Y with real residual t+D=B+2E-3Y>=0.
+// Presently relies on a full signed-image catalogue (or explicit prefix CONTROL, never an absence proof).
+namespace SFront{
+using ZZ=I35;ZZ B{},ET{},YT{},avail{};vector<array<unsigned char,35>> G;vector<int>gi;int extra,match,process,mode,required;long long allB=0,tierB=0,validB=0,Es=0,Ys=0,physicalB=0,eu=0;
+void preG(){map<int,int>ix;for(int t=0;t<35;t++)ix[(1<<tc[t][0])|(1<<tc[t][1])|(1<<tc[t][2])]=t;I7 a{0,1,2,3,4,5,6};do{array<unsigned char,35>r{};for(int t=0;t<35;t++){int m=0;for(int i:tc[t])m|=1<<a[i];r[t]=ix.at(m);}G.push_back(r);}while(next_permutation(a.begin(),a.end()));assert(G.size()==5040);}
+void last(){Ys++;if(!mode)return;for(int t=0;t<35;t++){W0[t]=B[t]+3*ET[t]-3*YT[t];Rem[t]=W0[t]-ET[t];assert(Rem[t]>=0);}PJoint::initPrice(W0,k);atom.clear();zz.clear();for(int t=0;t<35;t++){for(int j=0;j<ET[t];j++)atom.push_back({4,t});for(int j=0;j<YT[t];j++)zz.push_back(t);}FastOwner::DI::run();}
+void chooseY(int lo,int n,vector<int>const&g){if(got)return;if(!n){last();return;}int mx=0;for(int t=lo;t<35;t++)mx+=avail[t];if(mx<n)return;for(int t=lo;t<35&&!got;t++)if(avail[t]){bool ok=true;for(int a:g)if(G[a][t]<t){ok=false;break;}if(!ok)continue;vector<int>h;for(int a:g)if(G[a][t]==t)h.push_back(a);avail[t]--;YT[t]++;chooseY(t,n-1,h);YT[t]--;avail[t]++;}}
+void es(int lo,int n,vector<int>const&g){if(got)return;if(!n){Es++;int ub=0;for(int t=0;t<35;t++){int v=B[t]+2*ET[t];assert(v>=0);avail[t]=v/3;ub+=avail[t];}if(ub<cnt[5])return;eu++;YT={};chooseY(0,cnt[5],g);return;}for(int t=lo;t<35&&!got;t++){bool ok=true;for(int a:g)if(G[a][t]<t){ok=false;break;}if(!ok)continue;vector<int>h;for(int a:g)if(G[a][t]==t)h.push_back(a);ET[t]++;es(t,n-1,h);ET[t]--;}}
+void frame(){allB++;I35 raw{};int q=cnt[4],su=0;for(int t=0;t<35;t++){raw[t]=((B[t]+k)%3+3)%3;su+=B[t];ET[t]=(max(0,-B[t])+1)/2;q-=ET[t];}assert(su==T+cnt[3]-2*cnt[4]+3*cnt[5]&&q>=0);if(q!=extra&&extra>=0)return;tierB++;if(code(raw))return;validB++;
+ vector<int>g;for(int a=0;a<5040;a++){bool ok=true;for(int t=0;t<35;t++)if(B[t]!=B[G[a][t]]){ok=false;break;}if(ok)g.push_back(a);}assert(!g.empty());auto b0=Ys;es(0,q,g);physicalB+=(Ys>b0);if(tierB%500==0)cerr<<"signedB checkpoint "<<tierB<<" Eorbits "<<Es<<" truefibre-reps "<<Ys<<endl;}
+}

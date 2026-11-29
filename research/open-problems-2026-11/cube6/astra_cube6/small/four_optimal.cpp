@@ -1,0 +1,22 @@
+// Exact classification of the 4-cube 15-plane 7-covers after maximization.
+// Points = five singleton cuts and ten two-label cuts. Each unit trace is a
+// 4-singleton atom X_i, a directed atom Y_ij or an actual cut Z_ij.
+// At most one anomalous atom with signature (2,2) can occur; all other atoms lose >5/12.
+// The analytic singleton-degree equations force the incoming degree of every Y atom.
+#include <bits/stdc++.h>
+using namespace std;using A=array<int,5>;using T=array<int,10>;using Row=array<int,65>;vector<pair<int,int>>E,D;int ei[5][5],di[5][5];vector<int>mask;using U=uint16_t;long long orientation=0,exact=0;map<array<int,4>,int>counting;vector<Row>answer;bool save=true;int t[15];int K=7,M=15;
+void reach(int anom){A d;T tp;copy(t,t+5,d.begin());copy(t+5,t+15,tp.begin());int M0=M-(anom>=0),S=accumulate(d.begin(),d.end(),0);for(int Z=0;Z<=M0;Z++){int X=Z+S-3*M0,Y=M0-X-Z;if(X<0||Y<0)continue;A degree{};for(auto[i,j]:E)degree[i]+=tp[ei[i][j]],degree[j]+=tp[ei[i][j]];A xx{},in{};
+ auto build=[&](auto&&f,int i,int rem)->void{if(i<5){for(int a=0;a<=rem;a++){int q=degree[i]-d[i]+X-2*Z-a;if(q<0||q%3)continue;xx[i]=a;in[i]=q/3;f(f,i+1,rem-a);}return;}if(rem||accumulate(in.begin(),in.end(),0)!=Y)return;
+  array<int,20>yy{};A out{},gd{};auto orient=[&](auto&&f2,int j,int filled,int start)->void{if(j<5&&filled==in[j]){f2(f2,j+1,0,0);return;}if(j<5){for(int org=start;org<5;org++)if(org!=j){out[org]++;yy[di[org][j]]++;f2(f2,j,filled+1,org);yy[di[org][j]]--;out[org]--;}return;}
+  orientation++;for(int v=0;v<5;v++)gd[v]=d[v]-X-Y+xx[v]+out[v]+in[v];T zz{};for(auto[i,j]:E){int z=gd[i]+gd[j]+in[i]+in[j]-tp[ei[i][j]]-yy[di[i][j]]-yy[di[j][i]];if(z<0||z%2)return;zz[ei[i][j]]=z/2;}if(accumulate(zz.begin(),zz.end(),0)!=Z)return;
+  Row a{};copy(xx.begin(),xx.end(),a.begin());copy(yy.begin(),yy.end(),a.begin()+5);copy(zz.begin(),zz.end(),a.begin()+25);if(anom>=0)a[35+anom]=1;
+  // Verify original geometric point demands, including exact excess vector.
+  int sum=accumulate(a.begin(),a.end(),0);assert(sum==M);for(int i=0;i<15;i++){int hits=0;for(int j=0;j<65;j++)hits+=a[j]*((mask[j]>>i)&1);assert(hits==t[i]+(anom>=0?(mask[35+anom]>>i&1):0)&&hits>=K);}counting[{X,Y,Z,anom>=0}]++;exact++;if(save)answer.push_back(a);
+  };orient(orient,0,0,0);
+ };build(build,0,X);}}
+int main(int ac,char**av){for(int i=0;i<5;i++)for(int j=i+1;j<5;j++)ei[i][j]=ei[j][i]=E.size(),E.push_back({i,j});for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(i!=j)di[i][j]=D.size(),D.push_back({i,j});for(int i=0;i<5;i++)mask.push_back(31^(1<<i));for(auto[i,j]:D){int v=31^(1<<i)^(1<<j);for(auto[p,q]:E)if((p==j||q==j)&&p!=i&&q!=i)v|=1<<(5+ei[p][q]);mask.push_back(v);}for(auto[i,j]:E){int v=1<<i|1<<j;for(auto[p,q]:E)if((p==i||p==j)^(q==i||q==j))v|=1<<(5+ei[p][q]);mask.push_back(v);}for(int tower=0;tower<5;tower++)for(auto[i,j]:E)if(tower!=i&&tower!=j){int v=1<<i|1<<j;for(int h=0;h<5;h++)if(h!=tower&&h!=i&&h!=j)v|=1<<(5+ei[tower][h]);mask.push_back(v);}assert(mask.size()==65&&set<int>(mask.begin(),mask.end()).size()==65);
+ for(int anom=-1;anom<30;anom++){for(int i=0;i<15;i++)t[i]=K-(anom>=0?(mask[35+anom]>>i&1):0);int slack=anom>=0?1:5;auto dfs=[&](auto&&f,int start,int rem)->void{if(!rem){reach(anom);return;}for(int i=start;i<15;i++){int w=i<5?3:1;if(w<=rem){t[i]++;f(f,i,rem-w);t[i]--;}}};dfs(dfs,0,slack);}
+ sort(answer.begin(),answer.end());assert(unique(answer.begin(),answer.end())==answer.end());cout<<"4D k7 15 plane: "<<exact<<" labeled maximized systems, orientations tested "<<orientation<<endl;for(auto [s,n]:counting)cout<<s[0]<<' '<<s[1]<<' '<<s[2]<<' '<<s[3]<<" : "<<n<<endl;
+ if(ac>1){ofstream f(av[1]);f<<65<<' '<<answer.size()<<'\n';for(int x:mask)f<<x<<' ';f<<'\n';for(auto&a:answer){for(int j=0;j<65;j++)if(a[j])f<<j<<' '<<a[j]<<' ';f<<-1<<'\n';}}
+ // Full S5 orbit audit, not assumed by construction.
+ array<int,5>p={0,1,2,3,4};vector<vector<int>>acts;do{array<int,15>pt;for(int i=0;i<5;i++)pt[i]=p[i];for(auto[i,j]:E)pt[5+ei[i][j]]=5+ei[p[i]][p[j]];vector<int>aa;for(int h:mask){int hh=0;for(int s=h;s;s&=s-1)hh|=1<<pt[__builtin_ctz(s)];int id=find(mask.begin(),mask.end(),hh)-mask.begin();assert(id<65);aa.push_back(id);}acts.push_back(move(aa));}while(next_permutation(p.begin(),p.end()));set<Row>all(answer.begin(),answer.end());map<int,int>orb;int orbs=0;while(!all.empty()){Row a=*all.begin();set<Row>im;for(auto&aa:acts){Row b{};for(int j=0;j<65;j++)b[aa[j]]=a[j];im.insert(b);}for(auto b:im)assert(all.erase(b)==1);orb[im.size()]++;orbs++;}cout<<"S5 orbits "<<orbs<<", orbit sizes";for(auto[k,n]:orb)cout<<' '<<k<<':'<<n;cout<<endl;}

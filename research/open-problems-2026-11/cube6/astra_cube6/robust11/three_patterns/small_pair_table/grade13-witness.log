@@ -1,0 +1,4 @@
+strictwalk13.out PASS ordinary six affine coordinates and seven projective charts. h= 0 ; rest {13: 43, 14: 17, 15: 2} unique rows 30 sha256 52c2cb733205516c6c30a7a91a5aefe6ce3842197511cea947a5bc70312366a5
+strictplat13-unit.out PASS ordinary six affine coordinates and seven projective charts. h= 0 ; rest {13: 43, 14: 17, 15: 2} unique rows 30 sha256 f7fc77b9c475da40db19bdd29e865c301300767f9d2d8efe46271972ac6cf07c
+strictplat13-real.out PASS ordinary six affine coordinates and seven projective charts. h= 0 ; rest {13: 43, 14: 17, 15: 2} unique rows 30 sha256 7f3fe78eb50dd73d6fabc5f5103321578954f14664cd2e2387d2e62f19dd935e
+plateau-unit.out PASS ordinary six affine coordinates and seven projective charts. h= 3 ; rest {13: 44, 14: 13, 15: 5} unique rows 31 sha256 24a0f5fefed02e3188f9462ef4d2a2e419a8062326fde9270de5487b48d10702

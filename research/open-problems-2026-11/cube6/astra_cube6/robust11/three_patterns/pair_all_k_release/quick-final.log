@@ -1,0 +1,46 @@
+PASS strict double-hole native primitive blocks 32 all 64 Boolean points per block; range 28 87 plus exact uniform 60/145; covers meet lower bound for every k>= 28
+PASS eight surcharge residues: [7, 12, 19, 24, 31, 36, 43, 48]
+Additional previously verified matches below sufficient T: [21, 24, 25]
+No implication of mismatch, unknown optimum or impossibility for other smaller k: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 26, 27]
+PASS the two displayed 13-fold lists equal the raw arrays. Removing any single strict row spoils at least nine constraints.
+k 1 G,G0= 5 5 free q/hist (0, {1: 10, 2: 20, 3: 20, 4: 10, 5: 2}) strict q/hist (0, {1: 10, 2: 20, 3: 20, 4: 10, 5: 2})
+k 2 G,G0= 7 7 free q/hist (0, {2: 22, 4: 30, 6: 10}) strict q/hist (0, {2: 22, 4: 30, 6: 10})
+k 3 G,G0= 9 9 free q/hist (0, {3: 38, 4: 2, 5: 8, 6: 14}) strict q/hist (0, {3: 38, 4: 2, 5: 8, 6: 14})
+k 4 G,G0= 11 11 free q/hist (0, {4: 30, 5: 16, 6: 6, 7: 4, 8: 6}) strict q/hist (0, {4: 30, 5: 16, 6: 6, 7: 4, 8: 6})
+k 5 G,G0= 13 13 free q/hist (0, {5: 42, 6: 11, 7: 2, 8: 5, 10: 1, 11: 1}) strict q/hist (0, {5: 42, 6: 11, 7: 2, 8: 5, 10: 1, 11: 1})
+k 6 G,G0= 15 15 free q/hist (0, {6: 56, 8: 6}) strict q/hist (0, {6: 56, 8: 6})
+k 7 G,G0= 18 18 free q/hist (0, {7: 32, 8: 22, 9: 4, 11: 4}) strict q/hist (0, {7: 32, 8: 22, 9: 4, 11: 4})
+k 8 G,G0= 20 20 free q/hist (0, {8: 50, 9: 10, 10: 2}) strict q/hist (0, {8: 50, 9: 10, 10: 2})
+k 9 G,G0= 23 23 free q/hist (0, {9: 40, 10: 2, 11: 14, 12: 4, 13: 2}) strict q/hist (0, {9: 40, 10: 2, 11: 14, 12: 4, 13: 2})
+k 10 G,G0= 25 25 free q/hist (0, {10: 32, 11: 20, 12: 10}) strict q/hist (0, {10: 32, 11: 20, 12: 10})
+k 11 G,G0= 28 28 free q/hist (0, {11: 38, 12: 10, 13: 6, 14: 5, 16: 2, 17: 1}) strict q/hist (0, {11: 38, 12: 10, 13: 6, 14: 5, 16: 2, 17: 1})
+k 12 G,G0= 30 30 free q/hist (0, {12: 52, 14: 8, 16: 2}) strict q/hist (0, {12: 52, 14: 8, 16: 2})
+k 13 G,G0= 32 32 free q/hist (3, {13: 44, 14: 13, 15: 5}) strict q/hist (0, {13: 43, 14: 17, 15: 2})
+k 14 G,G0= 35 35 free q/hist (0, {14: 40, 15: 12, 18: 10}) strict q/hist (0, {14: 40, 15: 12, 18: 10})
+k 15 G,G0= 37 37 free q/hist (0, {15: 48, 16: 2, 17: 8, 18: 4}) strict q/hist (0, {15: 48, 16: 2, 17: 8, 18: 4})
+k 16 G,G0= 39 40 free q/hist (4, {16: 56, 18: 6}) strict q/hist (0, {16: 30, 17: 20, 18: 12})
+k 17 G,G0= 42 42 free q/hist (0, {17: 42, 18: 10, 19: 10}) strict q/hist (0, {17: 42, 18: 10, 19: 10})
+k 18 G,G0= 44 44 free q/hist (0, {18: 50, 19: 12}) strict q/hist (0, {18: 50, 19: 12})
+k 19 G,G0= 47 47 free q/hist (0, {19: 28, 20: 28, 22: 6}) strict q/hist (0, {19: 28, 20: 28, 22: 6})
+k 20 G,G0= 49 49 free q/hist (0, {20: 40, 21: 14, 22: 6, 24: 2}) strict q/hist (0, {20: 40, 21: 14, 22: 6, 24: 2})
+k 21 G,G0= 51 51 free q/hist (0, {21: 52, 22: 10}) strict q/hist (0, {21: 52, 22: 10})
+k 22 G,G0= 54 54 free q/hist (0, {22: 45, 23: 13, 24: 2, 25: 1, 26: 1}) strict q/hist (0, {22: 45, 23: 13, 24: 2, 25: 1, 26: 1})
+k 23 G,G0= 56 56 free q/hist (0, {23: 52, 24: 4, 25: 3, 27: 3}) strict q/hist (0, {23: 52, 24: 4, 25: 3, 27: 3})
+k 24 G,G0= 59 59 free q/hist (0, {24: 42, 26: 20}) strict q/hist (0, {24: 42, 26: 20})
+k 25 G,G0= 61 61 free q/hist (0, {25: 42, 26: 14, 27: 4, 28: 2}) strict q/hist (0, {25: 42, 26: 14, 27: 4, 28: 2})
+k 26 G,G0= 63 64 free q/hist (2, {26: 60, 27: 1, 30: 1}) strict q/hist (0, {26: 31, 27: 18, 28: 11, 29: 2})
+PASS two exact pointwise upper tables, all seven charts. The appended strict complete 60-step period begins no later than 28; strict 27 separately certified.
+PASS all unit column gamma [((False, -5), 6), ((False, -4), 50), ((False, -3), 60), ((False, -2), 50), ((False, 0), 156), ((True, -4), 10), ((True, -3), 20), ((True, -2), 40), ((True, 0), 60), ((True, 3), 10)] double rows 156 mod2 rank 44
+PASS h=0: all 310 labelled marks, precisely 10 (one orbit) pass F2; h=1: all 500 marked exceptions fail F2
+PASS native 12 30 hole 10 {12: 37, 13: 10, 14: 15}
+PASS native 24 59 hole 0 {24: 42, 26: 20}
+PASS native 36 88 hole 0 {36: 50, 38: 12}
+PASS native 48 117 hole 20 {48: 52, 50: 10}
+PASS native 19 47 hole 10 {19: 40, 20: 22}
+PASS native 31 76 hole 0 {31: 42, 32: 10, 36: 10}
+PASS native 43 105 hole 5 {43: 27, 44: 25, 45: 10}
+PASS native 55 133 hole 0 {55: 58, 56: 4}
+PASS native 51 124 hole 10 {51: 47, 52: 10, 53: 5}
+PASS native k7 from original 18 affine sheets
+PASS uniform period 60/145 from four strata, literal 64-point integer reconstruction
+PASS: six-dimensional two-label puncture classification.

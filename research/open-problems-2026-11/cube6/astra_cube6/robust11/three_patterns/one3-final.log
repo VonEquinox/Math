@@ -1,0 +1,2 @@
+PASS all native 64 inputs, exactly the fourth coordinate unit vector has 8 hits, all other nonzero points have at least 11. Histogram {8: 1, 11: 38, 12: 22, 13: 2} harmonic weights {60: 27}
+PASS unique triple deficiency iff singleton: positive on an entire seven-point orbit and complete double spectral exclusions on the two other orbits (21+35 points).

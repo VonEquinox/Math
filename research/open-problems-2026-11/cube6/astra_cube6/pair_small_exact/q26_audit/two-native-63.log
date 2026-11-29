@@ -1,0 +1,6 @@
+PASS FREE_k26_63_case37.json a61793cefb5a0c7ac2de492a787df3c04a5de6e88c84ce7f72a77bafb15b1efb raw distinct 49 histogram {26: 60, 27: 1, 30: 1} extra points [(28, 4), (31, 1)]
+PASS rejects altered legal row 0 -> 1 and demands artificially raised 26->27.
+PASS deleting any one of all 63 physical rows drops a required point below 26.
+PASS FREE_k26_63_case38.json 3e1196fdde24f13eba3d01d4fdeacb3dc6f1ca0ac8175af12fb7b7e148e9dbfc raw distinct 46 histogram {26: 59, 27: 2, 28: 1} extra points [(60, 2), (61, 1), (62, 1)]
+PASS rejects altered legal row 0 -> 1 and demands artificially raised 26->27.
+PASS deleting any one of all 63 physical rows drops a required point below 26.

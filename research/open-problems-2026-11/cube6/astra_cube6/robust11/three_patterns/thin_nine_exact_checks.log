@@ -1,0 +1,4 @@
+PASS only three determined 5-tail rows: [(Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 2)), (Fraction(-1, 3), Fraction(-1, 3), Fraction(-1, 3), Fraction(-1, 3), Fraction(1, 3))]
+PASS heavy column allowed half/third counts: [(0, 0), (0, 3), (2, 0), (2, 3), (4, 0)] excluded via rational norm: {(2, 2): Fraction(5, 18), (0, 5): Fraction(4, 9)}
+PASS common D0 pool 6 orthogonal pairs 0
+PASS common D0 pool 12 orthogonal pairs 0

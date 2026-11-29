@@ -1,0 +1,15 @@
+B 0 Counter({'analytic': 7, 'gamma-gated': 4})
+B 1 Counter({'analytic': 13, 'gamma-gated': 4})
+B 2 Counter({'analytic': 7, 'gamma-gated': 3})
+B 3 Counter({'analytic': 11, 'gamma-gated': 4})
+B 4 Counter({'analytic': 5, 'gamma-gated': 3})
+B 5 Counter({'analytic': 10, 'gamma-gated': 4})
+B 6 Counter({'analytic': 5, 'gamma-gated': 2})
+B 7 Counter({'analytic': 9, 'gamma-gated': 4})
+B 8 Counter({'analytic': 3, 'gamma-gated': 2})
+B 9 native upper, lower recursion ['0', '0']
+B 10 native upper, lower recursion ['0', '0']
+whole native or shape totals Counter({'analytic': 70, 'gamma-gated': 30, 'entire_B_by_original_native': 2})
+shapes/high reps/labelled/marked/high matches/full fourth/DFS {'gamma-gated': [30, 1865, 260150, 27834232, 5648332, 2714, 9148]}
+open 0 []
+PASS all actual h 2 unrestricted 27 systems excluded

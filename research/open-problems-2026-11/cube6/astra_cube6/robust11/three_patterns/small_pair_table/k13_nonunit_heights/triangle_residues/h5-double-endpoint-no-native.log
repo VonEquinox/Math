@@ -1,0 +1,4 @@
+PASS layer/singleton integral families 24 after native star modulo5 [(3, 1, 1, 1, [0, 0, 0, 2, 1, 0, 0], [1, 1, 0, 0, 1, 0, 0]), (3, 3, 1, 0, [0, 0, 0, 2, 1, 0, 0], [1, 1, 0, 0, 1, 0, 0])]
+PASS shape 3 1 1 1 ordered native high choices 540 all reject modulo16
+PASS shape 3 3 1 0 ordered native high choices 3888 all reject modulo16
+PASS minimum number of simultaneous genuine quartic character tests across all 4428 allowed configurations 3 quartets [(0, 1, 2, 4), (0, 1, 3, 4), (0, 1, 4, 5)] prefix survivors [4428, 648, 216, 0]

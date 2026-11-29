@@ -1,0 +1,13 @@
+// Inside PQ::LY. When the hole gap is divisible by 5 the possible owner+pair-excess degrees are independent of both the unknown hole and every Y orientation.
+namespace Mod5{
+using AP=I21;using DG=I7;using SS=::PQ::LY::SS;DG w{},r{},n0{},ow{},o{},pd{},fix{},given{};AP co{};I35 avail{};int ed[7],N=0,step=0,ms0=0,hiw[7];bool possible=false;long long called=0,sevenres=0,ownerdecks=0,primalpairs=0;DG rbt{};bool emit(){
+ ownerdecks++;DG s0{};for(int i=0;i<7;i++){o[i]=joint[i]-ow[i];pd[i]=w[i]-ow[i];if(ow[i]<ul[i]||ow[i]>uh[i]||o[i]<0||o[i]>b||pd[i]<0||pd[i]>P||n0[i]<0||n0[i]>o[i]+step)return false;}
+ AP wb{};for(int e=0;e<21;e++)wb[e]=base[e]+n0[edgeP[e][0]]+n0[edgeP[e][1]]-co[e];
+ for(int q=0;q<21;q++){DG yz;bool ok=true;for(int i=0;i<7;i++){yz[i]=n0[i]-step*(i==edgeP[q][0]||i==edgeP[q][1]);if(yz[i]<0||yz[i]>o[i]){ok=false;break;}}
+ if(!ok)continue;AP cap{},up{},pe{};for(int e=0;e<21;e++){int i=edgeP[e][0],j=edgeP[e][1],touch=(i==edgeP[q][0]||i==edgeP[q][1]||j==edgeP[q][0]||j==edgeP[q][1]);int v=cap[e]=wb[e]+(4*(q==e)-touch)*step;if(v<0||v>std::min(o[i],o[j])+(e==q?0:std::min(pd[i],pd[j]))){ok=false;break;}up[e]=e==q?0:std::min({v,pd[i],pd[j]});}if(!ok)continue;s0={};for(int e=0;e<21;e++)for(int i:edgeP[e])s0[i]+=cap[e];for(int i=0;i<7;i++)assert(s0[i]==o[i]+pd[i]);
+ if(graphs(pd,up,pe,[&](){primalpairs++;for(int mask=1;mask<127;mask++){int budget=0;for(int i=0;i<7;i++)if(mask>>i&1)budget+=yz[i];for(int e=0;e<21;e++)if((mask>>edgeP[e][0]&1)&&(mask>>edgeP[e][1]&1))budget-=cap[e]-pe[e];if(budget<0)return false;}return true;}))return true;
+ }return false;}
+bool owners(int j,int lower){if(j==N)return emit();int e=ed[j];for(int i=lower;i<7;i++){if(ow[i]>=std::min(uh[i],w[i])||ow[i]>=joint[i])continue;int t=SG::third[e][i];if(t<0||!avail[t])continue;ow[i]++;avail[t]--;for(int g:te[t])co[g]++;bool yes=owners(j+1,j+1<N&&ed[j+1]==e?i:0);for(int g:te[t])co[g]--;avail[t]++;ow[i]--;if(yes)return true;}return false;}
+bool lifts(int j,int n){if(j==7){if(n)return false;for(int i=0;i<7;i++)if(w[i]<ul[i]||w[i]>uh[i]+P)return false;sevenres++;for(int i=0;i<7;i++)n0[i]=(w[i]-rbt[i])/5;ow={};co={};avail=Rem;return owners(0,0);}for(int a=0;a<=std::min(n,hiw[j]);a++){w[j]=r[j]+5*a;if(lifts(j+1,n-a))return true;}return false;}
+bool test(SS const&s){if((k-h)%5||k<h)return pointMargin();called++;N=cnt[3];step=(k-h)/5;int total=0;for(int i=0;i<7;i++){rbt[i]=ksum[i]+b-2*dg[i]-joint[i];r[i]=(rbt[i]%5+5)%5;hiw[i]=(uh[i]+P-r[i])/5;if(uh[i]+P<r[i])return false;total+=r[i];}int budget=N+2*P-total;if(budget<0||budget%5)return false;for(int i=0;i<N;i++)ed[i]=s.edge[i];return lifts(0,budget/5);}
+}

@@ -1,0 +1,18 @@
+// Inside WReal. Native pair-star minus triple-star minus singleton. First choose only true three-label nonpositive marks, then unit-5 special labels; D/E directions are still completely free.
+IV tdeg{},aa{},nzmax{},nE{},north{},south{};std::vector<int> MT,TS,hh,mm;int C0,phi_q,phi_pass;std::vector<unsigned>qpossible;long long marks_q=0,marks_yes=0,dir_pre=0;
+bool possible(bool exact){unsigned qualified=0;for(int i=0;i<7;i++)if(tdeg[i]<0)abort();
+ for(int f=0;f<21;f++){IV rr{},lo{},up{};int lsum=0,usum=0;bool ok=true;for(int i=0;i<7;i++){int target= C0+aa[i]+tdeg[i]+((i==edgeP[f][0]||i==edgeP[f][1])?k-h:0);int v=((target%5)+5)%5;
+  int mn=exact?(north[i]-south[i]+2*nE[i]):(-cnt[2]),mx=exact?(north[i]-south[i]+2*nE[i]+b):(b+2*cnt[4]+cnt[2]);
+  int lower=std::max(0,target+5*mn),upper=std::min(P,target+5*mx);int a=v; if(a<lower)a+=5*((lower-a+4)/5);if(a>upper){ok=false;break;}rr[i]=v;lo[i]=a;up[i]=a+5*((upper-a)/5);lsum+=a;usum+=up[i];}
+  if(!ok||lsum>2*P||usum<2*P||(2*P-lsum)%5)continue;int i=edgeP[f][0],j=edgeP[f][1],a=lo[i]+lo[j];if(a>P)continue;int cap=std::min(up[i]+up[j],a+5*((P-a)/5));usum-=up[i]+up[j]-cap;if(usum<2*P)continue;qualified|=1u<<f;
+ }return qualified;}
+void step_(int r,int sign){selected.resize(selected.size());add(r,sign);for(int e=0;e<21;e++)astnum[e]-=sign*ph[r][e];}
+void reps_(int at,int olo,std::vector<int>const&G){if(got)return;if(at==hh.size()){leaf();return;}int ty=hh[at];bool dir=ty==3||ty==4;auto const& v=dir?arow[ty][mm[at]]:fam[ty];
+ for(int j=olo;j<v.size()&&!got;j++){int r=v[j];bool ok=true;for(int g:G)if(mp[g][r]<r){ok=false;break;}if(!ok)continue;std::vector<int>H;for(int g:G)if(mp[g][r]==r)H.push_back(g);
+  if(ty==4){for(int i=0;i<7;i++)if(rr[r].c[i]==0)nE[i]++;}if(ty==2){for(int i=0;i<7;i++){north[i]+=(rr[r].c[i]==-2);south[i]+=(rr[r].c[i]==-1);}}bool test=(at+1==hh.size()||hh[at+1]==3)&&ty!=3;
+  if(!test||possible(true)){if(test)dir_pre++;selected.push_back(r);step_(r,1);reps_(at+1,at+1<hh.size()&&hh[at+1]==ty&&mm[at+1]==mm[at]?j:0,H);step_(r,-1);selected.pop_back();}
+  if(ty==4){for(int i=0;i<7;i++)if(rr[r].c[i]==0)nE[i]--;}if(ty==2){for(int i=0;i<7;i++){north[i]-=(rr[r].c[i]==-2);south[i]-=(rr[r].c[i]==-1);}}}}
+void allmarked(std::vector<int>const&G){marks_q++;if(!possible(false))return;marks_yes++;hh.clear();mm.clear();for(int ty:{4,2,3})for(int i=0;i<(ty==2?cnt[2]:(int)MT.size());i++){if(ty!=2&&MT[i]!=ty)continue;hh.push_back(ty);mm.push_back(ty==2?-1:TS[i]);}nE={};north={};south={};reps_(0,0,G);}
+void fives_(int at,int low,std::vector<int>const&G){if(got)return;if(at==cnt[0]){allmarked(G);return;}for(int j=low;j<(int)fam[0].size()&&!got;j++){int r=fam[0][j];bool ok=true;for(int a:G)if(mp[a][r]<r){ok=false;break;}if(!ok)continue;std::vector<int>H;for(int a:G)if(mp[a][r]==r)H.push_back(a);int i=0;while(rr[r].c[i]!=-4)i++;aa[i]++;selected.push_back(r);step_(r,1);fives_(at+1,j,H);step_(r,-1);selected.pop_back();aa[i]--;}}
+void marked_(int at,int low,std::vector<int>const&G){if(got)return;if(at==MT.size()){aa={};fives_(0,0,G);return;}for(int t=low;t<35&&!got;t++){if(!trem[t])continue;bool ok=true;for(int a:G)if(SFront::G[a][t]<t){ok=false;break;}if(!ok)continue;std::vector<int>H;for(int a:G)if(SFront::G[a][t]==t)H.push_back(a);TS[at]=t;trem[t]--;for(int i:tc[t])tdeg[i]--;marked_(at+1,at+1<MT.size()&&MT[at+1]==MT[at]?t:0,H);for(int i:tc[t])tdeg[i]++;trem[t]++;}}
+void startmarked(std::vector<int>const&G){MT.clear();for(int t:{3,4})for(int j=0;j<cnt[t];j++)MT.push_back(t);TS.assign(MT.size(),-1);C0=10*k-cnt[0]-5*cnt[2]-6*cnt[4]-3*cnt[5]-6*z;tdeg={};for(int t=0;t<35;t++)for(int i:tc[t])tdeg[i]+=trem[t];marked_(0,0,G);}

@@ -1,0 +1,11 @@
+// No D-support enumeration: m-u is the ACTUAL degree vector of the D-opposite edge multigraph.
+// A real graph S = binary shadow R + twice a smaller loopless multigraph; every owner atom is then forced by an edge and its third point.
+namespace XG{
+int third[21][7];bool ready=false;I7 left{};I35 avail{};Deck list{};int edges[12]{},count[21]{};long long trials=0,shadows=0,graphsDone=0,ownersDone=0;
+void prep(){if(ready)return;ready=true;BX::prep();for(int e=0;e<21;e++)for(int i=0;i<7;i++){third[e][i]=-1;if(i==edgeP[e][0]||i==edgeP[e][1])continue;for(int t=0;t<35;t++)if(std::find(te[t],te[t]+3,e)!=te[t]+3&&std::find(tc[t],tc[t]+3,i)!=tc[t]+3){third[e][i]=t;break;}assert(third[e][i]>=0);}}
+void owner(int at,int first,std::vector<int>const&E){if(got)return;if(at==cnt[3]){ownersDone++;dori(list,at,0,left,E);return;}int e=edges[at];for(int i=first;i<7;i++)if(left[i]){int t=third[e][i];if(t<0||!avail[t])continue;left[i]--;avail[t]--;rrD.push_back(r3[t][i]);list[at]=t;owner(at+1,at+1<cnt[3]&&edges[at+1]==e?i:0,E);rrD.pop_back();avail[t]++;left[i]++;if(got)return;}}
+void mult(int lo,int extra,I7&df,std::vector<int>const&E){if(got)return;if(!extra){graphsDone++;int h=0;for(int e=0;e<21;e++)for(int j=0;j<count[e];j++)edges[h++]=e;assert(h==cnt[3]);left=ui;avail=Rem;owner(0,0,E);return;}for(int e=lo;e<21&&!got;e++){int i=edgeP[e][0],j=edgeP[e][1];if(!df[i]||!df[j])continue;df[i]--;df[j]--;count[e]+=2;mult(e,extra-1,df,E);count[e]-=2;df[i]++;df[j]++;}}
+void run(I7 const&m,std::vector<int>const&E){prep();BX::ybank();if(!BX::hitR||BX::oldR!=Rem||BX::ok0!=k){BX::hitR=true;BX::ok0=k;BX::oldR=Rem;BX::rembase=(k%2?BX::A:0);for(int t=0;t<35;t++)if(Rem[t]%2)BX::rembase^=BX::incident[t];}
+ unsigned x=BX::rembase;for(int i=0;i<7;i++)if((m[i]-ui[i])%2)x^=BX::star[i];for(int r:exrows)x^=BX::F[r];for(int r:E)x^=BX::F[r];
+ for(unsigned w:BX::YY){trials++;unsigned R=x^w;int p=__builtin_popcount(R);if(p>cnt[3]||(cnt[3]-p)%2)continue;I7 df{};int sum=0,mx=0;bool valid=true;for(int i=0;i<7;i++){int b=m[i]-ui[i]-__builtin_popcount(R&BX::star[i]);if(b<0||b%2){valid=false;break;}df[i]=b/2;sum+=df[i];mx=std::max(mx,df[i]);}if(!valid||mx*2>sum)continue;assert(sum==cnt[3]-p);shadows++;for(int e=0;e<21;e++)count[e]=(R>>e)&1;mult(0,sum/2,df,E);if(got)return;}}
+}

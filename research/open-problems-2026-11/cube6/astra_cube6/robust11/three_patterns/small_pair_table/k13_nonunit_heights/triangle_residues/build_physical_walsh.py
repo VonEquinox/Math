@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys,subprocess
+p=Path(__file__).resolve().parent;out=Path(sys.argv[1]);src=Path(sys.argv[2])if len(sys.argv)>2 else Path('/tmp/euler-mitm-marks.cpp')
+if not src.is_file():subprocess.run([sys.executable,'-B',p/'build_true_mitm.py',src.with_suffix('')],check=True)
+s=src.read_text();a='#include "'+str(p/'uncoloured_rare_matching.hpp')+'"';assert a in s;s=s.replace(a,a+'\n#include "'+str(p/'physical_walsh_terminal.hpp')+'"');k='if(!Uncolored::colors(G))zcolour';assert k in s;s=s.replace(k,'if(!PhyWalsh::run()&&!Uncolored::colors(G))zcolour');a='#include "'+str(p/'mitm_true_marks.hpp')+'"';v=(p/'mitm_true_marks.hpp').read_text();k='if(!Uncolored::colors(H))zcolour';assert k in v;v=v.replace(k,'if(!PhyWalsh::run()&&!Uncolored::colors(H))zcolour');s=s.replace(a,v)
+s=s.replace('W=raw;MITM::jobs=','W=raw;PhyWalsh::apps=PhyWalsh::jtargets=PhyWalsh::jrare=PhyWalsh::efirst=PhyWalsh::ecard=PhyWalsh::dleaf=PhyWalsh::ysupport=PhyWalsh::yleaf=0;MITM::jobs=').replace('<<" true-two-halves "<<','<<" direct-signed-target "<<PhyWalsh::apps<<" p-locations "<<PhyWalsh::jtargets<<" actual-upper "<<PhyWalsh::jrare<<" E-first "<<PhyWalsh::efirst<<" E-signed "<<PhyWalsh::ecard<<" D-positions "<<PhyWalsh::dleaf<<" Y-positions "<<PhyWalsh::ysupport<<" actual-cut "<<PhyWalsh::yleaf<<" true-two-halves "<<')
+f=out.with_suffix('.cpp');f.write_text(s);subprocess.run(['g++','-std=c++17','-mpopcnt','-O1','-g0','--param','ggc-min-expand=8','--param','ggc-min-heapsize=4096',str(f),'-o',str(out)],check=True)

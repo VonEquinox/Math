@@ -1,0 +1,13 @@
+// Included in WReal after the native low-margin engine. Never rejects except by necessary actual decorated-triple degree constraints. First choose five-special labels; next joint D+E marked triple positions irrespective of type; only then colour each into D or E.
+long long pre_nodes,pre_no,untyped,coloured;std::vector<int>zm;struct DC{int t,num;};std::vector<DC>zdc;
+bool necessary_sums(int rem){if(P>=5||(k-h)%5)return true;int sum=0,upper=0;IV r{},cap{};for(int i=0;i<7;i++){r[i]=((C0+aa[i]+tdeg[i])%5+5)%5;cap[i]=std::min(rem,tdeg[i]);sum+=r[i];}
+ if(P==0){for(int i=0;i<7;i++){if(r[i]>cap[i])return false;upper+=r[i]+5*((cap[i]-r[i])/5);}return sum<=3*rem&&3*rem<=upper&&(3*rem-sum)%5==0;}
+ if(rem==0)return sum==2*P&&*max_element(r.begin(),r.end())<=P;
+ int carry=2*P-sum+3*rem;if(carry<0||carry%5)return false;carry/=5;if(carry>10||rem>12)return true;
+ unsigned long long dp[12]{1},nd[12]{};for(int i=0;i<7;i++){std::fill(nd,nd+carry+1,0);for(int u=0;u<=cap[i];u++){int c=(u+4-r[i])/5,v=r[i]-u+5*c;if(v>P)continue;for(int l=0;l+c<=carry;l++)nd[l+c]|=dp[l]<<u;}std::copy(nd,nd+carry+1,dp);}return (dp[carry]>>(3*rem))&1;}
+void zcolour(int pos,int rem,std::vector<int>const&G){if(got)return;if(pos==zdc.size()){if(!rem){coloured++;allmarked(G);}return;}int t=zdc[pos].t,w=zdc[pos].num;for(int ne=0;ne<=w&&ne<=rem;ne++){for(int j=0;j<w;j++){MT.push_back(j<ne?4:3);TS.push_back(t);}zcolour(pos+1,rem-ne,G);for(int j=0;j<w;j++){MT.pop_back();TS.pop_back();}}}
+void zmark(int rem,int lo,std::vector<int>const&G){if(got)return;pre_nodes++;if(!necessary_sums(rem)){pre_no++;return;}if(!rem){if(!possible(false))return;untyped++;zdc.clear();for(int t:zm){if(zdc.empty()||zdc.back().t!=t)zdc.push_back({t,0});zdc.back().num++;}MT.clear();TS.clear();zcolour(0,cnt[4],G);return;}
+ for(int t=lo;t<35&&!got;t++){if(!trem[t])continue;bool ok=true;for(int a:G)if(SFront::G[a][t]<t){ok=false;break;}if(!ok)continue;std::vector<int>H;for(int a:G)if(SFront::G[a][t]==t)H.push_back(a);zm.push_back(t);trem[t]--;for(int i:tc[t])tdeg[i]--;zmark(rem-1,t,H);for(int i:tc[t])tdeg[i]++;trem[t]++;zm.pop_back();}}
+void zfives(int at,int lo,std::vector<int>const&G){if(got)return;if(at==cnt[0]){zm.clear();zmark(cnt[3]+cnt[4],0,G);return;}for(int j=lo;j<fam[0].size()&&!got;j++){int r=fam[0][j];bool ok=true;for(int a:G)if(mp[a][r]<r){ok=false;break;}if(!ok)continue;std::vector<int>H;for(int a:G)if(mp[a][r]==r)H.push_back(a);int i=0;while(rr[r].c[i]!=-4)i++;aa[i]++;selected.push_back(r);step_(r,1);zfives(at+1,j,H);step_(r,-1);selected.pop_back();aa[i]--;}}
+void joint_start(std::vector<int>const&G){aa={};tdeg={};for(int t=0;t<35;t++)for(int i:tc[t])tdeg[i]+=trem[t];C0=10*k-cnt[0]-5*cnt[2]-6*cnt[4]-3*cnt[5]-6*z;zfives(0,0,G);}
+

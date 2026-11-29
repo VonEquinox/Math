@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path(__file__).parent;s=(p/'sig_search.cpp').read_text().replace('U layer[4]={};','U layer[7]={};').replace('int layerSum[4]={};','int layerSum[7]={};').replace('for(int a=1;a<=3;a++)layerSum[a]','for(int a=1;a<=6;a++)layerSum[a]');s=s.replace('rankV.push_back(sz(i));layer[sz(i)]','int w=(i&1)?7-sz(i):sz(i);rankV.push_back(w);layer[w]');assert 'rankV.push_back(w)' in s;(p/'star_solver.cpp').write_text(s)

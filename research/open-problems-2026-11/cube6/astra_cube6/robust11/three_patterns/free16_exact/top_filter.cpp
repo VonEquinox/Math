@@ -1,0 +1,11 @@
+#include<bits/stdc++.h>
+using namespace std;using H=array<int,7>;int h,m,p,t,hh,z,pp,gg,L,D;H Q,cur,NN;vector<int>E,T;long long ns,ng,total[21][7];int inv(int a){return ((3*a)%5+5)%5;}int sg(int s,int t){return 1-2*(__builtin_popcount((unsigned)(s&t))&1);}
+struct Shape{int a,b,c,e,P,T;};vector<Shape> cand;set<array<int,4>> emits;
+void go(int ep,int et,int st,int ta){if(ep){for(int i=st;i<E.size();i++){int s=E[i];for(int j=0;j<7;j++)cur[j]+=sg(s,127^(1<<j));go(ep-1,et,ep==1?0:i,ta);for(int j=0;j<7;j++)cur[j]-=sg(s,127^(1<<j));}return;}if(et){for(int i=st;i<T.size();i++){int s=T[i];for(int j=0;j<7;j++)cur[j]+=sg(s,127^(1<<j));go(0,et-1,i,ta+((s&3)==3));for(int j=0;j<7;j++)cur[j]-=sg(s,127^(1<<j));}return;}
+ ns++;int ok[14]={};for(int a=0;a<8;a++){int nc=0;for(int j=0;j<7;j++)nc+=inv(-(Q[j]+cur[j]-NN[j])-4*a);ok[a]=(nc<=a&&(a-nc)%5==0);}
+ for(auto &v:cand){if(!ok[v.a]||4*v.a+3*v.b+ta>3*(h-hh)+gg)continue;ng++;emits.insert({v.a,v.b,v.c,v.e});}}
+int main(int ac,char**av){h=atoi(av[2]);assert(0<=h&&h<=4);ifstream f(av[1]);for(int s=0;s<128;s++){int w=__builtin_popcount((unsigned)s);if(w==2&&s!=3)E.push_back(s);if(w==3)T.push_back(s);}int ix=0;long long grand=0,hit=0;while(f>>L>>D){H c;for(int&j:c)f>>j;ix++;auto plane=[&](int v){int u=0;for(int j=0;j<7;j++)if(v>>j&1)u+=c[j];return u==D;};int res=20-2*h-L;hh=plane(3);if(res<0||hh>h)continue;gg=pp=z=0;for(int j=0;j<7;j++)z+=plane(1<<j);for(int s:E)pp+=plane(s);pp+=hh;for(int j=2;j<7;j++)gg+=int(plane(3|(1<<j)))-int(plane(1<<j));NN.fill(0);for(int j=0;j<7;j++){Q[j]=-16-(16-h)*sg(3,127^(1<<j));for(int s=0;s<64;s++)if(plane(s))NN[j]+=sg(s,127^(1<<j));}
+ int F=3*(h-hh)+gg,LL=34+2-z,U=36-h-12+z+pp;if(F<0)continue;
+ for(p=0;2*p<=res;p++){t=res-2*p;cand.clear();for(int a=0;4*a<=F;a++)for(int b=0;4*a+3*b<=F;b++)for(int c0=0;3*c0<=LL;c0++){int x=U-p-6*a-2*b-7*c0;if(x<0||x%4)continue;int e=x/4,rr=LL-4*a-3*b-3*c0-2*e,tot=38-a-b-c0-e;if(rr<0||rr>2*tot)continue;cand.push_back({a,b,c0,e,p,t});}
+ if(cand.empty())continue;ns=ng=0;emits.clear();go(p,t,0,0);grand+=ns;hit+=ng;if(ng){cout<<ix<<' '<<L<<' '<<p<<' '<<t<<" raw "<<ns<<" match "<<ng<<" retained types "<<emits.size()<<endl;for(auto x:emits)cout<<"TYPE "<<ix<<' '<<p<<' '<<t<<' '<<x[0]<<' '<<x[1]<<' '<<x[2]<<' '<<x[3]<<endl;}}
+ }cout<<"ALL fixed single real h="<<h<<" raw profile-mark pairs "<<grand<<" necessary matches "<<hit<<endl;}

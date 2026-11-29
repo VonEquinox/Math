@@ -1,0 +1,14 @@
+PASS all35 genuine four-dimensional unit frequencies {(3,): Counter({-4: 4, -8: 1}), (2, 1): Counter({0: 4, -12: 1}), (1, 1, 1): Counter({0: 5})}
+PASS actual deck scale 1 planes 7 all32 labels
+PASS actual deck scale 2 planes 12 all32 labels
+PASS actual deck scale 3 planes 18 all32 labels
+PASS actual deck scale 4 planes 24 all32 labels
+PASS actual deck scale 5 planes 30 all32 labels
+PASS actual deck scale 7 planes 42 all32 labels
+native15 target count {2: 6, 3: 8, 6: 1}
+PASS closed-form minimum leaf vs ALL genuine local distributions 2989
+PASS integer triangular interface vs independently enumerated per-petal orientations {True: 2258, False: 11742}
+PASS native triangular exposure 2 complete unit candidates 35 retained 18
+PASS native triangular exposure 3 complete unit candidates 126 retained 24
+PASS native triangular exposure 4 complete unit candidates 462 retained 31
+PASS native triangular exposure 5 complete unit candidates 1716 retained 38

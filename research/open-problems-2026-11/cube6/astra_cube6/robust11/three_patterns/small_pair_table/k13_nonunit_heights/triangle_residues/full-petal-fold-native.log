@@ -1,0 +1,5 @@
+PASS five-dimensional unit library 126 {(4,): (-10, Counter({-2: 10, -6: 5})), (3, 1): (0, Counter({0: 10, -8: 4, -16: 1})), (2, 2): (-20, Counter({-4: 8, 4: 7})), (2, 1, 1): (0, Counter({0: 14, -24: 1})), (1, 1, 1, 1): (0, Counter({0: 15}))}
+PASS all native folds 2 from 126 rows, maps 4 retained 23
+PASS all native folds 3 from 1716 rows, maps 24 retained 28
+PASS all native folds 4 from 24310 rows, maps 112 retained 37
+PASS true 8-row H and 14-row 2H at 64 native sets; original31 histogram {2: 4, 3: 18, 4: 4, 5: 4, 6: 1}

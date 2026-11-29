@@ -1,0 +1,6 @@
+PASS h 0 possible k mod5 after scalar necessary tests [0, 2, 3]
+PASS h 1 possible k mod5 after scalar necessary tests [0]
+PASS h 2 possible k mod5 after scalar necessary tests []
+PASS native 19 fold, 47 sheets, pair actual 10
+PASS native 31 fold, 76 sheets, pair actual 0
+PASS native 51 fold, 124 sheets, pair actual 10

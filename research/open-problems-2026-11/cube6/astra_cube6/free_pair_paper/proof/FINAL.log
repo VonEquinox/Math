@@ -1,0 +1,15 @@
+h 0 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 198 281 4726 505669 226039 0 0
+h 1 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 365 1800 49231 2992163 743031 0 0
+h 2 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 476 5370 342810 7500933 5648426 2714 7198
+h 3 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 498 11654 1075555 7003391 8179890 1218 2522
+h 4 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 471 22009 3341983 3500558 6071252 3073 6428
+h 5 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 328 49167 9062397 1050089 3025099 919 1402
+h 6 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 158 65730 12578398 228540 41031 240 454
+h 7 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 66 66959 12815141 42563 5844 25 38
+h 8 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 39 17141 3234340 6828 945 48 91
+h 9 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 32 5307 921390 191 89 2 3
+h 10 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 19 1009 172800 4 0 0 0
+h 11 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 14 0 0 0 0 0 0
+h 12 jobs/reps/labelled/marked/passed all 221/terminal/independent lower nodes 4 0 0 0 0 0 0
+TOTAL 2668 246427 43598771 22830929 23941646 8239 18136
+PASS full puncture h=0..12; h>=13 violates exact harmonic cost. No separate zero/one hit or total-defect theorem was used.

@@ -1,0 +1,7 @@
+from pathlib import Path
+p=Path('sheet_elimination.cpp');s=p.read_text().replace('array<unsigned char,16>','array<unsigned char,8>').replace('array<array<array<int,16>,3>,35>','array<array<array<int,8>,7>,35>').replace('array<CV,3>','array<CV,7>').replace('array<unsigned,3>','array<unsigned,7>').replace('array<unsigned char,16>','array<unsigned char,8>').replace('i<16','i<8').replace('t<3;t++','t<7;t++').replace('i<3;i++)if(avail','i<7;i++)if(avail').replace('65535^m','255^m').replace('z.go(c.gs,7)','z.go(c.gs,127)')
+s=s.replace('for(int i=0;i<q.sym.size();i++)for(int j=0;j<i;j++)assert(!(q.sym[i]&q.sym[j]));','long long mult=1;for(int i=1;i<=gs[t].q;i++){mult=mult*(q.sym.size()+i-1)/i;if(mult>40000){f.complete=false;return f;}}')
+a=s.index('int pi=0;for(int a=0;a<7;a++)');b=s.index(' {ifstream f("nonedge.bin"',a);s=s[:a]+'''int pi=0;for(int a=0;a<7;a++)for(int b=a+1;b<7;b++)for(int c=b+1;c<7;c++)for(int d=c+1;d<7;d++){array<int,3>free{b,c,d};int T=bit(a)|bit(b)|bit(c)|bit(d);vector<int>out;for(int j=0;j<7;j++)if(!(T>>j&1))out.push_back(j);set<int>seen;for(int t=1;t<8;t++)for(int x=0;x<8;x++){int h=0;for(int j=0;j<3;j++){if(t>>j&1)h|=bit(free[j]);if(x>>j&1)h|=bit(out[j]);}if(pc(h)>3)h^=127;pt[pi][t-1][x]=id[h];seen.insert(id[h]);}assert(seen.size()==56);pi++;}assert(pi==35);
+'''+s[b:];s=s.replace('while(f>>g>>p>>a>>b>>c)marked[g]=p;','while(f>>g>>p>>a>>b)marked[g]=p;')
+s=s.replace('lossless three-sheet joins','lossless seven eight-point sheet joins')
+Path('cycle_join.cpp').write_text(s)

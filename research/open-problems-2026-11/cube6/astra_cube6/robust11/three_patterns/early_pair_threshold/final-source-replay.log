@@ -1,0 +1,205 @@
+PASS strict double-hole native primitive blocks 32 all 64 Boolean points per block; range 28 87 plus exact uniform 60/145; covers meet lower bound for every k>= 28
+PASS eight surcharge residues: [7, 12, 19, 24, 31, 36, 43, 48]
+Additional previously verified matches below sufficient T: [21, 24, 25]
+No implication of mismatch, unknown optimum or impossibility for other smaller k: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 26, 27]
+PASS k 21 f 51 hole_hits 0 62 native {21: 52, 22: 10}
+PASS k 24 f 59 hole_hits 0 62 native {24: 42, 26: 20}
+PASS k 25 f 61 hole_hits 0 62 native {25: 42, 26: 14, 27: 4, 28: 2}
+PASS k 7 f 18 hole_hits 8 62 native {7: 39, 8: 6, 9: 15, 11: 1, 13: 1}
+PASS k 12 f 30 hole_hits 12 62 native {12: 48, 13: 6, 15: 8}
+PASS k 17 f 42 hole_hits 17 62 native {17: 48, 18: 7, 19: 7}
+PASS k 19 f 47 hole_hits 19 62 native {19: 51, 20: 7, 21: 4}
+PASS k 20 f 49 hole_hits 15 62 native {20: 52, 21: 10}
+PASS k 16 f 39 hole_hits 4 62 native {16: 56, 18: 6}
+PASS k 22 f 54 hole_hits 5 62 native {22: 55, 23: 3, 24: 3, 25: 1}
+PASS k 23 f 56 hole_hits 6 62 native {23: 53, 24: 7, 25: 1, 26: 1}
+PASS k 10 f 25 hole_hits 0 62 native {10: 32, 11: 20, 12: 10}
+PASS k 15 f 37 hole_hits 0 62 native {15: 48, 16: 2, 17: 8, 18: 4}
+PASS k 18 f 44 hole_hits 0 62 native {18: 50, 19: 12}
+PASS k 27 f 66 hole_hits 0 62 native {27: 37, 28: 19, 29: 5, 30: 1}
+PASS k 26 f 63 hole_hits 2 62 native {26: 60, 27: 1, 30: 1}
+PASS free sharp cutoff 15, since k14 > formula; strict sharp cutoff 27, since k26 > formula. Sharpness uses the separately documented exact lower certificates.
+PASS 39 real rows; 34 distinct = 34 six-axis dot and every seven-label chart. 0:0 q:4 others56x16+6x18. SHA256 ab88a167b1c0ab7c6b1c05838ab7bf675ea1083af784d454019135db6ebf9a38
+PASS deleting any of 39 rows violates a tight required point. Replacing real row 0 by real row 2 likewise rejected.
+PASS all unit column gamma [((False, -5), 6), ((False, -4), 50), ((False, -3), 60), ((False, -2), 50), ((False, 0), 156), ((True, -4), 10), ((True, -3), 20), ((True, -2), 40), ((True, 0), 60), ((True, 3), 10)] double rows 156 mod2 rank 44
+PASS h=0: all 310 labelled marks, precisely 10 (one orbit) pass F2; h=1: all 500 marked exceptions fail F2
+PASS native 12 30 hole 10 {12: 37, 13: 10, 14: 15}
+PASS native 24 59 hole 0 {24: 42, 26: 20}
+PASS native 36 88 hole 0 {36: 50, 38: 12}
+PASS native 48 117 hole 20 {48: 52, 50: 10}
+PASS native 19 47 hole 10 {19: 40, 20: 22}
+PASS native 31 76 hole 0 {31: 42, 32: 10, 36: 10}
+PASS native 43 105 hole 5 {43: 27, 44: 25, 45: 10}
+PASS native 55 133 hole 0 {55: 58, 56: 4}
+PASS native 51 124 hole 10 {51: 47, 52: 10, 53: 5}
+PASS native k7 from original 18 affine sheets
+PASS uniform period 60/145 from four strata, literal 64-point integer reconstruction
+PASS separate strict upper 14 35
+PASS separate strict upper 26 64
+n=6 maximal_orbits=1052 traces=223559
+PASS 1052 coordinate-permutation classes, 243 full projective-permutation shapes, 223559 labelled real maximal traces. Weight-one is exactly the 462 integral composition rows; smallest positive loss 12
+14 34 10 all true max traces have unit; outer profile rows 84 by h {0: 9, 1: 11, 2: 17, 3: 19, 4: 19, 5: 9}
+ok 14 6 cfg-h0-none.dat 0 4 0 2 6 30 1 COMPLETE 0 range 0 1 labels 30 marks 7 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 4 cfg-h0-none.dat 0 3 1 5 0 0 0 COMPLETE 0 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 5 cfg-h0-none.dat 0 3 2 1 8 60 1 COMPLETE 0 range 0 1 labels 60 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 7 cfg-h0-0.dat 0 3 2 0 0 0 0 COMPLETE 0 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 8 cfg-h0-2.dat 0 3 2 0 0 0 0 COMPLETE 0 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 2 cfg-h0-none.dat 0 2 3 4 2 0 0 COMPLETE 0 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 3 cfg-h0-none.dat 0 2 4 0 10 15 2 COMPLETE 0 range 0 2 labels 15 marks 58 checked upper 288 terminal 0 independent lower nodes 0 native systems zero
+ok 14 1 cfg-h0-none.dat 0 1 5 3 4 10 1 COMPLETE 0 range 0 1 labels 10 marks 3 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 0 cfg-h0-none.dat 0 0 7 2 6 0 0 COMPLETE 0 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 32 cfg-h2-none.dat 2 5 0 3 0 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 45 cfg-h3-none.dat 3 5 0 2 0 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 14 cfg-h1-none.dat 1 4 0 1 6 30 1 COMPLETE 1 range 0 1 labels 30 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 36 cfg-h2-none.dat 2 4 0 1 4 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 55 cfg-h3-none.dat 3 4 0 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 61 cfg-h4-none.dat 4 5 0 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 74 cfg-h4-none.dat 4 4 0 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 24 cfg-h2-none.dat 2 4 0 0 6 30 1 COMPLETE 2 range 0 1 labels 30 marks 1 checked upper 1 terminal 0 independent lower nodes 0 native systems zero
+ok 14 48 cfg-h3-none.dat 3 6 0 0 4 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 51 cfg-h3-none.dat 3 4 0 0 4 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 70 cfg-h4-none.dat 4 4 0 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 77 cfg-h5-none.dat 5 5 0 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 83 cfg-h5-none.dat 5 4 0 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 12 cfg-h1-none.dat 1 3 1 4 0 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 23 cfg-h2-none.dat 2 3 1 3 0 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 19 cfg-h1-none.dat 1 4 1 2 4 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 39 cfg-h3-none.dat 3 3 1 2 0 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 28 cfg-h2-none.dat 2 4 1 1 4 720 4 COMPLETE 2 range 0 4 labels 720 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 53 cfg-h3-none.dat 3 4 1 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 57 cfg-h4-none.dat 4 3 1 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 72 cfg-h4-none.dat 4 4 1 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 42 cfg-h3-none.dat 3 4 1 0 4 720 4 COMPLETE 3 range 0 4 labels 720 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 64 cfg-h4-none.dat 4 6 1 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 67 cfg-h4-none.dat 4 4 1 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 75 cfg-h5-none.dat 5 3 1 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 82 cfg-h5-none.dat 5 4 1 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 31 cfg-h2-none.dat 2 4 2 2 2 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 44 cfg-h3-none.dat 3 4 2 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 69 cfg-h4-none.dat 4 4 2 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 13 cfg-h1-none.dat 1 3 2 0 8 180 2 COMPLETE 1 range 0 2 labels 180 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 35 cfg-h2-none.dat 2 3 2 0 6 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 54 cfg-h3-none.dat 3 3 2 0 4 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 60 cfg-h4-none.dat 4 4 2 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 73 cfg-h4-none.dat 4 3 2 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 79 cfg-h5-none.dat 5 6 2 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 81 cfg-h5-none.dat 5 4 2 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 11 cfg-h1-none.dat 1 2 3 3 2 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 34 cfg-h2-none.dat 2 2 3 3 0 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 22 cfg-h2-none.dat 2 2 3 2 2 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 47 cfg-h3-none.dat 3 4 3 2 0 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 50 cfg-h3-none.dat 3 2 3 2 0 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 18 cfg-h1-none.dat 1 3 3 1 6 240 4 COMPLETE 1 range 0 4 labels 240 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 38 cfg-h3-none.dat 3 2 3 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 63 cfg-h4-none.dat 4 4 3 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 66 cfg-h4-none.dat 4 2 3 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 27 cfg-h2-none.dat 2 3 3 0 6 360 7 COMPLETE 2 range 0 7 labels 360 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 52 cfg-h3-none.dat 3 3 3 0 4 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 56 cfg-h4-none.dat 4 2 3 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 71 cfg-h4-none.dat 4 3 3 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 78 cfg-h5-none.dat 5 4 3 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 80 cfg-h5-none.dat 5 2 3 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 16 cfg-h1-none.dat 1 2 4 4 0 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 26 cfg-h2-none.dat 2 2 4 3 0 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 41 cfg-h3-none.dat 3 2 4 2 0 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 30 cfg-h2-none.dat 2 3 4 1 4 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 59 cfg-h4-none.dat 4 2 4 1 0 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 43 cfg-h3-none.dat 3 3 4 0 4 700 12 COMPLETE 3 range 0 12 labels 700 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 68 cfg-h4-none.dat 4 3 4 0 2 705 17 COMPLETE 4 range 0 17 labels 705 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 76 cfg-h5-none.dat 5 2 4 0 0 0 0 COMPLETE 5 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 10 cfg-h1-none.dat 1 1 5 2 4 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 33 cfg-h2-none.dat 2 1 5 2 2 5 1 COMPLETE 2 range 0 1 labels 5 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 21 cfg-h2-none.dat 2 1 5 1 4 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 46 cfg-h3-none.dat 3 3 5 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 49 cfg-h3-none.dat 3 1 5 1 2 7 2 COMPLETE 3 range 0 2 labels 7 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 17 cfg-h1-none.dat 1 2 5 0 8 160 2 COMPLETE 1 range 0 2 labels 160 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 37 cfg-h3-none.dat 3 1 5 0 4 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 62 cfg-h4-none.dat 4 3 5 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 65 cfg-h4-none.dat 4 1 5 0 2 7 2 COMPLETE 4 range 0 2 labels 7 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 15 cfg-h1-none.dat 1 1 6 3 2 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 25 cfg-h2-none.dat 2 1 6 2 2 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 40 cfg-h3-none.dat 3 1 6 1 2 0 0 COMPLETE 3 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 29 cfg-h2-none.dat 2 2 6 0 6 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 58 cfg-h4-none.dat 4 1 6 0 2 0 0 COMPLETE 4 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 9 cfg-h1-none.dat 1 0 7 1 6 0 0 COMPLETE 1 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+ok 14 20 cfg-h2-none.dat 2 0 7 0 6 0 0 COMPLETE 2 range 0 0 labels 0 marks 0 checked upper 0 terminal 0 independent lower nodes 0 native systems zero
+PASS aggregate shapes native layers [(6, 0, 0), (5, 5, 0), (5, 0, 10), (4, 8, 4), (4, 4, 12), (3, 9, 12), (2, 10, 20)] complete outer tuples 84 of which fully closed/ranges/labels/marked/full221/nonnegativeFull4/lowNodes [84, 64, 3979, 69, 289, 0, 0]
+PASS h0 singleton branch separate on original GF2 columns, rank 44
+PASS same original orbit+label mass via independent full-41-first high selection for EVERY unmarked singleton case; marked singletons separately excluded
+planted 0 raw high rows 15 1 0 0 2 4 4 64 point signature recovered
+planted 1 raw high rows 10 1 1 1 3 6 6 64 point signature recovered
+planted 2 raw high rows 15 1 2 2 4 1 1 64 point signature recovered
+planted 3 raw high rows 13 1 3 0 2 5 5 64 point signature recovered
+planted 4 raw high rows 16 1 0 1 3 6 6 64 point signature recovered
+planted 5 raw high rows 13 1 1 2 4 2 2 64 point signature recovered
+planted 6 raw high rows 17 1 2 0 2 5 5 64 point signature recovered
+planted 7 raw high rows 13 1 3 1 3 6 6 64 point signature recovered
+planted 8 raw high rows 16 1 0 2 4 3 3 64 point signature recovered
+planted 9 raw high rows 13 1 1 0 2 6 6 64 point signature recovered
+planted 10 raw high rows 15 1 2 1 3 6 6 64 point signature recovered
+planted 11 raw high rows 14 1 3 2 4 1 1 64 point signature recovered
+planted 12 raw high rows 15 1 0 0 2 1 1 64 point signature recovered
+planted 13 raw high rows 16 1 1 1 3 6 6 64 point signature recovered
+planted 14 raw high rows 21 1 2 2 4 1 1 64 point signature recovered
+planted 15 raw high rows 14 1 3 0 2 1 1 64 point signature recovered
+planted 16 raw high rows 21 1 0 1 3 6 6 64 point signature recovered
+planted 17 raw high rows 13 1 1 2 4 1 1 64 point signature recovered
+PASS 18 full native signed-offset positive controls, with 0–2 fixed rational planes, all high-mark types and repetitions. All restored on original vertices.
+PASS zero-hole geometry; 156 native double-unit columns, all explicit invariants and original GF2 singleton cases.
+strict0 two-anchor signed residual k 26 p 0 t 10 enumerated halves 278256 278256 exhaustively retained 0
+strict0 two-anchor signed residual k 26 p 1 t 8 enumerated halves 40920 818400 exhaustively retained 140
+strict0 two-anchor signed residual k 26 p 2 t 6 enumerated halves 99200 99200 exhaustively retained 0
+strict0 two-anchor signed residual k 26 p 3 t 4 enumerated halves 9300 97650 exhaustively retained 80
+strict0 two-anchor signed residual k 26 p 4 t 2 enumerated halves 6300 6300 exhaustively retained 115
+strict0 two-anchor signed residual k 26 p 5 t 0 enumerated halves 210 1540 exhaustively retained 0
+strict0 two-anchor signed residual k 14 p 0 t 10 enumerated halves 278256 278256 exhaustively retained 906
+strict0 two-anchor signed residual k 14 p 1 t 8 enumerated halves 40920 818400 exhaustively retained 0
+strict0 two-anchor signed residual k 14 p 2 t 6 enumerated halves 99200 99200 exhaustively retained 710
+strict0 two-anchor signed residual k 14 p 3 t 4 enumerated halves 9300 97650 exhaustively retained 90
+strict0 two-anchor signed residual k 14 p 4 t 2 enumerated halves 6300 6300 exhaustively retained 0
+strict0 two-anchor signed residual k 14 p 5 t 0 enumerated halves 210 1540 exhaustively retained 2
+signed quotient allowed strict patterns 26 labelled 335 orbits 10 mark 0 six-partitions 75 graph nodes 5917 ABB 3927 BBB 0 fourth-passes 0
+mark 1 six-partitions 75 graph nodes 144 ABB 1 BBB 0 fourth-passes 0
+mark 2 six-partitions 75 graph nodes 140 ABB 0 BBB 0 fourth-passes 0
+mark 3 six-partitions 75 graph nodes 4624 ABB 3033 BBB 0 fourth-passes 0
+mark 4 six-partitions 75 graph nodes 140 ABB 0 BBB 0 fourth-passes 0
+mark 5 six-partitions 26 graph nodes 86 ABB 0 BBB 0 fourth-passes 0
+mark 6 six-partitions 26 graph nodes 84 ABB 8 BBB 0 fourth-passes 0
+mark 7 six-partitions 61 graph nodes 169 ABB 1 BBB 0 fourth-passes 0
+mark 8 six-partitions 61 graph nodes 3357 ABB 1807 BBB 0 fourth-passes 0
+mark 9 six-partitions 61 graph nodes 167 ABB 0 BBB 0 fourth-passes 0
+TOTAL 26 patterns 10 four-moment survivors 0
+signed quotient allowed strict patterns 14 labelled 1708 orbits 25 mark 0 six-partitions 1 graph nodes 14 ABB 0 BBB 0 fourth-passes 0
+mark 1 six-partitions 1 graph nodes 128 ABB 0 BBB 0 fourth-passes 0
+mark 2 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 3 six-partitions 6 graph nodes 7 ABB 0 BBB 0 fourth-passes 0
+mark 4 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 5 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 6 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 7 six-partitions 0 graph nodes 0 ABB 0 BBB 0 fourth-passes 0
+mark 8 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 9 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 10 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 11 six-partitions 6 graph nodes 6 ABB 0 BBB 0 fourth-passes 0
+mark 12 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 13 six-partitions 5 graph nodes 17 ABB 0 BBB 0 fourth-passes 0
+mark 14 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 15 six-partitions 5 graph nodes 33 ABB 8 BBB 0 fourth-passes 0
+mark 16 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 17 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 18 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 19 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 20 six-partitions 5 graph nodes 50 ABB 0 BBB 0 fourth-passes 0
+mark 21 six-partitions 5 graph nodes 33 ABB 8 BBB 0 fourth-passes 0
+mark 22 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 23 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+mark 24 six-partitions 5 graph nodes 5 ABB 0 BBB 0 fourth-passes 0
+TOTAL 14 patterns 25 four-moment survivors 0
+mark 0 six-partitions 1 graph nodes 5 ABB 1 BBB 1 fourth-passes 1
+mark 1 six-partitions 0 graph nodes 0 ABB 0 BBB 0 fourth-passes 0
+TOTAL 0 patterns 2 four-moment survivors 1
+PASS comparable planted target with five true types survives, changing one point is rejected; independent strict G0(26) and G0(14) lower exclusions.
+16 39 20 unit-only source-positive witness; no claim that all hypothetical solutions are unit; outer profile rows 789 by h {0: 36, 1: 57, 2: 84, 3: 110, 4: 118, 5: 109, 6: 80, 7: 70, 8: 61, 9: 39, 10: 25}
+NATIVE YES 16 39 4 347
+PASS source-first rebuild returned precisely all 39 independently documented original affine rows.
+PASS sharp free threshold 15 and strict threshold 27; both last-failing integer multiplicities completely replayed.

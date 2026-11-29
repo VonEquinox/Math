@@ -1,0 +1,18 @@
+upper h10 residual 0 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 1 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 2 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 3 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 4 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 5 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 6 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 7 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 8 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 9 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 10 type 1 5 0 1 d [(0, 6, 19), (1, 4, 20), (2, 2, 21), (3, 0, 22)] native {'native high quartic-compatible': 30, 'quartic nonpositive': 15}
+upper h10 residual 11 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 42}
+upper h10 residual 12 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+upper h10 residual 13 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 14 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 15 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 28}
+upper h10 residual 16 type 1 7 0 0 d [(0, 2, 22), (1, 0, 23)] native {'native high quartic-compatible': 20}
+PASS all17 physical upper targets NO; total statistics {'native high quartic-compatible': 420, 'quartic nonpositive': 15}

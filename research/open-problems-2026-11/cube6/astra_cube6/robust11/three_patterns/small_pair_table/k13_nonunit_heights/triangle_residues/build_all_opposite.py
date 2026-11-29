@@ -1,0 +1,3 @@
+from pathlib import Path
+import subprocess,sys
+p=Path(__file__).resolve().parent;d=Path(sys.argv[1]);src=Path(sys.argv[2]);s=src.read_text();i=s.index('void ends(int i,int oo,int uu,PortJoin::Corpus&E,int C)');s=s[:i]+'#include "'+str(p/'all_opposite_graphs.hpp')+'"\n'+s[i:];assert 'XG::run(m,EV);'in s;s=s.replace('XG::run(m,EV);','if(cnt[3]<=7)BXTab::run(m,EV);else XG::run(m,EV);').replace('" XG-tries "','" graph-table-requests "<<FastOwner::DI::BXTab::asks<<" graph-table-exact "<<FastOwner::DI::BXTab::matches<<" XG-tries "');f=d.with_suffix('.cpp');f.write_text(s);subprocess.run(['g++','-std=c++17','-O1','-g0','-mpopcnt','--param','ggc-min-expand=10','--param','ggc-min-heapsize=4096',str(f),'-o',str(d)],check=True)
