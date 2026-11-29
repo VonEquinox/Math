@@ -1,0 +1,132 @@
+BEGIN [0, 2, 4, 6, 8] [3, 12, 5, 10, 16] pair model SSS
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 8) dimension 4 extremal rays 8 true paired target envelopes 9
+group (2,) allowable marked split families 7
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 8) dimension 6 extremal rays 32 true paired target envelopes 32
+group (3,) allowable marked split families 16
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 4, 6) dimension 12 extremal rays 6432 true paired target envelopes 5567
+group (4,) allowable marked split families 85
+combined distinct marked cover and minor masks 7
+combined distinct marked cover and minor masks 20
+combined distinct marked cover and minor masks 251
+outside 3 physical Γ_K rectangles 10181
+RESULT [0, 2, 4, 6, 8] [3, 12, 5, 10, 16] SSS {'joint_radon': 251} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [5, 10, 3, 12, 16] pair model SSS
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (2,) allowable marked split families 79
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (3,) allowable marked split families 79
+group (4,) allowable marked split families 274
+combined distinct marked cover and minor masks 79
+combined distinct marked cover and minor masks 1596
+combined distinct marked cover and minor masks 181822
+outside 3 physical Γ_K rectangles 10181
+checked states 2000 / 181822 {'joint_radon': 2000}
+checked states 4000 / 181822 {'joint_radon': 4000}
+checked states 6000 / 181822 {'joint_radon': 6000}
+checked states 8000 / 181822 {'joint_radon': 8000}
+checked states 10000 / 181822 {'joint_radon': 10000}
+checked states 12000 / 181822 {'joint_radon': 12000}
+checked states 14000 / 181822 {'joint_radon': 14000}
+checked states 16000 / 181822 {'joint_radon': 16000}
+checked states 18000 / 181822 {'joint_radon': 18000}
+checked states 20000 / 181822 {'joint_radon': 20000}
+checked states 22000 / 181822 {'joint_radon': 22000}
+checked states 24000 / 181822 {'joint_radon': 24000}
+checked states 26000 / 181822 {'joint_radon': 26000}
+checked states 28000 / 181822 {'joint_radon': 28000}
+checked states 30000 / 181822 {'joint_radon': 30000}
+checked states 32000 / 181822 {'joint_radon': 32000}
+checked states 34000 / 181822 {'joint_radon': 34000}
+checked states 36000 / 181822 {'joint_radon': 36000}
+checked states 38000 / 181822 {'joint_radon': 38000}
+checked states 40000 / 181822 {'joint_radon': 40000}
+checked states 42000 / 181822 {'joint_radon': 42000}
+checked states 44000 / 181822 {'joint_radon': 44000}
+checked states 46000 / 181822 {'joint_radon': 46000}
+checked states 48000 / 181822 {'joint_radon': 48000}
+checked states 50000 / 181822 {'joint_radon': 50000}
+checked states 52000 / 181822 {'joint_radon': 52000}
+checked states 54000 / 181822 {'joint_radon': 54000}
+checked states 56000 / 181822 {'joint_radon': 56000}
+checked states 58000 / 181822 {'joint_radon': 58000}
+checked states 60000 / 181822 {'joint_radon': 60000}
+checked states 62000 / 181822 {'joint_radon': 62000}
+checked states 64000 / 181822 {'joint_radon': 64000}
+checked states 66000 / 181822 {'joint_radon': 66000}
+checked states 68000 / 181822 {'joint_radon': 68000}
+checked states 70000 / 181822 {'joint_radon': 70000}
+checked states 72000 / 181822 {'joint_radon': 72000}
+checked states 74000 / 181822 {'joint_radon': 74000}
+checked states 76000 / 181822 {'joint_radon': 76000}
+checked states 78000 / 181822 {'joint_radon': 78000}
+checked states 80000 / 181822 {'joint_radon': 80000}
+checked states 82000 / 181822 {'joint_radon': 82000}
+checked states 84000 / 181822 {'joint_radon': 84000}
+checked states 86000 / 181822 {'joint_radon': 86000}
+checked states 88000 / 181822 {'joint_radon': 88000}
+checked states 90000 / 181822 {'joint_radon': 90000}
+checked states 92000 / 181822 {'joint_radon': 92000}
+checked states 94000 / 181822 {'joint_radon': 94000}
+checked states 96000 / 181822 {'joint_radon': 96000}
+checked states 98000 / 181822 {'joint_radon': 98000}
+checked states 100000 / 181822 {'joint_radon': 100000}
+checked states 102000 / 181822 {'joint_radon': 102000}
+checked states 104000 / 181822 {'joint_radon': 104000}
+checked states 106000 / 181822 {'joint_radon': 106000}
+checked states 108000 / 181822 {'joint_radon': 108000}
+checked states 110000 / 181822 {'joint_radon': 110000}
+checked states 112000 / 181822 {'joint_radon': 112000}
+checked states 114000 / 181822 {'joint_radon': 114000}
+checked states 116000 / 181822 {'joint_radon': 116000}
+checked states 118000 / 181822 {'joint_radon': 118000}
+checked states 120000 / 181822 {'joint_radon': 120000}
+checked states 122000 / 181822 {'joint_radon': 122000}
+checked states 124000 / 181822 {'joint_radon': 124000}
+checked states 126000 / 181822 {'joint_radon': 126000}
+checked states 128000 / 181822 {'joint_radon': 128000}
+checked states 130000 / 181822 {'joint_radon': 130000}
+checked states 132000 / 181822 {'joint_radon': 132000}
+checked states 134000 / 181822 {'joint_radon': 134000}
+checked states 136000 / 181822 {'joint_radon': 136000}
+checked states 138000 / 181822 {'joint_radon': 138000}
+checked states 140000 / 181822 {'joint_radon': 140000}
+checked states 142000 / 181822 {'joint_radon': 142000}
+checked states 144000 / 181822 {'joint_radon': 144000}
+checked states 146000 / 181822 {'joint_radon': 146000}
+checked states 148000 / 181822 {'joint_radon': 148000}
+checked states 150000 / 181822 {'joint_radon': 150000}
+checked states 152000 / 181822 {'joint_radon': 152000}
+checked states 154000 / 181822 {'joint_radon': 154000}
+checked states 156000 / 181822 {'joint_radon': 156000}
+checked states 158000 / 181822 {'joint_radon': 158000}
+checked states 160000 / 181822 {'joint_radon': 160000}
+checked states 162000 / 181822 {'joint_radon': 162000}
+checked states 164000 / 181822 {'joint_radon': 164000}
+checked states 166000 / 181822 {'joint_radon': 166000}
+checked states 168000 / 181822 {'joint_radon': 168000}
+checked states 170000 / 181822 {'joint_radon': 170000}
+checked states 172000 / 181822 {'joint_radon': 172000}
+checked states 174000 / 181822 {'joint_radon': 174000}
+checked states 176000 / 181822 {'joint_radon': 176000}
+checked states 178000 / 181822 {'joint_radon': 178000}
+checked states 180000 / 181822 {'joint_radon': 180000}
+RESULT [0, 2, 4, 6, 8] [5, 10, 3, 12, 16] SSS {'joint_radon': 181822} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [10, 21, 3, 12, 16] pair model SSS
+group (2,) allowable marked split families 79
+group (3,) allowable marked split families 79
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/polar_2L3_exact_five.py", line 118, in <module>
+    print('BEGIN',K,p,'pair model',mode,flush=True);st,v=go(tuple(K),tuple(p),mode);print('RESULT',K,p,mode,dict(st),'OPEN',len(v),flush=True);out.append([K,p,m,dict(st),v]);(h/f'polar_exact_2L3_{mode}_{ix}.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/polar_2L3_exact_five.py", line 69, in go
+    if len(group)==1:a=group[0];options=sheets(U[a],D);rmarks=(allv,allv)
+                                        ^^^^^^^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/polar_r2_3line_tree_physical.py", line 28, in sheets
+    T=JDD(I,d);NN=len(T);M=[[],[]];bad=0
+      ^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/polar_rankone_four_line_cones.py", line 9, in dd
+    a=' '.join(str(t)for x in pp for b in x for t in b);res=subprocess.run([os.environ.get('ICO_JOINT_DD','/tmp/ico_golden_jointdd')],input=f'{d} {len(T)} '+a+'\n',text=True,capture_output=True,check=True).stdout.splitlines();n,m,nv,_,_=map(int,res[0].split());assert n==d and m==len(T)and len(res)==nv+1;v=[]
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/ico_golden_jointdd']' died with <Signals.SIGABRT: 6>.

@@ -1,0 +1,12 @@
+physical cut shore 2 canonical endpoint rays 16 mother intrinsic facets 32 all32 original physical vertices confirmed strictly between actual endpoints
+vars clauses shape k nontrivial-pairs anchors 24758 525848 (32, 20) 11 30692 [(27, 17), (25, 18), (17, 19), (30, 4), (2, 5), (4, 11), (21, 0), (18, 3)]
+sha256 d0e121b34bdb2a2ea83879e7fdb66b97e27da294d3f835b8210f8b6bc620a8eb
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1828, 18506] total clauses 1038668 sha d601cbe74d4d1b2012c5252899b2d03f22760796bd47c4041f9cbc05e5164e88
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 34160 of 1038668 clauses in core                            
+c 134370 of 374927 lemmas in core using 11291005 resolution steps
+c 0 RAT lemmas in core; 128757 redundant literals in core lemmas
+s VERIFIED
+c verification time: 440.588 seconds
+PASS jointly certified eleven-label exclusion 1

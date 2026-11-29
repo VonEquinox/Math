@@ -1,0 +1,4 @@
+from verify_eight_exterior_union import run as prior,h,Counter
+def check():
+ B=prior();N={int(v[0]):int(v[4])for l in(h/'eight_reduced_30.dat').open()if(v:=l.split())};A={int(v[0])for l in(h/'eight_balanced_axis20.dat').open()if(v:=l.split())and v[1]=='1'};assert len(A)==53082;assert 'PASS all 529347'in(h/'eight_balanced_axis20.log').read_text()and'Distinct projective isolated'in(h/'original_balanced_twenty_independent.log').read_text();print('actual balanced section20 + one-point contracted stress, all literal source signed representations: standalone',len(A),'new distinct',len(A-B),flush=True);B|=A;print('PASS source-union post original balanced axis:',len(B),'excluded',len(N)-len(B),'remaining',sorted(Counter(N[i]for i in N.keys()-B).items()),flush=True);return B
+if __name__=='__main__':check()

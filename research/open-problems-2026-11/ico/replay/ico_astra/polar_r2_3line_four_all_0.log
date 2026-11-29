@@ -1,0 +1,73 @@
+target (0, 2, 4, 6) colored base forms 22 shape/face outcomes {'possible_f': 378, 'no_nonbal': 12} missing new uncolored geometries 0 []
+K (0, 2, 4, 6) scalar slots 4 maximal joint support relaxations 2 underlying faces 2 exterior budget 5 min outside cells 28
+case 0 cert 10000000 5 10000000 new 0 remain 1
+case 1 cert 50000000 5 10000000 new 0 remain 0
+K (0, 2, 4, 6) scalar slots 5 maximal joint support relaxations 11 underlying faces 376 exterior budget 4 min outside cells 12
+case 0 cert 10000000 4 10000000 new 0 remain 10
+case 1 cert 10000000 4 10000000 new 0 remain 9
+case 2 cert 10000000 4 10000000 new 0 remain 8
+case 3 cert 20000000 4 10000000 new 0 remain 7
+case 4 cert 20000000 4 10000000 new 0 remain 6
+case 5 cert 40000000 4 10000000 new 0 remain 5
+case 6 cert 40000000 4 10000000 new 0 remain 4
+case 7 cert 40000000 4 10000000 new 0 remain 3
+case 8 cert 40000000 4 10000000 new 0 remain 2
+case 9 cert 40000000 4 10000000 new 0 remain 1
+case 10 cert 40000000 4 10000000 new 0 remain 0
+RESULT (0, 2, 4, 6) missing shapes 0 remaining [2, 11]
+target (0, 2, 4, 16) colored base forms 16 shape/face outcomes {'possible_f': 722, 'no_nonbal': 250} missing new uncolored geometries 0 []
+K (0, 2, 4, 16) scalar slots 5 maximal joint support relaxations 24 underlying faces 722 exterior budget 4 min outside cells 12
+case 0 cert 20000000 4 10000000 new 0 remain 23
+case 1 cert 20000000 4 10000000 new 0 remain 22
+case 2 cert 20000000 4 10000000 new 0 remain 21
+case 3 cert 20000000 4 10000000 new 0 remain 20
+case 4 cert 20000000 4 10000000 new 0 remain 19
+case 5 cert 30000000 4 10000000 new 0 remain 18
+case 6 cert 40000000 4 10000000 new 0 remain 17
+case 7 cert 30000000 4 10000000 new 0 remain 16
+case 8 cert 40000000 4 10000000 new 0 remain 15
+case 9 cert 40000000 4 10000000 new 0 remain 14
+case 10 cert 40000000 4 10000000 new 0 remain 13
+case 11 cert 40000000 4 10000000 new 0 remain 12
+case 12 cert 30000000 4 10000000 new 0 remain 11
+case 13 cert 40000000 4 10000000 new 0 remain 10
+case 14 cert 40000000 4 10000000 new 0 remain 9
+case 15 cert 40000000 4 10000000 new 0 remain 8
+case 16 cert 40000000 4 10000000 new 0 remain 7
+case 17 cert 40000000 4 10000000 new 0 remain 6
+case 18 cert 45000000 4 10000000 new 4 remain 2
+case 19 cert 40000000 4 10000000 new 0 remain 1
+case 21 cert 50000000 4 10000000 new 1 remain 0
+RESULT (0, 2, 4, 16) missing shapes 0 remaining [19]
+target (0, 2, 8, 12) colored base forms 13 shape/face outcomes {'possible_f': 728, 'no_nonbal': 100} missing new uncolored geometries 0 []
+K (0, 2, 8, 12) scalar slots 5 maximal joint support relaxations 21 underlying faces 728 exterior budget 4 min outside cells 17
+case 0 cert 20000000 4 10000000 new 0 remain 20
+case 1 cert 20000000 4 10000000 new 0 remain 19
+case 2 cert 30000000 4 10000000 new 0 remain 18
+case 3 cert 30000000 4 10000000 new 0 remain 17
+case 4 cert 30000000 4 10000000 new 0 remain 16
+case 5 cert 40000000 4 10000000 new 0 remain 15
+case 6 cert 40000000 4 10000000 new 0 remain 14
+case 7 cert 40000000 4 10000000 new 0 remain 13
+case 8 cert 40000000 4 10000000 new 0 remain 12
+case 9 cert 40000000 4 10000000 new 0 remain 11
+case 10 cert 40000000 4 10000000 new 0 remain 10
+case 11 cert 50000000 4 10000000 new 2 remain 8
+case 13 cert 40000000 4 10000000 new 0 remain 7
+case 14 cert 40000000 4 10000000 new 0 remain 6
+case 15 cert 40000000 4 10000000 new 0 remain 5
+case 16 cert 40000000 4 10000000 new 0 remain 4
+case 17 cert 40000000 4 10000000 new 0 remain 3
+case 18 cert 40000000 4 10000000 new 0 remain 2
+case 19 cert 50000000 4 10000000 new 1 remain 1
+case 20 cert 50000000 4 10000000 new 1 remain 0
+RESULT (0, 2, 8, 12) missing shapes 0 remaining [17]
+target (0, 2, 18, 23) colored base forms 4 shape/face outcomes {'possible_f': 236, 'no_nonbal': 16} missing new uncolored geometries 0 []
+K (0, 2, 18, 23) scalar slots 5 maximal joint support relaxations 6 underlying faces 236 exterior budget 4 min outside cells 10
+case 0 cert 10000000 4 10000000 new 0 remain 5
+case 1 cert 30000000 4 10000000 new 0 remain 4
+case 2 cert 35000000 4 10000000 new 0 remain 3
+case 3 cert 40000000 4 10000000 new 0 remain 2
+case 4 cert 42500000 4 10000000 new 1 remain 1
+case 5 cert 42500000 4 10000000 new 1 remain 0
+RESULT (0, 2, 18, 23) missing shapes 0 remaining [4]

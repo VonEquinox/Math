@@ -1,0 +1,15 @@
+cut 2 budget 17 total eligible omitted sets 7 actual H3-orbits 3 maximal 6 actual H3-orbits 2 maximal (rep,orbit,cost) [(32, 4, 17), (16384, 2, 17)]
+cut 3 budget 17 total eligible omitted sets 8 actual H3-orbits 3 maximal 7 actual H3-orbits 2 maximal (rep,orbit,cost) [(1, 6, 17), (16384, 1, 16)]
+vars clauses shape k nontrivial-pairs anchors 8847 230633 (30, 17) 11 15094 [(14, 16), (7, 7), (2, 4), (9, 8), (5, 12), (13, 0), (21, 2), (0, 3)]
+vars clauses shape k nontrivial-pairs anchors 8803 223987 (30, 17) 11 14518 [(26, 14), (10, 6), (3, 5), (15, 9), (5, 12), (16, 0), (27, 2), (0, 3)]
+vars clauses shape k nontrivial-pairs anchors 8803 221974 (30, 17) 11 14335 [(26, 14), (21, 0), (7, 4), (22, 7), (8, 11), (14, 15), (2, 6), (0, 3)]
+sha256 3236980aef25b72e254ade57e6ba4492f886ee48e81b1322de24d20a9ffb2f4a
+sha256 462d4c705b13efabce857eb1d14afac99afa0d7af37c2e6c6f34278e96495658
+sha256 1294976b702a50e05b7fb1fabb337fd45f728ea68e7d13117aff6c4c13cdb599
+endpoint 2 32 cut graph at budget 17 cert status 20 rows cols 30 17
+vars clauses shape k nontrivial-pairs anchors 8220 190334 (30, 16) 11 11856 [(28, 1), (22, 6), (24, 3), (12, 11), (21, 13), (10, 4), (3, 9), (23, 7)]
+sha256 0be761e3d7c0adc61a3baf7b11c6ff2115817fd0f17be4ef8e4ecf7341c597c7
+endpoint 2 16384 cut graph at budget 17 cert status 20 rows cols 30 17
+endpoint 3 1 cut graph at budget 17 cert status 0 rows cols 30 17
+endpoint 3 16384 cut graph at budget 17 cert status 20 rows cols 30 16
+all maximal fixed-cut envelope proof status [((2, 32), 20), ((2, 16384), 20), ((3, 1), 0), ((3, 16384), 20)]

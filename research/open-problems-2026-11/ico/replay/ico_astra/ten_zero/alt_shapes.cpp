@@ -1,0 +1,15 @@
+// The remaining shapes singled out by two-sided perturbation: (I) two positive five-lines with native
+// intersection & an outsider; (II) a positive five-line and two positive four-lines, triangular carriers.
+// No root-of-unity assumptions. Type I complete continuous order atlas; type II all ternary monotone
+// 3x2x2 product-score possibilities, a safe superset with equalities, without numerical metric sampling.
+#include<bits/stdc++.h>
+using namespace std;using V=array<int,3>;using tri=array<int,3>;using cube=array<array<array<int,10>,10>,10>;using S=array<signed char,120>;
+vector<tri>T;int ix[10][10][10];int sg(int t){return (t>0)-(t<0);}int dt(V a,V b,V c){return a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]);}
+S physical(const vector<V>&p){S s;int i=0;for(auto[a,b,c]:T)s[i++]=sg(dt(p[a],p[b],p[c]));return s;}
+struct Rs{long long charts=0,axiom=0,od=0,hitH=0,hitP=0,hitfull=0;int best=0;map<int,int>hist;};int bits(int v){return __builtin_popcount(v);}
+void check(const S&s,Rs&r,ofstream&proof,int tag,int id){r.charts++;cube q{};int c=0;for(auto[i,j,k]:T){int v=s[c++];q[i][j][k]=q[j][k][i]=q[k][i][j]=v;q[i][k][j]=q[j][i][k]=q[k][j][i]=-v;}
+ vector<pair<int,int>>H3,H4,P;set<int>M;for(int i=0;i<10;i++)for(int j=i+1;j<10;j++){int z=0,h=0;for(int t=0;t<10;t++){if(q[i][j][t])z|=1<<t;if(q[i][j][t]>0)h|=1<<t;}if(bits(z)<5)return;for(int t=0;t<10;t++)if(t!=i&&!q[i][j][t])for(int k=0;k<10;k++)if(bool(q[i][j][k])!=bool(q[i][t][k]))return;if(M.insert(z).second)P.push_back({z,h});}
+ for(auto[i,j,k]:T)if(!q[i][j][k]){int t=0;while(!q[i][j][t])t++;int h=((q[j][k][t]<0)<<i)|((q[k][i][t]<0)<<j)|((q[i][j][t]<0)<<k);H3.push_back({(1<<i)|(1<<j)|(1<<k),h});}else for(int l=k+1;l<10;l++){int a=q[j][k][l],b=-q[i][k][l],c=q[i][j][l],d=-q[i][j][k];if(!a||!b||!c)continue;H4.push_back({(1<<i)|(1<<j)|(1<<k)|(1<<l),((a<0)<<i)|((b<0)<<j)|((c<0)<<k)|((d<0)<<l)});}r.axiom++;
+ for(int f=0;f<512;f++){r.od++;int h=1;for(auto[m,n]:H3){int u=(f^n)&m;h+=!u||u==m;}if(h<10)continue;r.hitH++;bool ok=true;for(auto[m,n]:P){int a=bits((n^f)&m),b=bits(m)-a;if(11-a-b+a*b<12){ok=false;break;}}if(!ok)continue;r.hitP++;int N=h;for(auto[m,n]:H4){int u=(f^n)&m;N+=!u||u==m;}r.hist[N]++;r.best=max(r.best,N);if(N>=30){r.hitfull++;proof<<tag<<" "<<id<<" "<<f<<" "<<h<<" "<<N;for(auto u:s)proof<<" "<<int(u);proof<<"\n";}}
+}
+int main(int ac,char**av){assert(ac==3);ifstream f(av[1]);ofstream p(av[2]);for(int i=0;i<10;i++)for(int j=i+1;j<10;j++)for(int k=j+1;k<10;k++){ix[i][j][k]=T.size();T.push_back({i,j,k});}int t,id=0;Rs r[3]{};while(f>>t){S s;int x;for(auto&j:s){f>>x;j=x;}check(s,r[t],p,t,id++);}for(int j:{1,2})cout<<"alternate shape "<<j<<" charts "<<r[j].charts<<" unambiguous closure "<<r[j].axiom<<" globally signed, plane-valid and ten shorts "<<r[j].hitP<<" N maximum "<<r[j].best<<" residual N>=30 "<<r[j].hitfull<<endl;}

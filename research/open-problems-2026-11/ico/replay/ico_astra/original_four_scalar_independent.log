@@ -1,0 +1,27 @@
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+In file included from /workspace/scratch/210b4827bb10/ico_astra/original_small4_direct.cpp:3:
+/workspace/scratch/210b4827bb10/ico_astra/original_twodef_common.hpp:1:9: warning: "main" redefined
+    1 | #define main older_two_d_wall_scan
+      |         ^~~~
+/workspace/scratch/210b4827bb10/ico_astra/original_small4_direct.cpp:1:9: note: this is the location of the previous definition
+    1 | #define main other_three_d_main
+      |         ^~~~
+In file included from /workspace/scratch/210b4827bb10/ico_astra/original_twodef_common.hpp:2:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int older_two_d_wall_scan()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS literal 32-entry signed heights over enlarged plane family 0_2_8_14 23
+PASS literal 32-entry signed heights over enlarged plane family 0_2_8_23 23
+PASS literal 32-entry signed heights over enlarged plane family 0_2_11_17 22
+PASS literal 32-entry signed heights over enlarged plane family 0_2_20_26 23
+PASS literal 32-entry signed heights over enlarged plane family 0_2_11_20 23
+PASS literal 32-entry signed heights over enlarged plane family 0_6_7_17 23
+PASS literal 32-entry signed heights over enlarged plane family 0_2_23_29 19
+PASS literal 32-entry signed heights over enlarged plane family 0_6_7_20 21
+PASS literal 32-entry signed heights over enlarged plane family 0_6_17_28 22
+PASS literal 32-entry signed heights over enlarged plane family 0_8_21_25 22
+PASS literal 32-entry signed heights over enlarged plane family 0_7_17_27 21
+PASS every (720 literal) scalar four-defect family: 11 exact unrestricted canonical lower/upper values. Min=19 uniquely occurring in this family at the 60-member orbit (0,2,23,29); not a proof that 19 minimizes all four-dimensional outers.

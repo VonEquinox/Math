@@ -1,0 +1,19 @@
+m 7 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8)), (1, (1, 8))]), 1: (7, [])}
+m 7 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (12, [(0, (2, 8)), (0, (4, 6)), (0, (4, 8)), (0, (6, 6)), (1, (2, 8)), (1, (3, 6)), (2, (4, 4)), (4, (3, 3))]), 1: (9, [])}
+m 8 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (9, []), 1: (6, [])}
+m 8 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8))]), 1: (7, [])}
+m 9 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (5, []), 1: (4, [])}
+m 9 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (6, []), 1: (5, [])}
+m 10 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (3, []), 1: (3, [])}
+m 10 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (4, []), 1: (3, [])}
+m 11 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+m 11 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+PASS for all m>=9, at least three distinct collinear projective triples; m=8 only (intersection1,z=0,eight plus two three-slot capacities) survives this count.
+PASS true ten local P vertices in the shared-orientation cube+antipodal scenario, IDs [6, 9, 12, 15, 18, 21, 24, 27, 0, 1] (not the whole 30-vertex polytope).
+coplanar quadruples 2235 planes by size {3: 880, 4: 405, 5: 24, 6: 30, 10: 6} max 10
+30 proper projective intersection pairs by location {'endpoint': 12180, 'infinity': 1410, 'outside': 3060, 'interior': 2235} distinct meeting points 3410 finiteinside distinct 1173
+PASS coplanar/geometric pencil supersets: physical projective-cube candidate eight-sets 75 (assignments modulo local axis perm 600); admitting an exterior shared-axis diameter 75, distinct full physical failed ten-sets 225, anchored occurrences 1800.
+PASS independent diameter-first pencils 75, quartets tested 7485, consistent anchored configurations 225; exactly the same 225 physical ten-sets as the independent corner-first computation.
+0_1_6_7_9_17_20_24_27_28 q 21/2 NONE nodes 17739 full covers tested 2 refined 1
+0_1_6_7_13_17_20_22_27_28 q 130598009/12500000 NONE nodes 383339 full covers tested 2 refined 1
+PASS exact unrestricted slack obstruction for all 225 physical anchored projective-cube plus axial diameter 10-sets. Every 6D outer P with at least eight projective quotient directions needs at least THREE distinct collinear projective triples; still no unconditional width-12 lower.

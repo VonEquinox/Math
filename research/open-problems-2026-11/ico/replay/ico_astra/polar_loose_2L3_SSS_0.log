@@ -1,0 +1,34 @@
+BEGIN [0, 2, 4, 6, 8] [3, 12, 5, 10, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 8) dimension 4 extremal rays 8 true paired target envelopes 9
+group (2,) allowable marked split families 7
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 8) dimension 6 extremal rays 32 true paired target envelopes 32
+group (3,) allowable marked split families 16
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 39 all true zero-column faces 967
+LOOSE compatible nonnegative two-sheet supports 16585
+group (4,) allowable marked split families 1585
+combined distinct marked cover and minor masks 7
+combined distinct marked cover and minor masks 20
+combined distinct marked cover and minor masks 15407
+outside 3 physical Γ_K rectangles 10181
+checked states 2000 / 15407 {'joint_radon': 2000}
+checked states 4000 / 15407 {'joint_radon': 4000}
+checked states 6000 / 15407 {'joint_radon': 6000}
+checked states 8000 / 15407 {'joint_radon': 8000}
+checked states 10000 / 15407 {'joint_radon': 10000}
+checked states 12000 / 15407 {'joint_radon': 12000}
+checked states 14000 / 15407 {'joint_radon': 14000}
+RESULT [0, 2, 4, 6, 8] [3, 12, 5, 10, 16] {'joint_radon': 15407} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [5, 10, 3, 12, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (2,) allowable marked split families 79
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (3,) allowable marked split families 79
+group (4,) allowable marked split families 3217
+combined distinct marked cover and minor masks 79
+combined distinct marked cover and minor masks 1596
+combined distinct marked cover and minor masks 2418744
+outside 3 physical Γ_K rectangles 10181
+checked states 2000 / 2418744 {'joint_radon': 2000}
+checked states 4000 / 2418744 {'joint_radon': 4000}
+checked states 6000 / 2418744 {'joint_radon': 6000}
+checked states 8000 / 2418744 {'joint_radon': 8000}

@@ -1,0 +1,13 @@
+native defect D (0, 1) exact Γ_D rays 46 counts by defect Counter({-1: 24, 0: 18, 1: 4}) signed possible shared true faces 71 51 cardinalities [(0, {2: 8, 6: 8, 4: 8, 9: 4, 5: 20, 10: 5, 3: 16, 19: 2}), (1, {2: 5, 3: 16, 5: 20, 7: 4, 10: 4, 15: 2})]
+all true K2,4 positions 32 distinct anchored ten-sets 32 literal global native ten-sets 480 cyclic orbits 10 coloop-excluded 0
+physical native 10fail orbit 0_2_6_7_9_13_14_16_19_21 result BOUND floor score 12.0
+physical native 10fail orbit 0_3_7_8_10_12_14_15_18_24 result BOUND floor score 11.88888888888889
+physical native 10fail orbit 2_3_6_7_8_9_14_18_19_21 result BOUND floor score 12.0
+physical native 10fail orbit 2_3_6_7_9_11_17_18_19_21 result BOUND floor score 11.875
+physical native 10fail orbit 2_3_6_8_9_11_14_17_18_21 result BOUND floor score 11.333333333333334
+physical native 10fail orbit 2_3_7_8_11_14_17_18_19_21 result BOUND floor score 11.715596330275229
+physical native 10fail orbit 3_4_6_8_10_12_16_20_21_24 result BOUND floor score 12.0
+physical native 10fail orbit 4_5_6_7_8_10_11_13_16_18 result BOUND floor score 11.779264214046822
+physical native 10fail orbit 4_5_6_7_8_11_12_13_18_24 result BOUND floor score 12.0
+physical native 10fail orbit 4_5_6_7_10_12_13_16_18_24 result BOUND floor score 11.8
+PASS exact true ten-direction six-triple marked native census Counter({'BOUND': 10})

@@ -1,0 +1,13 @@
+PASS independent sqrt5 arithmetic: all physical row functionals are exactly the 32 physical four-dimensional facets up to positive scaling; 544 exact entries, all factors positive/nonnegative and 960 compositional entries. Thus this T has xc<=12.
+vars clauses shape k nontrivial-pairs anchors 9401 260017 (32, 17) 11 17390 [(17, 1), (16, 12), (11, 15), (7, 4), (15, 6), (4, 14), (29, 5), (30, 11)]
+sha256 110ae102dce6578822e1c7b33ed3ec9b78ec0cf11f4a5f3a6db132b81b7aad66
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [912, 10562] total clauses 565245 sha 099905eb1455fe9c66369aa1afaa27b3688ea11a126c1856d587e6360e19bb29
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 19361 of 565245 clauses in core                            
+c 64919 of 174463 lemmas in core using 4626185 resolution steps
+c 0 RAT lemmas in core; 52568 redundant literals in core lemmas
+s VERIFIED
+c verification time: 143.728 seconds
+PASS jointly certified eleven-label exclusion 1
+PASS independently regenerated intrinsic necessity and checked width11 exclusion: this actual fixed T has exact extension complexity TWELVE. Does not exclude eleven for the original native polytope.

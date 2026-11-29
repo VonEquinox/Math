@@ -1,0 +1,12 @@
+PASS full exact deformation cone 30 exceptional target rows [0, 1, 2, 3, 4, 5] : dim 10 flats 786 symmetry reps 58 positive-mask tightenings 446 admissible rectangles 340
+exact six-set orbit replay 100 of 607
+exact six-set orbit replay 200 of 607
+exact six-set orbit replay 300 of 607
+exact six-set orbit replay 400 of 607
+exact six-set orbit replay 500 of 607
+PASS full exact deformation cone 30 exceptional target rows [0, 1, 12, 15, 18, 21] : dim 11 flats 1230 symmetry reps 148 positive-mask tightenings 848 admissible rectangles 385
+PASS six omitted P balances [0, 1, 12, 15, 18, 21], exact cost 11, 234 positive-weight original cells must all be private; 57 tight rectangles, 27 survive mandatory pair determinants, 66 original positive cells uncovered, e.g. (1, 3). All width-11 cases in this stress orbit impossible.
+exact six-set orbit replay 600 of 607
+PASS full exact deformation cone 30 exceptional target rows [2, 3, 9, 15, 18, 24] : dim 10 flats 928 symmetry reps 108 positive-mask tightenings 585 admissible rectangles 355
+PASS six omitted P balances [2, 3, 9, 15, 18, 24], exact cost 11, 210 positive-weight original cells must all be private; 53 tight rectangles, 14 survive mandatory pair determinants, 42 original positive cells uncovered, e.g. (0, 6). All width-11 cases in this stress orbit impossible.
+PASS global ≥7 actual failed local balance equations (hence ≥7 genuinely nonfull target vertices) in any hypothetical 11-vertex section outer for the icosidodecahedron P, any dimension. Six-element stress-active orbit proof classes {'integer DRAT': 1, 'strict fractional': 604, 'tight private': 2} raw {'integer DRAT': 5, 'strict fractional': 61910, 'tight private': 20} of 61935. This is not an unrestricted extension-complexity lower bound 12.

@@ -1,0 +1,56 @@
+BEGIN [0, 2, 4, 6, 16] [3, 12, 5, 10, 16] pair model SSS
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (2,) allowable marked split families 31
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (3,) allowable marked split families 31
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 4, 6) dimension 12 extremal rays 9672 true paired target envelopes 11019
+group (4,) allowable marked split families 242
+combined distinct marked cover and minor masks 31
+combined distinct marked cover and minor masks 371
+combined distinct marked cover and minor masks 29060
+outside 3 physical Γ_K rectangles 10840
+checked states 2000 / 29060 {'joint_radon': 2000}
+checked states 4000 / 29060 {'joint_radon': 4000}
+checked states 6000 / 29060 {'joint_radon': 6000}
+checked states 8000 / 29060 {'joint_radon': 8000}
+checked states 10000 / 29060 {'joint_radon': 10000}
+checked states 12000 / 29060 {'joint_radon': 12000}
+checked states 14000 / 29060 {'joint_radon': 14000}
+checked states 16000 / 29060 {'joint_radon': 16000}
+checked states 18000 / 29060 {'joint_radon': 18000}
+checked states 20000 / 29060 {'joint_radon': 20000}
+checked states 22000 / 29060 {'joint_radon': 22000}
+checked states 24000 / 29060 {'joint_radon': 24000}
+checked states 26000 / 29060 {'joint_radon': 26000}
+checked states 28000 / 29060 {'joint_radon': 28000}
+RESULT [0, 2, 4, 6, 16] [3, 12, 5, 10, 16] SSS {'joint_radon': 29060} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 3, 12, 16] pair model SSS
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (2,) allowable marked split families 121
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (3,) allowable marked split families 68
+group (4,) allowable marked split families 3469
+combined distinct marked cover and minor masks 68
+combined distinct marked cover and minor masks 3101
+combined distinct marked cover and minor masks 1183560
+outside 3 physical Γ_K rectangles 10840
+checked states 2000 / 1183560 {'joint_radon': 2000}
+checked states 4000 / 1183560 {'joint_radon': 4000}
+checked states 6000 / 1183560 {'joint_radon': 6000}
+checked states 8000 / 1183560 {'joint_radon': 8000}
+checked states 10000 / 1183560 {'joint_radon': 10000}
+checked states 12000 / 1183560 {'joint_radon': 12000}
+checked states 14000 / 1183560 {'joint_radon': 14000}
+checked states 16000 / 1183560 {'joint_radon': 16000}
+checked states 18000 / 1183560 {'joint_radon': 18000}
+checked states 20000 / 1183560 {'joint_radon': 20000}
+checked states 22000 / 1183560 {'joint_radon': 22000}
+checked states 24000 / 1183560 {'joint_radon': 24000}
+checked states 26000 / 1183560 {'joint_radon': 26000}
+checked states 28000 / 1183560 {'joint_radon': 28000}
+checked states 30000 / 1183560 {'joint_radon': 30000}
+checked states 32000 / 1183560 {'joint_radon': 32000}
+checked states 34000 / 1183560 {'joint_radon': 34000}
+checked states 36000 / 1183560 {'joint_radon': 36000}
+checked states 38000 / 1183560 {'joint_radon': 38000}
+checked states 40000 / 1183560 {'joint_radon': 40000}

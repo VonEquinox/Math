@@ -1,0 +1,16 @@
+type 4 shape 31 16 nonzero 356 anchor [(23, 2), (16, 0), (15, 5), (11, 3), (7, 10), (9, 12), (13, 4), (0, 11)]
+vars clauses shape k nontrivial-pairs anchors 8409 195661 (31, 16) 11 12210 [(23, 2), (16, 0), (15, 5), (11, 3), (7, 10), (9, 12), (13, 4), (0, 11)]
+sha256 ac3fd70c014d21af5b13c755cbf94909d82936d6b8c825af14badda5441f84f7
+solver 20 s UNSATISFIABLE
+
+c turning on binary mode checking
+c parsing input formula with 8409 variables and 195661 clauses
+c finished parsing, read 11195437 bytes from proof file
+c detected empty clause; start verification via backward checking
+c 13360 of 195661 clauses in core                            
+c 44178 of 245625 lemmas in core using 2380367 resolution steps
+c 0 RAT lemmas in core; 24970 redundant literals in core lemmas
+s VERIFIED
+c verification time: 56.734 seconds
+
+PASS 4 all candidate 16-height source sets in this cut type excluded

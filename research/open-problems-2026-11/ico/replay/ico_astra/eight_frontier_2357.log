@@ -1,0 +1,10 @@
+N=30 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 32711 {0: 32711} of 32711
+N=31 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 12307 {0: 12307} of 12307
+N=31 bit audited, 0=closed,1=feasible necessary relaxation,2=OPEN 12307 {0: 12307} of 12307
+N=32 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 30144 {0: 30144} of 30144
+N=33 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 3459 {0: 3459} of 7724
+PASS frozen canonical eight-direction universe 151197 analytic 24915 additional pre-medial geometry 15824 additional medial 64899 total distinct excluded 105638 left unresolved 45559
+remaining by number of positive circuits [(33, 3855), (34, 15667), (35, 4514), (36, 10069), (37, 1323), (38, 5679), (39, 203), (40, 2922), (41, 5), (42, 1198), (44, 124)]
+PASS union with independent true mirror-Hall exclusions: old-and-native count 105638 of mirror25127 already in it 20931 new distinct mirror exclusions 4196 all distinct exclusions 109834 remaining 41363
+unresolved by N [(33, 3191), (34, 13980), (35, 3682), (36, 9414), (37, 1170), (38, 5500), (39, 177), (40, 2922), (41, 5), (42, 1198), (44, 124)]
+among remaining only, forced one-or-more dense true directed mirrors 30609 forced genuine FULL one-mirror equivariant transfer to 20x17/width9 (NOT excluded) 55 latter by N [(34, 47), (36, 8)]

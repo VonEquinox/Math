@@ -1,0 +1,26 @@
+metric geometric seed trees graph IDs 669 distinct ordered closure prefixes 1071 modular projective chord keys 104420 root count 4824
+root through 0 prefix calls 1 surviving graph IDs 0
+root through 500 prefix calls 8387 surviving graph IDs 0
+root through 1000 prefix calls 15479 surviving graph IDs 0
+root through 1500 prefix calls 245309 surviving graph IDs 8
+root through 2000 prefix calls 337753 surviving graph IDs 8
+root through 2500 prefix calls 349589 surviving graph IDs 8
+root through 3000 prefix calls 361629 surviving graph IDs 8
+root through 3500 prefix calls 374708 surviving graph IDs 8
+root through 4000 prefix calls 420489 surviving graph IDs 8
+root through 4500 prefix calls 466243 surviving graph IDs 8
+PASS mod 251 root phi 118 chart shard 0/1 graph types 669 search paths 884032 modular candidate leaves 4400 distinct possibly open 14
+mod-open 137 1536
+mod-open 142 1536
+mod-open 151 128
+mod-open 157 8
+mod-open 169 16
+mod-open 172 32
+mod-open 204 8
+mod-open 220 128
+mod-open 250 32
+mod-open 254 16
+mod-open 378 256
+mod-open 383 512
+mod-open 392 64
+mod-open 400 128

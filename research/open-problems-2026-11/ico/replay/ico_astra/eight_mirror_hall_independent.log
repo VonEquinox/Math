@@ -1,0 +1,7 @@
+30 proper projective intersection pairs by location {'endpoint': 12180, 'infinity': 1410, 'outside': 3060, 'interior': 2235} distinct meeting points 3410 finiteinside distinct 1173
+PASS exact physical exterior pencil census [(2, 1980), (3, 140), (4, 30), (5, 72), (13, 15)] all fifteen centers of >=6 have 13 disjoint chords, are at infinity and are precisely the fifteen H3 mirrors. Each oriented physical hemicycle has 13 on either side and four fixed native vertices; exact order-120 physical reflection group transitive on 30 orientations.
+true oriented mirror- 1 tuples fixing only actual H3 orbit of first direction and stabilizer of4: 1 orbits; literal 1
+true oriented mirror- 2 tuples fixing only actual H3 orbit of first direction and stabilizer of4: 10 orbits; literal 30
+true oriented mirror- 3 tuples fixing only actual H3 orbit of first direction and stabilizer of4: 234 orbits; literal 900
+PASS four-point incidence regenerated from physical coordinates, every exterior pencil rebuilt and every tuple of 1,2,3 genuine oriented mirrors re-enumerated.
+PASS no-flow verification of all 25,127 native-mirror chart exclusions: distinct elementary profile certificates 1336 oriented cases 231858 strict integer demand > short + min(20,long) cuts 8664 all others proved impossible by a compulsory true rectangle or three distinct outer vertices. 128081 forced-mirror charts do NOT count as 128081 exclusions.

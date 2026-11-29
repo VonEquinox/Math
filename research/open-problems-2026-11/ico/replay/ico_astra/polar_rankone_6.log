@@ -1,0 +1,31 @@
+case 0 2 4 6 8 10 orbit 30 full-support-and-private-compatible embeddings 0
+case 0 2 4 6 8 12 orbit 30 full-support-and-private-compatible embeddings 0
+EMBED 0 2 4 6 8 14 :: 7:0 11:1 21:4 42:5 52:2 56:3 
+EMBED 0 2 4 6 8 14 :: 7:0 11:4 21:1 42:2 52:5 56:3 
+EMBED 0 2 4 6 8 14 :: 7:1 11:0 21:5 42:4 52:3 56:2 
+EMBED 0 2 4 6 8 14 :: 7:1 11:5 21:0 42:3 52:4 56:2 
+EMBED 0 2 4 6 8 14 :: 7:2 11:3 21:4 42:5 52:0 56:1 
+EMBED 0 2 4 6 8 14 :: 7:2 11:4 21:3 42:0 52:5 56:1 
+EMBED 0 2 4 6 8 14 :: 7:3 11:2 21:5 42:4 52:1 56:0 
+EMBED 0 2 4 6 8 14 :: 7:3 11:5 21:2 42:1 52:4 56:0 
+EMBED 0 2 4 6 8 14 :: 7:4 11:0 21:2 42:1 52:3 56:5 
+EMBED 0 2 4 6 8 14 :: 7:4 11:2 21:0 42:3 52:1 56:5 
+EMBED 0 2 4 6 8 14 :: 7:5 11:1 21:3 42:0 52:2 56:4 
+EMBED 0 2 4 6 8 14 :: 7:5 11:3 21:1 42:2 52:0 56:4 
+case 0 2 4 6 8 14 orbit 10 full-support-and-private-compatible embeddings 12
+case 0 2 4 6 8 16 orbit 120 full-support-and-private-compatible embeddings 0
+case 0 2 4 6 8 20 orbit 120 full-support-and-private-compatible embeddings 0
+case 0 2 4 6 16 18 orbit 30 full-support-and-private-compatible embeddings 0
+case 0 2 4 6 16 20 orbit 30 full-support-and-private-compatible embeddings 0
+case 0 2 4 6 16 23 orbit 10 full-support-and-private-compatible embeddings 0
+case 0 2 4 8 10 16 orbit 60 full-support-and-private-compatible embeddings 0
+case 0 2 4 8 10 18 orbit 120 full-support-and-private-compatible embeddings 0
+case 0 2 4 8 12 18 orbit 60 full-support-and-private-compatible embeddings 0
+case 0 2 4 8 12 20 orbit 120 full-support-and-private-compatible embeddings 0
+case 0 2 4 8 12 23 orbit 60 full-support-and-private-compatible embeddings 0
+case 0 2 4 12 14 16 orbit 60 full-support-and-private-compatible embeddings 0
+case 0 2 8 10 16 18 orbit 20 full-support-and-private-compatible embeddings 0
+case 0 2 8 10 16 20 orbit 12 full-support-and-private-compatible embeddings 0
+case 0 2 8 10 18 23 orbit 20 full-support-and-private-compatible embeddings 0
+case 0 2 8 12 18 23 orbit 12 full-support-and-private-compatible embeddings 0
+COMPLETE assignment permutations 349920 passed full Γ0 supports 432 passed also private 12 raw target sets remaining 10

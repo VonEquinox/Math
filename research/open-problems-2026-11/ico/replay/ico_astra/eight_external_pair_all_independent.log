@@ -1,0 +1,11 @@
+unfiltered proper directed triple-pencil motif capacity histogram [(1, 372960), (2, 5340), (3, 360), (4, 720)]
+directed common-3-context pencil triples with exact physical source-center collinearity [(3, 360), (4, 720)] max 4
+sharp candidate (-17, -87, -452, 1, 1, -1) [(2, 25, 18), (14, 5, 12), (26, 15, 10), (19, 21, 4)] [True, True, True]
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_eight_external_quota.py", line 114, in <module>
+    if __name__=='__main__':verify()
+                            ^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_eight_external_quota.py", line 35, in verify
+    status={int(s[0]):set(map(int,s[2:]))for l in(h/'eight_external_pair_status.dat').open()if(s:=l.split())};needed={i for i,o in status.items()if not o};assert len(needed)==407;full='--all'in sys.argv;targets=set(status)if full else needed;profiles={};total=0
+                                                                                                                                                                                                  ^^^
+NameError: name 'sys' is not defined. Did you mean: 'ss'? Or did you forget to import 'sys'?

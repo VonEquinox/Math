@@ -1,0 +1,146 @@
+rep order [(0, 1, 2), (0, 1, 4), (0, 1, 6), (0, 1, 7), (0, 1, 8), (0, 6, 9), (0, 8, 17), (0, 8, 20), (0, 18, 21)]
+BEGIN (0, 1, 2)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 2) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 7, 18: 2, 15: 1, 14: 1, 5: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 53, 3: 16, 1: 13})
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 13 pencils 53 repr sorted shore pairs 4,19*40 5,16*10 6,14*4 6,15*10 7,10*1 7,11*16 7,12*5 7,19*18 8,10*4 8,12*6 8,16*130 8,19*76 9,11*2 9,15*30 9,16*16 9,18*18 10,10*8 10,11*4 10,14*12 10,16*88 10,17*98 10,19*22 mins 4,19
+PLANE 0 wall 132 rays 4071 small 4,19 5,16 6,14 7,12 8,12 8,16 8,18 8,19
+PLANE 1 wall 140 rays 4700 small 4,19 5,16 7,12 8,10 8,12 8,16
+PLANE 2 wall 140 rays 4700 small 4,19 5,16 7,12 8,10 8,12 8,16
+PLANE 3 wall 209 rays 10971 small 4,19 7,10 7,11 7,19 8,18
+PLANE 4 wall 143 rays 5387 small 4,19 5,16 6,15 7,10 7,11 7,12 7,19 8,11 8,12 8,16
+PLANE 5 wall 132 rays 4071 small 4,19 5,16 6,14 7,12 8,12 8,16 8,18 8,19
+PLANE 6 wall 113 rays 3151 small 4,19 6,14 7,10 7,11 7,19 8,10 8,12 8,16 8,19
+PLANE 7 wall 140 rays 4700 small 4,19 5,16 7,12 8,10 8,12 8,16
+PLANE 8 wall 133 rays 4133 small 4,19 6,14 6,15 7,12 8,12 8,16 8,19
+PLANE 9 wall 209 rays 10971 small 4,19 7,10 7,11 7,19 8,18
+PLANE 10 wall 132 rays 4071 small 4,19 5,16 6,14 7,12 8,12 8,16 8,18 8,19
+PLANE 11 wall 132 rays 4071 small 4,19 5,16 6,14 7,12 8,12 8,16 8,18 8,19
+PLANE 12 wall 140 rays 4700 small 4,19 5,16 7,12 8,10 8,12 8,16
+PLANE 13 wall 133 rays 4133 small 4,19 6,14 6,15 7,12 8,12 8,16 8,19
+PLANE 14 wall 133 rays 4133 small 4,19 6,14 6,15 7,12 8,12 8,16 8,19
+PLANE 15 wall 133 rays 4133 small 4,19 6,14 6,15 7,12 8,12 8,16 8,19
+PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 4,19*20 5,16*9 6,14*10 6,15*5 7,10*4 7,11*20 7,12*13 7,19*18 8,10*6 8,11*1 8,12*26 8,16*150 8,18*22 8,19*76 9,9*8 9,10*2 9,11*6 9,12*18 9,15*26 9,16*28 9,17*22 9,18*18 10,10*22 10,11*124 10,12*48 10,14*164 10,15*226 10,16*270 10,17*76 10,19*298
+BEGIN (0, 1, 6)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 6) actual height dimension 8 single source maximal covers sizes Counter({10: 10, 9: 10, 3: 7, 8: 5, 5: 2, 19: 1, 18: 1, 15: 1, 14: 1, 7: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 52, 3: 17, 1: 14})
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 14 pencils 52 repr sorted shore pairs 4,19*19 4,20*20 6,13*2 6,14*2 6,15*10 6,16*10 7,11*2 7,12*19 7,19*9 7,20*9 8,10*4 8,11*1 8,12*5 8,15*50 8,16*50 8,19*38 8,20*38 9,11*1 9,12*3 9,14*2 9,15*30 9,16*48 10,10*8 10,11*4 10,13*4 10,14*5 10,15*84 10,16*55 10,17*18 10,18*58 10,19*2 10,20*11 mins 4,19
+PLANE 0 wall 131 rays 3984 small 4,20 6,14 6,16 7,12 8,9 8,12 8,16 8,20
+PLANE 1 wall 140 rays 4700 small 4,20 6,16 7,11 8,10 8,12
+PLANE 2 wall 139 rays 4636 small 4,19 6,16 7,11 8,10 8,12
+PLANE 3 wall 143 rays 5387 small 4,19 4,20 6,15 6,16 7,11 7,12 7,19 7,20 8,12
+PLANE 4 wall 206 rays 10640 small 4,19 4,20 7,11 7,12 7,19 7,20
+PLANE 5 wall 130 rays 3949 small 4,20 6,13 6,16 7,12 8,12 8,15 8,20
+PLANE 6 wall 113 rays 3151 small 4,19 4,20 6,13 6,14 7,11 7,12 7,19 7,20 8,10 8,11 8,12 8,15 8,16 8,19 8,20
+PLANE 7 wall 138 rays 4585 small 4,20 6,16 7,12 8,10 8,11
+PLANE 8 wall 140 rays 4695 small 4,20 6,15 7,12 8,10 8,12
+PLANE 9 wall 137 rays 4483 small 4,19 6,15 7,12 8,10 8,12
+PLANE 10 wall 133 rays 4133 small 4,20 6,14 6,15 7,12 8,12 8,16 8,20
+PLANE 11 wall 205 rays 10521 small 4,19 4,20 7,11 7,12 7,19 7,20
+PLANE 12 wall 130 rays 3940 small 4,19 6,14 6,16 7,12 8,9 8,12 8,16 8,19
+PLANE 13 wall 130 rays 3910 small 4,19 6,13 6,16 7,12 8,11 8,15 8,19
+PLANE 14 wall 139 rays 4629 small 4,19 6,16 7,12 8,10 8,12
+PLANE 15 wall 133 rays 4133 small 4,20 6,13 6,15 7,11 8,9 8,12 8,15 8,20
+PLANE 16 wall 140 rays 4695 small 4,20 6,15 7,12 8,10 8,11
+PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 4,19*9 4,20*12 6,13*4 6,14*4 6,15*6 6,16*9 7,11*7 7,12*30 7,19*9 7,20*9 8,9*3 8,10*9 8,11*4 8,12*15 8,15*41 8,16*41 8,19*24 8,20*38 9,9*3 9,10*3 9,11*2 9,12*15 9,14*36 9,15*35 9,16*63 9,17*12 9,18*22 10,10*28 10,11*28 10,12*176 10,13*44 10,14*46 10,15*207 10,16*367 10,17*14 10,18*54 10,19*155 10,20*171
+BEGIN (0, 1, 8)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 8) actual height dimension 8 single source maximal covers sizes Counter({10: 13, 3: 7, 9: 6, 8: 4, 7: 3, 19: 1, 18: 1, 15: 1, 14: 1, 5: 1, 4: 1}) all possible 3-row maximal-block covers 117
+PASS total large true exact row codimension slope dimensions Counter({2: 51, 3: 18, 1: 13})
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 13 pencils 51 repr sorted shore pairs 4,19*18 4,20*20 6,14*4 6,16*20 7,11*1 7,12*20 7,19*9 7,20*9 8,10*4 8,11*1 8,12*5 8,15*50 8,16*65 8,19*38 8,20*38 9,10*4 9,12*3 9,16*45 10,10*4 10,11*2 10,13*1 10,14*50 10,15*37 10,16*88 10,18*36 10,19*2 10,20*2 mins 4,19
+PLANE 0 wall 132 rays 4071 small 4,20 6,14 6,16 7,12 8,12 8,16 8,20
+PLANE 1 wall 139 rays 4600 small 4,20 6,16 7,12 8,10 8,12
+PLANE 2 wall 140 rays 4700 small 4,19 6,16 7,12 8,10 8,12
+PLANE 3 wall 143 rays 5387 small 4,19 4,20 6,16 7,11 7,12 7,19 7,20 8,11 8,12 8,16
+PLANE 4 wall 208 rays 10892 small 4,19 4,20 7,11 7,12 7,19 7,20
+PLANE 5 wall 131 rays 4023 small 4,20 6,14 6,16 7,12 8,12 8,15 8,20
+PLANE 6 wall 113 rays 3151 small 4,19 4,20 6,14 7,11 7,12 7,19 7,20 8,10 8,11 8,12 8,15 8,16 8,19 8,20
+PLANE 7 wall 138 rays 4587 small 4,20 6,16 7,12 8,10 8,11
+PLANE 8 wall 140 rays 4695 small 4,20 6,16 7,12 8,10 8,12 8,16
+PLANE 9 wall 137 rays 4501 small 4,19 6,16 7,12 8,10 8,12
+PLANE 10 wall 133 rays 4133 small 4,20 6,14 6,16 7,12 8,12 8,16 8,20
+PLANE 11 wall 205 rays 10583 small 4,19 4,20 7,11 7,12 7,19 7,20
+PLANE 12 wall 131 rays 4022 small 4,19 6,14 6,16 7,12 8,12 8,16 8,19
+PLANE 13 wall 131 rays 4020 small 4,19 6,14 6,16 7,12 8,11 8,15 8,19
+PLANE 14 wall 139 rays 4642 small 4,19 6,16 7,12 8,10 8,12
+PLANE 15 wall 132 rays 4065 small 4,20 6,14 6,16 7,12 8,12 8,15 8,16 8,20
+PLANE 16 wall 137 rays 4461 small 4,20 6,16 7,12 8,10 8,11 8,12 8,16
+PLANE 17 wall 133 rays 4133 small 4,19 6,14 6,16 7,12 8,12 8,16 8,19
+PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 4,19*10 4,20*12 6,14*9 6,16*16 7,11*4 7,12*34 7,19*9 7,20*9 8,10*9 8,11*5 8,12*20 8,15*41 8,16*69 8,19*31 8,20*37 9,9*7 9,10*8 9,12*22 9,16*72 9,18*39 10,10*24 10,11*40 10,12*148 10,13*18 10,14*143 10,15*196 10,16*356 10,18*32 10,19*155 10,20*164
+BEGIN (0, 8, 17)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 8, 17) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 4, 7: 3, 14: 2, 4: 2, 20: 1, 17: 1, 11: 1}) all possible 3-row maximal-block covers 127
+PASS total large true exact row codimension slope dimensions Counter({2: 52, 3: 18, 1: 12})
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 12 pencils 52 repr sorted shore pairs 3,21*21 5,15*2 7,13*6 7,15*20 7,16*1 7,17*54 7,21*7 8,11*2 8,13*3 8,21*13 9,10*2 9,11*2 9,13*2 9,15*34 9,16*1 9,17*65 10,10*8 10,11*2 10,13*2 10,15*42 10,16*2 10,17*32 10,19*2 mins 3,21
+PLANE 0 wall 150 rays 5441 small 3,21 7,15 8,11
+PLANE 1 wall 146 rays 5107 small 3,21 5,15 7,13 7,15 7,16 7,17 7,21 8,13
+PLANE 2 wall 115 rays 3263 small 3,21 5,15 7,13 7,16 7,17 7,21 8,13 8,21
+PLANE 3 wall 141 rays 4852 small 3,21 7,13 7,15 8,11 8,13 8,21
+PLANE 4 wall 146 rays 5301 small 3,21 7,15
+PLANE 5 wall 133 rays 4260 small 7,13 7,15 8,11
+PLANE 6 wall 176 rays 7346 small 3,21
+PLANE 7 wall 176 rays 7343 small 3,21
+PLANE 8 wall 147 rays 5248 small 3,21 7,15 8,13
+PLANE 9 wall 134 rays 4319 small 7,13 7,15 8,11
+PLANE 10 wall 128 rays 3669 small 5,15 7,15 7,17 8,13
+PLANE 11 wall 142 rays 4917 small 3,21 7,13 7,15 8,11 8,13 8,21
+PLANE 12 wall 141 rays 4599 small 3,21 7,13 8,13 8,21
+PLANE 13 wall 149 rays 5362 small 3,21 7,15 8,13
+PLANE 14 wall 147 rays 5176 small 3,21 5,15 7,13 7,15 7,16 7,17 7,21 8,13
+PLANE 15 wall 151 rays 5490 small 3,21 7,15 8,11
+PLANE 16 wall 141 rays 4610 small 3,21 7,13 8,13 8,21
+PLANE 17 wall 127 rays 3606 small 5,15 7,15 7,17 8,13
+PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 3,21*14 5,15*5 7,13*12 7,15*14 7,16*3 7,17*53 7,21*8 8,11*6 8,13*13 8,21*19 9,10*21 9,11*3 9,12*4 9,13*19 9,15*84 9,16*8 9,17*154 9,21*10 10,10*24 10,11*8 10,12*24 10,13*17 10,15*85 10,16*41 10,17*172 10,19*20 10,21*32
+BEGIN (0, 18, 21)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 18, 21) actual height dimension 8 single source maximal covers sizes Counter({9: 19, 10: 9, 3: 9, 8: 6, 7: 6, 15: 3, 18: 1}) all possible 3-row maximal-block covers 144
+PASS total large true exact row codimension slope dimensions Counter({2: 66, 1: 23, 3: 16})
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 23 pencils 66 repr sorted shore pairs 4,13*3 4,19*19 5,16*42 8,10*6 8,13*3 8,16*57 8,17*108 8,19*21 9,11*6 9,17*3 10,11*24 10,13*6 10,16*135 10,17*381 10,19*4 mins 4,13
+PLANE 0 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 1 wall 127 rays 3907 small 4,13 4,19 5,16 7,10 7,13 7,19 8,10 8,13 8,16 8,17 8,19
+PLANE 2 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 3 wall 159 rays 6241 small 4,19 5,16 8,13 8,17 8,19
+PLANE 4 wall 159 rays 6241 small 4,19 5,16 8,13 8,17 8,19
+PLANE 5 wall 159 rays 6241 small 4,19 5,16 8,13 8,17 8,19
+PLANE 6 wall 217 rays 11977 small 5,16
+PLANE 7 wall 128 rays 3954 small 4,13 4,19 5,16 7,10 7,13 7,19 8,10 8,13 8,16 8,17 8,19
+PLANE 8 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 9 wall 143 rays 4521 small 5,16 8,10
+PLANE 10 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 11 wall 128 rays 3954 small 4,13 4,19 5,16 7,10 7,13 7,19 8,10 8,13 8,16 8,17 8,19
+PLANE 12 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 13 wall 162 rays 6088 small 4,19 5,16 8,10 8,13 8,17 8,19
+PLANE 14 wall 142 rays 4466 small 5,16 8,10
+PLANE 15 wall 142 rays 4466 small 5,16 8,10
+PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 4,13*3 4,19*12 5,16*21 7,10*3 7,13*54 7,19*12 8,10*15 8,13*15 8,16*21 8,17*93 8,19*36 9,10*9 9,11*9 9,17*51 10,10*18 10,11*30 10,13*18 10,16*114 10,17*267 10,19*45

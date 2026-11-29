@@ -1,0 +1,5 @@
+unfiltered proper directed triple-pencil motif capacity histogram [(1, 372960), (2, 5340), (3, 360), (4, 720)]
+directed common-3-context pencil triples with exact physical source-center collinearity [(3, 360), (4, 720)] max 4
+sharp candidate (-17, -87, -452, 1, 1, -1) [(2, 25, 18), (14, 5, 12), (26, 15, 10), (19, 21, 4)] [True, True, True]
+PASS native exterior poles by degree/finite/tangent cap sizes; count Counter({(3, 0, 3, 18): 80, (3, 0, 7, 16): 60, (4, 1, 10, 10): 30, (5, 0, 5, 21): 30, (5, 0, 5, 15): 30, (13, 1, 13, 13): 15, (5, 0, 5, 10): 12})
+PASS literal center pairs 66049 real H3 ordered orbits 684 exact Lorentz conjugate/maximum disjoint whole physical squares distribution Counter({(0, 0): 641, (1, 0): 17, (1, 1): 12, (1, 2): 12, (1, 6): 2})

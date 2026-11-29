@@ -1,0 +1,4 @@
+gauge=1 affine exact free [C2_1, R8_8]
+family (-C2_1/4 + sqrt(5)/2 + 3/2, -C2_1/4 + sqrt(5)/2 + 3/2, -C2_1/4 + sqrt(5)/2 + 3/2, -C2_1/4 + 1/2 + sqrt(5)/2, -C2_1/4 + 1/2 + sqrt(5)/2, -C2_1/4 + sqrt(5)/2 + 3/2, -C2_1/4 + 1/2 + sqrt(5)/2, -C2_1/4 + 1/2 + sqrt(5)/2, C2_1, C2_1, -4*R8_8 + 2*sqrt(5) + 6, -4*R8_8 + 2*sqrt(5) + 6, R8_8, R8_8 - 1, R8_8, R8_8 - 1, R8_8, R8_8)
+chosen {C2_1: 1, R8_8: 1} canonical fields
+VERIFIED EXACT: all 320 original entries in Q(sqrt5), 9 rank-one nonnegative components. Combined with certified lower =9.

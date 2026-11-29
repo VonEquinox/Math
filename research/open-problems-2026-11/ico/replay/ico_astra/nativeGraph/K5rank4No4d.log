@@ -1,0 +1,6 @@
+rank4 physical 20-point complete section grid all: coplanar quadruples 495 root 0 five-pair cliques/oriented counting [280, 4480] base sets 3131 compatible-disjoint row pairing 3 of 60 4x5 grid completions 3 max rows upper 3
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_native_k5_rank4_no_fourlift.py", line 37, in <module>
+    print('rank4 physical 20-point complete section grid all: coplanar quadruples',len(qu),'root 0 five-pair cliques/oriented counting',cnt,'base sets',len(rows),'compatible-disjoint row pairing',good,'of',tests,'4x5 grid completions',triangles,'max rows upper',smax,flush=True);assert triangles==0;print('PASS all projective 4x5 grid sections; thus no 4D nine-source outer for the 22-face genuine-body nor its 22-vertex polar, the latter exceeding 20 by counting.',flush=True)
+                                                                                                                                                                                                                                                                                              ^^^^^^^^^^^^
+AssertionError

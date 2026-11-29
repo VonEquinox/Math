@@ -1,0 +1,11 @@
+n 30 parallel support subspace 7 local relation rank 25
+all seven-coordinate balanced source-contact flats 251 118 closed spans 213 native extent sizes [(2, 75), (3, 40), (5, 30), (6, 10), (10, 27)] max 10
+n 30 parallel support subspace 7 local relation rank 25
+all seven-coordinate balanced source-contact flats 241 190 closed spans 213 native extent sizes [(2, 75), (3, 40), (5, 30), (6, 10), (10, 27)] max 10
+n 30 parallel support subspace 7 local relation rank 25
+three ten-star blocks [27873840, 105163788, 940704195] total exact rank 15
+three ten-star blocks [53614128, 80013315, 940114380] total exact rank 15
+three ten-star blocks [41038860, 92883459, 939819504] total exact rank 15
+three ten-star blocks [205826160, 294208140, 573707523] total exact rank 15
+three ten-star blocks [153391728, 306783372, 613566723] total exact rank 15
+PASS all 30 tangent-eligible natives with at most three row sources force the facetwise minimum to be affine; each legal column can then hit at most one distinct native and at least 30 columns are required for full 30. No source symmetry.

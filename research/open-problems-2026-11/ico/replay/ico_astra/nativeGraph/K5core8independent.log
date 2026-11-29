@@ -1,0 +1,9 @@
+PASS exact constructive width eight on all 300 fixed cells; normal rank 4 all factors nonnegative
+vars clauses shape k nontrivial-pairs anchors 3649 67198 (10, 30) 7 6820 [[9, 29], [8, 23], [5, 28], [3, 25], [4, 10]]
+sha256 6a2f37bed866e53fbc54d8f0d79c9073120974ec59246ff5bc931f1d944f35e7
+mmas in core using 32481 resolution steps
+c 0 RAT lemmas in core; 382 redundant literals in core lemmas
+s VERIFIED
+c verification time: 1.487 seconds
+
+PASS exact rank_+ = 8, hence among nine residual labels at most one avoids all ten fixed rows; these fixed rows alone cannot prove width nine impossible.

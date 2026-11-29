@@ -1,0 +1,6 @@
+true tripled-axis roles three 1 Counter({'strict': 1})
+true tripled-axis roles three 71 Counter({'strict': 36})
+true tripled-axis roles three 141 Counter({'strict': 71})
+true tripled-axis roles three 211 Counter({'strict': 106})
+true tripled-axis roles three 281 Counter({'strict': 141})
+PASS role census (open and missing never excluded) three 1 2 False Counter({'strict': 162}) 16/15

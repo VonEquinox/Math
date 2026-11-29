@@ -1,0 +1,4 @@
+native defect D (0, 6, 17, 28) exact Γ_D rays 62 counts by defect Counter({0: 28, 1: 17, -1: 17}) signed possible shared true faces 58 58 cardinalities [(0, {3: 13, 2: 11, 7: 3, 6: 8, 5: 12, 9: 3, 4: 6, 10: 2}), (1, {2: 11, 6: 8, 4: 6, 5: 12, 10: 2, 7: 3, 9: 3, 3: 13})]
+all sign-spanning projected true cones 92 dimensions/facets {(1, 1): 10, (2, 2): 26, (3, 4): 20, (3, 3): 16, (4, 5): 16, (4, 4): 4} distinct exact supporting/span hyperplanes 109
+distinct triple-intersection candidate true normalized defect-one directions 53836
+PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 22 hist 22:3 24:6 25:4 26:4 27:122 28:997 29:7019 30:45681

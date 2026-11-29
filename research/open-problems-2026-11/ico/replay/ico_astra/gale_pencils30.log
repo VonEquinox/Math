@@ -1,0 +1,5 @@
+target 30 pencil profiles 6 [((8, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), 120), ((8, 4, 3, 2, 2, 2, 2, 2, 1, 1, 1), 120)]
+30 diag +++++-+++-+ circuits 31 failed,all,min-profile-compat 0 31 {15: 21, 195: 10}
+30 diag ++++-++++-+ circuits 32 failed,all,min-profile-compat 0 496 {195: 496}
+30 diag ++++++-+-++ circuits 33 failed,all,min-profile-compat 0 5456 {15: 3680, 195: 1250, 435: 526}
+30 diag +++++-++--+ circuits 33 failed,all,min-profile-compat 0 5456 {195: 3550, 15: 1896, 375: 10}

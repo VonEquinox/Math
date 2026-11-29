@@ -1,0 +1,2 @@
+native 22x30 residual endpoints true min-positive 540 optional 20 fixed-zero 100 rigorous mandatory fool set 6 [(20, 25), (14, 5), (12, 13), (2, 18), (13, 17), (17, 6)]
+PASS exact two-shore capacities, all endpoint relative open cases (strict detections unconditional/conditional) 53330 65190 SAT variables/clauses 22468 1534192

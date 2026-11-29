@@ -1,0 +1,40 @@
+PASS two independent complete planar oriented lists, 1640 charts; >=12 circuits with any opposite pair only {(6, 1, 11)} raw chart count 12
+two true line-generated exceptional positions (0, 2) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {1: 40, 0: 5} H3 stabilizer 4
+two true line-generated exceptional positions (0, 4) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {1: 35, 0: 10} H3 stabilizer 4
+two true line-generated exceptional positions (0, 6) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {2: 35, 0: 10} H3 stabilizer 20
+PASS support-positivity-preserving split into balanced virtual label and nonbalanced opposite sheets: exact physical remaining pairs {1: 2250, 0: 510, 2: 210}
+four target (0, 2, 4, 6) split marked faces by excess dimensions {2: 8, 1: 478} surviving 486
+four target (0, 2, 4, 8) split marked faces by excess dimensions {2: 36, 1: 76, 0: 8} surviving 112
+four target (0, 2, 4, 12) split marked faces by excess dimensions {1: 104, 0: 4} surviving 104
+four target (0, 2, 4, 16) split marked faces by excess dimensions {1: 20, 0: 4} surviving 20
+four target (0, 2, 4, 18) split marked faces by excess dimensions {1: 28} surviving 28
+four target (0, 2, 8, 10) split marked faces by excess dimensions {1: 84, 0: 12} surviving 84
+four target (0, 2, 8, 12) split marked faces by excess dimensions {1: 108} surviving 108
+four target (0, 2, 8, 16) split marked faces by excess dimensions {1: 72} surviving 72
+four target (0, 2, 8, 23) split marked faces by excess dimensions {1: 72} surviving 72
+four target (0, 2, 18, 23) split marked faces by excess dimensions {} surviving 0
+PASS all real twin-split face necessity chambers by defect dimension {2: 44, 1: 1042, 0: 28}
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 69 actual failed vertices 4
+prepared H3 target orbits 10 physical 495 input polar_rankone_4.dat
+PASS complete original raw target assignment menu: COMPLETE assignment permutations 16560 passed full Γ0 supports 5404 passed also private 5124 raw target sets remaining 495
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 51 actual failed vertices 5
+prepared H3 target orbits 12 physical 792 input polar_rankone_5.dat
+PASS complete original raw target assignment menu: COMPLETE assignment permutations 73440 passed full Γ0 supports 901 passed also private 266 raw target sets remaining 300
+PASS all 792 physical quintets, only one authentic K2,3 minus-edge marking/60 placements. Virtual slot at 0,4,8.
+PASS all external integer quotas ('four-position geometry', (0, 2, 4, 6), 15, {'raw': 56, 'max': 13, 'pending': 2})
+PASS all external integer quotas ('four-position geometry', (0, 2, 4, 8), 60, {'raw': 112, 'max': 11, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 4, 12), 60, {'raw': 104, 'max': 10, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 4, 16), 60, {'raw': 20, 'max': 3, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 4, 18), 60, {'raw': 28, 'max': 5, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 8, 10), 60, {'raw': 84, 'max': 6, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 8, 12), 60, {'raw': 108, 'max': 10, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 8, 16), 30, {'raw': 72, 'max': 8, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 8, 23), 60, {'raw': 72, 'max': 8, 'pending': 0})
+PASS all external integer quotas ('four-position geometry', (0, 2, 18, 23), 30, {})
+PASS all five-marked slots, only four-slot square needs its separate componentwise test; aggregate {'raw': 656, 'max': 74, 'pending': 2}
+(0, -1, 'PASS independent exact virtual split, fresh marginal caps, all 43 maximal cases, each strict against 5488 physical exterior Γ_K rectangle traces, budget 6')
+(1, -1, 'PASS independent exact virtual split, fresh marginal caps, all 8 maximal cases, each strict against 5488 physical exterior Γ_K rectangle traces, budget 6')
+(2, -1, 'PASS independent exact virtual split, fresh marginal caps, all 8 maximal cases, each strict against 5488 physical exterior Γ_K rectangle traces, budget 6')
+(3, -1, 'PASS independent exact virtual split, fresh marginal caps, all 43 maximal cases, each strict against 5488 physical exterior Γ_K rectangle traces, budget 6')
+(1, 8, 'PASS independent exact virtual split, fresh marginal caps, all 8 maximal cases, each strict against 10174 physical exterior Γ_K rectangle traces, budget 5')
+PASS NO FOUR SOURCE SLOTS ON L. A bounded 6D eleven-vertex outer for the polar with total residual rank two has at most THREE actual source vertices on its common line. This rules out all disjoint-pair markings of two full blocks, not the original unrestricted xc.

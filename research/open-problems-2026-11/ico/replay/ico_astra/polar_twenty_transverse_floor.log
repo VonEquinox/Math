@@ -1,0 +1,10 @@
+true-kernel slots 0 distinct projective transverse lines 1 admissible raw signed patterns 0 max possible true four-section vertices 0
+true-kernel slots 0 distinct projective transverse lines 2 admissible raw signed patterns 40 max possible true four-section vertices 15
+true-kernel slots 0 distinct projective transverse lines 3 admissible raw signed patterns 1164 max possible true four-section vertices 33
+true-kernel slots 1 distinct projective transverse lines 1 admissible raw signed patterns 0 max possible true four-section vertices 0
+true-kernel slots 1 distinct projective transverse lines 2 admissible raw signed patterns 16 max possible true four-section vertices 13
+true-kernel slots 1 distinct projective transverse lines 3 admissible raw signed patterns 609 max possible true four-section vertices 25
+true-kernel slots 2 distinct projective transverse lines 1 admissible raw signed patterns 0 max possible true four-section vertices 0
+true-kernel slots 2 distinct projective transverse lines 2 admissible raw signed patterns 0 max possible true four-section vertices 0
+true-kernel slots 2 distinct projective transverse lines 3 admissible raw signed patterns 254 max possible true four-section vertices 19
+PASS the actual >=20 threshold excludes all three-line transverse configurations with two true kernel slots, and all <=2-line ones for every z. For z<=1, a three-line branch is not claimed excluded.

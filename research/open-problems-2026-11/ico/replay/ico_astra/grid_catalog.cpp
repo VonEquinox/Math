@@ -1,0 +1,12 @@
+#include <bits/stdc++.h>
+using namespace std;using u32=uint32_t;using u64=uint64_t;const int W=8;int n,K,H,base0,N,nh=0,X[496][2],idx[32][32];bool co[496][496];using BS=array<u64,W>;BS adj[496],zero;vector<int>pl;unordered_map<u32,vector<u64>>rows;long long c6=0,dv=0,rp=0,nstate=0;
+void save(){c6++;int orb=-1;for(int k=0;k<K;k++){int i=pl[k];if(X[i][0]==base0||X[i][1]==base0)orb=k;}assert(orb!=-1);for(int sig=0;sig<(1<<K);sig++){u32 a=0;vector<pair<int,int>>b;for(int k=0;k<K;k++){int i=pl[k],g=(sig>>k)&1;a|=1u<<X[i][g];b.push_back({X[i][g],X[i][1-g]});}if(!(a>>base0&1))continue;sort(b.begin(),b.end());u64 c=0;for(int k=0;k<K;k++)c|=u64(b[k].second)<<(5*k);rows[a].push_back(c);dv++;}}
+void dfs(BS av){if((int)pl.size()==K){save();return;}int m=0;for(auto a:av)m+=__builtin_popcountll(a);if(m<K-(int)pl.size())return;for(int w=0;w<W;w++)while(av[w]){u64 a=av[w]&-av[w];int i=64*w+__builtin_ctzll(a);av[w]^=a;BS b;for(int t=0;t<W;t++)b[t]=av[t]&adj[i][t];pl.push_back(i);dfs(b);pl.pop_back();}}
+bool check(u64 a,u64 b){int u[12];for(int i=0;i<K;i++){int x=(a>>(5*i))&31,y=(b>>(5*i))&31;if(x==y)return false;u[i]=idx[x][y];for(int j=0;j<i;j++)if(!co[u[j]][u[i]])return false;}return true;}
+struct R{u64 code;u32 mask;};
+bool extend(vector<R>&h,int s,u32 used,vector<int>&pref){nstate++;if(pref.size()==H-1)return true;for(int i=s;i<h.size();i++){if(used&h[i].mask)continue;bool f=true;for(int j:pref)if(!check(h[j].code,h[i].code)){f=false;break;}if(!f)continue;pref.push_back(i);if(extend(h,i+1,used|h[i].mask,pref))return true;pref.pop_back();}return false;}
+int main(int argc,char**argv){K=atoi(argv[1]);H=atoi(argv[2]);n=atoi(argv[3]);base0=atoi(argv[4]);for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){X[N][0]=i;X[N][1]=j;idx[i][j]=idx[j][i]=N++;}int m;cin>>m;while(m--){int a[4];for(auto&i:a)cin>>i;array<array<int,4>,3>p={{{0,1,2,3},{0,2,1,3},{0,3,1,2}}};for(auto z:p){int i=idx[a[z[0]]][a[z[1]]],j=idx[a[z[2]]][a[z[3]]];co[i][j]=co[j][i]=true;adj[i][j/64]|=1ull<<(j%64);adj[j][i/64]|=1ull<<(i%64);}}
+ for(int v=0;v<n;v++)if(v!=base0){int i=idx[v][base0];pl={i};dfs(adj[i]);}
+ cout<<"n,kcols,hrows,base "<<n<<" "<<K<<" "<<H<<" "<<base0<<" cliques "<<c6<<" maps "<<dv<<" starters "<<rows.size()<<endl;
+ for(auto &[a,v]:rows){if(v.size()<H-1)continue;vector<R>r;for(auto x:v){u32 b=0;for(int i=0;i<K;i++)b|=1u<<((x>>(5*i))&31);r.push_back({x,b});}vector<int>sel;if(extend(r,0,a,sel)){cout<<"YES "<<a;for(int i:sel)cout<<" "<<r[i].code;cout<<" nodes "<<nstate<<endl;return 0;}}
+ cout<<"NONE nodes "<<nstate<<endl;}

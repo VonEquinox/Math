@@ -1,0 +1,30 @@
+# Width eleven cannot preserve even one threefold or fivefold axis
+
+**Theorem (computer assisted).** Let \(P\) be the regular icosidodecahedron, and \(S\) its normalized geometric slack matrix. A width-11 nonnegative factorization, if one exists, cannot have its unlabeled **support rectangles** permuted by any spatial rotation of order 3 or 5. Stronger: no eleven-rectangle refined cover invariant under such a rotation exists. The extension complexity with a prescribed \(C_3\) action is exactly 12, as it is for a prescribed \(C_5\) action. The result does **not** decide unrestricted xc. The width-12 upper bound is even full-\(H_3\)-equivariant.
+
+## Why the cases are exhaustive
+Let \(g\) have prime order \(p=3,5\). The maximalization that first expands rows to all rows compatible with the current columns, then columns to all columns compatible with those expanded rows, commutes with every row/column symmetry. Refined-cover conditions are monotone under this enlargement. All the resulting eleven rectangles are distinct and have private cells: otherwise removing a redundant rectangle gives an ordinary ten-cover, contrary to [Engel, Kalinowski, Schymura, Table 5](https://arxiv.org/html/2610.11950v1). Consequently an invariant family induces an ordinary permutation of eleven distinct labels, of order dividing \(p\). Its cycles consist of \(s\) cycles of length \(p\) and \(11-ps\) fixed points. With \(s=0\) each rectangle's column set is \(g\)-invariant. Vertices in the same orbit would then have identical incident-facet sets, which is false for distinct vertices. Thus for \(p=3\) only \(s=1,2,3\) need checking and for \(p=5\) only \(s=1,2\). For source factors an equivariant factorization yields an invariant support family; for an affine equivariant extension one can take an equivariant choice of vertex lifts by averaging over each stabilizer, and equivariant facet certificates by the same averaging after normalizing the extension slacks at a fixed interior point. This yields an equivariant nonnegative factorization. Each order-\(p\) rotation subgroup is conjugate to the one used here (the ten and six geometric axes respectively); the different generator classes for order five generate the same subgroup.
+
+## Encoding audit
+`equivariant_cnf.py` constructs the exact 120-element geometric group from the 30 root vertices, selects a generator in the orientation-preserving sixty-element subgroup, and identifies Boolean variables under simultaneous action on rows, columns and labels. The representatives are chosen canonically; all constraints are generated either on every cell/pair or on a verified orbit representative. Only the six-clause types below are used: support/maximality, genuine unique-label variables, the strict determinant test, every label has a private cell, the 30 exact mirror-half quotas proved in `README.md`, and lexicographic ordering within equal-type cycles to remove label permutations. The representative of each long cycle is the lexicographically smallest row mask of that cycle; cycle order and the remaining fixed labels are sorted freely. No rotation is assumed in the *unrestricted* model; these identifications are confined to this conditional theorem.
+
+Each of the five negative instances comes with a stored compressed DRAT certificate. Recreate each CNF and independently replay the certificate:
+
+```sh
+python ico_astra/equivariant_cnf.py rot_5 2 /tmp/ico-sym.cnf
+gzip -dc ico_astra/symmetry_proofs/p5_2.drat.gz > /tmp/ico-sym.drat
+drat-trim /tmp/ico-sym.cnf /tmp/ico-sym.drat
+```
+
+Repeat with `(5,1), (3,1), (3,2), (3,3)` and matching proof filenames. `rechecked_generator.log` records CNF hashes and `recheck_p*_*.log` each reports `VERIFIED` on the regenerated formula. First-pass verifier logs are retained independently.
+
+## Independent positive control
+For generators \(g_i\) of the six-generator polar zonotope and \(h=4+8\phi\), enumerate the signs \(s_{fi}\in\{-1,1\}\) giving \(h n_f=\sum_i s_{fi}g_i\) for each unit-height normalized facet normal. For every vertex \(v\), \(\sum_i |g_i\cdot v|=h\); hence
+\[
+ 1-n_f\cdot v=h^{-1}\sum_{i=1}^{6}(|g_i\cdot v|-s_{fi}g_i\cdot v).
+\]
+Splitting each generator according to the sign \(s_{fi}\) gives twelve nonnegative products. `check_symmetry_controls.py` checks *all 960 entries* in the exact quadratic field, expands those factor supports equivariantly, computes their actual permutation and fixes the row/column variables in the encoder to the explicit geometric witness. The exact width-12 controls are SAT in its full corresponding formula: for \(C_5\), two 5-cycles and two fixed labels; for \(C_3\), four 3-cycles; for central inversion, six 2-cycles. This detects accidental orbit misorientation or forbidden label-ordering assumptions, but does not replace the independent proofs above.
+
+## Central inversion is excluded as well
+
+For the inversion of all three spatial coordinates, the same orbit argument gives possible support permutations consisting of s transpositions and 11−2s fixed labels, s=1,…,5 (s=0 is impossible since antipodal vertex incidence columns differ). For s≤4 the ordinary symmetry encodings are excluded by the four independent DRAT traces `central_1.drat.gz` through `central_4.drat.gz`. In the remaining case exactly one maximal rectangle is fixed. Across *all* 1,509,714 possible maximal rectangles exactly 1,298 are centrally invariant, in 44 H₃-orbits. Because inversion is central, geometric conjugation can select one of these 44 representatives **without imposing H₃-equivariance on the other ten rectangles**. The same four unconditional private-count inequalities proved in PRIVATE_MASS.md substantially reduce this final formula. Regenerate via `python ico_astra/central_orbits.py /tmp/center.cnf`, decompress `symmetry_proofs/central_5fixedorbits.drat.gz`, run drat-trim. Final independent verification uses 31,308,221 resolution steps. A full 12-factor exact central-inversion invariant positive control is in `check_symmetry_controls.py`. The unrestricted case and general order-two rotations/mirrors are not settled.

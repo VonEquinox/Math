@@ -1,0 +1,8 @@
+nonzero signed physical functionals outer patterns 122 physical symmetry classes 4
+/workspace/scratch/210b4827bb10/ico_astra/native_global_rank_six_calibrated_price.py:50: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  lp=linprog(-np.ones(len(E)),A_ub=csr_matrix(A0),b_ub=np.ones(len(A0)),bounds=(0,None),method='highs',options={'threads':1});assert lp.success;w=np.rint(lp.x*1e7).astype(np.int64)
+sign model (-1, -1, -1, -1, 1, -1, 1, -1, 1, 1, 1, 1) integer resource (240000000, 0) (10000000, 0) rate 24.0 rigorous labels >= 24
+sign model (-1, -1, 0, -1, 1, -1, 1, -1, 1, 0, 1, 1) integer resource (200000000, 0) (18726781, -5393447) rate 19.999999125042347 rigorous labels >= 20
+sign model (-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1) integer resource (200000000, 0) (10000000, 0) rate 20.0 rigorous labels >= 20
+sign model (-1, -1, 1, -1, 0, 0, 0, 0, 1, -1, 1, 1) integer resource (160000000, 0) (10000000, 0) rate 16.0 rigorous labels >= 16
+PASS common linear span rank<=6 fully calibrated full-column shape count at least 16

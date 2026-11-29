@@ -1,0 +1,14 @@
+PASS exact genuine vertex proof via independently rebuilt facets: all 17 are extreme, four-dimensional outer with 32 facets
+PASS exact genuine vertex proof via independently rebuilt facets: all 18 are extreme, four-dimensional outer with 34 facets
+genuine 4D physical facets 34 fooling bound 8 [(25, 12), (8, 4), (21, 10), (9, 0), (12, 1), (11, 6), (0, 3), (5, 2)]
+vars clauses shape k nontrivial-pairs anchors 10714 346074 (34, 18) 11 24324 [(25, 12), (8, 4), (21, 10), (9, 0), (12, 1), (11, 6), (0, 3), (5, 2)]
+sha256 0d33205bc61a0e9a21715c0963c99d74be286c8f6ffeb62e02851852abae3768
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1296, 14222] total clauses 747926 sha d966a559dcd52bc959ec8e6b5d1559bac9e1913e000e4469c89108645fcc708b
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 18656 of 747926 clauses in core                            
+c 37834 of 110655 lemmas in core using 2505662 resolution steps
+c 0 RAT lemmas in core; 28152 redundant literals in core lemmas
+s VERIFIED
+c verification time: 83.663 seconds
+PASS jointly certified eleven-label exclusion 1

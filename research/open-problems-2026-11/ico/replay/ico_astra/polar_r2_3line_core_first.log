@@ -1,0 +1,46 @@
+k 6 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 1 [(9, 10, 12, 17, 18, 20)]
+K (0, 2, 4, 6, 8, 10) underlying physical orbit 30 raw distinct {'raw': 60, 'empty': 48, 'cover': 12} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 12) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 14) underlying physical orbit 10 raw distinct {'raw': 60, 'private': 3, 'empty': 42, 'cover': 15} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 16) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 20) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 18) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 23, 'empty': 36, 'private': 1} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 20) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 24, 'empty': 36} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 23) underlying physical orbit 10 raw distinct {'raw': 60, 'cover': 23, 'empty': 36, 'private': 1} surviving H3 reps 0
+K (0, 2, 4, 8, 10, 16) underlying physical orbit 60 raw distinct {'raw': 60, 'cover': 36, 'empty': 24} surviving H3 reps 0
+K (0, 2, 4, 8, 10, 18) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 30, 'empty': 30} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 18) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 30, 'cover': 30} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 20) underlying physical orbit 120 raw distinct {'raw': 60, 'empty': 36, 'cover': 24} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 23) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 30, 'cover': 30} surviving H3 reps 0
+K (0, 2, 4, 12, 14, 16) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 42, 'cover': 18} surviving H3 reps 0
+K (0, 2, 8, 10, 16, 18) underlying physical orbit 20 raw distinct {'raw': 60, 'empty': 6, 'cover': 54} surviving H3 reps 0
+K (0, 2, 8, 10, 16, 20) underlying physical orbit 12 raw distinct {'raw': 60, 'cover': 60} surviving H3 reps 0
+K (0, 2, 8, 10, 18, 23) underlying physical orbit 20 raw distinct {'raw': 60, 'cover': 36, 'empty': 24} surviving H3 reps 0
+K (0, 2, 8, 12, 18, 23) underlying physical orbit 12 raw distinct {'raw': 60, 'cover': 30, 'empty': 30} surviving H3 reps 0
+PASS local coverage of every 5-core signed circuit stack 6 surviving physical marked families with multiplicity 0 total raw modulo source relabelling 55440
+k 5 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 3 
+K (0, 2, 4, 6, 8) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 52, 'empty': 84, 'private': 10, 'pass': 4} surviving H3 reps 4
+K (0, 2, 4, 6, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 72, 'empty': 72, 'pass': 2, 'private': 4} surviving H3 reps 2
+K (0, 2, 4, 8, 10) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 110, 'empty': 36, 'private': 4} surviving H3 reps 0
+K (0, 2, 4, 8, 12) underlying physical orbit 120 raw distinct {'raw': 150, 'cover': 100, 'empty': 48, 'private': 2} surviving H3 reps 0
+K (0, 2, 4, 8, 18) underlying physical orbit 120 raw distinct {'raw': 150, 'cover': 110, 'empty': 36, 'private': 4} surviving H3 reps 0
+K (0, 2, 4, 12, 14) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 90, 'empty': 60} surviving H3 reps 0
+K (0, 2, 4, 12, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 102, 'empty': 48} surviving H3 reps 0
+K (0, 2, 4, 12, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 90, 'empty': 60} surviving H3 reps 0
+K (0, 2, 8, 10, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 150} surviving H3 reps 0
+K (0, 2, 8, 10, 18) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 138, 'empty': 12} surviving H3 reps 0
+K (0, 2, 8, 12, 18) underlying physical orbit 12 raw distinct {'raw': 150, 'cover': 150} surviving H3 reps 0
+K (0, 2, 8, 12, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 114, 'empty': 36} surviving H3 reps 0
+PASS local coverage of every 5-core signed circuit stack 5 surviving physical marked families with multiplicity 360 total raw modulo source relabelling 118800
+k 4 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 8 
+K (0, 2, 4, 6) underlying physical orbit 15 raw distinct {'raw': 150, 'pass': 76, 'private': 12, 'cover': 38, 'empty': 24} surviving H3 reps 22
+K (0, 2, 4, 8) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 76, 'private': 12, 'pass': 50, 'empty': 12} surviving H3 reps 26
+K (0, 2, 4, 12) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 88, 'pass': 44, 'empty': 18} surviving H3 reps 23
+K (0, 2, 4, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 108, 'pass': 30, 'empty': 12} surviving H3 reps 16
+K (0, 2, 4, 18) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 105, 'pass': 33, 'empty': 12} surviving H3 reps 17
+K (0, 2, 8, 10) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 128, 'pass': 22} surviving H3 reps 12
+K (0, 2, 8, 12) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 125, 'pass': 25} surviving H3 reps 13
+K (0, 2, 8, 16) underlying physical orbit 30 raw distinct {'raw': 150, 'cover': 130, 'pass': 20} surviving H3 reps 6
+K (0, 2, 8, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 128, 'pass': 16, 'empty': 6} surviving H3 reps 9
+K (0, 2, 18, 23) underlying physical orbit 30 raw distinct {'raw': 150, 'cover': 126, 'pass': 12, 'empty': 12} surviving H3 reps 4
+PASS local coverage of every 5-core signed circuit stack 4 surviving physical marked families with multiplicity 15300 total raw modulo source relabelling 74250

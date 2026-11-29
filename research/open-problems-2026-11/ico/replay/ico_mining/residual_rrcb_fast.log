@@ -1,0 +1,7 @@
+[((0, 'remain'), 1), ((2, 'remain'), 1), ((4, 'remain'), 4), ((5, 'remain'), 2), ((6, 'remain'), 16), ((7, 'remain'), 14), ((8, 'rank'), 55), ((9, 'rank'), 47), ((10, 'rank'), 69), ((11, 'rank'), 48)]
+{'d': 4, 'B': 53675787, 'C': 541685, 'size': (12, 10), 'rect_count': 160, 'ans': ('UNSAT', 17244, None)}
+{'d': 4, 'B': 252645151, 'C': 35420629, 'size': (17, 14), 'rect_count': 1389, 'ans': ('unknown', 61440, None)}
+{'d': 4, 'B': 121308943, 'C': 68703189, 'size': (15, 12), 'rect_count': 528, 'ans': ('unknown', 132096, None)}
+{'d': 4, 'B': 118167311, 'C': 1594837, 'size': (14, 11), 'rect_count': 338, 'ans': ('UNSAT', 103960, None)}
+{'d': 5, 'B': 53675787, 'C': 541653, 'size': (12, 9), 'rect_count': 117, 'ans': ('UNSAT', 219, None)}
+{'d': 5, 'B': 118428431, 'C': 18634193, 'size': (14, 12), 'rect_count': 470, 'ans': ('UNSAT', 2124, None)}

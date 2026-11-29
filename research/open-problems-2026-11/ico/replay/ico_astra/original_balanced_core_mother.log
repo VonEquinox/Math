@@ -1,0 +1,21 @@
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+native 0 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 1 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 2 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 3 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 4 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 5 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 6 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 7 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 8 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 9 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 10 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 11 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 12 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 13 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 14 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 15 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+PASS physical full ray equivalence orbits [[0, 10, 20], [4, 6, 22]]
+PASS exact intrinsic mother facets and mandatory endpoint/native columns at physical tightness, model width 20 matrix 42 44 zeros 262
+PASS exact intrinsic mother facets and mandatory endpoint/native columns at physical tightness, model width 22 matrix 44 42 zeros 244

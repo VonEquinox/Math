@@ -1,0 +1,13 @@
+six shard 0 cumulative rows 224274 exact isoclasses 6683
+six shard 1 cumulative rows 447037 exact isoclasses 7114
+six shard 2 cumulative rows 670446 exact isoclasses 7303
+six shard 3 cumulative rows 893750 exact isoclasses 7399
+ff shard 0 cumulative rows 972143 exact isoclasses 8193
+ff shard 1 cumulative rows 1050749 exact isoclasses 8252
+ff shard 2 cumulative rows 1129113 exact isoclasses 8274
+ff shard 3 cumulative rows 1207520 exact isoclasses 8287
+three shard 0 cumulative rows 1211179 exact isoclasses 8287
+three shard 1 cumulative rows 1214819 exact isoclasses 8287
+three shard 2 cumulative rows 1218429 exact isoclasses 8287
+three shard 3 cumulative rows 1222006 exact isoclasses 8287
+PASS complete intersecting plus separate rich source raw 1225232 exact ten-slot supports isomorphism representatives 8315 by short,total: 6,31:4335 6,32:2983 6,33:494 6,34:75 7,31:428

@@ -1,0 +1,5 @@
+five (0, 2, 4, 6, 8) [3, 12, 5, 10, 16] SSS true_failure_forced_balanced
+five (0, 2, 4, 6, 8) [5, 10, 3, 12, 16] SSS possible
+five (0, 2, 4, 6, 8) [10, 21, 3, 12, 16] SSS possible
+five (0, 2, 4, 6, 16) [3, 12, 5, 10, 16] SSS possible
+five (0, 2, 4, 6, 16) [5, 10, 3, 12, 16] SSS possible

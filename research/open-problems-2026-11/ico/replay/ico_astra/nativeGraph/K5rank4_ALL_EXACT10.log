@@ -1,0 +1,57 @@
+PASS exactly all twelve row amplitudes =1 for ordinary rank4; every other legal vector yields ordinary rank5 (fixed core spans four and both hinges live on one extra independent rowspace direction).
+PASS full exact pointed ray cone, 20 genuine vertices and 22 facets (2 pentagons, 10 quadrilaterals, 10 triangles), 10 omitted native columns exactly positive combinations of two vertex rays; row/column normalizations neither create nor discard factor constraints. An EF of this 3-polytope with 9 facets is exactly sufficient for the all-one branch to solve original width11.
+PASS all native quartet coplanarity (495), 280 rooted complete five-pair sets, one and only one full 4x5 chart up to row/column order.
+PASS exact rank19 and unique nonzero homogeneous scale has two all-positive and two all-negative rows. A convex 4D nine-source section needs ALL scales positive, so is impossible. Polar has 22>20 true vertices, impossible as well. Width9 not yet decided.
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+alternate exact cone and integer demand PASS 0 (0, 1) 20 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 2) 20 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 3) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 4) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 6) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 7) 20 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 8) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 9) 20 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 10) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 11) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (0, 15) 5 rays 20 rectangles 69 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (1, 2) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (1, 3) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (1, 9) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (1, 13) 5 rays 18 rectangles 72 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 0 (1, 14) 10 rays 20 rectangles 51 strict 10000000 > 9000000
+PASS side 0 all physical pairs 190 orbits 16 true shape cone rectangles tested 855 least verified integer ratio 10
+alternate exact cone and integer demand PASS 1 (0, 1) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 2) 20 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 3) 20 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 4) 20 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 5) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 6) 20 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 7) 5 rays 44 rectangles 311 strict 9500003 > 9000018
+alternate exact cone and integer demand PASS 1 (0, 8) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 9) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 11) 10 rays 33 rectangles 295 strict 9583330 > 9000009
+alternate exact cone and integer demand PASS 1 (0, 13) 10 rays 25 rectangles 273 strict 9777784 > 9000018
+alternate exact cone and integer demand PASS 1 (0, 14) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (0, 15) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 3) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 4) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 6) 5 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 10) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 11) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 12) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (2, 13) 10 rays 20 rectangles 203 strict 10000000 > 9000000
+alternate exact cone and integer demand PASS 1 (11, 13) 1 rays 30 rectangles 473 strict 9166664 > 9000009
+PASS side 1 all physical pairs 231 orbits 21 true shape cone rectangles tested 4803 least verified integer ratio 9166664/1000001
+actual source angular configurations >=20 and all slots usable 575 N histogram {20: 110, 21: 97, 22: 67, 23: 78, 24: 101, 25: 46, 26: 13, 27: 36, 28: 23, 29: 3, 30: 1}
+proper facet-face lattice P/P* 0 20 22 rank4 exact, every face including interior 83 actual strict 2x2 conflicts 37940
+proper facet-face lattice P/P* 1 22 20 rank4 exact, every face including interior 83 actual strict 2x2 conflicts 37940
+PASS folded nine native geometry side 0 shard 0/1 proved/relaxation/OPEN 60 0 0 explored nodes 28042
+COLD actually inspected physical branch 0 60 closed 60 unresolved []
+PASS folded nine native geometry side 1 shard 0/1 proved/relaxation/OPEN 5 0 0 explored nodes 6504
+COLD actually inspected physical branch 1 5 closed 5 unresolved []
+PASS independently generated all signed planar multiorders including degenerate and zero slots, determinant rules match every saved circuit mask: 575 charts compel possible 20+ actual targets; with >=3 short circuits only [60, 5] for primal/polar vertex targets.
+PASS actual marked charts closed by two separate source-face searches 0 60
+PASS actual marked charts closed by two separate source-face searches 1 5
+PASS exact width 10, 660 original residual slacks, ordinary rank 4. No width-nine lower or upper bound claimed.
+PASS exact nonnegative rank TEN of the unique ordinary-rank-four residual on the K5 pencil. Original regular icosidodecahedron unrestricted xc remains 11–12, and its non-affine K5 pencils are not excluded.

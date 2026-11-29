@@ -1,0 +1,66 @@
+PASS exhaustive positive-short signatures m=10/6; upper two-dimensional projected source capacity 20, with an actual physical K2,4 of eight distinct failures and two required antipodes.
+native defect D (0, 1) exact Γ_D rays 46 counts by defect Counter({-1: 24, 0: 18, 1: 4}) signed possible shared true faces 71 51 cardinalities [(0, {2: 8, 6: 8, 4: 8, 9: 4, 5: 20, 10: 5, 3: 16, 19: 2}), (1, {2: 5, 3: 16, 5: 20, 7: 4, 10: 4, 15: 2})]
+all sign-spanning projected true cones 82 dimensions/facets {(1, 1): 4, (2, 2): 22, (3, 4): 2, (3, 3): 34, (4, 4): 16, (4, 5): 4} distinct exact supporting/span hyperplanes 63
+PASS independent arbitrary-completion overgroup of actual contact facet/equality planes 65
+In file included from original_twodef_direct.cpp:3:
+original_twodef_common.hpp:1:9: warning: "main" redefined
+    1 | #define main older_two_d_wall_scan
+      |         ^~~~
+original_twodef_direct.cpp:1:9: note: this is the location of the previous definition
+    1 | #define main other_three_d_main
+      |         ^~~~
+In file included from original_twodef_common.hpp:2:
+polar_fourlevel_real.cpp: In function ‘int older_two_d_wall_scan()’:
+polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS independent enlarged all-real extreme-plane family and literal 32-entry physical heights: global minimum two defective antipodal local rows 20 hist 20:3 21:6 22:8 23:7 24:10 25:17 26:100 27:140 28:380 29:1292 30:6586
+In file included from original_twodef_extreme.cpp:2:
+polar_fourlevel_real.cpp: In function ‘int older_two_d_wall_scan()’:
+polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+native defect D (0, 1) exact Γ_D rays 46 counts by defect Counter({-1: 24, 0: 18, 1: 4}) signed possible shared true faces 71 51 cardinalities [(0, {2: 8, 6: 8, 4: 8, 9: 4, 5: 20, 10: 5, 3: 16, 19: 2}), (1, {2: 5, 3: 16, 5: 20, 7: 4, 10: 4, 15: 2})]
+n 30 parallel support subspace 7 local relation rank 25
+native 0 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 1 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 2 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 3 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 4 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 5 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 6 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 7 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 8 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 9 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 10 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 11 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 12 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 13 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 14 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 15 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+PASS physical full ray equivalence orbits [[0, 10, 20], [4, 6, 22]]
+balanced inner recession test native D singles 0 true cost 22 b ((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)))
+balanced inner recession test native D singles 1 true cost 22 b ((Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)))
+balanced inner recession test native D singles 2 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(-1, 1)), (Fraction(-1, 1), Fraction(-1, 1)))
+balanced inner recession test native D singles 3 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(-2, 1), Fraction(1, 1)))
+balanced inner recession test native D singles 6 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 2), Fraction(0, 1)))
+balanced inner recession test native D singles 7 true cost 20 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 5), Fraction(-1, 5)), (Fraction(0, 1), Fraction(0, 1)))
+balanced inner recession test native D singles 9 true cost 20 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)))
+balanced inner recession test native D singles 11 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)))
+balanced inner recession test native D singles 14 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1)))
+balanced inner recession test native D singles 15 true cost 22 b ((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 1), Fraction(-1, 1)), (Fraction(2, 1), Fraction(-1, 1)))
+possible projective balanced directions at infinity 2 [((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 5), Fraction(-1, 5)), (Fraction(0, 1), Fraction(0, 1))), ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)))]
+global real delta>0 width20 candidate pos vertices [(0, ((Fraction(-1, 1), Fraction(1, 2)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)))), (1, ((Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)))), (2, ((Fraction(1, 1), Fraction(-1, 2)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)))), (3, ((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 5), Fraction(-1, 5)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)))), (4, ((Fraction(-1, 1), Fraction(0, 1)), (Fraction(-3, 5), Fraction(1, 5)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)))), (5, ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)))), (6, ((Fraction(-1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))))] exact maximal geometric generator subsets [(1, [0]), (2, [1]), (4, [2])]
+native defect D (0, 1) exact Γ_D rays 46 counts by defect Counter({-1: 24, 0: 18, 1: 4}) signed possible shared true faces 71 51 cardinalities [(0, {2: 8, 6: 8, 4: 8, 9: 4, 5: 20, 10: 5, 3: 16, 19: 2}), (1, {2: 5, 3: 16, 5: 20, 7: 4, 10: 4, 15: 2})]
+graph at positive contact-cone extreme ((Fraction(-2, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(0, 1))) balanced edges 28 width 20
+orientation 0 max common neighbors 2 K24 count 0
+orientation 1 max common neighbors 6 K24 count 15
+graph at positive contact-cone extreme ((Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(0, 1))) balanced edges 28 width 20
+orientation 0 max common neighbors 4 K24 count 2
+orientation 1 max common neighbors 3 K24 count 0
+graph at positive contact-cone extreme ((Fraction(2, 1), Fraction(-1, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(0, 1))) balanced edges 28 width 20
+orientation 0 max common neighbors 2 K24 count 0
+orientation 1 max common neighbors 6 K24 count 15
+ALL actual K2,4 images at three positive extremal directions total 32
+PASS exact true ten-direction six-triple marked native census Counter({'BOUND': 10})
+PASS an original six-dimensional 11-vertex outer with ten nonzero projective directions has at least SEVEN collinear triples. NOT unrestricted xc(P)>=12.

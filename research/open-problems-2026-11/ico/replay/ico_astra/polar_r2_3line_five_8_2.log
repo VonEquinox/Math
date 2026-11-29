@@ -1,0 +1,11 @@
+case K (0, 2, 4, 6, 8) marked pattern [5, 10, 16, 3, 12] independent fixed-real sum ranges 4096 47
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual 3 twin defect allowed (4, 6, 8) actual faces 283 distinct quantitative vectors 142 undominated 136
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual 12 twin defect allowed (0, 2, 8) actual faces 283 distinct quantitative vectors 142 undominated 136
+case K (0, 2, 4, 6, 8) i 2 two-twin outer-envelope count 18496 maximal yield 18059 unfilled 378
+cert 0 mass 68571423 max-one 10000000 budget 4 new 16500 remaining 1559
+cert 58 mass 65221180 max-one 10000002 budget 4 new 1533 remaining 26
+cert 736 mass 63333333 max-one 10000000 budget 4 new 18 remaining 8
+cert 1612 mass 60000001 max-one 10000002 budget 4 new 8 remaining 0
+RESULT (0, 2, 4, 6, 8) 2 maximal possibilities 18059 unclosed 0 []

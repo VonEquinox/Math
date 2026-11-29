@@ -1,0 +1,8 @@
+PASS exact source upper/demand leftAllSlotModels 1 1196530 1242775
+PASS exact source upper/demand leftAllSlotModels 3 1000003 1055557
+PASS exact source upper/demand leftAllSlotModels 4 999999 1333332
+PASS exact source upper/demand leftAllSlotModels 6 1228075 1245618
+PASS exact source upper/demand leftAllSlotModels 7 1007500 1010000
+PASS exact source upper/demand leftEmptyBridge 0 1131853 1191947
+PASS exact source upper/demand leftEmptyBridge 1 1201345 1234901
+PASS all 7 strict reference-free recomputations; cold endpoint masks agree for all eight native classes.

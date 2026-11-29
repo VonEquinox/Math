@@ -1,0 +1,29 @@
+BEGIN [0, 2, 4, 6, 16] [3, 5, 10, 12, 16] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (0, 16) dimension 3 rays 3 true labelled compatibility faces 2
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [3, 5, 10, 12, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [3, 12, 5, 16, 10] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (2, 6) dimension 4 rays 6 true labelled compatibility faces 12
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [3, 12, 5, 16, 10] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 3, 16, 12] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 6) dimension 6 rays 30 true labelled compatibility faces 75
+group (2, 3) allowable marked split families 2
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (4,) allowable marked split families 68
+combined distinct marked cover and minor masks 2
+combined distinct marked cover and minor masks 14
+outside 4 physical Γ_K rectangles 10840
+RESULT [0, 2, 4, 6, 16] [5, 10, 3, 16, 12] DS {'joint_radon': 14} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 12, 16, 3] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (0, 2) dimension 4 rays 6 true labelled compatibility faces 10
+group (2, 3) allowable marked split families 4
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (4,) allowable marked split families 121
+combined distinct marked cover and minor masks 4
+combined distinct marked cover and minor masks 0
+RESULT [0, 2, 4, 6, 16] [5, 10, 12, 16, 3] DS {'required_groups_joint_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 12, 3, 10, 16] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 16) dimension 3 rays 3 true labelled compatibility faces 4
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [5, 12, 3, 10, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0

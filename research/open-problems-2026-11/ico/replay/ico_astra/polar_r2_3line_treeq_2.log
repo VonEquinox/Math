@@ -1,0 +1,14 @@
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 4, 12) dimension 10 extremal rays 1444 true paired target envelopes 1808
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4) dimension 6 extremal rays 32 true paired target envelopes 71
+begin physical (0, 2, 4, 12) [1, 4, 16, 4100, 4112] [1, 4100] 2 joint tree rays 1 remaining true split families 28 13 distinct joint requirements 187
+RESULT (0, 2, 4, 12) virtual [1, 4100] physical face 2 exact shape support capacity {'five_incompatible': 187}
+joint partially balanced two-sheet cone over 2 actual balanced directions; bad physical targets (2, 4, 12) dimension 11 extremal rays 2512 true paired target envelopes 2822
+begin physical (0, 2, 4, 12) [1, 5, 16, 4100, 4112] [1, 4100] 1 joint tree rays 2 remaining true split families 80 13 distinct joint requirements 456
+RESULT (0, 2, 4, 12) virtual [1, 4100] physical face 1 exact shape support capacity {'five_incompatible': 456}
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 4, 12) dimension 9 extremal rays 864 true paired target envelopes 768
+begin physical (0, 2, 4, 12) [1, 5, 16, 4100, 4112] [1, 4100] 2 joint tree rays 1 remaining true split families 43 13 distinct joint requirements 247
+RESULT (0, 2, 4, 12) virtual [1, 4100] physical face 2 exact shape support capacity {'five_incompatible': 247}
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 10) dimension 5 extremal rays 16 true paired target envelopes 27
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 8) dimension 10 extremal rays 1464 true paired target envelopes 2052
+begin physical (0, 2, 8, 10) [4, 5, 256, 257, 1024] [257, 1024] 6 joint tree rays 1 remaining true split families 0 2 distinct joint requirements 0
+RESULT (0, 2, 8, 10) virtual [257, 1024] physical face 6 exact shape support capacity {}

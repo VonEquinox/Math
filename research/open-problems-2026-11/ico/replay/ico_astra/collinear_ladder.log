@@ -1,0 +1,4 @@
+m=9, z 0 multiplicity [3, 1] all <=three-triple hypergraphs with no four collinear, maximum upper 9
+m=9, z 0 multiplicity [2, 2] all <=three-triple hypergraphs with no four collinear, maximum upper 8
+m=9, z 1 multiplicity [2, 1] all <=three-triple hypergraphs with no four collinear, maximum upper 7
+PASS m=10 <=5 cannot reach ten short circuits; m=11 needs >=10 distinct positive triples. Together with exact projective-cube argument for m=8, mandatory distinct collinear-triple counts by m=8,9,10,11 are respectively 3,4,6,10.

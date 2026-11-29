@@ -1,0 +1,6 @@
+7166 0 PASS full shared component split forest, exact subset coefficient upper bounds; faces 1143 nodes 1143 true cuts 0 quantified leaves 1143 depth 0
+/workspace/scratch/210b4827bb10/ico_astra/original_split_quota.py:16: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  b=csc_matrix(mat,dtype=np.float64)/4096.;z=linprog(-np.ones(len(E)),A_ub=b,b_ub=np.ones(len(mat)),bounds=(0,None),method='highs-ds',options={'threads':1});assert z.success
+7166 0 expanded-quota 1143 duallower 223900391424/20480004989 10.93263363677201 uncoupledprimal 18221068/1666667 10.932638613472278 strict? True False
+7166 1 PASS full shared component split forest, exact subset coefficient upper bounds; faces 1143 nodes 2041 true cuts 449 quantified leaves 1592 depth 1
+7166 1 expanded-quota 1592 duallower 28365017856/2560000561 11.080082671903758 uncoupledprimal 55400453/5000001 11.080088383982323 strict? False True

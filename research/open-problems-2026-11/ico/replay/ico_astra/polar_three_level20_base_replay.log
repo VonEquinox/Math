@@ -1,0 +1,7 @@
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 2, 60) orbit 15 true breakpoints 10 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 6, 56) orbit 30 true breakpoints 6 minimum noncut 22
+explicit exact sharp three-level witness: blocks (1, 12, 50) t=phi^2 exact sizes 8 12 connected components (vertices/edges) [(10, 16), (10, 16)]
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 12, 50) orbit 30 true breakpoints 9 minimum noncut 20
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 12, 48) orbit 5 true breakpoints 5 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 20, 40) orbit 10 true breakpoints 8 minimum noncut 28
+PASS sharp balanced rank-five minimum TWENTY over every real three-distinct-level coefficient direction among all 90 projective pencils. Exact lower+upper for the fixed-slope factorization problem only.

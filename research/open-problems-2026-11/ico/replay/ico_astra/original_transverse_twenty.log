@@ -1,0 +1,5 @@
+n 30 parallel support subspace 7 local relation rank 25
+PASS explicit transverse true section: exact 32x20 height factors, native sums, signed separation 10+10 with no shared native vertex.
+PASS independent actual golden icosahedron edge centers, full 32-facet hull, 960 exact factorization entries, 19 mutually support-incomparable extreme rays; transverse counts 9+4+6, four true defects, 4D section exact.
+PASS independent positive 20-column transverse witness: all 960 original sums, span dimension 5, physical hyperplane 10+10, no vertex on section.
+PASS both physical witnesses. Full lower-bound replay: add --full.

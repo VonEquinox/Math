@@ -1,0 +1,18 @@
+native exact genuinely three-point stress supports over all triples 160 orbits [((0, 6, 9), 60), ((0, 8, 17), 60), ((0, 8, 20), 20), ((0, 18, 21), 20)] sorted nullity bins {1: 580, 0: 3480}
+In file included from original_small3_direct.cpp:3:
+original_twodef_common.hpp:1:9: warning: "main" redefined
+    1 | #define main older_two_d_wall_scan
+      |         ^~~~
+original_small3_direct.cpp:1:9: note: this is the location of the previous definition
+    1 | #define main other_three_d_main
+      |         ^~~~
+In file included from original_twodef_common.hpp:2:
+polar_fourlevel_real.cpp: In function ‘int older_two_d_wall_scan()’:
+polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+PASS genuine three-defect 0_6_9 literal orbit 60 reconstructed full real min 20
+PASS genuine three-defect 0_8_20 literal orbit 20 reconstructed full real min 20
+PASS genuine three-defect 0_8_17 literal orbit 60 reconstructed full real min 22
+PASS genuine three-defect 0_18_21 literal orbit 20 reconstructed full real min 20
+PASS every original rank-five four-section with at most three truly nonzero native balance defects needs at least 20 vertices (zero and antipodal two separately audited); all 160 possible genuine triples exact and complete.

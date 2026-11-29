@@ -1,0 +1,6 @@
+true_synthetic_0 n,circuits 25 25 branches 25 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 100 cyclic-mask-trims 0 strict-private-pairs 0 joint-quota 0 subunit-sum 0 six-cycles 600 six-mask-trims 0 six-rejections 0 FOUND
+assignment true_synthetic_0 1057 1089 1153 1281 1537 1058 1090 1154 1282 1538 1060 1092 1156 1284 1540 1064 1096 1160 1288 1544 1072 1104 1168 1296 1552
+true_synthetic_1 n,circuits 20 21 branches 20 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 63 cyclic-mask-trims 0 strict-private-pairs 0 joint-quota 0 subunit-sum 0 six-cycles 210 six-mask-trims 0 six-rejections 0 FOUND
+assignment true_synthetic_1 1153 1281 1537 1154 1282 1538 1156 1284 1540 1160 1544 1168 1296 1552 1184 1312 1568 1216 1344 1600
+true_synthetic_2 n,circuits 19 21 branches 19 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 63 cyclic-mask-trims 0 strict-private-pairs 0 joint-quota 0 subunit-sum 0 six-cycles 210 six-mask-trims 0 six-rejections 0 FOUND
+assignment true_synthetic_2 1153 1281 1537 1154 1282 1538 1160 1288 1544 1156 1540 1216 1600 1168 1296 1552 1184 1312 1568

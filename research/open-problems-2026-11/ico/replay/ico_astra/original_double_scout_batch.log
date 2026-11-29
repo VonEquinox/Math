@@ -1,0 +1,11 @@
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+0_1_6_9 PASS sampled exact golden slopes only (NOT completeness) min 20 hist 20:1 21:1 23:9 24:8 25:27 26:66 27:135 28:590 29:1241 30:9270
+0_1_2_3 PASS sampled exact golden slopes only (NOT completeness) min 20 hist 20:2 23:19 24:59 25:21 26:47 27:79 28:295 29:920 30:10754
+0_1_6_24 PASS sampled exact golden slopes only (NOT completeness) min 24 hist 24:20 25:16 26:80 27:295 28:720 29:1919 30:8298
+0_1_6_27 PASS sampled exact golden slopes only (NOT completeness) min 22 hist 22:1 24:6 25:11 26:11 27:13 28:129 29:643 30:11382
+0_1_7_28 PASS sampled exact golden slopes only (NOT completeness) min 24 hist 24:3 25:1 26:8 27:53 28:117 29:644 30:11370
+0_1_8_17 PASS sampled exact golden slopes only (NOT completeness) min 22 hist 22:1 24:2 25:4 26:23 27:57 28:217 29:661 30:10383
+0_1_8_29 PASS sampled exact golden slopes only (NOT completeness) min 25 hist 25:2 26:11 27:40 28:271 29:752 30:11120
+0_1_8_20 PASS sampled exact golden slopes only (NOT completeness) min 21 hist 21:2 22:14 24:20 25:37 26:107 27:238 28:342 29:1071 30:9517

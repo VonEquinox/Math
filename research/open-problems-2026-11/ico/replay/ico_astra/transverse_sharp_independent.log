@@ -1,0 +1,3 @@
+PASS independent actual golden icosahedron edge centers, full 32-facet hull, 960 exact factorization entries, 19 mutually support-incomparable extreme rays; transverse counts 9+4+6, four true defects, 4D section exact.
+PASS independent positive 20-column transverse witness: all 960 original sums, span dimension 5, physical hyperplane 10+10, no vertex on section.
+PASS both physical witnesses. Full lower-bound replay: add --full.

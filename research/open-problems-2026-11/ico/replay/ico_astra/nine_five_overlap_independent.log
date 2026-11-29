@@ -1,0 +1,16 @@
+genuine shared original label independent Galois closures 0 Counter({'strict': 3})
+genuine shared original label independent Galois closures 40 Counter({'strict': 119, 'open': 4})
+genuine shared original label independent Galois closures 80 Counter({'strict': 238, 'open': 5})
+genuine shared original label independent Galois closures 120 Counter({'strict': 358, 'open': 5})
+genuine shared original label independent Galois closures 160 Counter({'strict': 476, 'open': 5, 'none': 2})
+genuine shared original label independent Galois closures 200 Counter({'strict': 596, 'open': 5, 'none': 2})
+genuine shared original label independent Galois closures 240 Counter({'strict': 715, 'open': 5, 'none': 3})
+genuine shared original label independent Galois closures 280 Counter({'strict': 831, 'none': 7, 'open': 5})
+genuine shared original label independent Galois closures 320 Counter({'strict': 943, 'none': 15, 'open': 5})
+PASS all 972 common-source candidate menus in opposite order Counter({'strict': 951, 'none': 16, 'open': 5})
+native role-integer 0_1_2_3_4_5_7_19_8_14_0 actual status 20 vars and clauses 3374 6781 independent DRAT
+native role-integer 0_1_2_3_4_5_7_19_13_25_0 actual status 20 vars and clauses 4699 9145 independent DRAT
+native role-integer 0_1_2_3_6_9_12_15_18_21_1 actual status 20 vars and clauses 6199 11862 independent DRAT
+native role-integer 0_1_2_3_4_5_6_9_12_15_0 actual status 20 vars and clauses 6495 12423 independent DRAT
+native role-integer 0_1_2_3_4_5_6_9_13_25_2 actual status 20 vars and clauses 4067 8028 independent DRAT
+PASS all five residuals excluded by independently verified direct integer-role menus. No five-height K23 with an overlapping original slot.

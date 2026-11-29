@@ -1,0 +1,13 @@
+canonical zonotope full 32x30 exact 12 terms; nonzero native source balances 0 of 360 []
+PASS full A U=0 on every one of 30 faces at each of 12 honest labels + all 960 exact sums. All arbitrary balance-mask restrictions share the unconditional upper 12.
+independent mask-pair split: 0 labels / 0 columns / 1 source sets
+independent mask-pair split: 1 labels / 0 columns / 62 source sets
+independent mask-pair split: 2 labels / 1 columns / 1891 source sets
+independent mask-pair split: 3 labels / 2 columns / 37820 source sets
+independent mask-pair split: 4 labels / 4 columns / 557845 source sets
+independent mask-pair split: 5 labels / 5 columns / 6471002 source sets
+independent mask-pair split: 6 labels / 7 columns / 61474519 source sets
+PASS rank(AU)>=2 all dimensions; at least 23 physical columns use genuinely uncalibrated factors in any putative width 11 (not a proof of xc>=12).
+PASS independent explicit zonotope plus reverse rank-DD: all 30 true column bases, 120 forced cells, all 4095 tile areas and nonlinear tiles, 792 native 7-ray ranks, all 61,474,519 six-source subsets. In combination with the independent 8-vertex topology and planar type census, t>=7 and >=26 columns need >=2 uncalibrated sources.
+independent mask-pair split: 7 labels / 9 columns / 491796152 source sets
+PASS cold orthogonal-complement four omitted canonical rays all 495, max 9 cold ordered sign word census Counter({((2, 2), 8): 6})

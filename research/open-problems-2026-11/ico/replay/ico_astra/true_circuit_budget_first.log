@@ -1,0 +1,5 @@
+real sparse-column cover () net-demand/one-source quota 120000000 10000000 12.0 source fees [] STRICT
+real sparse-column cover (0, 1, 2, 3, 4, 5, 12, 15, 18, 21) net-demand/one-source quota 99963557 10000002 9.99635370072926 source fees [] open
+real sparse-column cover (0, 1, 2, 3, 4, 5, 6, 9, 12, 15) net-demand/one-source quota 100539795 10000002 10.053977489204502 source fees [(4, 1147561), (5, 33710), (6, 347477), (9, 84972), (12, 372471), (15, 59978)] open
+real sparse-column cover (0, 1, 2, 3, 4, 5, 7, 19, 13, 25) net-demand/one-source quota 103235300 10000002 10.323527935294413 source fees [(7, 257353), (13, 110294), (19, 110294), (25, 110294)] open
+real sparse-column cover (0, 1, 2, 3, 4, 5, 9, 15, 18, 24) net-demand/one-source quota 101363640 10000002 10.136361972727606 source fees [] open

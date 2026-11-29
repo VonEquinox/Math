@@ -1,0 +1,6 @@
+pencil (1, 2, 60) block sizes [1, 1, 4] physical orbit 15 all exact crossings 67 optimum noncut by event/open {'interval': 24, 'event': 24} <=19 real cells [('event', ['1', '0'], 16)]
+pencil (1, 6, 56) block sizes [1, 2, 3] physical orbit 30 all exact crossings 83 optimum noncut by event/open {'interval': 22, 'event': 22} <=19 real cells [('event', ['1', '0'], 15), ('infinity', None, 16)]
+pencil (1, 12, 50) block sizes [1, 2, 3] physical orbit 30 all exact crossings 87 optimum noncut by event/open {'interval': 20, 'event': 20} <=19 real cells [('event', ['1', '0'], 15), ('infinity', None, 16)]
+pencil (3, 12, 48) block sizes [2, 2, 2] physical orbit 5 all exact crossings 56 optimum noncut by event/open {'interval': 24, 'event': 24} <=19 real cells [('event', ['0', '0'], 16), ('event', ['1', '0'], 16), ('infinity', None, 16)]
+pencil (3, 20, 40) block sizes [2, 2, 2] physical orbit 10 all exact crossings 137 optimum noncut by event/open {'interval': 28, 'event': 28} <=19 real cells [('event', ['0', '0'], 16), ('event', ['1', '0'], 16), ('infinity', None, 16)]
+PASS all 90 real three-level projective pencils (including two-level boundaries), 5 physical H3 orbits. Formula is exact both as a lower bound and a construction independently per graph component.

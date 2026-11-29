@@ -1,0 +1,5 @@
+// No chart canonicalization and no positivity-coverage/pruning assumption. Count all planar weak angle multisets via plus/minus counts on ordered oriented axes in a halfplane. Count positive triples directly by the middle ray formula.
+#include<bits/stdc++.h>
+using namespace std;vector<pair<int,int>>a;long long total=0,nlarge=0;map<int,int>maxByShort;void visit(int z){int h=z,u=0,p=0,m=0,n=0;for(auto[x,y]:a)h+=x*y,p+=x,m+=y;int l=0,k=0;for(auto[x,y]:a){p-=x;m-=y;u+=x*k*m+y*l*p;l+=x;k+=y;}n=h+u;maxByShort[h]=max(maxByShort[h],n);total++;if(n>=31){nlarge++;assert(h<=3);}}
+void gen(int z,int left){if(!left){if(a.size()>=2)visit(z);return;}for(int k=1;k<=left;k++)for(int p=0;p<=k;p++){a.push_back({p,k-p});gen(z,left-k);a.pop_back();}}
+int main(){for(int z=0;z<=8;z++)gen(z,10-z);int mx=0;for(auto[h,v]:maxByShort)if(h>=4)mx=max(mx,v);assert(mx<=30&&nlarge>0);cout<<"PASS independent all "<<total<<" unquotiented multiplicity sequences, >=31 source circuits "<<nlarge<<". If >=4 singletons/opposite pairs then total circuits <= "<<mx<<" (includes all weak angle coincidences, both ray signs, and all zero slots).\n";}

@@ -1,0 +1,15 @@
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+0_2_8_14 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 23 hist 23:2 24:20 25:21 26:16 27:74 28:169 29:518 30:3024
+0_2_8_23 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 23 hist 23:1 24:6 25:6 26:15 27:67 28:237 29:689 30:9605
+0_2_11_17 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 22 hist 22:1 23:1 24:2 25:8 26:15 27:90 28:220 29:1025 30:11592
+0_2_11_20 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 23 hist 23:3 24:9 25:17 26:18 27:158 28:477 29:1830 30:29740
+0_2_20_26 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 23 hist 23:1 24:14 25:20 26:9 27:103 28:377 29:965 30:9417
+0_2_23_29 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 19 hist 19:1 21:1 23:4 24:2 25:6 26:21 27:82 28:283 29:1302 30:34716
+0_6_7_17 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 23 hist 23:1 24:4 25:3 26:13 27:52 28:191 29:720 30:17672
+0_6_7_20 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 21 hist 21:2 23:6 24:17 25:15 26:23 27:34 28:539 29:1722 30:37375
+0_6_17_28 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 22 hist 22:3 24:6 25:4 26:4 27:122 28:997 29:7019 30:45681
+0_8_21_25 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 22 hist 22:2 23:2 24:1 25:9 26:11 27:44 28:143 29:354 30:8181
+0_7_17_27 PASS direct global extremal signed face-cone rays of native genuinely native one-dimensional local-defect family of four-sections, minimum 21 hist 21:2 22:2 24:2 25:4 26:28 27:176 28:169 29:2265 30:91478
+PASS all eleven scalar four-defect family physical exact signed-contact-plane optimizations

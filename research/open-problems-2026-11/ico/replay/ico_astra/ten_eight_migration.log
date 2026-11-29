@@ -1,0 +1,34 @@
+projective seven/degree-four raw marked placements [(('0_18_21', 10), 120), (('0_18_21', 11), 3), (('0_6_9', 10), 12), (('0_8_20', 10), 36)] native combined classes Counter({10: 28, 11: 1})
+PASS alternate physically labelled three/four parallel two-arm pairs and orphan endpoint expansion all Counter({10: 28, 11: 1})
+projective seven/degree-four raw marked placements [(('0_18_21', 10), 120), (('0_18_21', 11), 3), (('0_6_9', 10), 12), (('0_8_20', 10), 36)] native combined classes Counter({10: 28, 11: 1})
+native (0, 1, 2, 4, 6, 7, 8, 9, 13, 18) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 1, 2, 4, 6, 7, 8, 13, 18, 24) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 1, 2, 4, 6, 8, 9, 12, 13, 20) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 1, 2, 6, 7, 9, 12, 13, 18, 20) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 1, 4, 6, 7, 8, 9, 12, 18, 20) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 10, 14, 19) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 13, 14, 18) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 13, 14, 19) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 14, 19, 22) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 14, 19, 25) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 9, 18, 19, 20) 10 sources ['0_8_20'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 12, 13, 20, 26) 10 sources ['0_6_9'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 12, 15, 20, 25) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 8, 12, 18, 19, 20) 10 sources ['0_8_20'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 10, 11, 13, 18, 21) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 10, 11, 13, 18, 29) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 10, 20, 22, 23, 26) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 11, 13, 17, 18, 21) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 11, 13, 18, 21, 23) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 11, 18, 21, 23, 24) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 13, 14, 17, 18, 24) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 13, 18, 21, 23, 24) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 9, 10, 20, 22, 23, 26) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 9, 10, 20, 22, 26, 28) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 10, 16, 20, 22, 23, 26) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 11, 13, 18, 21, 23, 24) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 6, 7, 8, 12, 14, 17, 19, 24) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 6, 7, 9, 13, 18, 20, 21, 23) 10 sources ['0_18_21'] exact demand 12 status strict
+native (0, 2, 4, 6, 7, 11, 13, 18, 21, 23, 24) 11 sources ['0_18_21'] exact demand 12 status strict
+PASS verified all degree-four seven-triple marked three-defect candidate quotas Counter({(10, 'strict'): 28, (11, 'strict'): 1}) unresolved []
+PASS N=10 only pure double if 7 or 8 geometric triples: mixed or zero gives at most T+1. Seven: legacy physical degree-four K24+three failure audit excludes all potentially 11; surviving three-degree scheme has only 10. Eight: two/four-ordinary line numerical raw possibilities Counter({(1, 1, 4, 3, 11): 1}) single remaining potential hit contracted leaves one nonzero native row; exact eight requires eight simple three-lines, all positive, doubled degree3 with five genuine off-axis or degree4 with four genuine off-axis. Unrestricted width not settled.

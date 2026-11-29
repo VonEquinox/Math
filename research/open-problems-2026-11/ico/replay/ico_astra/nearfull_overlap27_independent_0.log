@@ -1,0 +1,27 @@
+BEGIN (0, 1, 2)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 2) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 7, 18: 2, 15: 1, 14: 1, 5: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 53, 3: 16, 1: 13})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 1)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 115, 1: 13})
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 13 pencils 115 repr sorted shore pairs 4,19*72 5,16*20 6,14*12 6,15*14 7,10*1 7,11*8 7,12*17 7,19*8 8,10*8 8,12*18 8,16*68 8,18*16 8,19*36 9,9*12 9,11*2 9,15*14 9,16*14 9,17*16 9,18*12 10,10*26 10,11*20 10,12*36 10,14*148 10,15*84 10,16*44 10,17*48 10,19*84 mins 4,19
+PASS (0, 1, 2) all true narrow-shore Pareto after star-count generic obstruction, intersected two independent rich planes, and original full32-dimensional endpoint values at all walls [(4, 19), (5, 16), (6, 14)]
+BEGIN (0, 1, 7)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 7) actual height dimension 8 single source maximal covers sizes Counter({10: 11, 9: 9, 3: 7, 8: 5, 18: 2, 5: 2, 15: 1, 14: 1, 7: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 50, 3: 17, 1: 14})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 2)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 117, 1: 14})
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 14 pencils 117 repr sorted shore pairs 4,19*33 4,20*37 6,14*10 6,15*14 6,16*20 7,11*3 7,12*23 7,19*4 7,20*4 8,10*10 8,12*21 8,16*48 8,19*18 8,20*18 9,9*9 9,10*11 9,11*1 9,12*3 9,15*20 9,16*28 9,17*17 9,18*8 9,20*13 10,10*23 10,11*10 10,12*36 10,13*18 10,14*115 10,15*41 10,16*86 10,17*16 10,18*26 10,19*38 10,20*29 mins 4,19
+PASS (0, 1, 7) all true narrow-shore Pareto after star-count generic obstruction, intersected two independent rich planes, and original full32-dimensional endpoint values at all walls [(4, 19), (6, 14)]
+BEGIN (0, 8, 17)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 8, 17) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 4, 7: 3, 14: 2, 4: 2, 20: 1, 17: 1, 11: 1}) all possible 3-row maximal-block covers 127
+PASS total large true exact row codimension slope dimensions Counter({2: 52, 3: 18, 1: 12})
+Generic 3-space raw source-star availability upper [(25, 14), (26, 4)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 117, 1: 12})
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+PASS all true nonaffine rich-row projective slopes/pencils original target count 27 fixed 12 pencils 117 repr sorted shore pairs 3,21*45 5,15*6 7,13*18 7,15*30 7,16*1 7,17*26 7,21*3 8,11*6 8,13*11 8,21*6 9,10*20 9,11*2 9,12*2 9,13*8 9,15*67 9,16*1 9,17*32 10,10*27 10,11*8 10,12*28 10,13*11 10,15*61 10,16*3 10,17*49 10,19*18 10,21*16 mins 3,21
+PASS (0, 8, 17) all true narrow-shore Pareto after star-count generic obstruction, intersected two independent rich planes, and original full32-dimensional endpoint values at all walls [(3, 21), (5, 15)]

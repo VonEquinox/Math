@@ -1,0 +1,24 @@
+exact unrestricted planar projected signed-order max 3 [(1, 1), (1, 1), (1, 1), (1, 1)] 15
+exact unrestricted planar projected signed-order max 3 [(1, 1), (1, 1), (1, 1), (2, 0)] 14
+exact unrestricted planar projected signed-order max 3 [(1, 1), (1, 1), (1, 1), (1, 0), (1, 0)] 17
+exact unrestricted planar projected signed-order max 2 [(2, 1), (1, 1), (1, 1), (1, 1)] 18
+exact unrestricted planar projected signed-order max 2 [(2, 2), (1, 1), (1, 0), (1, 0), (1, 0)] 20
+n 30 parallel support subspace 7 local relation rank 25
+native 0 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 1 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 2 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 3 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 4 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 5 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 6 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 7 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 8 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 9 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 10 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 11 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 12 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 13 width 22 two shore [11, 11] components (vertices,edges,forced cyclic 2-cores) [(22, 30, 12)]
+native 14 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+native 15 width 20 two shore [10, 10] components (vertices,edges,forced cyclic 2-cores) [(20, 30, 14)]
+PASS physical full ray equivalence orbits [[0, 10, 20], [4, 6, 22]]
+PASS all 10 physical balanced extremum graphs: max common signed neighbors 2; nine-direction five-triple four-point line impossible, only two distinct same-sign doubled slots and five distinct three-point lines.

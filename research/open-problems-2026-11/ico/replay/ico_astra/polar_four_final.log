@@ -1,0 +1,18 @@
+PASS global cone-face value capacity [0, 2, 4] total integer demand 10642337 maximum single-label charge 1000021 exact lower 10642337/1000021 over 11? False field ray/dual inequalities 34025 dual column orbit blocks 6464 label-face orbit constraints 1301
+polar numerical collective quotas [0, 2, 4] demand 10642337 max 1000021 per-face necessary minimum 642127 individual viable 1775 of 2435
+NONE exact selected-subfamily joint branches 80050 full cell/charge covers before private tests 0 capacity 1000021
+pair Hall compatibility 593358 of 1574425, threshold 1642148, M 1000021
+NONE independent Hall-union integer branches 82094 terminal families 0
+PASS global cone-face value capacity [0, 2, 8] total integer demand 11169284 maximum single-label charge 1010837 exact lower 11169284/1010837 over 11? True field ray/dual inequalities 21433 dual column orbit blocks 4794 label-face orbit constraints 1004
+PASS global cone-face value capacity [0, 2, 16] total integer demand 11323389 maximum single-label charge 1027165 exact lower 11323389/1027165 over 11? True field ray/dual inequalities 6837 dual column orbit blocks 1613 label-face orbit constraints 377
+PASS global cone-face value capacity [0, 2, 18] total integer demand 10983731 maximum single-label charge 1000015 exact lower 10983731/1000015 over 11? False field ray/dual inequalities 34062 dual column orbit blocks 6589 label-face orbit constraints 1334
+polar numerical collective quotas [0, 2, 18] demand 10983731 max 1000015 per-face necessary minimum 983581 individual viable 170 of 2511
+NONE exact selected-subfamily joint branches 44 full cell/charge covers before private tests 0 capacity 1000015
+pair Hall compatibility 8258 of 14365, threshold 1983596, M 1000015
+NONE independent Hall-union integer branches 43 terminal families 0
+PASS global cone-face value capacity [0, 4, 12] total integer demand 10684242 maximum single-label charge 1000023 exact lower 3561414/333341 over 11? False field ray/dual inequalities 18294 dual column orbit blocks 3001 label-face orbit constraints 598
+polar numerical collective quotas [0, 4, 12] demand 10684242 max 1000023 per-face necessary minimum 684012 individual viable 2363 of 3119
+NONE exact selected-subfamily joint branches 77409 full cell/charge covers before private tests 0 capacity 1000023
+pair Hall compatibility 984878 of 2790703, threshold 1684035, M 1000023
+NONE independent Hall-union integer branches 74014 terminal families 0
+PASS every one of 220 three-failed-pentavalent cases; any width-eleven polar factorization must have at least FOUR genuinely nonzero local balance blocks, in any dimension.

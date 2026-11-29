@@ -1,0 +1,4 @@
+vars clauses shape k nontrivial-pairs anchors 10684 351880 (30, 20) 11 24868 [[22, 17], [26, 11], [24, 5], [9, 12], [4, 10], [12, 0], [10, 3], [5, 2]]
+sha256 8cfa9a92cbeeafa88c33e887752d5fa7c5255b975bc22f28d2988d4721991453
+native joint-sixth matrix 2 416 hist {(2, False): 5400, (4, True): 3129, (3, True): 5486, (1, False): 5682, (6, True): 6480, (3, False): 1633, (5, True): 754} vars/clauses 73430 1570790 sha a22ade91999a96a065a52baaf8eeed08b0045c5234c9a00f53357091630d3221
+native solver exact status 0

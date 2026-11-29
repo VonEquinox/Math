@@ -1,0 +1,9 @@
+PASS regenerated independent exact signed-complete-cluster SAT and archived DRAT on 102 distinct literal formulas, 304 physical orbit rows, all 16074 non-cut modular projective possibilities.
+PASS strict modular obstruction: all 16,074 nonsplit physical F11 slopes rejected; unknown split outcomes not used.
+PASS all 465 pairs of candidate modular splits span a projective line with a forbidden third point.
+split type 1 orbit 6 all admissible modular physical faces 243 spurious over real 0
+split type 2 orbit 15 all admissible modular physical faces 132 spurious over real 0
+split type 3 orbit 10 all admissible modular physical faces 111 spurious over real 0
+PASS all real <=16 support stacks have exact annihilator rank four and their real common line is one of 31 actual two-level six-generator cut directions, no coefficient-height assumption.
+cut 2 budget 17 total eligible omitted sets 7 actual H3-orbits 3 maximal 6 actual H3-orbits 2 maximal (rep,orbit,cost) [(32, 4, 17), (16384, 2, 17)]
+cut 3 budget 17 total eligible omitted sets 8 actual H3-orbits 3 maximal 7 actual H3-orbits 2 maximal (rep,orbit,cost) [(1, 6, 17), (16384, 1, 16)]

@@ -1,0 +1,4 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS independent Q physical exterior paired secants: 2x4 oriented sets 10 but NO 2x5. In particular no way of 11 hits on 2x6.
+PASS independent three complete native rows: no 3x3 chart even using only the 2x2 strict projective conditions.

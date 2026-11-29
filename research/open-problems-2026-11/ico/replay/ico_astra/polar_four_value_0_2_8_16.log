@@ -1,0 +1,18 @@
+polar Γ face capacities [0, 2, 8, 16] cell orbit variables 222 face orbit constraints 1096 LPs for one complete separation 5600
+iter 0 relaxed max estimate 840.0 feasible numerical after rescale 6.135556873699766 maxcharge 136.90688837074973 new 1096
+iter 1 relaxed max estimate 10.954837337895286 feasible numerical after rescale 10.428668244453565 maxcharge 1.0504541022025091 new 12
+iter 2 relaxed max estimate 10.939960597291318 feasible numerical after rescale 10.477653884589058 maxcharge 1.0441231136086904 new 10
+iter 3 relaxed max estimate 10.932945080064707 feasible numerical after rescale 10.267816483644987 maxcharge 1.064777998075751 new 20
+iter 4 relaxed max estimate 10.927608861473054 feasible numerical after rescale 10.532291692550798 maxcharge 1.0375338226913953 new 11
+iter 5 relaxed max estimate 10.9203202032904 feasible numerical after rescale 10.47025764095032 maxcharge 1.0429848603323604 new 16
+iter 6 relaxed max estimate 10.915100520505922 feasible numerical after rescale 10.685038456580326 maxcharge 1.0215312340578346 new 17
+iter 7 relaxed max estimate 10.9091751651008 feasible numerical after rescale 10.676767020144492 maxcharge 1.0217676516231748 new 11
+iter 8 relaxed max estimate 10.905442506327478 feasible numerical after rescale 10.669407138929017 maxcharge 1.0221226319630496 new 13
+iter 9 relaxed max estimate 10.903075476498945 feasible numerical after rescale 10.674365819918638 maxcharge 1.0214260650645426 new 9
+iter 10 relaxed max estimate 10.90174014979318 feasible numerical after rescale 10.70416456794435 maxcharge 1.0184578236437534 new 12
+iter 11 relaxed max estimate 10.899063633933569 feasible numerical after rescale 10.618714704534412 maxcharge 1.026401399529026 new 7
+iter 12 relaxed max estimate 10.898679549606339 feasible numerical after rescale 10.7644857511966 maxcharge 1.0124663454912206 new 8
+iter 13 relaxed max estimate 10.898260725879275 feasible numerical after rescale 10.883569736565564 maxcharge 1.0013498318721985 new 5
+iter 14 relaxed max estimate 10.898203112623685 feasible numerical after rescale 10.892189174129388 maxcharge 1.0005521331293603 new 4
+iter 15 relaxed max estimate 10.898197588843619 feasible numerical after rescale 10.894979172801834 maxcharge 1.0002954035974496 new 8
+iter 16 relaxed max estimate 10.898194650354641 feasible numerical after rescale 10.898194650354492 maxcharge 1.0000000000000138 new 0

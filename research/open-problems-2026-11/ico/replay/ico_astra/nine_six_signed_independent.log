@@ -1,0 +1,5 @@
+PASS literal rank2 positive circuits incl zero and pairs [(1, 1), (1, 1), (1, 1), (1, 0), (1, 0)] 17
+PASS literal rank2 positive circuits incl zero and pairs [(1, 1), (1, 1), (1, 1), (1, 1)] 15
+PASS literal rank2 positive circuits incl zero and pairs [(1, 1), (1, 1), (1, 1), (2, 0)] 14
+PASS literal rank2 positive circuits incl zero and pairs [(2, 1), (1, 1), (1, 1), (1, 0)] 15
+PASS literal rank2 positive circuits incl zero and pairs [(3, 0), (1, 1), (1, 1), (1, 0)] 15

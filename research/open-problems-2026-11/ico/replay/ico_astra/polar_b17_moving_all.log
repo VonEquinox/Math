@@ -1,0 +1,11 @@
+dimension 31 20 positive 466 exact-unknown extra-row patterns 0 ordinary anchor 8 [(19, 13), (25, 17), (27, 7), (29, 11), (12, 0), (1, 8), (28, 3), (3, 12)]
+vars clauses shape k nontrivial-pairs anchors 10873 324845 (31, 20) 11 22276 [(19, 13), (25, 17), (27, 7), (29, 11), (12, 0), (1, 8), (28, 3), (3, 12)]
+sha256 76d171df43cf02a0a35e4c3a584e3ed2a347cf1e4d006eea5d104737dea5c3d7
+symbolic moving vertex solver status 20 76d171df43cf02a0a35e4c3a584e3ed2a347cf1e4d006eea5d104737dea5c3d7
+c detected empty clause; start verification via backward checking
+c 16275 of 324845 clauses in core                            
+c 51906 of 305097 lemmas in core using 2848997 resolution steps
+c 0 RAT lemmas in core; 30634 redundant literals in core lemmas
+s VERIFIED
+c verification time: 62.928 seconds
+PASS last degree-three-truncation 17-point case ruled out for every genuine theta>=1 simultaneously; no discretization or unvalidated sampling.

@@ -1,0 +1,6 @@
+PASS all real four-defect supports all26cross sole actual projective ray [('0_1_2_3_real.json', {'p': 5, 'q': 8, 'open': False, 'beta': [['1', '0'], ['-1', '-1'], ['-1', '-1'], ['2', '0'], ['-2', '-2']]})]
+PASS all real four-defect supports oneextra sole actual projective ray [('0_1_2_3_one_direct_real.json', {'p': 5, 'q': 8, 'open': False, 'beta': [['1', '0'], ['-1', '-1'], ['-1', '-1'], ['2', '0'], ['-2', '-2']]})]
+17-model leaves by degree [2, 2, 2, 2, 2, 4, 4, 5, 5, 6, 6, 6, 6] one surplus can only unpin at most one of these [4, 9, 12, 13, 15]
+PASS no two canonical degree-two atoms adjacent
+true physical H3 model-stabilizer order 8 degree-two missing atom orbits [(4, [4]), (9, [9, 12, 13, 15])]
+PASS fixed split matrices and native-six geometry each twice DRAT VERIFIED; all remaining genuine five labels: 94 orbits 8664 physical supports. Entire original xc 11 or 12.

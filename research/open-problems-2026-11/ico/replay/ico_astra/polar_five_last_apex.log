@@ -1,0 +1,4 @@
+PASS four individually identified shapes; coefficients [(5, 1, 4, 0), (5, 30, 0, 4), (5, 50, 0, 4), (5, 53, 4, 0), (68, 2, 0, 4), (68, 3, 0, 4), (80, 0, 4, 0), (80, 7, 0, 4), (80, 8, 0, 4), (80, 16, 4, 0), (273, 19, 0, 4), (273, 60, 0, 4)] apex rank 6 true positive basic supports 40
+two apex-compatible cone faces 78 unordered feasible or underdetermined 531 distinct charged traces 530 maximal traces 339 original constrained cells 636
+LP 1 branch 0 exact demand,cap 69999994 10000000 simultaneously excluded 339 weak 0 to check 0
+FINAL all 339 unexcluded worst pairs 0

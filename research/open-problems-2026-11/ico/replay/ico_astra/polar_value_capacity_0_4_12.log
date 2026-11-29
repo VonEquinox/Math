@@ -1,0 +1,13 @@
+polar Γ face capacities [0, 4, 12] cell orbit variables 152 face orbit constraints 598 LPs for one complete separation 3001
+iter 0 relaxed max estimate 840.0 feasible numerical after rescale 6.629712828284683 maxcharge 126.70232056149777 new 598
+iter 1 relaxed max estimate 10.86189281820005 feasible numerical after rescale 9.80216717833767 maxcharge 1.1081113615573015 new 23
+iter 2 relaxed max estimate 10.810516304326253 feasible numerical after rescale 9.089425832816458 maxcharge 1.1893508460452993 new 29
+iter 3 relaxed max estimate 10.757311660208956 feasible numerical after rescale 9.790243816517478 maxcharge 1.0987787292957814 new 22
+iter 4 relaxed max estimate 10.74088267782408 feasible numerical after rescale 10.176600775046051 maxcharge 1.0554489573926984 new 27
+iter 5 relaxed max estimate 10.725208217265461 feasible numerical after rescale 10.278584422913804 maxcharge 1.0434518778048862 new 18
+iter 6 relaxed max estimate 10.714028247040627 feasible numerical after rescale 10.306659092735748 maxcharge 1.039524849967338 new 17
+iter 7 relaxed max estimate 10.700694398445668 feasible numerical after rescale 10.425884394249044 maxcharge 1.0263584357743512 new 16
+iter 8 relaxed max estimate 10.691685350219116 feasible numerical after rescale 10.519847358884274 maxcharge 1.0163346468320873 new 15
+iter 9 relaxed max estimate 10.688499770121972 feasible numerical after rescale 10.53421847715451 maxcharge 1.0146457274739507 new 11
+iter 10 relaxed max estimate 10.685611975992021 feasible numerical after rescale 10.542069021283616 maxcharge 1.0136162032726785 new 14
+iter 11 relaxed max estimate 10.684325632868696 feasible numerical after rescale 10.68432563286869 maxcharge 1.0000000000000004 new 0

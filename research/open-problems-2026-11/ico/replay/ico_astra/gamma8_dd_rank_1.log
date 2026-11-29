@@ -1,0 +1,11 @@
+independent reversed/rank-DD exact replay 500
+independent reversed/rank-DD exact replay 1000
+independent reversed/rank-DD exact replay 1500
+independent reversed/rank-DD exact replay 2000
+independent reversed/rank-DD exact replay 2500
+independent reversed/rank-DD exact replay 3000
+independent reversed/rank-DD exact replay 3500
+independent reversed/rank-DD exact replay 4000
+independent reversed/rank-DD exact replay 4500
+independent reversed/rank-DD exact replay 5000
+PASS full rank-based equality-cut extreme-rays; tier 8 shard 1 / 3 strict certified 5464 raw 640545 least exact dual 1501/135 unsettled 8 ['0_1_2_3_6_9_18_21', '0_1_4_5_12_15_18_21', '0_1_8_10_12_15_18_21', '0_2_3_4_9_15_18_24', '2_3_4_5_9_15_18_24', '2_3_4_6_9_15_18_24', '2_3_6_9_12_15_18_24', '2_3_4_5_9_12_21_24']

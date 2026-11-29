@@ -1,0 +1,25 @@
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 69 actual failed vertices 4
+prepared H3 target orbits 10 physical 495 input polar_rankone_4.dat
+COMPLETE assignment permutations 16560 passed full Γ0 supports 5404 passed also private 5124 raw target sets remaining 495
+PASS (0, 2, 4, 6) 5 marked slots; all 106 joint height faces dominated by 21 maximal traces. Minimum certified exterior demand ratio 6.00961 > 6
+PASS local profile completeness (0, 2, 4, 6) orbit 15 affine dimension 2 joint feasibility {False: 4, True: 8}
+PASS (0, 2, 4, 8) 5 marked slots; all 96 joint height faces dominated by 14 maximal traces. Minimum certified exterior demand ratio 6.2 > 6
+PASS local profile completeness (0, 2, 4, 8) orbit 60 affine dimension 3 joint feasibility {False: 2, True: 7}
+PASS (0, 2, 4, 12) 5 marked slots; all 92 joint height faces dominated by 14 maximal traces. Minimum certified exterior demand ratio 6.04167 > 6
+PASS local profile completeness (0, 2, 4, 12) orbit 60 affine dimension 3 joint feasibility {False: 3, True: 6}
+PASS (0, 2, 4, 16) 5 marked slots; all 152 joint height faces dominated by 27 maximal traces. Minimum certified exterior demand ratio 6.06667 > 6
+PASS local profile completeness (0, 2, 4, 16) orbit 60 affine dimension 3 joint feasibility {False: 2, True: 5}
+PASS (0, 2, 4, 18) 5 marked slots; all 20 joint height faces dominated by 3 maximal traces. Minimum certified exterior demand ratio 7.26477 > 6
+PASS local profile completeness (0, 2, 4, 18) orbit 60 affine dimension 3 joint feasibility {False: 2, True: 4}
+PASS (0, 2, 8, 10) 5 marked slots; all 248 joint height faces dominated by 35 maximal traces. Minimum certified exterior demand ratio 6.33333 > 6
+PASS local profile completeness (0, 2, 8, 10) orbit 60 affine dimension 3 joint feasibility {True: 6}
+PASS (0, 2, 8, 12) 5 marked slots; all 108 joint height faces dominated by 14 maximal traces. Minimum certified exterior demand ratio 6.25 > 6
+PASS local profile completeness (0, 2, 8, 12) orbit 60 affine dimension 2 joint feasibility {True: 5}
+PASS (0, 2, 8, 16) 5 marked slots; all 272 joint height faces dominated by 34 maximal traces. Minimum certified exterior demand ratio 6.33333 > 6
+PASS local profile completeness (0, 2, 8, 16) orbit 30 affine dimension 3 joint feasibility {True: 4}
+PASS (0, 2, 8, 23) 5 marked slots; all 80 joint height faces dominated by 15 maximal traces. Minimum certified exterior demand ratio 6.25 > 6
+PASS local profile completeness (0, 2, 8, 23) orbit 60 affine dimension 3 joint feasibility {True: 3, False: 2}
+PASS (0, 2, 18, 23) 5 marked slots; all 8 joint height faces dominated by 1 maximal traces. Minimum certified exterior demand ratio 7.78504 > 6
+PASS local profile completeness (0, 2, 18, 23) orbit 30 affine dimension 3 joint feasibility {True: 1, False: 2}
+exact square K22 unique full numerical shapes; forced exterior cells 660 pure 416 rectangles 5488 fractional actual original 77387473 10000005 for seven True
+PASS ALL 495 physical four-sets: every bounded six-dimensional polar 11-vertex section outer has JOINT LOCAL RESIDUAL RANK AT LEAST TWO (and at most three). Width eleven remains possible at higher residual rank or on the original shore. Shape totals {'faces': 1182, 'max': 178}

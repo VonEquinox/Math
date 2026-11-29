@@ -1,0 +1,11 @@
+verified global calibrated Gamma0 12 every real physical column has exactly four positive coefficients; possible one-true-label supports (>=two genuine native columns) histogram Counter({(2, 5): 30, (3, 3): 20, (1, 10): 12}) total 62
+K 1 complete 0 exact type subsets 62 actual source support witnesses 1
+K 2 complete 1 exact type subsets 1891 actual source support witnesses 1 28
+K 3 complete 2 exact type subsets 37820 actual source support witnesses 1 8 70
+K 4 complete 4 exact type subsets 557845 actual source support witnesses 1 8 70 1072
+K 5 complete 5 exact type subsets 6471002 actual source support witnesses 1 2 8 20 68
+K 6 complete 7 exact type subsets 61474519 actual source support witnesses 1 2 8 20 68 1072
+K 7 complete 9 exact type subsets 491796152 actual source support witnesses 1 2 8 20 32 68 1040
+eight singleton canonical rays native complete Counter({3: 120, 2: 75, 7: 60, 6: 60, 5: 60, 4: 60, 9: 30, 0: 30})
+first complete projective signed-direction order and exact determinant census {((2, 2), 8): 6}
+PASS t=7 excluded after all s=t-4 saturated pairs are excluded. Therefore t>=8; >=28 true physical columns use >=2 uncalibrated labels. No solution of unrestricted xc claimed.

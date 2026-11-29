@@ -1,0 +1,42 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS symmetric source class on native fixed faces 0 352 625
+PASS symmetric source class on native fixed faces 3 243 1235
+PASS symmetric source class on native fixed faces 6 230 1471
+PASS symmetric source class on native fixed faces 15 133 3896
+PASS symmetric source class on native fixed faces 19 132 1028
+PASS symmetric source class on native fixed faces 21 123 1735
+PASS symmetric source class on native fixed faces 23 92 1960
+PASS symmetric source class on native fixed faces 29 102 2968
+PASS symmetric source class on native fixed faces 51 118 2112
+PASS symmetric source class on native fixed faces 54 54 2381
+PASS symmetric source class on native fixed faces 63 38 2996
+PASS symmetric source class on native fixed faces 71 112 2526
+PASS symmetric source class on native fixed faces 75 102 3004
+PASS symmetric source class on native fixed faces 77 92 2700
+PASS symmetric source class on native fixed faces 79 70 4759
+PASS symmetric source class on native fixed faces 85 91 1758
+PASS symmetric source class on native fixed faces 90 118 2923
+PASS symmetric source class on native fixed faces 92 160 3776
+PASS symmetric source class on native fixed faces 94 70 4832
+PASS symmetric source class on native fixed faces 101 63 1963
+PASS symmetric source class on native fixed faces 106 90 3190
+PASS symmetric source class on native fixed faces 109 48 2322
+PASS symmetric source class on native fixed faces 111 42 4101
+PASS symmetric source class on native fixed faces 119 42 2870
+PASS symmetric source class on native fixed faces 125 42 2898
+PASS symmetric source class on native fixed faces 127 34 3390
+PASS symmetric source class on native fixed faces 211 63 1393
+PASS symmetric source class on native fixed faces 218 54 3702
+PASS symmetric source class on native fixed faces 220 86 3143
+PASS symmetric source class on native fixed faces 222 42 4098
+PASS symmetric source class on native fixed faces 247 42 2227
+PASS symmetric source class on native fixed faces 251 34 3404
+PASS symmetric source class on native fixed faces 335 42 5822
+PASS symmetric source class on native fixed faces 349 54 5543
+PASS symmetric source class on native fixed faces 367 30 4924
+PASS symmetric source class on native fixed faces 383 30 3986
+PASS symmetric source class on native fixed faces 415 34 4821
+PASS symmetric source class on native fixed faces 479 34 3907
+PASS symmetric source class on native fixed faces 511 30 3300
+PASS complete shard 0 2 genuine base types 39 from 78 orbits for 1024 true potential defect masks

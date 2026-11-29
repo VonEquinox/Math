@@ -1,0 +1,9 @@
+polar distinct vertices 32 coplanar quadruples 2340
+target triple (0, 2, 4) multiplicity 60 all on same source line: common full Γ nonempty? False all three different: surviving rank certificate? True
+target triple (0, 2, 8) multiplicity 60 all on same source line: common full Γ nonempty? True all three different: surviving rank certificate? False
+target triple (0, 2, 16) multiplicity 20 all on same source line: common full Γ nonempty? True all three different: surviving rank certificate? False
+target triple (0, 2, 18) multiplicity 60 all on same source line: common full Γ nonempty? True all three different: surviving rank certificate? False
+target triple (0, 4, 12) multiplicity 20 all on same source line: common full Γ nonempty? False all three different: surviving rank certificate? False
+PASS 178 planar exact-three-short dictionaries: 117 split 2+1 excluded; 24 same-line left on two triple orbits and 37 distinct-lines only on antipodal triple orbit, 85 dictionary/target tests.
+32 proper projective intersection pairs by location {'endpoint': 14880, 'infinity': 1620, 'interior': 2340, 'outside': 3060} distinct meeting points 2804 finiteinside distinct 1029
+exact dyadic quota table 32 30 921600 60 0 8193

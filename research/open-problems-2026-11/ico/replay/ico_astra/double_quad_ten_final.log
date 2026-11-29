@@ -1,0 +1,27 @@
+coplanar quadruples 2235 planes by size {3: 880, 4: 405, 5: 24, 6: 30, 10: 6} max 10
+30 proper projective intersection pairs by location {'endpoint': 12180, 'infinity': 1410, 'outside': 3060, 'interior': 2235} distinct meeting points 3410 finiteinside distinct 1173
+PASS exact closure of all 32768 projective stress supports; Hadamard maximum <=5^(5/2)<101; no simple target row vanishes.
+PASS all 2235 physical coplanar quadruples -> 195 K-cyclic. Two disjoint cyclic planar quads plus arbitrary antipodal targets 34593 physical H3 orbits 388 ; common square axis and light external diameter incidence 3081 physical and 63 H3 orbits, marked configurations 3195
+0_1_2_3_6_8_10_25_27_29 q 11 NONE nodes 10429 full covers tested 0 refined 1
+physical orbit 0 of 63 {'integer': 1}
+0_1_2_3_6_11_12_21_26_27 q 791/75 NONE nodes 124795 full covers tested 1 refined 1
+0_1_2_3_7_8_13_22_28_29 q 529915017/50000000 NONE nodes 27599 full covers tested 1 refined 1
+0_1_2_6_7_13_16_22_28_29 q 535877043/50000000 NONE nodes 2548 full covers tested 1 refined 1
+0_1_2_6_7_14_16_23_28_29 q 343133/32000 NONE nodes 3473 full covers tested 0 refined 1
+0_1_2_6_8_12_15_18_19_21 q 11 NONE nodes 24 full covers tested 1 refined 1
+physical orbit 10 of 63 {'integer': 6, 'weight': 5}
+0_1_2_6_12_13_16_21_22_29 q 21706313/2000000 NONE nodes 460 full covers tested 0 refined 1
+0_1_2_7_10_16_19_23_24_25 q 791/72 NONE nodes 24 full covers tested 1 refined 1
+0_1_4_6_8_9_15_24_27_28 q 11 NONE nodes 27 full covers tested 1 refined 1
+physical orbit 20 of 63 {'integer': 9, 'weight': 12}
+0_1_4_6_10_11_13_16_19_25 q 11 NONE nodes 19 full covers tested 1 refined 1
+0_1_4_6_10_16_19_22_25_26 q 1033619/94840 NONE nodes 98 full covers tested 1 refined 1
+physical orbit 30 of 63 {'integer': 11, 'weight': 20}
+0_1_6_7_9_17_20_24_27_28 q 21/2 NONE nodes 17739 full covers tested 2 refined 1
+0_1_6_7_13_15_18_22_27_28 q 16622983/1562500 NONE nodes 7684 full covers tested 1 refined 1
+0_1_6_7_13_16_19_22_27_28 q 73/7 NONE nodes 174823 full covers tested 1 refined 1
+0_1_6_7_13_17_20_22_27_28 q 130598009/12500000 NONE nodes 383339 full covers tested 2 refined 1
+physical orbit 40 of 63 {'integer': 15, 'weight': 26}
+physical orbit 50 of 63 {'integer': 15, 'weight': 36}
+physical orbit 60 of 63 {'integer': 15, 'weight': 46}
+PASS all 3081 physical ten-failure sets with two disjoint stress-cyclic coplanar quadrilaterals sharing an external edge-fiber pencil, plus an antipodal diameter through an applicable shared or transverse pencil: 63 H3 orbits; 48 strict exact weights, 15 complete integers. {'integer': 660, 'weight': 2421}

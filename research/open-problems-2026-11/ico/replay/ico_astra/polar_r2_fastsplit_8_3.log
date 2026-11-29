@@ -1,0 +1,13 @@
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 8) 3 3 283 unique maximal target envelopes 93
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 8) 3 12 283 unique maximal target envelopes 93
+all joint physical envelopes (0, 2, 4, 6, 8) 3 8649 minimum forced by pure support and 3 fixed physical pieces 230
+required (0, 2, 4, 6, 8) 3 0 numeric demand exact 56694046 single cap 10000002 strict elimination 5607 still 3042 weak 0
+required (0, 2, 4, 6, 8) 3 1 numeric demand exact 56694046 single cap 10000002 strict elimination 2441 still 601 weak 0
+required (0, 2, 4, 6, 8) 3 29 numeric demand exact 60000000 single cap 10000000 strict elimination 481 still 120 weak 0
+required (0, 2, 4, 6, 8) 3 268 numeric demand exact 57375895 single cap 10000002 strict elimination 60 still 60 weak 0
+required (0, 2, 4, 6, 8) 3 276 numeric demand exact 57375895 single cap 10000002 strict elimination 40 still 20 weak 0
+required (0, 2, 4, 6, 8) 3 1717 numeric demand exact 60000000 single cap 10000000 strict elimination 16 still 4 weak 0
+required (0, 2, 4, 6, 8) 3 3291 numeric demand exact 54617245 single cap 10000003 strict elimination 4 still 0 weak 0
+RESULT (0, 2, 4, 6, 8) 3 joint real possibilities 8649 unclosed 0

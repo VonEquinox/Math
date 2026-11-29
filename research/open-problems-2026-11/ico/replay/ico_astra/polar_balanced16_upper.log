@@ -1,0 +1,11 @@
+exact signed real direction (0, 1, 2) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 3) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 4) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 5) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 3) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 4) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 5) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 3, 4) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 3, 5) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 4, 5) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+PASS ten 3+3 generator partitions, all with sixteen distinct true balanced heights of ordinary rank FIVE, each fills every one of the 32 polar slacks exactly by two signed triple-sum labels.

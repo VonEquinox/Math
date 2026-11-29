@@ -1,0 +1,6 @@
+PASS global cone-face value capacity [0, 2, 8, 16] total integer demand 10898106 maximum single-label charge 1000012 exact lower 5449053/500006 over 11? False field ray/dual inequalities 27176 dual column orbit blocks 5600 label-face orbit constraints 1096
+polar numerical collective quotas [0, 2, 8, 16] demand 10898106 max 1000012 per-face necessary minimum 897986 individual viable 708 of 3952
+NONE exact selected-subfamily joint branches 1997 full cell/charge covers before private tests 0 capacity 1000012
+pair Hall compatibility 105493 of 250278, threshold 1897998, M 1000012
+NONE independent Hall-union integer branches 1932 terminal families 0
+PASS all 30 physical four-failure subsets in orbit {0,2,8,16} unavailable in any width-eleven polar nonnegative factorization. Other four-set orbits are not implied.

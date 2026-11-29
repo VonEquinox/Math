@@ -1,0 +1,3 @@
+19 column supports including equalities 19 orthant-exposed singleton supports 19
+PASS exact concrete original 19-generator nonnegative section witness (32x19 times 19x30 equals native slack), ranks 5 and 4, true defects (0, 2, 23, 29) section signs [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1] generator ranks and scalar antirays verified
+PASS exact genuine vertex proof via independently rebuilt facets: all 19 are extreme, four-dimensional outer with 37 facets

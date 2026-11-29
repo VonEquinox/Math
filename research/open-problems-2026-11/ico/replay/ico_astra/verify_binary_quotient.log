@@ -1,0 +1,13 @@
+basis effective primitive signed type supports [(0, 1), (2, 3), (4, 5)] max circuits with all slots used 14
+three-coplanar effective primitive signed type supports [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2, 6), (1, 3, 7)] max circuits with all slots used 28
+projective-frame effective primitive signed type supports [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2, 4, 6), (1, 3, 5, 7)] max circuits with all slots used 54
+target 30 identical independently enumerated dictionaries 14 by circuit count {30: 3, 32: 1, 33: 1, 34: 1, 36: 2, 37: 1, 38: 1, 39: 1, 40: 1, 48: 1, 54: 1}
+target 32 identical independently enumerated dictionaries 11 by circuit count {32: 1, 33: 1, 34: 1, 36: 2, 37: 1, 38: 1, 39: 1, 40: 1, 48: 1, 54: 1}
+rational nullspaces enumerate directed supports {2: 6, 3: 8, 4: 6} max real circuit counts {5: 45, 6: 36}
+fully matching graph census for target 30 57 including 5/6 nonzero projective lines, zero, duplicate and opposite rays
+fully matching graph census for target 32 30 including 5/6 nonzero projective lines, zero, duplicate and opposite rays
+30 two/three-line maxima {2: 21, 3: 48} surviving 23 by circuit count {30: 4, 31: 3, 32: 2, 33: 4, 34: 1, 35: 1, 36: 2, 37: 1, 39: 1, 40: 2, 45: 1, 48: 1}
+VERIFIED binary-quotient exclusion, target 30 number of keyed infeasible dictionaries by ranks 2 / rank-3 <=4 lines / rank-3 5-6 graphic lines: 23 14 57
+32 two/three-line maxima {2: 21, 3: 48} surviving 16 by circuit count {32: 2, 33: 4, 34: 1, 35: 1, 36: 2, 37: 1, 39: 1, 40: 2, 45: 1, 48: 1}
+VERIFIED binary-quotient exclusion, target 32 number of keyed infeasible dictionaries by ranks 2 / rank-3 <=4 lines / rank-3 5-6 graphic lines: 16 11 30
+Genuine positive controls passed

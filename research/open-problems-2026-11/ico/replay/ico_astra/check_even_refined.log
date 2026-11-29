@@ -1,0 +1,4 @@
+orbit ((0, 2),) size 60 weight 1
+orbit ((0, 4), (1, 6)) size 120 weight 2
+orbit ((0, 4), (24, 12)) size 120 weight 1
+direct full-side enumeration 4356 upper column sets, closed to 4356 full-family rectangles; demand 780 one-label max 67 >11: True argmax [3974951152, 67649989]

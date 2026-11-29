@@ -1,0 +1,4 @@
+PASS exact closure of all 32768 projective stress supports; Hadamard maximum <=5^(5/2)<101; no simple target row vanishes.
+PASS direct 30-choose-9 = 14307150 individually tested; cyclic 7266420 exactly and only in the 61135 disjoint listed H3 orbits; all other 7040730 have a physical coloop and cannot be the complete nonzero residual support. No orbit count alone is used.
+Second reverse/rank-DD census status: PASS full rank-based equality-cut extreme-rays; tier 9 shard 0 / 2 strict certified 30452 raw 3621960 least exact d PASS full rank-based equality-cut extreme-rays; tier 9 shard 1 / 2 strict certified 30458 raw 3621460 least exact d
+PASS all C(30,9) physical targets by full primary proof; exact integer/refined NONE for all 225 non-strict cases, 1,476,040 nodes and 100 ordinary full covers then eliminated. Any width-eleven factorization must genuinely fail at least TEN of the thirty rhombus balances. Does NOT alone prove xc>=12.

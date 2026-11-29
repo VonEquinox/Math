@@ -1,0 +1,8 @@
+vars clauses shape k nontrivial-pairs anchors 10684 350263 (30, 20) 11 24721 [(10, 16), (20, 10), (6, 11), (27, 5), (5, 9), (15, 0), (22, 2), (4, 3)]
+sha256 3d745989000a70c3aecad81e560d8ee199901e0753d927add4a5851f734b3234
+endpoint 2 2720 cut graph at budget 20 cert status 0 rows cols 30 20
+vars clauses shape k nontrivial-pairs anchors 10684 350263 (30, 20) 11 24721 [[10, 16], [20, 10], [6, 11], [27, 5], [5, 9], [15, 0], [22, 2], [4, 3]]
+sha256 3d745989000a70c3aecad81e560d8ee199901e0753d927add4a5851f734b3234
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1548, 15702] total clauses 790219 sha 0a410be6c322ee312057b407762df32e8bc1a7496e6b6c941e0fb977a51ea88b
+solver/archived code 0
+RESULT 2 2720 OPEN

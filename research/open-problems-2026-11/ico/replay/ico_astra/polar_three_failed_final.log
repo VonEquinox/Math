@@ -1,0 +1,13 @@
+PASS 24 local relations, joint rank 21, three-dimensional stress space. Omitting any one of the 12 pentavalent vertices leaves Γ° unchanged (its two-row stress block has exact rank 2). Omitting any antipodal pair increases Γ° dimension by 2; any other pair by 1. H3 reps, orbit, joint stress rank: [((0, 2), 30, 3), ((0, 4), 30, 3), ((0, 6), 6, 2)]
+PASS independent actual Q(phi) ray geometry [] rays 72 proper target label rectangles 680
+PASS independent actual Q(phi) ray geometry [0, 2] rays 83 proper target label rectangles 889
+PASS independent actual Q(phi) ray geometry [0, 4] rays 203 proper target label rectangles 1124
+PASS independent actual Q(phi) ray geometry [0, 6] rays 352 proper target label rectangles 1920
+PASS global cone-face value capacity [] total integer demand 11515980 maximum single-label charge 1000014 exact lower 1919330/166669 over 11? True field ray/dual inequalities 132 dual column orbit blocks 39 label-face orbit constraints 18
+PASS global cone-face value capacity [0, 2] total integer demand 11539940 maximum single-label charge 1037218 exact lower 5769970/518609 over 11? True field ray/dual inequalities 3456 dual column orbit blocks 1011 label-face orbit constraints 272
+PASS global cone-face value capacity [0, 4] total integer demand 11340070 maximum single-label charge 1000020 exact lower 162001/14286 over 11? True field ray/dual inequalities 4680 dual column orbit blocks 1282 label-face orbit constraints 334
+PASS global cone-face value capacity [0, 6] total integer demand 10711980 maximum single-label charge 1000022 exact lower 5355990/500011 over 11? False field ray/dual inequalities 2746 dual column orbit blocks 523 label-face orbit constraints 135
+polar numerical collective quotas [0, 6] demand 10711980 max 1000022 per-face necessary minimum 711760 individual viable 1090 of 1920
+NONE exact branches 37552 full cell/charge covers before private tests 0 capacity 1000022
+NONE independent reverse-pivot loss-budget enumeration, nodes 132210 complete quota+cell covers 0 (no private-pair tests)
+PASS no width-eleven Z factorization with at most two actual pentavalent balance failures, in any ambient dimension.

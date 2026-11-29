@@ -1,0 +1,20 @@
+cut (0,) signed endpoints 2 21 components (vertices,edges) [(23, 32)] minimum 23 deg {16: 2, 2: 11, 1: 10}
+cut (0, 1) signed endpoints 4 12 components (vertices,edges) [(16, 32)] minimum 16 deg {6: 2, 10: 2, 3: 4, 2: 6, 4: 2}
+all <=16 sets after replacing singly-active heights by a unit-cost direct slot: 1 maximally omitted sets 1 max omitted endpoints 0
+cut (0, 1, 2) signed endpoints 8 7 components (vertices,edges) [(15, 32)] minimum 15 deg {3: 6, 7: 2, 5: 6, 2: 1}
+all <=16 sets after replacing singly-active heights by a unit-cost direct slot: 2 maximally omitted sets 1 max omitted endpoints 1
+PASS strict modular obstruction: all 16,074 nonsplit physical F11 slopes rejected; unknown split outcomes not used.
+PASS all 465 pairs of candidate modular splits span a projective line with a forbidden third point.
+split type 1 orbit 6 all admissible modular physical faces 243 spurious over real 0
+split type 2 orbit 15 all admissible modular physical faces 132 spurious over real 0
+split type 3 orbit 10 all admissible modular physical faces 111 spurious over real 0
+PASS all real <=16 support stacks have exact annihilator rank four and their real common line is one of 31 actual two-level six-generator cut directions, no coefficient-height assumption.
+vars clauses shape k nontrivial-pairs anchors 8642 203872 (32, 16) 11 12798 [(18, 5), (24, 14), (0, 6), (1, 15), (29, 4), (20, 0), (28, 12), (14, 2)]
+sha256 30200a5d06e8959d6d09f5a94b53cd41998cbfe80c53a823582c1e20c4b5efc6
+c detected empty clause; start verification via backward checking
+c 12157 of 203872 clauses in core                            
+c 28553 of 218179 lemmas in core using 1527551 resolution steps
+c 0 RAT lemmas in core; 17005 redundant literals in core lemmas
+s VERIFIED
+c verification time: 33.400 seconds
+PASS independently regenerated all exact rows, CNF and checked DRAT for endpoint case 2

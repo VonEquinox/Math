@@ -1,0 +1,3 @@
+/workspace/scratch/210b4827bb10/ico_astra/original_exact_rates.py:29: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  z=linprog(np.ones(len(Rc)),A_ub=-K.T,b_ub=-np.ones(len(E)),bounds=(0,None),method='highs-ds',options={'threads':1});assert z.success;mm=np.ceil(np.maximum(z.x,0)*1e7).astype(np.int64);mc=int(min(H[Rc].T@mm));q=F(int(mm.sum())*Q,mc);o=dict(q=str(q),y=[(int(Rc[i]),int(mm[i]))for i in np.flatnonzero(mm)],min=mc,n=len(Rc))
+RIGOROUS achieved 2^20-FLOOR independent rates PRIMAL: witness optimize genuine cell? False faces 1262 8459664/769231 10.99755990073203 strict? True

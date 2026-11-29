@@ -1,0 +1,6 @@
+reference mixed 5 complete/6 incomplete LP fractional demand ratio of 11 relative to capacity 0.8533197688383988
+phase 0 quotas 17 status 0 has True
+exact bad lo/number -17 27 nonzero [(np.int64(390), 4), (np.int64(2846), 1), (np.int64(4074), 1), (np.int64(4509), 3), (np.int64(4735), 1), (np.int64(12653), 1)]
+phase 1 quotas 37 status 0 has True
+exact bad lo/number 0 0 nonzero [(np.int64(340), 3), (np.int64(2795), 1), (np.int64(4507), 1), (np.int64(6121), 1), (np.int64(7985), 1), (np.int64(10082), 3), (np.int64(10737), 1)]
+ORBITAL RRCB INTEGRAL HISTOGRAM FEASIBLE, ignores geometric compatibility

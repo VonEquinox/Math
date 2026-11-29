@@ -1,0 +1,45 @@
+BEGIN (0, 1, 2)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 2) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 7, 18: 2, 15: 1, 14: 1, 5: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 53, 3: 16, 1: 13})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 1)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 115, 1: 13})
+BEGIN (0, 1, 4)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 4) actual height dimension 8 single source maximal covers sizes Counter({9: 11, 10: 8, 3: 8, 8: 5, 14: 2, 5: 2, 19: 1, 18: 1}) all possible 3-row maximal-block covers 97
+PASS total large true exact row codimension slope dimensions Counter({2: 48, 3: 16, 1: 12})
+Generic 3-space raw source-star availability upper [(25, 13), (26, 3)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 102, 1: 12})
+BEGIN (0, 1, 6)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 6) actual height dimension 8 single source maximal covers sizes Counter({10: 10, 9: 10, 3: 7, 8: 5, 5: 2, 19: 1, 18: 1, 15: 1, 14: 1, 7: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 52, 3: 17, 1: 14})
+Generic 3-space raw source-star availability upper [(25, 14), (26, 3)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 114, 1: 14})
+BEGIN (0, 1, 7)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 7) actual height dimension 8 single source maximal covers sizes Counter({10: 11, 9: 9, 3: 7, 8: 5, 18: 2, 5: 2, 15: 1, 14: 1, 7: 1}) all possible 3-row maximal-block covers 110
+PASS total large true exact row codimension slope dimensions Counter({2: 50, 3: 17, 1: 14})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 2)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 117, 1: 14})
+BEGIN (0, 1, 8)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 1, 8) actual height dimension 8 single source maximal covers sizes Counter({10: 13, 3: 7, 9: 6, 8: 4, 7: 3, 19: 1, 18: 1, 15: 1, 14: 1, 5: 1, 4: 1}) all possible 3-row maximal-block covers 117
+PASS total large true exact row codimension slope dimensions Counter({2: 51, 3: 18, 1: 13})
+Generic 3-space raw source-star availability upper [(25, 14), (26, 4)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 124, 1: 13})
+BEGIN (0, 6, 9)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 6, 9) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 3: 8, 4: 5, 8: 4, 10: 3, 6: 3, 13: 2, 11: 2, 7: 2, 23: 1, 12: 1, 5: 1}) all possible 3-row maximal-block covers 263
+PASS total large true exact row codimension slope dimensions Counter({2: 39, 3: 20, 1: 13})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 5)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 103, 1: 13})
+BEGIN (0, 8, 17)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 8, 17) actual height dimension 8 single source maximal covers sizes Counter({9: 10, 10: 9, 3: 8, 8: 4, 7: 3, 14: 2, 4: 2, 20: 1, 17: 1, 11: 1}) all possible 3-row maximal-block covers 127
+PASS total large true exact row codimension slope dimensions Counter({2: 52, 3: 18, 1: 12})
+Generic 3-space raw source-star availability upper [(25, 14), (26, 4)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 117, 1: 12})
+BEGIN (0, 8, 20)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 8, 20) actual height dimension 8 single source maximal covers sizes Counter({27: 1}) all possible 3-row maximal-block covers 0
+PASS total large true exact row codimension slope dimensions Counter({3: 24, 2: 21, 1: 1})
+Generic 3-space raw source-star availability upper [(25, 12), (26, 12)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 88, 1: 1})
+BEGIN (0, 18, 21)
+n 30 parallel support subspace 7 local relation rank 25
+D (0, 18, 21) actual height dimension 8 single source maximal covers sizes Counter({9: 19, 10: 9, 3: 9, 8: 6, 7: 6, 15: 3, 18: 1}) all possible 3-row maximal-block covers 144
+PASS total large true exact row codimension slope dimensions Counter({2: 66, 1: 23, 3: 16})
+Generic 3-space raw source-star availability upper [(25, 15), (26, 1)] native target 27 distinct beta rays/pencils after all pairwise intersections Counter({2: 109, 1: 23})

@@ -1,0 +1,10 @@
+PASS all 32 physical target-column basic representations independently via ordered-field H-to-V not basis enumeration: {26: 12, 70: 20}
+PASS independently at original maximal marked envelope #0 and ALL real compatible marked tree shapes below it; 478 original-support outside demands -> 664 joint-balance outside-demand cells.
+PASS explicit eight-rectangle SAT witness on old ordinary support tested against EVERY clause.
+c detected empty clause; start verification via backward checking
+c 5908 of 18157 clauses in core                            
+c 9527 of 18953 lemmas in core using 484133 resolution steps
+c 0 RAT lemmas in core; 4925 redundant literals in core lemmas
+s VERIFIED
+c verification time: 2.284 seconds
+PASS strict transfer: eight unrestricted outside support labels suffice at ordinary cover level for this actual candidate envelope but become impossible after the conservative per-column multi-marked Γ0 joint capacity relaxation. This is not the full D=(0,2) branch, nor unrestricted xc(P).

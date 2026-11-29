@@ -1,0 +1,12 @@
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 27 actual failed vertices 6
+prepared H3 target orbits 18 physical 924 input polar_rankone_6.dat
+COMPLETE assignment permutations 349920 passed full Γ0 supports 432 passed also private 12 raw target sets remaining 10
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 6 actual failed vertices 7
+prepared H3 target orbits 12 physical 792 input polar_rankone_7.dat
+COMPLETE assignment permutations 362880 passed full Γ0 supports 0 passed also private 0 raw target sets remaining 0
+PASS identify six marked plane rays: 12 underlying golden extreme-ray coefficients, 180 scalar equations, full rank12, unique positive coefficient tuple [(Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1))]
+actual outside-shape strictly forced original cells 480 of 840; no-plane contributions 204
+actual rank-six boundary forced exterior fractional covering demand/max 49999992 10000002 ratio 4.99999820000036 distinct exterior rectangle traces 18669 cell classes 44
+PASS independent exact *weighted set partition* traversal: 173/18669 eligible, 5M−D=18 below smallest charge 55556, requires no duplicated weighted cell; {'nodes': 28, 'weighted_partitions': 1, 'full_covers': 1} single full cover violates rigorous exterior-only private determinant.
+NONE nodes 23 full covers tested 1 refined 1
+PASS in any 6D eleven-vertex outer for Z whose intrinsic local polar residual rank is one, its number of genuinely failed pentavalent vertices is FOUR OR FIVE. No impossibility for all rank-one lifts or unrestricted width eleven is implied.

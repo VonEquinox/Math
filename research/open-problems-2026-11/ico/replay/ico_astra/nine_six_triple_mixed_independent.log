@@ -1,0 +1,11 @@
+true tripled-axis roles mixed 0 Counter({'strict': 3})
+true tripled-axis roles mixed 35 Counter({'strict': 108})
+true tripled-axis roles mixed 70 Counter({'strict': 213})
+true tripled-axis roles mixed 105 Counter({'strict': 318})
+true tripled-axis roles mixed 140 Counter({'strict': 423})
+true tripled-axis roles mixed 175 Counter({'strict': 528})
+true tripled-axis roles mixed 210 Counter({'strict': 633})
+true tripled-axis roles mixed 245 Counter({'strict': 738})
+true tripled-axis roles mixed 280 Counter({'strict': 843})
+true tripled-axis roles mixed 315 Counter({'strict': 948})
+PASS role census (open and missing never excluded) mixed 0 1 True Counter({'strict': 972}) 332/331

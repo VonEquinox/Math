@@ -1,0 +1,4 @@
+PASS identify six marked plane rays: 12 underlying golden extreme-ray coefficients, 180 scalar equations, full rank12, unique positive coefficient tuple [(Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(0, 1), Fraction(4, 1)), (Fraction(4, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(4, 1))]
+actual outside-shape strictly forced original cells 480 of 840; no-plane contributions 204
+actual rank-six boundary forced exterior fractional covering demand/max 49999992 10000002 ratio 4.99999820000036 distinct exterior rectangle traces 18669 cell classes 44
+NONE nodes 23 full covers tested 1 refined 1

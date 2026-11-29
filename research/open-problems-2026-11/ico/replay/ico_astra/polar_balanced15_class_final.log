@@ -1,0 +1,27 @@
+PASS H3 acts on six normalized even generators exactly as 60 distinct axis permutations, full shape faces 16 orbits, projective direction reduction 11 4 16105 to 307 admissible face counts range 60 243
+FINAL 11 4 15 307 representatives {'NONE': 16095, 'FOUND': 10}
+physical projective slope w0= (1, 0, 0, 1, 1) (normalized 3-vs-3 axis split), projected W incidences 111 of which W contains canonical REAL direction 111 modular-only spurious 0 []
+PASS every real support collection on any balanced rank-five 15-label solution forces its union of projected annihilators to have exact rank four. Proof: at real rank <=3 every stack has at least p+1=12 projective F11 solutions; only ten modular directions can satisfy necessary cluster packing, contradiction.
+exact signed real direction (0, 1, 2) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 3) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 4) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 1, 5) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 3) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 4) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 2, 5) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 3, 4) positive/negative clusters 7 8 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 3, 5) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+exact signed real direction (0, 4, 5) positive/negative clusters 8 7 components edges,vertices [(32, 15)] exact direction-specific optimum 15
+PASS ten 3+3 generator partitions, all with sixteen distinct true balanced heights of ordinary rank FIVE, each fills every one of the 32 polar slacks exactly by two signed triple-sum labels.
+PASS polar_balanced15_012.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_013.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_014.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_015.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_023.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_024.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_025.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_034.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_035.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS polar_balanced15_045.json U30x15 V15x32, 960 exact products, 24x15 balance equations, all nonnegative, row-height rank 5, endpoint degrees [2, 3, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 5, 7, 7]
+PASS all ten explicit balanced rank-five width-fifteen exact golden factorizations.
+PASS all ten and ONLY ten optimal projective left-height configurations, up to label permutation/scaling. Every real balanced rank-at-most-five width-fifteen decomposition picks one unordered triple/triple partition (a single H3 orbit), and every target has the fixed positive two-endpoint fill.

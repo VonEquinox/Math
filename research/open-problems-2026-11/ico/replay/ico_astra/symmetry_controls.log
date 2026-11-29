@@ -1,0 +1,6 @@
+rot_5 5 2 12 2 4854 290332 e6895106280437e77d649fc629dd0371720767faf5337cb5e9b21cf98ab1dbf6
+PASS rot_5 w12 exact NMF/960, induced cycles 2 fixed 2 fixed-support CNF SAT (including half/local ordering)
+rot_3 3 4 12 0 7669 521986 b9d7061bcbad03b1f9c5f961d7d92818a1783e556d605be1c809acb79c09961b
+PASS rot_3 w12 exact NMF/960, induced cycles 4 fixed 0 fixed-support CNF SAT (including half/local ordering)
+central 2 6 12 0 11153 778826 3e55e12dbf2859da082c1289333f04a09ab9fa18871a773a7b4deb9c69209cf7
+PASS central w12 exact NMF/960, induced cycles 6 fixed 0 fixed-support CNF SAT (including half/local ordering)

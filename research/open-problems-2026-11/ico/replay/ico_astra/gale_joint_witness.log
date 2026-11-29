@@ -1,0 +1,6 @@
+assignments {0: 96, 1: 160, 4: 560, 6: 548, 7: 288, 8: 38, 10: 1057, 12: 1072, 13: 521, 20: 1060}
+side 30 actual assigned vertex count 10 private marks 75 binary incompatible pairs 0 strictly subunit joint contradictions 1
+cell (4, 20) ratios {10: ((Fraction(-1, 1), Fraction(1, 1)), (4, 10), (8, 20)), 2: ((Fraction(1, 2), Fraction(0, 1)), (4, 6), (19, 20))} sum (Fraction(-1, 2), Fraction(1, 1))
+assignments {0: 1, 1: 1536, 2: 384, 3: 772, 6: 208, 12: 1216, 13: 196, 16: 1154, 19: 1160, 26: 1184}
+side 32 actual assigned vertex count 10 private marks 92 binary incompatible pairs 2 strictly subunit joint contradictions 1
+cell (20, 13) ratios {6: ((Fraction(-1, 1), Fraction(1, 1)), (0, 13), (20, 12)), 2: ((Fraction(3, 2), Fraction(-1, 2)), (1, 13), (20, 3))} sum (Fraction(1, 2), Fraction(1, 2))

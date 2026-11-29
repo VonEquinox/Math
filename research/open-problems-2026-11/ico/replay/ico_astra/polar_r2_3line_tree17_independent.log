@@ -1,0 +1,33 @@
+k 4 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 8 
+K (0, 2, 4, 6) underlying physical orbit 15 raw distinct {'raw': 150, 'pass': 76, 'private': 12, 'cover': 38, 'empty': 24} surviving H3 reps 22
+K (0, 2, 4, 8) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 76, 'private': 12, 'pass': 50, 'empty': 12} surviving H3 reps 26
+K (0, 2, 4, 12) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 88, 'pass': 44, 'empty': 18} surviving H3 reps 23
+K (0, 2, 4, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 108, 'pass': 30, 'empty': 12} surviving H3 reps 16
+K (0, 2, 4, 18) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 105, 'pass': 33, 'empty': 12} surviving H3 reps 17
+K (0, 2, 8, 10) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 128, 'pass': 22} surviving H3 reps 12
+K (0, 2, 8, 12) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 125, 'pass': 25} surviving H3 reps 13
+K (0, 2, 8, 16) underlying physical orbit 30 raw distinct {'raw': 150, 'cover': 130, 'pass': 20} surviving H3 reps 6
+K (0, 2, 8, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 128, 'pass': 16, 'empty': 6} surviving H3 reps 9
+K (0, 2, 18, 23) underlying physical orbit 30 raw distinct {'raw': 150, 'cover': 126, 'pass': 12, 'empty': 12} surviving H3 reps 4
+PASS local coverage of every 5-core signed circuit stack 4 surviving physical marked families with multiplicity 15300 total raw modulo source relabelling 74250
+PASS all genuine tree row/column envelope reconstructions (0, 2, 4, 6) 8 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 4, 8) 10 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 4, 12) 9 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 4, 16) 7 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 4, 18) 7 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 8, 10) 6 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 8, 12) 6 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 8, 16) 4 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 8, 23) 5 independent adjacency and ray ordering
+PASS all genuine tree row/column envelope reconstructions (0, 2, 18, 23) 3 independent adjacency and ray ordering
+K (0, 2, 4, 8) all colored cores 26 all newly expanded joint-face statuses {'real_2_miss': 938, 'balanced': 7, 'survive': 4, 'twin_internal': 1} remaining profiles 3 impossible 23
+K (0, 2, 4, 6) all colored cores 22 all newly expanded joint-face statuses {'real_2_miss': 375, 'balanced': 3, 'twin_internal': 6, 'survive': 5, 'cross_twins': 1} remaining profiles 5 impossible 17
+K (0, 2, 4, 12) all colored cores 23 all newly expanded joint-face statuses {'real_2_miss': 676, 'balanced': 21, 'survive': 3, 'twin_internal': 4} remaining profiles 2 impossible 21
+K (0, 2, 4, 18) all colored cores 17 all newly expanded joint-face statuses {'real_2_miss': 586, 'balanced': 10, 'twin_internal': 1, 'survive': 1} remaining profiles 1 impossible 16
+K (0, 2, 4, 16) all colored cores 16 all newly expanded joint-face statuses {'real_2_miss': 954, 'balanced': 16, 'survive': 1, 'twin_internal': 1} remaining profiles 1 impossible 15
+K (0, 2, 8, 16) all colored cores 6 all newly expanded joint-face statuses {'real_2_miss': 676, 'balanced': 7, 'survive': 1} remaining profiles 1 impossible 5
+K (0, 2, 8, 10) all colored cores 12 all newly expanded joint-face statuses {'real_2_miss': 1182, 'balanced': 8, 'twin_internal': 3, 'survive': 1} remaining profiles 1 impossible 11
+K (0, 2, 8, 12) all colored cores 13 all newly expanded joint-face statuses {'real_2_miss': 819, 'balanced': 5, 'twin_internal': 1, 'survive': 3} remaining profiles 2 impossible 11
+K (0, 2, 18, 23) all colored cores 4 all newly expanded joint-face statuses {'real_2_miss': 251, 'balanced': 1} remaining profiles 0 impossible 4
+K (0, 2, 8, 23) all colored cores 9 all newly expanded joint-face statuses {'real_2_miss': 552, 'balanced': 5, 'twin_internal': 1} remaining profiles 0 impossible 9
+PASS original signed catalogue and every five-core true tree, 7130 joint families reduced to 19 by genuine all-paired minors, two squares independently dead => 14 colored trees, 17 joint faces in 8 physical H3 orbits. Refutes NO model surviving these tests by itself.

@@ -1,0 +1,4 @@
+600-cell 120 explicit vertices, 720 edges, 600 supporting regular tetrahedra (all 72000 signs); dual D has 600 vertices.
+rectified D has 1200 vertices and 3600 edges; 2400 triangular and 720 pentagonal 2-faces; scalar edge schedule Counter({(-2, 2): 60, (-1, 1): 60, (0, 1): 60, (1, 0): 60, (2, -1): 60, (3, -1): 60, (4, -2): 60, (-3, 2): 30, (5, -2): 30, (-4, 3): 20, (-3, 3): 20, (0, 0): 20, (2, 0): 20, (5, -3): 20, (6, -3): 20}) unscaled A has 1140 distinct points, target scaling (2, 0)
+exact width equality for all 720 R facet normals, 1200 target vertices attained as paired differences. Facet vertex sizes Counter({4: 600, 30: 120})
+VERIFIED strict nonhomothetic H4 rectified-120-cell difference body. Equalities integral; divide the displayed A point list by 2h for exact normalized factor.

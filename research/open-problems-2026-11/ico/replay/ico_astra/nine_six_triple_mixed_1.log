@@ -1,0 +1,6 @@
+true tripled-axis roles mixed 1 Counter({'strict': 3})
+true tripled-axis roles mixed 71 Counter({'strict': 108})
+true tripled-axis roles mixed 141 Counter({'strict': 213})
+true tripled-axis roles mixed 211 Counter({'strict': 318})
+true tripled-axis roles mixed 281 Counter({'strict': 423})
+PASS role census (open and missing never excluded) mixed 1 2 False Counter({'strict': 486}) 453/451

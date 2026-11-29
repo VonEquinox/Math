@@ -1,0 +1,14 @@
+K4_independent.log
+PASS independent physical 15 K4 targets, all 20 Gamma supports via fresh rank adjacency and primitive rays reconstructed solely from balance kernels; fixed-face census {(13, 0): 18, (12, 0): 10, (13, 1): 2} two truly singleton-only rays on original target columns [(13,), (22,)] ; all 30 true coefficients over Q(phi), exact archived 18x30 matrix agrees under actual ray correspondence.
+PASS any unrestricted true width-eleven factorization has genuine native K6 failure rows meeting at least FIVE of the six nodes. General width eleven still unresolved.
+K5_independent_shores.log
+PASS all six allowed K5 stress graphs one native orbit, all 24 Gamma extreme rays, all 30 coefficient-face expansions uniquely fixed (19x20,20x10), fixed 24x30 matrix rank 5 explicit actual antipodal maps transport the two disjoint 10-point hinge rows and the entire complementary 20-column coefficient problems.
+PASS width-nine impossible for BOTH 20-column half lifts. Thus any width-eleven exact K5 factor has one and only one label on each hinge row, with nine other labels. Not yet an exclusion of the full K5.
+K5hingeChainCold.log
+PASS all six allowed K5 stress graphs one native orbit, all 24 Gamma extreme rays, all 30 coefficient-face expansions uniquely fixed (19x20,20x10), fixed 24x30 matrix rank 5 explicit actual antipodal maps transport the two disjoint 10-point hinge rows and the entire complementary 20-column coefficient problems.
+PASS forced hinge physical direction Q(phi) coordinates [['-2', '2'], ['0', '0'], ['-2', '0']] five horizontal levels [((-4, 0), 5), ((0, -4), 5), ((0, 0), 10), ((0, 4), 5), ((4, 0), 5)]
+k5eqdrat.log
+PASS K5eq CNF sha256 23226b12368a428b5df5009feed747f6f2afc304ca5db9e53d7ebf7eebcacd04 DRAT 859186e6327fd6e2e31141aa102a45a976cb0c2c4588ee74e613a43c005645c3
+conditional 9-label residual K5twosat.log c UNKNOWN
+conditional 9-label residual K5twoHsat.log c UNKNOWN
+conditional 9-label residual K5midsat.log no terminal result

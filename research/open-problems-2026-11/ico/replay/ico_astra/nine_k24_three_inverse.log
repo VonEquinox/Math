@@ -1,0 +1,6 @@
+native exact genuinely three-point stress supports over all triples 160 orbits [((0, 6, 9), 60), ((0, 8, 17), 60), ((0, 8, 20), 20), ((0, 18, 21), 20)] sorted nullity bins {1: 580, 0: 3480}
+independent 3-defect native re-enumeration False (0, 6, 9) 2364 real totals Counter({'face': 1781, 'contradiction': 582, 'open': 1}) role totals Counter({'strict': 6})
+independent 3-defect native re-enumeration False (0, 8, 17) 2365 real totals Counter({'face': 3306, 'contradiction': 1414, 'open': 9}) role totals Counter({'strict': 54})
+independent 3-defect native re-enumeration False (0, 8, 20) 1017 real totals Counter({'face': 3836, 'contradiction': 1901, 'open': 9}) role totals Counter({'strict': 54})
+independent 3-defect native re-enumeration False (0, 18, 21) 1018 real totals Counter({'face': 4521, 'contradiction': 2232, 'open': 11}) role totals Counter({'strict': 66})
+PASS genuinely three native defects all real mark classes, complete alternate coordinate-ray quotas False Counter({'face': 4521, 'contradiction': 2232, 'open': 11}) Counter({'strict': 66})

@@ -1,0 +1,6 @@
+n 30 parallel support subspace 7 local relation rank 25
+all seven-coordinate balanced source-contact flats 251 118 closed spans 213 native extent sizes [(2, 75), (3, 40), (5, 30), (6, 10), (10, 27)] max 10
+n 30 parallel support subspace 7 local relation rank 25
+PASS all 3240 seven-of-ten restrictions have rank six already modulo251; the full ten-star exact nullvector is therefore forced in characteristic zero.
+balanced rank-six ten-star row strata by common slope [(1, 15), (2, 6)]
+PASS largest union of any three simultaneously realizable nonzero-slope ten-star blocks 20 including repetition. If a three-row nonaffine balanced configuration fits >=27 natives, each row fits >=7 and is one of these blocks.

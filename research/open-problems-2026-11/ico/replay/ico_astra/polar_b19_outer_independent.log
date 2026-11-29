@@ -1,0 +1,211 @@
+PASS rebuilt exact signed-cluster CNF and DRAT proofs for all physical excluded directions (counts and distinct CNFs) {'FOUND': 31, 'OPEN': 615, 'NONE': 15459} {'FOUND': 3, 'OPEN': 14, 'NONE': 88}
+admitted overgroup 646 all literal projective full F11 lines 45 max per point 10 line-degree dist Counter({1: 405, 3: 25, 10: 6}) so no plane via max<12? True
+rep 0 mod dir (1, 0, 0, 0, 0) orbit 6 possible face count 243 intersection dimension all true spans 1 basis [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1))]]
+rep 1 mod dir (1, 0, 0, 0, 1) orbit 15 possible face count 132 intersection dimension all true spans 1 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 2 mod dir (1, 0, 0, 0, 2) orbit 30 possible face count 124 intersection dimension all true spans 1 basis [[(Fraction(3, 1), Fraction(-2, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 3 mod dir (1, 0, 0, 0, 3) orbit 30 possible face count 123 intersection dimension all true spans 1 basis [[(Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 5 mod dir (1, 0, 0, 0, 5) orbit 30 possible face count 122 intersection dimension all true spans 2 basis [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(0, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 7 mod dir (1, 0, 0, 0, 7) orbit 30 possible face count 122 intersection dimension all true spans 2 basis [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(0, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 10 mod dir (1, 0, 0, 0, 10) orbit 15 possible face count 122 intersection dimension all true spans 2 basis [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(0, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 12 mod dir (1, 0, 0, 1, 1) orbit 10 possible face count 111 intersection dimension all true spans 1 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (1, 0)]]
+rep 13 mod dir (1, 0, 0, 1, 2) orbit 30 possible face count 92 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (1, 0)]]
+rep 14 mod dir (1, 0, 0, 1, 3) orbit 30 possible face count 96 intersection dimension all true spans 1 basis [[(Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1)), (1, 0)]]
+rep 15 mod dir (1, 0, 0, 1, 4) orbit 30 possible face count 92 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (1, 0)]]
+rep 16 mod dir (1, 0, 0, 1, 5) orbit 30 possible face count 92 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (1, 0)]]
+rep 17 mod dir (1, 0, 0, 1, 6) orbit 30 possible face count 94 intersection dimension all true spans 1 basis [[(Fraction(-2, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(-2, 1), Fraction(1, 1)), (1, 0)]]
+rep 18 mod dir (1, 0, 0, 1, 7) orbit 30 possible face count 93 intersection dimension all true spans 1 basis [[(Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(-1, 1)), (1, 0)]]
+rep 19 mod dir (1, 0, 0, 1, 8) orbit 30 possible face count 93 intersection dimension all true spans 1 basis [[(Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(-1, 1)), (1, 0)]]
+rep 20 mod dir (1, 0, 0, 1, 9) orbit 30 possible face count 92 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (1, 0)]]
+rep 21 mod dir (1, 0, 0, 1, 10) orbit 30 possible face count 92 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (1, 0)]]
+rep 124 mod dir (1, 0, 1, 0, 3) orbit 30 possible face count 88 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 126 mod dir (1, 0, 1, 0, 5) orbit 30 possible face count 88 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 127 mod dir (1, 0, 1, 0, 6) orbit 30 possible face count 96 intersection dimension all true spans 0 basis []
+rep 128 mod dir (1, 0, 1, 0, 7) orbit 30 possible face count 88 intersection dimension all true spans 2 basis [[(Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 129 mod dir (1, 0, 1, 0, 8) orbit 30 possible face count 89 intersection dimension all true spans 1 basis [[(Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 130 mod dir (1, 0, 1, 0, 9) orbit 30 possible face count 92 intersection dimension all true spans 1 basis [[(Fraction(1, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+rep 255 mod dir (1, 0, 2, 1, 2) orbit 15 possible face count 88 intersection dimension all true spans 1 basis [[(Fraction(2, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(2, 1), Fraction(1, 1)), (1, 0)]]
+rep 377 mod dir (1, 0, 3, 1, 3) orbit 15 possible face count 100 intersection dimension all true spans 1 basis [[(Fraction(0, 1), Fraction(1, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(1, 1)), (1, 0)]]
+zero nonzero exact common real pencils grouped {1: 301, 2: 315, 0: 30}
+FULL LINE ORBIT 15 reps [0, 1, 2, 3, 5, 7, 10] common allowed faces 122 intersection of all exact true common-face spans 2 [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(0, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (1, 0)]]
+FULL LINE ORBIT 30 reps [0, 1, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] common allowed faces 92 intersection of all exact true common-face spans 2 [[(1, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (0, 0)], [(0, 0), (Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (1, 0)]]
+PASS all positive-dimensional slope kernels fit a physical continuous pencil with <=3 levels; every isolated lift except the explicit residue-127 orbit is forced to <=3 levels or gives a dimensional contradiction.
+real distinct span annihilators at residue 127 11 Counter({2: 6, 1: 4, 0: 1})
+complete algebraic matroid closure Counter({3: 11, 4: 8, 2: 8, 1: 4, 0: 1}) unique exact isolated directions 8
+fixed real slope exact counts (coefficient levels, minimum width) {(2, 23): 2, (3, 28): 1, (3, 30): 1, (3, 32): 1, (4, 32): 1, (5, 32): 2} noncut below20 []
+PASS all rank-four collisions at the sole ambiguous F11 orbit 127 are either cuts or have fixed-slope minimum >=20, no numerical discretization.
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 2, 60) orbit 15 true breakpoints 10 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 6, 56) orbit 30 true breakpoints 6 minimum noncut 22
+explicit exact sharp three-level witness: blocks (1, 12, 50) t=phi^2 exact sizes 8 12 connected components (vertices/edges) [(10, 16), (10, 16)]
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 12, 50) orbit 30 true breakpoints 9 minimum noncut 20
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 12, 48) orbit 5 true breakpoints 5 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 20, 40) orbit 10 true breakpoints 8 minimum noncut 28
+PASS sharp balanced rank-five minimum TWENTY over every real three-distinct-level coefficient direction among all 90 projective pencils. Exact lower+upper for the fixed-slope factorization problem only.
+PASS every actual completely balanced factorization with rank<=5 of width <=19 and nontrivial slope must have a two-level real physical cut. No supposition xc>=12, no timeout used.
+cut 2 budget 19 total eligible omitted sets 72 actual H3-orbits 19 maximal 46 actual H3-orbits 10 maximal (rep,orbit,cost) [(48, 8, 19), (288, 8, 19), (672, 4, 19), (4096, 2, 19), (16400, 4, 19), (16448, 4, 19), (16544, 4, 19), (16928, 4, 19), (17024, 4, 19), (49184, 4, 19)]
+cut 3 budget 19 total eligible omitted sets 35 actual H3-orbits 8 maximal 27 actual H3-orbits 5 maximal (rep,orbit,cost) [(3, 6, 19), (5, 6, 19), (6, 3, 19), (256, 6, 19), (16385, 6, 18)]
+vars clauses shape k nontrivial-pairs anchors 10057 305982 (30, 19) 11 21121 [[10, 16], [27, 4], [6, 13], [20, 12], [5, 11], [15, 0], [22, 2], [4, 3]]
+vars clauses shape k nontrivial-pairs anchors 10057 306070 (30, 19) 11 21129 [[7, 16], [8, 13], [21, 4], [12, 12], [5, 10], [9, 0], [19, 2], [4, 3]]
+vars clauses shape k nontrivial-pairs anchors 10057 304981 (30, 19) 11 21030 [[10, 16], [20, 11], [27, 5], [6, 12], [5, 10], [15, 0], [22, 2], [4, 3]]
+sha256 1c4d98873ca17a1ebcda08a12551ce8e79b4aecd3ca5ad6530845b81f934f9d2
+sha256 d5870fdd661c02e96ee2e34ebbcbf9406a758447b8b4dab677e931a1059c3e85
+sha256 1cc91f9618c2bbae2ea5ec656cf3cfc67bc15882497cfd80c7a906e3f47dd1eb
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1311, 13785] total clauses 693853 sha f44cffa3e086c7c9f5385cc65f1d7bf000739bedb5e11e1d32ff811ffe1878af
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1402, 14162] total clauses 705150 sha f679d278e65f0a97edb57f384aa9cc328982d2e0d3cf10eb6c2775766204439e
+solver/archived code 20
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1399, 13989] total clauses 701366 sha b2192c7a1a30a45797333035885f37db308adc7ca4bec05496927c9123bc61bc
+solver/archived code 20
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 24828 of 701366 clauses in core                            
+c 135038 of 273127 lemmas in core using 10238184 resolution steps
+c 0 RAT lemmas in core; 113857 redundant literals in core lemmas
+s VERIFIED
+c verification time: 267.717 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10035 303121 (30, 19) 11 20875 [[29, 14], [16, 11], [27, 6], [3, 10], [5, 12], [10, 1], [15, 2], [1, 3]]
+sha256 c0789c573ca313d299ad9abb29f02c8dbc922c407b06b05fe41aec6e36c3aebd
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1412, 14282] total clauses 705017 sha 71c64b0131dbe63b62757098a9b632f8d010e86f954011470e81e4cc90657a45
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 27056 of 705150 clauses in core                            
+c 158096 of 299544 lemmas in core using 12799351 resolution steps
+c 0 RAT lemmas in core; 133633 redundant literals in core lemmas
+s VERIFIED
+c verification time: 296.383 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10101 313783 (30, 19) 11 21802 [[24, 15], [12, 8], [28, 13], [4, 7], [11, 9], [1, 12], [18, 1], [27, 2]]
+sha256 362eca7c8131f5ced62ab6535d04d5c10ba509846480cb2142a27f13f7252728
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1405, 13945] total clauses 708507 sha 2af96c23dcbd01786f4db05c28f3b7014bae43f34ae3e7c885583f852b8c1ed7
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 20029 of 705017 clauses in core                            
+c 63962 of 140328 lemmas in core using 4639876 resolution steps
+c 0 RAT lemmas in core; 47918 redundant literals in core lemmas
+s VERIFIED
+c verification time: 101.612 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10101 314025 (30, 19) 11 21824 [[14, 16], [7, 6], [2, 4], [9, 7], [5, 11], [13, 0], [21, 2], [0, 3]]
+sha256 819f4367dc3344b802ee6cecd6d6bddcb7fec34564e48e0cf83f879d53bbe116
+c detected empty clause; start verification via backward checking
+c 26858 of 693853 clauses in core                            
+c 160329 of 311992 lemmas in core using 13002794 resolution steps
+c 0 RAT lemmas in core; 142891 redundant literals in core lemmas
+s VERIFIED
+c verification time: 416.847 seconds
+PASS jointly certified eleven-label exclusion 0
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1418, 13858] total clauses 707121 sha 52e6872637d9cbe96a7d7bcbedc940a42f28cf3873b618d5f306b41d2f9bdb21
+solver/archived code 20
+vars clauses shape k nontrivial-pairs anchors 10101 313134 (30, 19) 11 21743 [[25, 18], [21, 12], [29, 6], [9, 9], [5, 8], [1, 10], [27, 1], [13, 3]]
+sha256 ec6a4c280c820e9b97a6ce1da794f573e5007bd6987b0369b2191afec4f74c4e
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1288, 13734] total clauses 700642 sha d74fcaf04d38965b5e024886ed5822b66e555a7680a4134515b6614ced389593
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22312 of 708507 clauses in core                            
+c 94826 of 175832 lemmas in core using 7565137 resolution steps
+c 0 RAT lemmas in core; 80747 redundant literals in core lemmas
+s VERIFIED
+c verification time: 182.103 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10101 313046 (30, 19) 11 21735 [[26, 13], [19, 6], [20, 4], [9, 5], [8, 10], [15, 0], [7, 3], [0, 2]]
+sha256 61f15926d2e4c73e34f1ee4689ccc9e58df13c46bf019fd88ff7f10646916a0c
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1294, 13786] total clauses 701830 sha b08b9b72a633c5e432d364d3e315fd70737ff61e04ab31a8672cf3f0744d2db6
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22769 of 707121 clauses in core                            
+c 86856 of 185339 lemmas in core using 7068897 resolution steps
+c 0 RAT lemmas in core; 71696 redundant literals in core lemmas
+s VERIFIED
+c verification time: 161.441 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10101 312397 (30, 19) 11 21676 [[29, 14], [25, 9], [23, 7], [21, 8], [11, 10], [27, 1], [13, 3], [1, 2]]
+sha256 f7944635e922e7c9003e93fad7a04e01ed556a6e8ae330fb3168231115e120d2
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1274, 13804] total clauses 701137 sha 09356fab569c721608ce75214e909d39268e999ab32ba14f20e2b0c123a53a77
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 23016 of 701830 clauses in core                            
+c 87291 of 185430 lemmas in core using 7138365 resolution steps
+c 0 RAT lemmas in core; 70964 redundant literals in core lemmas
+s VERIFIED
+c verification time: 192.681 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10145 320286 (30, 19) 11 22365 [[26, 18], [10, 6], [3, 5], [15, 9], [5, 12], [16, 0], [27, 2], [0, 3]]
+sha256 aece5d2ceadc632b0e598e478e99639d4d258432dcad8a96591c06eb98a0dc8f
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1297, 13713] total clauses 707794 sha 13fb237d5f0873cce42da4b9b3d40fe81246a8a842e2d543b624425d676b0afd
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 26437 of 700642 clauses in core                            
+c 155674 of 278815 lemmas in core using 12757066 resolution steps
+c 0 RAT lemmas in core; 134598 redundant literals in core lemmas
+s VERIFIED
+c verification time: 363.102 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10057 303870 (30, 19) 11 20929 [[28, 18], [24, 1], [22, 4], [29, 11], [3, 15], [20, 9], [23, 5], [10, 2]]
+sha256 804f2d1b8c1477956bc426831094f9c0491a1e03573d141e75fba4158d91eff0
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1532, 14220] total clauses 707174 sha b8b1ebf7f359439766b88aadf3dd37473c664ad3bf828778d7ba36f460b45d7b
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 26019 of 701137 clauses in core                            
+c 117154 of 238508 lemmas in core using 9936964 resolution steps
+c 0 RAT lemmas in core; 105460 redundant literals in core lemmas
+s VERIFIED
+c verification time: 312.438 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10057 304134 (30, 19) 11 20953 [[29, 15], [9, 1], [13, 3], [28, 8], [11, 10], [17, 16], [2, 5], [1, 2]]
+sha256 c168afacf507c1f60a3523e44c2a4e5e7fdcb7a68e6cc203c6a3cda946c0fb80
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1516, 13989] total clauses 702004 sha fcda278752d5d25f6cd203dfb95acdb505b95d57a7f5de439a5878d3cbb4a20f
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22888 of 707794 clauses in core                            
+c 91945 of 193911 lemmas in core using 7485938 resolution steps
+c 0 RAT lemmas in core; 82281 redundant literals in core lemmas
+s VERIFIED
+c verification time: 215.817 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10057 303012 (30, 19) 11 20851 [[29, 15], [13, 3], [9, 1], [28, 8], [11, 10], [17, 16], [2, 5], [1, 2]]
+sha256 73e90dd363ca9cc8568f4c57dd82df1dcdb63ea5597bfa6cf0bebb5e123b6869
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1496, 14002] total clauses 700728 sha d39a58a23adf5459da06f9fe188daae1644eb5ae2bf7650dc897c2df43e28421
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 23015 of 707174 clauses in core                            
+c 139349 of 241823 lemmas in core using 11527844 resolution steps
+c 0 RAT lemmas in core; 130644 redundant literals in core lemmas
+s VERIFIED
+c verification time: 320.075 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 10035 298974 (30, 19) 11 20498 [[13, 0], [2, 18], [21, 2], [7, 5], [11, 11], [17, 4], [19, 7], [9, 9]]
+sha256 9228255e9aafd70f5fc4020564acfbeac9478c4b46bbec32b07f1705ff7acb5c
+c detected empty clause; start verification via backward checking
+c 21472 of 702004 clauses in core                            
+c 95608 of 185410 lemmas in core using 8133712 resolution steps
+c 0 RAT lemmas in core; 87567 redundant literals in core lemmas
+s VERIFIED
+c verification time: 216.364 seconds
+PASS jointly certified eleven-label exclusion 0
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1732, 14548] total clauses 713762 sha 849b3101f7af32da20bf21d775a7cd7cb1a4f5f56b3e4e90578f2fc5d0b6cd4d
+solver/archived code 20
+vars clauses shape k nontrivial-pairs anchors 9474 266796 (30, 18) 11 17956 [[26, 13], [21, 0], [7, 4], [22, 7], [8, 11], [14, 14], [2, 6], [0, 3]]
+sha256 44f6b5dad562495dcd210ce45647dc9e5e3445e4e5d0f708f4ad09304f47040d
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1462, 11781] total clauses 611470 sha 2354515f4c673a1b781716e09a29297e2da909fd096e48d76a47dcb28e1c0ddc
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22619 of 700728 clauses in core                            
+c 113689 of 231377 lemmas in core using 9219167 resolution steps
+c 0 RAT lemmas in core; 101969 redundant literals in core lemmas
+s VERIFIED
+c verification time: 254.770 seconds
+PASS jointly certified eleven-label exclusion 0
+c detected empty clause; start verification via backward checking
+c 22277 of 713762 clauses in core                            
+c 97907 of 196238 lemmas in core using 8077596 resolution steps
+c 0 RAT lemmas in core; 91109 redundant literals in core lemmas
+s VERIFIED
+c verification time: 238.823 seconds
+PASS jointly certified eleven-label exclusion 0
+c detected empty clause; start verification via backward checking
+c 24320 of 611470 clauses in core                            
+c 124151 of 247915 lemmas in core using 10645849 resolution steps
+c 0 RAT lemmas in core; 114718 redundant literals in core lemmas
+s VERIFIED
+c verification time: 276.151 seconds
+PASS jointly certified eleven-label exclusion 0
+PASS every one of the 15 true two-level physical fixed-cut endpoint representatives at balanced-section budget19 independently verified. Combined with slope rigidity, a six-dimensional polar eleven-vertex outer of total residual rank exactly 2 must have at least TWENTY vertices in the balanced four-section. Not a proof that an unrestricted factorization of width eleven is impossible.

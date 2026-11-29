@@ -1,0 +1,3 @@
+fold seq (0, 1) cost 4 rows/cols 12 9 extreme costs [] simplest total 13
+fold seq (0, 1, 2) cost 6 rows/cols 7 6 extreme costs [] simplest total 12
+PASS source literal rank-one fold total certified upper 12

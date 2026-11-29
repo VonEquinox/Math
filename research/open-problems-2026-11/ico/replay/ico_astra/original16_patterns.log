@@ -1,0 +1,7 @@
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 3 9 colorder 3 degreeorder 1 distinct S_p x S_q 0
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 4 8 colorder 762 degreeorder 99 distinct S_p x S_q 2
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 5 7 colorder 48060 degreeorder 2254 distinct S_p x S_q 135
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 6 6 colorder 563007 degreeorder 11323 distinct S_p x S_q 531
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 4 7 colorder 48 degreeorder 8 distinct S_p x S_q 0
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 5 6 colorder 1027 degreeorder 94 distinct S_p x S_q 1
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 5 5 colorder 5 degreeorder 1 distinct S_p x S_q 0

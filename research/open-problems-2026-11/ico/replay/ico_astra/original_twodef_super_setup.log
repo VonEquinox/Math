@@ -1,0 +1,3 @@
+native defect D (0, 1) exact Γ_D rays 46 counts by defect Counter({-1: 24, 0: 18, 1: 4}) signed possible shared true faces 71 51 cardinalities [(0, {2: 8, 6: 8, 4: 8, 9: 4, 5: 20, 10: 5, 3: 16, 19: 2}), (1, {2: 5, 3: 16, 5: 20, 7: 4, 10: 4, 15: 2})]
+all sign-spanning projected true cones 82 dimensions/facets {(1, 1): 4, (2, 2): 22, (3, 4): 2, (3, 3): 34, (4, 4): 16, (4, 5): 4} distinct exact supporting/span hyperplanes 63
+PASS independent arbitrary-completion overgroup of actual contact facet/equality planes 65

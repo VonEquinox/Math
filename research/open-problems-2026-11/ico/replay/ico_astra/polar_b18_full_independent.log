@@ -1,0 +1,91 @@
+PASS every modular proof outside deliberately admitted 166-point real-lift superset: exact literal proof formulas and physical directions [99, 15939]
+PASS overgenerous modular survivor set cardinality 166 ALL full projective lines 15 ALL literal two-axis pencils, at most 5 through any point, so no full plane
+mod representative 0 (1, 0, 0, 0, 0) 6 relaxed face count 243 intersection of ALL associated real face spans, dim 1 basis [{0: '(1, 0)'}]
+mod representative 1 (1, 0, 0, 0, 1) 15 relaxed face count 132 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(1, 1), Fraction(0, 1))', 4: '(1, 0)'}]
+mod representative 2 (1, 0, 0, 0, 2) 30 relaxed face count 124 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(3, 1), Fraction(-2, 1))', 4: '(1, 0)'}]
+mod representative 3 (1, 0, 0, 0, 3) 30 relaxed face count 123 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(0, 1), Fraction(1, 1))', 4: '(1, 0)'}]
+mod representative 5 (1, 0, 0, 0, 5) 30 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 7 (1, 0, 0, 0, 7) 30 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 10 (1, 0, 0, 0, 10) 15 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 12 (1, 0, 0, 1, 1) 10 relaxed face count 111 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(1, 1), Fraction(0, 1))', 3: '(Fraction(1, 1), Fraction(0, 1))', 4: '(1, 0)'}]
+real lift safe? 0 True containment in physical pencil for every basis? True
+real lift safe? 1 True containment in physical pencil for every basis? True
+real lift safe? 2 True containment in physical pencil for every basis? True
+real lift safe? 3 True containment in physical pencil for every basis? True
+real lift safe? 5 True containment in physical pencil for every basis? True
+real lift safe? 7 True containment in physical pencil for every basis? True
+real lift safe? 10 True containment in physical pencil for every basis? True
+real lift safe? 12 True containment in physical pencil for every basis? True
+PASS modular rigid true planes plus rank-four isolated points wherever common exact face intersection is nonzero.
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 2, 60) orbit 15 true breakpoints 10 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 6, 56) orbit 30 true breakpoints 6 minimum noncut 22
+explicit exact sharp three-level witness: blocks (1, 12, 50) t=phi^2 exact sizes 8 12 connected components (vertices/edges) [(10, 16), (10, 16)]
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 12, 50) orbit 30 true breakpoints 9 minimum noncut 20
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 12, 48) orbit 5 true breakpoints 5 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 20, 40) orbit 10 true breakpoints 8 minimum noncut 28
+PASS sharp balanced rank-five minimum TWENTY over every real three-distinct-level coefficient direction among all 90 projective pencils. Exact lower+upper for the fixed-slope factorization problem only.
+PASS all real budget18 slopes are two-level cuts. No modular timeout was treated as exclusion.
+cut 2 budget 18 total eligible omitted sets 26 actual H3-orbits 9 maximal 19 actual H3-orbits 6 maximal (rep,orbit,cost) [(16, 4, 18), (160, 2, 18), (544, 2, 18), (640, 2, 18), (16416, 8, 18), (49152, 1, 18)]
+cut 3 budget 18 total eligible omitted sets 14 actual H3-orbits 4 maximal 6 actual H3-orbits 1 maximal (rep,orbit,cost) [(16385, 6, 18)]
+vars clauses shape k nontrivial-pairs anchors 9430 263164 (30, 18) 11 17654 [[29, 13], [16, 9], [3, 8], [5, 11], [27, 5], [10, 1], [15, 2], [1, 3]]
+sha256 61dab7a3e25c64cbee989e0759ebc5dd8440aa656460edaf55adb1c8f40d0d5a
+vars clauses shape k nontrivial-pairs anchors 9430 263725 (30, 18) 11 17705 [[29, 13], [28, 10], [21, 14], [12, 9], [4, 12], [24, 1], [16, 3], [5, 2]]
+vars clauses shape k nontrivial-pairs anchors 9430 262427 (30, 18) 11 17587 [[29, 15], [25, 9], [21, 8], [23, 7], [11, 10], [27, 1], [13, 3], [1, 2]]
+sha256 2f273d6dbbe5defbd45ae881e719404447612cbe595fd5dd9cbd75fa527ddc6b
+sha256 33caedca09a9076fa2320e33ed3189effd390b89040e2bdcc367e41763b9daa7
+vars clauses shape k nontrivial-pairs anchors 9430 263076 (30, 18) 11 17646 [[26, 14], [19, 6], [9, 5], [20, 4], [8, 10], [15, 0], [7, 3], [0, 2]]
+sha256 a0ca2d9b12b919c19d5c5a97ef287dbd14eff17af8b8f16f172020611bb23e9a
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1191, 12205] total clauses 611501 sha b88a20594ae6d346cff6f0d594f47018ba6b1eca2b12f0932789dc587ce3d040
+solver/archived code 20
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1086, 12014] total clauses 603691 sha dfc8d28b2a9c89803206673b09837b2a28bcca944742d0167d7384549fe29f8d
+solver/archived code 20
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1106, 11996] total clauses 604384 sha eae3d1e8f0bcf1502adc963f23e057511272b435cc52530905c37a64a048ed41
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 21401 of 604384 clauses in core                            
+c 76058 of 184888 lemmas in core using 6125408 resolution steps
+c 0 RAT lemmas in core; 60119 redundant literals in core lemmas
+s VERIFIED
+c verification time: 172.571 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 9474 270151 (30, 18) 11 18261 [[16, 8], [18, 10], [24, 7], [17, 9], [29, 12], [21, 1], [28, 2], [1, 3]]
+sha256 df304d7a92f3c587262470d2f5a356c3d5b8e39c93d9022a95074d72a852a460
+c detected empty clause; start verification via backward checking
+c 23565 of 611501 clauses in core                            
+c 118431 of 254434 lemmas in core using 9003423 resolution steps
+c 0 RAT lemmas in core; 93260 redundant literals in core lemmas
+s VERIFIED
+c verification time: 199.806 seconds
+PASS jointly certified eleven-label exclusion 0
+vars clauses shape k nontrivial-pairs anchors 9518 276962 (30, 18) 11 18852 [[26, 17], [10, 7], [3, 6], [15, 10], [5, 13], [16, 0], [27, 2], [0, 3]]
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1086, 11894] total clauses 609039 sha c85a195f22baa034d401372c676429982168a737cfc48eb90bc0c15569aaa689
+sha256 a353a9e94e7f39439e40f5cfd34fabd070a5a5c3da6266c7821383e285bf422f
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 23570 of 603691 clauses in core                            
+c 90190 of 202501 lemmas in core using 7290982 resolution steps
+c 0 RAT lemmas in core; 79528 redundant literals in core lemmas
+s VERIFIED
+c verification time: 228.807 seconds
+PASS jointly certified eleven-label exclusion 0
+PASS real cut 2 missing-endpoint maximal envelope 160 all unrestricted eleven common outside-label NMF ruled out.
+vars clauses shape k nontrivial-pairs anchors 9474 266796 (30, 18) 11 17956 [[26, 13], [21, 0], [7, 4], [22, 7], [8, 11], [14, 14], [2, 6], [0, 3]]
+sha256 44f6b5dad562495dcd210ce45647dc9e5e3445e4e5d0f708f4ad09304f47040d
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1462, 11781] total clauses 611470 sha 2354515f4c673a1b781716e09a29297e2da909fd096e48d76a47dcb28e1c0ddc
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22586 of 609039 clauses in core                            
+c 87625 of 202989 lemmas in core using 6728001 resolution steps
+c 0 RAT lemmas in core; 71576 redundant literals in core lemmas
+s VERIFIED
+c verification time: 172.438 seconds
+PASS jointly certified eleven-label exclusion 0
+PASS real cut 2 missing-endpoint maximal envelope 49152 all unrestricted eleven common outside-label NMF ruled out.
+c detected empty clause; start verification via backward checking
+c 24320 of 611470 clauses in core                            
+c 124151 of 247915 lemmas in core using 10645849 resolution steps
+c 0 RAT lemmas in core; 114718 redundant literals in core lemmas
+s VERIFIED
+c verification time: 265.242 seconds
+PASS jointly certified eleven-label exclusion 0
+PASS all seven actual H3 fixed-cut omitted-endpoint orbits at budget18 via only 30 universally valid physical rows. Thus every 6D polar eleven-source outer of intrinsic total residual rank2 has at least NINETEEN vertices in its balanced four-section; not an unrestricted lower of 12.

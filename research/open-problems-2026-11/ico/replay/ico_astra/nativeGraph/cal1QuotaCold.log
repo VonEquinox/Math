@@ -1,0 +1,27 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS actual calibrated/noncalibrated weighted 1 5 10 1002436 > 1000017
+PASS actual calibrated/noncalibrated weighted 1 6 10 1002437 > 1000011
+PASS actual calibrated/noncalibrated weighted 1 7 10 1008203 > 1000002
+PASS actual calibrated/noncalibrated weighted 3 5 10 1000101 > 1000021
+PASS actual calibrated/noncalibrated weighted 3 6 10 1015390 > 1000017
+OPEN no basic weight 5 5
+PASS actual calibrated/noncalibrated weighted 5 6 10 1005038 > 1000014
+OPEN no basic weight 6 5
+PASS actual calibrated/noncalibrated weighted 6 6 5 1030279 > 1000011
+PASS actual calibrated/noncalibrated weighted 7 5 20 1011213 > 1000015
+PASS actual calibrated/noncalibrated weighted 15 5 5 1021969 > 1000020
+PASS actual calibrated/noncalibrated weighted 17 5 10 1001820 > 1000026
+PASS actual calibrated/noncalibrated weighted 17 6 10 1010323 > 1000017
+PASS actual calibrated/noncalibrated weighted 19 5 10 1002149 > 1000010
+PASS actual calibrated/noncalibrated weighted 20 5 10 1000842 > 1000028
+PASS actual calibrated/noncalibrated weighted 20 6 10 1008366 > 1000020
+PASS actual calibrated/noncalibrated weighted 21 5 20 1017738 > 1000010
+PASS actual calibrated/noncalibrated weighted 22 5 20 1010326 > 1000017
+PASS actual calibrated/noncalibrated weighted 28 5 10 1006046 > 1000011
+PASS actual calibrated/noncalibrated weighted 54 5 5 1047618 > 999999
+PASS actual calibrated/noncalibrated weighted 67 5 20 1008648 > 1000019
+PASS actual calibrated/noncalibrated weighted 74 5 10 1003773 > 1000026
+PASS actual calibrated/noncalibrated weighted 76 5 10 1011073 > 1000016
+PASS actual calibrated/noncalibrated weighted 92 5 10 1047618 > 999999
+PASS actual calibrated/noncalibrated weighted 101 5 10 1250000 > 1000000

@@ -1,0 +1,31 @@
+N=30 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 32711 {0: 32711} of 32711
+N=31 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 12307 {0: 12307} of 12307
+N=31 bit audited, 0=closed,1=feasible necessary relaxation,2=OPEN 12307 {0: 12307} of 12307
+N=32 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 30144 {0: 30144} of 30144
+N=33 final audited, 0=closed,1=feasible necessary relaxation,2=OPEN 7724 {0: 7724} of 7724
+PASS frozen canonical eight-direction universe 151197 analytic 24915 additional pre-medial geometry 22130 additional medial 64984 total distinct excluded 112029 left unresolved 39168
+remaining by number of positive circuits [(34, 14753), (35, 4297), (36, 9496), (37, 1250), (38, 5285), (39, 185), (40, 2684), (41, 5), (42, 1107), (44, 106)]
+PASS union with independent true mirror-Hall exclusions: old-and-native count 112029 of mirror25127 already in it 21818 new distinct mirror exclusions 3309 all distinct exclusions 115338 remaining 35859
+unresolved by N [(34, 13155), (35, 3512), (36, 8885), (37, 1111), (38, 5131), (39, 163), (40, 2684), (41, 5), (42, 1107), (44, 106)]
+among remaining only, forced one-or-more dense true directed mirrors 25824 forced genuine FULL one-mirror equivariant transfer to 20x17/width9 (NOT excluded) 53 latter by N [(34, 45), (36, 8)]
+PASS clockwise 20x17 half-table rank10, therefore captured mirrors actually EXCLUDE 27617 all source charts. New vs base 53 additional N33/34 exact representative native atlas 13110 whole atlas statuses [((33, 0), 7724), ((34, 0), 21038)]
+PASS all-edge strict-max root geometry exclusions 29382 additional not in base/orbit/captured 0 independent replay True
+PASS midnight union all distinct excluded 128501 of 151197 remaining 22696 unresolved N [(35, 3512), (36, 8877), (37, 1111), (38, 5131), (39, 163), (40, 2684), (41, 5), (42, 1107), (44, 106)]
+PASS source motif quota-33,763, additional in this dedup union 288
+PASS exact no-five common source contexts additional exclusions 734 total such charts 20031
+PASS independently checked disjoint-pair capacity on 3--4 complete triple contexts, additional exclusions 846
+PASS native weighted-source-motif union all distinct excluded 130369 remaining 20828 unresolved N [(35, 2876), (36, 8560), (37, 1090), (38, 4237), (39, 163), (40, 2684), (41, 5), (42, 1107), (44, 106)]
+PASS tangent+rank10 three-source exterior corpus 27478 new 1624
+PASS two common exterior pencils corpus 20116 new 205
+PASS three-common-frame exterior pencil corpus 14016 new 0
+PASS actual exterior-polar union 132198 excluded; 18999 remaining. Unresolved by N [(35, 2312), (36, 7693), (37, 961), (38, 4151), (39, 163), (40, 2501), (41, 5), (42, 1107), (44, 106)]
+actual balanced section20 + one-point contracted stress, all literal source signed representations: standalone 53082 new distinct 8578
+PASS source-union post original balanced axis: 140776 excluded 10421 remaining [(35, 1560), (36, 5121), (37, 557), (38, 1867), (39, 88), (40, 793), (41, 3), (42, 369), (44, 63)]
+extra genuine 0 or 2 defect balanced cut 102347 new independent physical ids 5187
+PASS exact mixed-two-defect source-union 145963 excluded 5234 remaining [(35, 973), (36, 1935), (37, 329), (38, 922), (39, 84), (40, 635), (41, 3), (42, 290), (44, 63)]
+COMPLETE genuine three-defect target audit, extra independent chart closures 616
+completed native face-atlas exclusions on residual shortlist 1380 fresh 191
+PASS census 146770 excluded 4427 unresolved [(35, 400), (36, 1770), (37, 284), (38, 903), (39, 79), (40, 635), (41, 3), (42, 290), (44, 63)]
+native unrestricted min-17 standalone 45112 new disjoint physical dictionary exclusions 0
+exact signed three-side capacity standalone 120767 new disjoint physical dictionary exclusions 0
+PASS true unrestricted four-dimensional transfer census 146770 excluded 4427 remaining [(35, 400), (36, 1770), (37, 284), (38, 903), (39, 79), (40, 635), (41, 3), (42, 290), (44, 63)]

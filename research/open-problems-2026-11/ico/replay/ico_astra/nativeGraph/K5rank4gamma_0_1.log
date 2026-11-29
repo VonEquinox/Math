@@ -1,0 +1,5 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+all source unmarked = physically full; missing orbit counts 0 1 2 raw 20
+R4 MISS 0 1 1 Gamma rays/rectangles 20 51 LP chain [10.0] EXACT 10000000 1000000 closed
+R4 MISS 0 2 1 Gamma rays/rectangles 20 51 LP chain [10.0] EXACT 10000000 1000000 closed

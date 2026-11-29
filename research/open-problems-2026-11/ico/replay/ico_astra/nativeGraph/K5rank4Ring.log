@@ -1,0 +1,27 @@
+row 3 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 4 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 5 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 8 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 11 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 12 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 13 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('0', '2') relative 1 -1
+row 14 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 15 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('0', '2') relative 1 -1
+row 16 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 22 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 23 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+rank4 needed motif {(1, -1): 12}
+ALL allowed, one unique projectively fixed rank4 residual; source row min(support) histogram {24: 10, 27: 10, 25: 2}
+unique projective columns 30 []
+projective rows 22 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+actual P facets represented [(2, 3), (3, 3), (4, 3), (6, 3), (9, 3), (10, 3), (11, 5), (12, 3), (13, 5), (14, 3), (20, 3), (21, 3)]
+physical masks row data [(6, {0, 1, 2, 6, 13, 28}), (6, {4, 8, 12, 16, 18, 28}), (3, {13, 5, 6}), (3, {3, 14, 7}), (3, {16, 18, 11}), (6, {3, 7, 9, 17, 19, 29}), (3, {10, 20, 15}), (6, {10, 15, 21, 22, 23, 29}), (6, {0, 2, 8, 12, 24, 28}), (3, {24, 2, 14}), (3, {8, 24, 20}), (5, {3, 14, 15, 20, 24}), (3, {17, 5, 25}), (5, {5, 6, 11, 18, 25}), (3, {25, 11, 23}), (6, {9, 17, 21, 23, 25, 29}), (6, {1, 2, 7, 13, 14, 26}), (6, {5, 7, 13, 17, 19, 26}), (6, {4, 8, 10, 16, 20, 27}), (6, {10, 11, 16, 22, 23, 27}), (3, {18, 28, 6}), (3, {3, 29, 15})]
+FULL EXACT HULL native extreme points 20 facets 22 declared inequalities 22 present 22 vertex degrees {4: 20} facet polygon sizes {4: 10, 3: 10, 5: 2} genuine facet masks missing or redundant [] []
+facet adjacency edge counts {(4, 4): 10, (3, 4): 20, (3, 5): 10} pentagons/equator counts 10 10 triangle incidence on middle {2: 1, 7: 1, 8: 1, 10: 1, 13: 1, 16: 1, 17: 1, 23: 1, 28: 1, 29: 1}
+r4 exact group 20 signed reflection folds 10
+upper 20 fold source shapes () 22 20
+upper 14 fold source shapes (0,) 14 12
+upper 12 fold source shapes (0, 6) 10 8
+all cost<=7 H3 reflection-fold states 5 cost histogram {0: 1, 2: 1, 4: 2, 6: 1} upper 12
+reflection subgroup number 10 orbits physical index [[27, 22, 21, 19, 0], [26, 15, 14, 9, 5], [24, 23, 18, 11, 4], [16, 13, 12, 6, 1]]
+NO full target reached in three one-sided mirror reflections from exactly one representative per reflection orbit 4 initial representatives (not a proof against unstructured sources).

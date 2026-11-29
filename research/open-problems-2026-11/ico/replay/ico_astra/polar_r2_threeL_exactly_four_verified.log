@@ -1,0 +1,68 @@
+full signed planar catalog with at least two genuinely mixed kernel directions, raw charts 1317 by max available slice vertices per #mixed [(2, 19), (3, 17), (4, 15)]
+lower 16 exact surviving numerical necessities {2: [(4, 2, 12, 17), (4, 3, 10, 16), (4, 3, 11, 17), (5, 2, 11, 16), (5, 2, 12, 17), (5, 2, 13, 18), (5, 2, 14, 19), (5, 3, 10, 16), (5, 3, 11, 17), (6, 2, 11, 16), (6, 2, 12, 17), (6, 2, 13, 18), (6, 2, 14, 19)], 3: [(5, 3, 10, 16), (5, 3, 11, 17)], 4: []}
+lower 17 exact surviving numerical necessities {2: [(4, 2, 12, 17), (4, 3, 11, 17), (5, 2, 12, 17), (5, 2, 13, 18), (5, 2, 14, 19), (5, 3, 11, 17), (6, 2, 12, 17), (6, 2, 13, 18), (6, 2, 14, 19)], 3: [(5, 3, 11, 17)], 4: []}
+lower 18 exact surviving numerical necessities {2: [(5, 2, 13, 18), (5, 2, 14, 19), (6, 2, 13, 18), (6, 2, 14, 19)], 3: [], 4: []}
+lower 19 exact surviving numerical necessities {2: [(5, 2, 14, 19), (6, 2, 14, 19)], 3: [], 4: []}
+PASS two signed-planar circuit count methods on all fixed-three-line-slot charts. Counts are upper bounds on actual geometric vertices, not sufficient constructions.
+k 6 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 1 [(9, 10, 12, 17, 18, 20)]
+K (0, 2, 4, 6, 8, 10) underlying physical orbit 30 raw distinct {'raw': 60, 'empty': 48, 'cover': 12} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 12) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 14) underlying physical orbit 10 raw distinct {'raw': 60, 'private': 3, 'empty': 42, 'cover': 15} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 16) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 8, 20) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 18, 'empty': 42} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 18) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 23, 'empty': 36, 'private': 1} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 20) underlying physical orbit 30 raw distinct {'raw': 60, 'cover': 24, 'empty': 36} surviving H3 reps 0
+K (0, 2, 4, 6, 16, 23) underlying physical orbit 10 raw distinct {'raw': 60, 'cover': 23, 'empty': 36, 'private': 1} surviving H3 reps 0
+K (0, 2, 4, 8, 10, 16) underlying physical orbit 60 raw distinct {'raw': 60, 'cover': 36, 'empty': 24} surviving H3 reps 0
+K (0, 2, 4, 8, 10, 18) underlying physical orbit 120 raw distinct {'raw': 60, 'cover': 30, 'empty': 30} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 18) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 30, 'cover': 30} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 20) underlying physical orbit 120 raw distinct {'raw': 60, 'empty': 36, 'cover': 24} surviving H3 reps 0
+K (0, 2, 4, 8, 12, 23) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 30, 'cover': 30} surviving H3 reps 0
+K (0, 2, 4, 12, 14, 16) underlying physical orbit 60 raw distinct {'raw': 60, 'empty': 42, 'cover': 18} surviving H3 reps 0
+K (0, 2, 8, 10, 16, 18) underlying physical orbit 20 raw distinct {'raw': 60, 'empty': 6, 'cover': 54} surviving H3 reps 0
+K (0, 2, 8, 10, 16, 20) underlying physical orbit 12 raw distinct {'raw': 60, 'cover': 60} surviving H3 reps 0
+K (0, 2, 8, 10, 18, 23) underlying physical orbit 20 raw distinct {'raw': 60, 'cover': 36, 'empty': 24} surviving H3 reps 0
+K (0, 2, 8, 12, 18, 23) underlying physical orbit 12 raw distinct {'raw': 60, 'cover': 30, 'empty': 30} surviving H3 reps 0
+PASS local coverage of every 5-core signed circuit stack 6 surviving physical marked families with multiplicity 0 total raw modulo source relabelling 55440
+k 5 true five-core signed mark types up to S3*S2, both mixed directions used, no singleton radial contraction: 3 
+K (0, 2, 4, 6, 8) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 52, 'empty': 84, 'private': 10, 'pass': 4} surviving H3 reps 4
+K (0, 2, 4, 6, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 72, 'empty': 72, 'pass': 2, 'private': 4} surviving H3 reps 2
+K (0, 2, 4, 8, 10) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 110, 'empty': 36, 'private': 4} surviving H3 reps 0
+K (0, 2, 4, 8, 12) underlying physical orbit 120 raw distinct {'raw': 150, 'cover': 100, 'empty': 48, 'private': 2} surviving H3 reps 0
+K (0, 2, 4, 8, 18) underlying physical orbit 120 raw distinct {'raw': 150, 'cover': 110, 'empty': 36, 'private': 4} surviving H3 reps 0
+K (0, 2, 4, 12, 14) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 90, 'empty': 60} surviving H3 reps 0
+K (0, 2, 4, 12, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 102, 'empty': 48} surviving H3 reps 0
+K (0, 2, 4, 12, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 90, 'empty': 60} surviving H3 reps 0
+K (0, 2, 8, 10, 16) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 150} surviving H3 reps 0
+K (0, 2, 8, 10, 18) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 138, 'empty': 12} surviving H3 reps 0
+K (0, 2, 8, 12, 18) underlying physical orbit 12 raw distinct {'raw': 150, 'cover': 150} surviving H3 reps 0
+K (0, 2, 8, 12, 23) underlying physical orbit 60 raw distinct {'raw': 150, 'cover': 114, 'empty': 36} surviving H3 reps 0
+PASS local coverage of every 5-core signed circuit stack 5 surviving physical marked families with multiplicity 360 total raw modulo source relabelling 118800
+PASS all triples of six disjoint genuine physical pentavalent chord endpoints: {'physical_unoriented': 13860, 'skew_mod': 13740, 'out_at_infinity': 60, 'missing_forced_physical': 60, 'out_finite': 20, 'empty_five_face': 20, 'concurrent_wrong_side': 40} no possible positive exterior finite OR infinite concurrency with the five true marked height families.
+PASS all allowed exterior partial-balance traces (independent rank-on-zero-face facet-adjacency oracle) (0, 2, 4, 6, 8) rays 140 rectangles 10181
+PASS all allowed exterior partial-balance traces (independent rank-on-zero-face facet-adjacency oracle) (0, 2, 4, 6, 16) rays 198 rectangles 10840
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 8) 2 3 283 unique maximal target envelopes 93
+K (0, 2, 4, 6, 8) marked family 0 coarse sufficient forced cells 150 outer demand/cap 50000000 10000000 budget4 True
+K (0, 2, 4, 6, 8) marked family 1 coarse sufficient forced cells 142 outer demand/cap 50000000 10000000 budget4 True
+split intrinsic Γ_D face linear dimension 7 vertex pairs 176 joint true target-compatibility faces 569 nonbalanced reachable 174
+K (0, 2, 4, 6, 8) marked family 2 coarse sufficient forced cells 21 outer demand/cap 10000000 10000000 budget4 False
+K (0, 2, 4, 6, 8) marked family 3 coarse sufficient forced cells 21 outer demand/cap 10000000 10000000 budget4 False
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 16) 1 3 569 unique maximal target envelopes 194
+virtual complete split (0, 2, 4, 6, 8) 3 3 283 unique maximal target envelopes 93
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 8) 2 12 283 unique maximal target envelopes 93
+all joint physical envelopes (0, 2, 4, 6, 8) 2 8649 minimum forced by pure support and 3 fixed physical pieces 233
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 293 nonbalanced reachable 126
+virtual complete split (0, 2, 4, 6, 16) 1 12 293 unique maximal target envelopes 108
+all joint physical envelopes (0, 2, 4, 6, 16) 1 20952 minimum forced by pure support and 3 fixed physical pieces 242
+split intrinsic Γ_D face linear dimension 7 vertex pairs 128 joint true target-compatibility faces 283 nonbalanced reachable 126
+PASS exact twin-face masks and multiple-label charge against all 10174 Gamma_K traces.
+virtual complete split (0, 2, 4, 6, 8) 3 12 283 unique maximal target envelopes 93
+all joint physical envelopes (0, 2, 4, 6, 8) 3 8649 minimum forced by pure support and 3 fixed physical pieces 230
+PASS exact twin-face masks and multiple-label charge against all 10833 Gamma_K traces.
+PASS exact twin-face masks and multiple-label charge against all 10174 Gamma_K traces.
+K (0, 2, 4, 6, 16) marked family 0 coarse sufficient forced cells 114 outer demand/cap 50000000 10000000 budget4 True
+K (0, 2, 4, 6, 16) marked family 1 coarse sufficient forced cells 22 outer demand/cap 10000000 10000000 budget4 False
+PASS all five/six-failure 3-real-common-L polar total-rank-two cases excluded. Hence EXACTLY FOUR truly failed blocks in this conditional model. Does not rule out three real L slots or unrestricted width eleven.

@@ -1,0 +1,5 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS exact 2x4 rank7, positive scales, four missed true faces [6, 7, 8, 9] empty common section intersection; independently normalized t bounds [(Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1))]
+PASS physical stabilizer map, isolated source 8 forced true native columns [14, 5, 20, 11]
+PASS physical stabilizer map, isolated source 8 forced true native columns [18, 3, 5, 20]

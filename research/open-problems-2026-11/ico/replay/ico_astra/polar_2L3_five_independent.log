@@ -1,0 +1,110 @@
+PASS all triples of six disjoint genuine physical pentavalent chord endpoints: {'physical_unoriented': 13860, 'skew_mod': 13740, 'out_at_infinity': 60, 'missing_forced_physical': 60, 'out_finite': 20, 'empty_five_face': 20, 'concurrent_wrong_side': 40} no possible positive exterior finite OR infinite concurrency with the five true marked height families.
+PASS complete actual 5/6-target signed catalog DS
+PASS complete actual 5/6-target signed catalog SSS
+BEGIN [0, 2, 4, 6, 16] [3, 5, 10, 12, 16] pair model DS
+BEGIN [0, 2, 4, 6, 8] [3, 5, 10, 12, 16] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (0, 16) dimension 3 rays 3 true labelled compatibility faces 2
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [3, 5, 10, 12, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [3, 12, 5, 16, 10] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (0, 8) dimension 3 rays 3 true labelled compatibility faces 1
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 5, 10, 12, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [3, 10, 5, 12, 16] pair model DS
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 10, 5, 12, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [3, 12, 5, 16, 10] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (2, 6) dimension 4 rays 6 true labelled compatibility faces 12
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [3, 12, 5, 16, 10] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 3, 16, 12] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (2, 6) dimension 5 rays 14 true labelled compatibility faces 32
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 12, 5, 16, 10] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [3, 12, 10, 16, 5] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 6) dimension 6 rays 30 true labelled compatibility faces 75
+group (2, 3) allowable marked split families 2
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (4,) allowable marked split families 68
+exact SHARED nonbalanced raw three-sheet cone (0, 4) dimension 3 rays 3 true labelled compatibility faces 4
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 12, 10, 16, 5] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [3, 12, 16, 21, 10] pair model DS
+combined distinct marked cover and minor masks 2
+combined distinct marked cover and minor masks 14
+outside 4 physical Γ_K rectangles 10840
+exact SHARED nonbalanced raw three-sheet cone (2, 6) dimension 6 rays 19 true labelled compatibility faces 42
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 12, 16, 21, 10] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [3, 21, 10, 12, 16] pair model DS
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [3, 21, 10, 12, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [5, 10, 3, 16, 12] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 6) dimension 5 rays 12 true labelled compatibility faces 23
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 8] [5, 10, 3, 16, 12] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [10, 21, 3, 16, 12] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 6) dimension 6 rays 23 true labelled compatibility faces 50
+group (2, 3) allowable marked split families 5
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (4,) allowable marked split families 79
+combined distinct marked cover and minor masks 5
+combined distinct marked cover and minor masks 35
+outside 4 physical Γ_K rectangles 10181
+RESULT [0, 2, 4, 6, 16] [5, 10, 3, 16, 12] DS {'joint_radon': 14} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 12, 16, 3] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (0, 2) dimension 4 rays 6 true labelled compatibility faces 10
+group (2, 3) allowable marked split families 4
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (4,) allowable marked split families 121
+combined distinct marked cover and minor masks 4
+combined distinct marked cover and minor masks 0
+RESULT [0, 2, 4, 6, 16] [5, 10, 12, 16, 3] DS {'required_groups_joint_minor': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 12, 3, 10, 16] pair model DS
+exact SHARED nonbalanced raw three-sheet cone (4, 16) dimension 3 rays 3 true labelled compatibility faces 4
+group (2, 3) allowable marked split families 0
+RESULT [0, 2, 4, 6, 16] [5, 12, 3, 10, 16] DS {'required_twin_nonbalance_or_minor': 1} OPEN 0
+RESULT [0, 2, 4, 6, 8] [10, 21, 3, 16, 12] DS {'joint_radon': 35} OPEN 0
+PASS all true five-failure core cases DS 13 no remaining.
+BEGIN [0, 2, 4, 6, 8] [3, 12, 5, 10, 16]
+BEGIN [0, 2, 4, 6, 16] [3, 12, 5, 10, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 8) dimension 4 extremal rays 8 true paired target envelopes 9
+group (2,) allowable marked split families 7
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 8) dimension 6 extremal rays 32 true paired target envelopes 32
+group (3,) allowable marked split families 16
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (2,) allowable marked split families 31
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 39 all true zero-column faces 967
+group (3,) allowable marked split families 31
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 63 all true zero-column faces 1436
+LOOSE compatible nonnegative two-sheet supports 16585
+group (4,) allowable marked split families 1585
+LOOSE compatible nonnegative two-sheet supports 31073
+group (4,) allowable marked split families 1712
+RESULT [0, 2, 4, 6, 8] [3, 12, 5, 10, 16] {'nodes': 1, 'verified_joint_clique': 1} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [5, 10, 3, 12, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (2,) allowable marked split families 79
+RESULT [0, 2, 4, 6, 16] [3, 12, 5, 10, 16] {'nodes': 70, 'verified_joint_clique': 16, 'verified_reused_clique': 15} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 3, 12, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 8) dimension 8 extremal rays 128 true paired target envelopes 142
+group (3,) allowable marked split families 79
+group (4,) allowable marked split families 3217
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (2,) allowable marked split families 121
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (3,) allowable marked split families 68
+group (4,) allowable marked split families 23354
+hierarchical verified nodes Counter({'nodes': 20000, 'verified_reused_clique': 3949, 'verified_joint_clique': 3082, 'consistency': 539, 'intrinsic_group_overlap': 7}) unfrozen endpoints 0
+RESULT [0, 2, 4, 6, 8] [5, 10, 3, 12, 16] {'nodes': 22451, 'verified_joint_clique': 2889, 'verified_reused_clique': 4709, 'consistency': 424, 'intrinsic_group_overlap': 10} OPEN 0
+BEGIN [0, 2, 4, 6, 8] [10, 21, 3, 12, 16]
+group (2,) allowable marked split families 79
+group (3,) allowable marked split families 79
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 2 underlying rays 39 all true zero-column faces 967
+LOOSE compatible nonnegative two-sheet supports 27129
+group (4,) allowable marked split families 8776
+RESULT [0, 2, 4, 6, 8] [10, 21, 3, 12, 16] {'nodes': 44776, 'verified_joint_clique': 5001, 'verified_reused_clique': 10185, 'consistency': 950, 'intrinsic_group_overlap': 16} OPEN 0
+RESULT [0, 2, 4, 6, 16] [5, 10, 3, 12, 16] {'nodes': 137063, 'verified_joint_clique': 20142, 'verified_reused_clique': 26535, 'consistency': 4114, 'intrinsic_group_overlap': 93} OPEN 0
+PASS all true five-failure core cases SSS 5 no remaining.
+PASS scope: ['DS', 'SSS'] three actually marked transverse opposite pairs in this precise family cannot cover five or six truly failed polar target blocks in a six-dimensional eleven-source outer of total residual rank two.

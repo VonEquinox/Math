@@ -1,0 +1,13 @@
+fold seq (0, 1) cost 4 rows/cols 12 9 extreme costs [(0, 12), (1, 9)] simplest total 13
+fold seq (0, 1, 2) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+fold seq (0, 2) cost 4 rows/cols 12 10 extreme costs [(0, 12), (1, 10)] simplest total 14
+fold seq (0, 2, 1) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+fold seq (1, 0) cost 4 rows/cols 12 9 extreme costs [(0, 12), (1, 9)] simplest total 13
+fold seq (1, 0, 2) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+fold seq (1, 2) cost 4 rows/cols 12 9 extreme costs [(0, 12), (1, 9)] simplest total 13
+fold seq (1, 2, 0) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+fold seq (2, 0) cost 4 rows/cols 12 10 extreme costs [(0, 12), (1, 10)] simplest total 14
+fold seq (2, 0, 1) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+fold seq (2, 1) cost 4 rows/cols 12 9 extreme costs [(0, 12), (1, 9)] simplest total 13
+fold seq (2, 1, 0) cost 6 rows/cols 7 6 extreme costs [(0, 7), (1, 6)] simplest total 12
+PASS source literal rank-one fold total certified upper 12

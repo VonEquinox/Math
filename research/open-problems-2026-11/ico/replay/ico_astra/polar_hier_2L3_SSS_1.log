@@ -1,0 +1,17 @@
+BEGIN [0, 2, 4, 6, 16] [3, 12, 5, 10, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (2,) allowable marked split families 31
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (3,) allowable marked split families 31
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 63 all true zero-column faces 1436
+LOOSE compatible nonnegative two-sheet supports 31073
+group (4,) allowable marked split families 1712
+RESULT [0, 2, 4, 6, 16] [3, 12, 5, 10, 16] {'nodes': 70, 'verified_joint_clique': 16, 'verified_reused_clique': 15} OPEN 0
+BEGIN [0, 2, 4, 6, 16] [5, 10, 3, 12, 16]
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (2,) allowable marked split families 121
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (3,) allowable marked split families 68
+group (4,) allowable marked split families 23354
+hierarchical verified nodes Counter({'nodes': 20000, 'verified_reused_clique': 3949, 'verified_joint_clique': 3082, 'consistency': 539, 'intrinsic_group_overlap': 7}) unfrozen endpoints 0
+RESULT [0, 2, 4, 6, 16] [5, 10, 3, 12, 16] {'nodes': 137063, 'verified_joint_clique': 20142, 'verified_reused_clique': 26535, 'consistency': 4114, 'intrinsic_group_overlap': 93} OPEN 0

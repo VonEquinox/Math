@@ -1,0 +1,13 @@
+physical cut shore 3 canonical endpoint rays 15 mother intrinsic facets 31 all32 original physical vertices confirmed strictly between actual endpoints
+actual original 6D to balanced 4D cut: fixed mandatory true T vertices 12 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] other genuine native columns can use at most four factors 8
+vars clauses shape k nontrivial-pairs anchors 13821 398707 (31, 20) 11 26564 [(24, 17), (23, 1), (21, 4), (20, 9), (17, 11), (18, 7), (7, 5), (19, 2)]
+sha256 b24a7e69d46d6f1122cad4b0e89abbc6ec1544493903cada918ee0d1db86c180
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1944, 16792] total clauses 873467 sha 671d4a0953e970289146f9f36900dc3477d2ae24084fd0fc52059fd2704b927e
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 23434 of 873467 clauses in core                            
+c 69250 of 161146 lemmas in core using 4998556 resolution steps
+c 0 RAT lemmas in core; 57661 redundant literals in core lemmas
+s VERIFIED
+c verification time: 154.403 seconds
+PASS jointly certified eleven-label exclusion 1

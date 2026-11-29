@@ -1,0 +1,6 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS original 30 native inequality restrictions in a 5-space by all 27405 four-constraint choices: 33 physical K rays
+PASS 28 independent local cones via opposite-basis rank DD for the 13 actual two/three-face orbits among all 165 raw sets.
+PASS second finitization: all rank-two orderings, 50 true dihedral types, all 2086 axis/matrix-face binding cases with both axial alternatives.
+PASS elementwise equality of actual geometry, retained conservative rays and all supports; alternate geometry emitted.

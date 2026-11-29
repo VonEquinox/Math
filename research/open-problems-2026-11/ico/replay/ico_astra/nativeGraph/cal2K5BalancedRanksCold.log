@@ -1,0 +1,51 @@
+actual cone of 10 fixed rows rank4; all extreme rays count 12 incidence degree Counter({3: 10, 5: 2}) source native columns Counter({2: 10, 3: 10, 1: 10}) observed extreme columns 10 each facet extreme incidences [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS Q exact 12 vertices (10 compulsory simple and 2 other pentavalent), 10 independent face-local extra P0 targets are truly vertices in rank-four target, outside conv(all ten compulsory); containing them needs both actual apices or >=4 new vertices with one apex or >=5 without [4, 7]
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS independent Q physical exterior paired secants: 2x4 oriented sets 10 but NO 2x5. In particular no way of 11 hits on 2x6.
+PASS independent three complete native rows: no 3x3 chart even using only the 2x2 strict projective conditions.
+alternate necessity 9 1 5080 0 0 not excluded 0
+alternate necessity 10 1 120 40 2400 not excluded 0
+alternate necessity 10 2 120 0 0 not excluded 0
+PASS all seven globally viable projected-left nonzero-height profiles excluded, including one or both true apices, without numerical/private/sided secondary propagation.
+PASS low signed height split 2 7 apices 1 marks 11 mask instances 2 all target-first graphs 0 before extra faces 0 examined further face assignments 0 remaining 0
+PASS low signed height split 3 4 apices 1 marks 9 mask instances 110 all target-first graphs 210 before extra faces 0 examined further face assignments 0 remaining 0
+PASS low signed height split 3 4 apices 1 marks 10 mask instances 22 all target-first graphs 10 before extra faces 10 examined further face assignments 600 remaining 0
+PASS low signed height split 3 4 apices 2 marks 10 mask instances 66 all target-first graphs 10 before extra faces 0 examined further face assignments 0 remaining 0
+PASS independent all actual source slots RGS census 3 5 10 20 total native masks 1
+PASS independent all actual source slots RGS census 3 5 9 690 total native masks 10
+PASS true full-width source closure 3 5 every target-first chart 710 remaining individual charts 0 all true orbits 0 matches the other implementation; isolated slots included.
+PASS independent all actual source slots RGS census 4 4 10 10 total native masks 1
+PASS independent all actual source slots RGS census 4 4 9 2000 total native masks 10
+PASS true full-width source closure 4 4 every target-first chart 2010 remaining individual charts 10 all true orbits 1 matches the other implementation; isolated slots included.
+PASS independent all actual source slots RGS census 3 6 10 305 total native masks 1
+PASS true full-width source closure 3 6 every target-first chart 305 remaining individual charts 5 all true orbits 1 matches the other implementation; isolated slots included.
+PASS independent all actual source slots RGS census 4 5 10 2190 total native masks 1
+PASS true full-width source closure 4 5 every target-first chart 2190 remaining individual charts 45 all true orbits 6 matches the other implementation; isolated slots included.
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS exact 2x4 rank7, positive scales, four missed true faces [6, 7, 8, 9] empty common section intersection; independently normalized t bounds [(Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1))]
+PASS physical stabilizer map, isolated source 8 forced true native columns [14, 5, 20, 11]
+PASS physical stabilizer map, isolated source 8 forced true native columns [18, 3, 5, 20]
+PASS exact source upper/demand leftAllSlotModels 1 1196530 1242775
+PASS exact source upper/demand leftAllSlotModels 3 1000003 1055557
+PASS exact source upper/demand leftAllSlotModels 4 999999 1333332
+PASS exact source upper/demand leftAllSlotModels 6 1228075 1245618
+PASS exact source upper/demand leftAllSlotModels 7 1007500 1010000
+PASS exact source upper/demand leftEmptyBridge 0 1131853 1191947
+PASS exact source upper/demand leftEmptyBridge 1 1201345 1234901
+PASS all 7 strict reference-free recomputations; cold endpoint masks agree for all eight native classes.
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS all 12 original zero restrictions have rank3 in the fixed four-space; projected pairs have rank4 except only true axial pair: equal shared cap at 2phi.
+punctured 20 20 fool 6 [[19, 15], [17, 14], [16, 10], [13, 6], [7, 11], [6, 19]]
+vars clauses shape k nontrivial-pairs anchors 5619 148280 (20, 20) 8 14415 [[19, 15], [17, 14], [16, 10], [13, 6], [7, 11], [6, 19]]
+sha256 0fdea870623dfeedb66306b585752b1e89526e2015113d77ddcb6b68f5cfde38
+PASS rank+>=9 for all-one remainder after both polar faces removed.
+punctured 20 20 fool 6 [[19, 17], [17, 15], [5, 16], [16, 19], [11, 11], [4, 10]]
+vars clauses shape k nontrivial-pairs anchors 5619 148280 (20, 20) 8 14415 [[19, 17], [17, 15], [5, 16], [16, 19], [11, 11], [4, 10]]
+sha256 8e7c39519eb20fb394254cb7af07bf26253b10df751a81386664ec7ad9bdac4c
+PASS rank+>=9 for all-one remainder after both polar faces removed.
+PASS every true candidate in K5 has fixed-left/right/full-left ranks 6/7/7, all NINE real profiles noncalibrated, original xc not decided.

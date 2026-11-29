@@ -1,0 +1,12 @@
+PASS independent physical 15 K4 targets, all 20 Gamma supports via fresh rank adjacency and primitive rays reconstructed solely from balance kernels; fixed-face census {(13, 0): 18, (12, 0): 10, (13, 1): 2} two truly singleton-only rays on original target columns [(13,), (22,)] ; all 30 true coefficients over Q(phi), exact archived 18x30 matrix agrees under actual ray correspondence.
+vars clauses shape k nontrivial-pairs anchors 8861 241172 (18, 30) 11 16004 [[16, 25], [15, 24], [14, 23], [17, 1], [13, 16], [12, 3], [9, 22], [5, 29], [1, 27]]
+sha256 853c2e1e6f8a7be1c9e788ecb012d7a185ec65e45329ec13f02b37bb7071967b
+shed parsing
+c detected empty clause; start verification via backward checking
+c 6192 of 241172 clauses in core                            
+c 4701 of 22789 lemmas in core using 240912 resolution steps
+c 0 RAT lemmas in core; 2283 redundant literals in core lemmas
+s VERIFIED
+c verification time: 5.941 seconds
+
+PASS any unrestricted true width-eleven factorization has genuine native K6 failure rows meeting at least FIVE of the six nodes. General width eleven still unresolved.

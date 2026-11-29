@@ -1,0 +1,174 @@
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success
+/workspace/scratch/210b4827bb10/ico_astra/pent10_gamma_puncture.py:35: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.ones(len(Y)),A_ub=-csc_matrix(em[ix0].astype(float)),b_ub=-np.ones(len(ix0)),bounds=(0,None),method='highs',options={'threads':1});assert r.success

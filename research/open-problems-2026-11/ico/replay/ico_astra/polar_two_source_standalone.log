@@ -1,0 +1,5 @@
+Unequal edge ratios: (0, 8) (1, 11) ((-14, 16), (-32, 32)) ((18, -16), (32, -32))
+Unequal edge ratios: (0, 8) (1, 11) ((-18, 16), (-32, 32)) ((14, -16), (32, -32))
+PASS regular geometry from icosahedral edge centers; all 32 facet support values add; all 28,800 mixed sums; both summands nonhomothetic.
+PASS compact certificate: 20 points, all 400 differences x 32 halfspaces, all 30 hull vertices appear as differences.
+PASS independent polar primitive line minor intersections and all real possible multi-contact poles: multiplicities [(2, 1470), (3, 60), (4, 190), (6, 24), (7, 10), (11, 6), (12, 15)] >=11 all ideal, 15 high poles exactly the original 15 vertex directions, all 11/32 and 12/24 eligible. [((11, 32), 6), ((12, 24), 15)] sharp Cpolar(2,q) [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 24, 25, 26, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]

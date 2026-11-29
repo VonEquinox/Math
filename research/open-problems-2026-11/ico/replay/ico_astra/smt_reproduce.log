@@ -1,0 +1,12 @@
+[((0, 'remain'), 1), ((2, 'remain'), 1), ((4, 'remain'), 4), ((5, 'remain'), 2), ((6, 'remain'), 16), ((7, 'remain'), 14), ((8, 'rank'), 55), ((9, 'rank'), 47), ((10, 'rank'), 69), ((11, 'rank'), 48)]
+TEST WIDTH 9
+building direct model 20 17 9 constraints 212948 strict comparisons 22386 bytes 9567808
+unsat
+
+elapsed 8.079907607000223
+TEST WIDTH 10
+building direct model 20 17 10 constraints 236578 strict comparisons 22386 bytes 10671717
+sat
+
+EXACT RRCB WITNESS [[719856, 16513], [385008, 67585], [57352, 59118], [824196, 10722], [7170, 113494], [655946, 1656], [327834, 45336], [215153, 120324], [1047567, 6], [303, 5432]]
+elapsed 5.35659263100024

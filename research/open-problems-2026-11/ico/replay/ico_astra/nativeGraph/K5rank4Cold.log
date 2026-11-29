@@ -1,0 +1,2 @@
+PASS exactly all twelve row amplitudes =1 for ordinary rank4; every other legal vector yields ordinary rank5 (fixed core spans four and both hinges live on one extra independent rowspace direction).
+PASS full exact pointed ray cone, 20 genuine vertices and 22 facets (2 pentagons, 10 quadrilaterals, 10 triangles), 10 omitted native columns exactly positive combinations of two vertex rays; row/column normalizations neither create nor discard factor constraints. An EF of this 3-polytope with 9 facets is exactly sufficient for the all-one branch to solve original width11.

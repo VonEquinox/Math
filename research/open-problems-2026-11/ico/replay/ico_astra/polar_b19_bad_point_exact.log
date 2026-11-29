@@ -1,0 +1,4 @@
+real distinct span annihilators at residue 127 11 Counter({2: 6, 1: 4, 0: 1})
+complete algebraic matroid closure Counter({3: 11, 4: 8, 2: 8, 1: 4, 0: 1}) unique exact isolated directions 8
+fixed real slope exact counts (coefficient levels, minimum width) {(2, 23): 2, (3, 28): 1, (3, 30): 1, (3, 32): 1, (4, 32): 1, (5, 32): 2} noncut below20 []
+PASS all rank-four collisions at the sole ambiguous F11 orbit 127 are either cuts or have fixed-slope minimum >=20, no numerical discretization.

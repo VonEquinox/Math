@@ -1,0 +1,10 @@
+n 30 parallel support subspace 7 local relation rank 25
+native original all slope orthant 0 coeff size 105
+native original all slope orthant 1 coeff size 80
+native original all slope orthant 2 coeff size 40
+native original all slope orthant 3 coeff size 105
+PASS independent original H3 physical full real rank-five balanced chart 0 orbit 1 interior vertices 53 all genuine supporting lines 23 evaluated 728 hist 0:20:3 0:22:2 0:26:16 0:28:14 0:30:18 1:26:23 1:28:29 1:30:100 2:30:304 3:20:4 3:22:2 3:26:8 3:28:16 3:30:81 4:26:5 4:28:13 4:30:90
+PASS independent original H3 physical full real rank-five balanced chart 1 orbit 1 interior vertices 4 all genuine supporting lines 11 evaluated 251 hist 0:20:1 0:26:3 1:26:7 1:28:6 1:30:7 2:30:40 3:20:4 3:22:2 3:26:7 3:28:15 3:30:67 4:26:5 4:28:13 4:30:74
+PASS independent original H3 physical full real rank-five balanced chart 2 orbit 1 interior vertices 1 all genuine supporting lines 3 evaluated 107 hist 0:26:1 1:26:2 1:28:1 1:30:2 2:30:10 3:20:3 3:26:6 3:28:7 3:30:31 4:26:5 4:28:5 4:30:34
+PASS independent original H3 physical full real rank-five balanced chart 3 orbit 1 interior vertices 32 all genuine supporting lines 21 evaluated 574 hist 0:20:1 0:22:2 0:26:10 0:28:7 0:30:12 1:26:14 1:28:18 1:30:73 2:30:210 3:20:5 3:26:7 3:28:10 3:30:93 4:26:5 4:28:5 4:30:102
+PASS all real original 32x30 balanced rank-five height directions exact global minimum20, OPEN-2D all 30, all non-isolated are at least 26. Distinct projective isolated directions by width {22: 6, 20: 10}

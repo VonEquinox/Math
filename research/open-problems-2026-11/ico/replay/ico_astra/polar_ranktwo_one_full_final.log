@@ -1,0 +1,63 @@
+vars clauses shape k nontrivial-pairs anchors 5024 108774 (20, 16) 9 8579 [[19, 13], [18, 1], [10, 8], [8, 15], [7, 14], [2, 9]]
+vars clauses shape k nontrivial-pairs anchors 5076 111480 (19, 17) 9 8841 [[18, 14], [17, 2], [9, 9], [7, 16], [6, 15], [1, 10]]
+vars clauses shape k nontrivial-pairs anchors 5076 111426 (19, 17) 9 8835 [[18, 11], [13, 0], [15, 16], [16, 4], [14, 12], [3, 8]]
+sha256 11976c03b2ae94167290308f196b9dd317977d194db7e70a642d40324f166a5f
+sha256 8469a548d852089d68a4290cb18f97e11a777ba93fa607f46cb88bbb0936ba17
+sha256 062490e5c223cf5bfff91caec05020eab59662c5c5cf0d09cd23ef14e496d953
+PASS reconstructed rank>=10 minor DRAT seed c2
+vars clauses shape k nontrivial-pairs anchors 5058 109751 (19, 17) 9 8661 [[18, 14], [17, 2], [10, 9], [8, 16], [7, 15], [2, 10]]
+sha256 40e3beb3bd2446824d44932a957f39722ca0ed040faed681a95206f99b168eab
+vars clauses shape k nontrivial-pairs anchors 5024 108810 (20, 16) 9 8583 [[19, 13], [18, 2], [10, 8], [8, 15], [7, 14], [2, 9]]
+sha256 51d353b3634753aa310c992238277a6002cc5ceb16d06744d963e8cadc2b9ef1
+PASS reconstructed rank>=10 minor DRAT seed r1
+PASS reconstructed rank>=10 minor DRAT seed r24
+vars clauses shape k nontrivial-pairs anchors 5042 110089 (20, 16) 9 8713 [[19, 10], [13, 0], [15, 15], [17, 4], [14, 11], [3, 7]]
+sha256 e0daea30c1268d56711a913893c28c0293ddb21f5263a37bb6a59c30b95e51bb
+PASS reconstructed rank>=10 minor DRAT seed r17
+vars clauses shape k nontrivial-pairs anchors 5076 111237 (19, 17) 9 8814 [[18, 14], [17, 2], [9, 9], [7, 16], [6, 15], [2, 10]]
+sha256 a2c9d4b22e2d1ca362096279cd7f8ffa085bf5bf659f6c50c511fbc02c16fa49
+PASS reconstructed rank>=10 minor DRAT seed c4
+vars clauses shape k nontrivial-pairs anchors 5112 114290 (19, 17) 9 9129 [[18, 14], [17, 2], [9, 9], [7, 16], [6, 15], [1, 10]]
+sha256 d0f36cf90fe0b2c756dca31bcc51518174ca3e135b269669cca4046824835e5c
+vars clauses shape k nontrivial-pairs anchors 5042 110053 (20, 16) 9 8709 [[19, 10], [13, 0], [15, 15], [17, 4], [14, 11], [3, 7]]
+sha256 e393275a5b8168565365691d157cc834536c2a1605b4a05ae0e4a41ee8851ace
+PASS reconstructed rank>=10 minor DRAT seed c8
+PASS reconstructed rank>=10 minor DRAT seed r9
+vars clauses shape k nontrivial-pairs anchors 5076 111444 (19, 17) 9 8837 [[18, 14], [17, 2], [9, 9], [7, 16], [6, 15], [2, 10]]
+sha256 251a7bf2c2fc255f900ec67dd2b944144429b4440219d267498f04622e18e45d
+vars clauses shape k nontrivial-pairs anchors 5112 114119 (19, 17) 9 9110 [[18, 14], [17, 2], [8, 16], [7, 15], [2, 10], [1, 9]]
+sha256 8ff6710443f1c4e2ef4a8f0a6f152fd8dd310fcea5cacdfdb16d9b1414f9e0aa
+vars clauses shape k nontrivial-pairs anchors 5042 110107 (20, 16) 9 8715 [[19, 13], [18, 2], [10, 8], [8, 15], [7, 14], [2, 9]]
+sha256 9f3bcb1ef544c44ad2ff8f19357290c36cecdbebd691db4926e471af23b30df9
+PASS reconstructed rank>=10 minor DRAT seed r0
+PASS reconstructed rank>=10 minor DRAT seed c7
+PASS reconstructed rank>=10 minor DRAT seed r8
+PASS reconstructed rank>=10 minor DRAT seed r16
+PASS reconstructed rank>=10 minor DRAT seed c6
+PASS 1080 exact physical submatrices; for ANY two true singleton pentavalent targets one submatrix avoids both columns, so remaining nine arbitrary labels suffice only at rank<=9, impossible.
+D (0, 2) true 3-slot mark 3 all golden faces 667 rejected by 10-minor 667 all old envelopes 256 entire envelopes dead 256 old index0 True
+D (0, 2) true 3-slot mark 7 all golden faces 198 rejected by 10-minor 195 all old envelopes 83 entire envelopes dead 80 old index0 False
+D (0, 4) true 3-slot mark 3 all golden faces 667 rejected by 10-minor 667 all old envelopes 256 entire envelopes dead 256 old index0 True
+D (0, 4) true 3-slot mark 7 all golden faces 18 rejected by 10-minor 15 all old envelopes 5 entire envelopes dead 2 old index0 False
+D (0, 6) true 3-slot mark 3 all golden faces 667 rejected by 10-minor 667 all old envelopes 246 entire envelopes dead 246 old index0 True
+D (0, 6) true 3-slot mark 7 all golden faces 104 rejected by 10-minor 83 all old envelopes 21 entire envelopes dead 0 old index0 False
+PASS geometric marked-slot transfer across 1080 certified actual rank-10 minors.
+PASS true signed-line profiles for all 66 pairs; entire singleton+opposed-pair possibilities eliminated by literal submatrix rank and exact geometry, independent of exterior capacity.
+D (0, 2) profile 3 real tree faces 667 maximal binary/numeric 256 256 largest possible marked-cell coverage 198 vs 110 strictly changed exact support face count 333 old/best new for old-index0 198 94 numeric frontier for it 1
+D (0, 2) profile 7 real tree faces 198 maximal binary/numeric 83 83 largest possible marked-cell coverage 312 vs 126 strictly changed exact support face count 198 old/best new for old-index0 312 126 numeric frontier for it 1
+PASS every reconstructed joint multi-marked capacity eight-slot DRAT for the full common-endpoint tree on physical pair orbit (0,2), all 83 maximal envelopes; singleton+independent pair and original unrestricted problem are separate.
+D (0, 4) profile 3 real tree faces 667 maximal binary/numeric 256 256 largest possible marked-cell coverage 198 vs 110 strictly changed exact support face count 333 old/best new for old-index0 198 94 numeric frontier for it 1
+D (0, 4) profile 7 real tree faces 18 maximal binary/numeric 5 5 largest possible marked-cell coverage 246 vs 138 strictly changed exact support face count 18 old/best new for old-index0 246 138 numeric frontier for it 1
+PASS every reconstructed joint multi-marked capacity eight-slot DRAT for the full common-endpoint tree on physical pair orbit (0,4), all 5 maximal envelopes; singleton+independent pair and original unrestricted problem are separate.
+D (0, 6) profile 3 real tree faces 667 maximal binary/numeric 246 246 largest possible marked-cell coverage 198 vs 110 strictly changed exact support face count 321 old/best new for old-index0 198 94 numeric frontier for it 1
+D (0, 6) profile 7 real tree faces 104 maximal binary/numeric 21 21 largest possible marked-cell coverage 300 vs 68 strictly changed exact support face count 103 old/best new for old-index0 300 50 numeric frontier for it 1
+PASS all twenty ordinary joint-atom DRATs on the antipodal pair. Last one needs weighted private-cell pair inequalities.
+new case polar_valquota_6_7_0 tree chambers 4 mandatory 740 positive verified dyadic 740 positive private-pair incompatibilities a priori 58700 clauses 495666 anch 5
+c detected empty clause; start verification via backward checking
+c 12987 of 495666 clauses in core                            
+c 29222 of 175979 lemmas in core using 1683190 resolution steps
+c 0 RAT lemmas in core; 18277 redundant literals in core lemmas
+s VERIFIED
+c verification time: 33.637 seconds
+PASS exact binary-search dyadic quota records and regenerated private-pair DRAT
+PASS six-dimensional polar total residual rank TWO: at most ONE pentavalent target can have a full rank-two local block (indeed at most one is generable solely on the common L). At least FOUR local blocks fail overall, hence at least THREE rank-one blocks. Not an unconditional xc>=12.

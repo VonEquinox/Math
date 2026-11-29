@@ -1,0 +1,22 @@
+actual Galilean five-height physical source configurations, up to exact target H3 5867 requested all native ten sets? True
+real five-height boxes 0 Counter({'open': 1}) native10 open so far 1
+real five-height boxes 300 Counter({'contradiction': 197, 'open': 104}) native10 open so far 99
+real five-height boxes 600 Counter({'contradiction': 472, 'open': 129}) native10 open so far 124
+real five-height boxes 900 Counter({'contradiction': 765, 'open': 136}) native10 open so far 131
+real five-height boxes 1200 Counter({'contradiction': 1045, 'open': 156}) native10 open so far 151
+real five-height boxes 1500 Counter({'contradiction': 1333, 'open': 167, 'zero': 1}) native10 open so far 162
+real five-height boxes 1800 Counter({'contradiction': 1628, 'open': 169, 'zero': 4}) native10 open so far 164
+real five-height boxes 2100 Counter({'contradiction': 1918, 'open': 179, 'zero': 4}) native10 open so far 174
+real five-height boxes 2400 Counter({'contradiction': 2187, 'open': 208, 'zero': 6}) native10 open so far 201
+real five-height boxes 2700 Counter({'contradiction': 2485, 'open': 209, 'zero': 7}) native10 open so far 202
+real five-height boxes 3000 Counter({'contradiction': 2785, 'open': 209, 'zero': 7}) native10 open so far 202
+real five-height boxes 3300 Counter({'contradiction': 3075, 'open': 219, 'zero': 7}) native10 open so far 212
+real five-height boxes 3600 Counter({'contradiction': 3367, 'open': 227, 'zero': 7}) native10 open so far 220
+real five-height boxes 3900 Counter({'contradiction': 3661, 'open': 233, 'zero': 7}) native10 open so far 226
+real five-height boxes 4200 Counter({'contradiction': 3954, 'open': 240, 'zero': 7}) native10 open so far 233
+real five-height boxes 4500 Counter({'contradiction': 4254, 'open': 240, 'zero': 7}) native10 open so far 233
+real five-height boxes 4800 Counter({'contradiction': 4512, 'open': 282, 'zero': 7}) native10 open so far 274
+real five-height boxes 5100 Counter({'contradiction': 4787, 'open': 307, 'zero': 7}) native10 open so far 298
+real five-height boxes 5400 Counter({'contradiction': 5082, 'open': 312, 'zero': 7}) native10 open so far 303
+real five-height boxes 5700 Counter({'contradiction': 5376, 'open': 318, 'zero': 7}) native10 open so far 309
+PASS exact golden bounds on nonnegative joint three private-pair transfers at 5 actual source vertices; 5867 joint contact patterns Counter({'contradiction': 5536, 'open': 324, 'zero': 7}) native10 sets still possible 313 with Γ inventory Counter({'strict': 175, 'missing': 63, 'coloop': 30, 'integer': 27, 'weak': 18})

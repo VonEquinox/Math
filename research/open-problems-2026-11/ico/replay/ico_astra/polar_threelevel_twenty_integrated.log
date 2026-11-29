@@ -1,0 +1,22 @@
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 2, 60) orbit 15 true breakpoints 10 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 6, 56) orbit 30 true breakpoints 6 minimum noncut 22
+explicit exact sharp three-level witness: blocks (1, 12, 50) t=phi^2 exact sizes 8 12 connected components (vertices/edges) [(10, 16), (10, 16)]
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (1, 12, 50) orbit 30 true breakpoints 9 minimum noncut 20
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 12, 48) orbit 5 true breakpoints 5 minimum noncut 24
+PASS exact min/max linear-feasibility intervals and direct-vector endpoint regrouping, blocks (3, 20, 40) orbit 10 true breakpoints 8 minimum noncut 28
+PASS sharp balanced rank-five minimum TWENTY over every real three-distinct-level coefficient direction among all 90 projective pencils. Exact lower+upper for the fixed-slope factorization problem only.
+PASS all u>=0 symbolic canonical endpoint affines; order comparisons certified by BOTH coefficients at phi^2,+infinity; two shores [8, 12] degrees Counter({5: 6, 2: 6, 3: 4, 4: 2, 1: 2}) number exact physical ray vectors at u=0, affine-family [20, 20]
+budget20 actual omitted legal sets 4 maximal [40] sizes [2]
+vars clauses shape k nontrivial-pairs anchors 10508 77092 (30, 20) 11 0 [(27, 9), (29, 13), (22, 11), (16, 17), (20, 4), (3, 7), (28, 5), (5, 2)]
+sha256 484bfbca79d628dd9a39c2965cd047b3dc0a6a8dd90320bd7f7778b439ef97ae
+ALL-REAL three-level domain point0 native targets [3, 5] anchors [(27, 9), (29, 13), (22, 11), (16, 17), (20, 4), (3, 7), (28, 5), (5, 2)] necessary direct/strict-half/weak-half values 23093 13384 1230 sha 1e9239ac14bfd5e45df73449990f5fa517c481eff1a921b2cbfe454e40a82d4d
+physical fixed endpoint matrix uniform point0 solver 20
+PASS DRAT of true continuous three-level endpoint domain point0
+PASS all u>=0 symbolic canonical endpoint affines; order comparisons certified by BOTH coefficients at phi^2,+infinity; two shores [8, 12] degrees Counter({5: 6, 2: 6, 3: 4, 4: 2, 1: 2}) number exact physical ray vectors at u=0, affine-family [20, 20]
+budget20 actual omitted legal sets 4 maximal [40] sizes [2]
+vars clauses shape k nontrivial-pairs anchors 10552 77402 (30, 20) 11 0 [(27, 16), (21, 13), (22, 18), (15, 6), (14, 10), (0, 5), (5, 4), (26, 3)]
+sha256 5ccef3364e18ca40322e8b9c84a44fa6b2b0bfa4da3210fdfa52a1e80b810a94
+ALL-REAL three-level domain all native targets [3, 5] anchors [(27, 16), (21, 13), (22, 18), (15, 6), (14, 10), (0, 5), (5, 4), (26, 3)] necessary direct/strict-half/weak-half values 23418 12138 338 sha 35c1c54b783f17803f0f97250deb5214ef3e0d8fe05940bb32156bb8c5b826a6
+physical fixed endpoint matrix uniform all solver 20
+PASS DRAT of true continuous three-level endpoint domain all
+PASS true six-dimensional polar, residual rank two: if its balanced four-section has a real three-level coefficient slope it has at least twenty-one vertices. This is NOT unconditional exclusion of width eleven.

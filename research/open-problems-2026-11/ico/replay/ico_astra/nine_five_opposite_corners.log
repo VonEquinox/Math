@@ -1,0 +1,15 @@
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+D4, opposite true square corners (0, 1, 2, 3) Counter({'valid necessary bracket': 62016, 'both native phases': 1496}) physical orbits 122
+D4, opposite true square corners (0, 1, 6, 27) Counter({'valid necessary bracket': 98536, 'both native phases': 3058}) physical orbits 468
+D4, opposite true square corners (0, 1, 7, 28) Counter({'valid necessary bracket': 90920, 'both native phases': 2322}) physical orbits 396
+D4, opposite true square corners (0, 1, 8, 29) Counter({'valid necessary bracket': 98536, 'both native phases': 3142}) physical orbits 481
+D4, opposite true square corners (0, 6, 7, 20) Counter({'valid necessary bracket': 106128, 'both native phases': 2790}) physical orbits 390
+D4, opposite true square corners (0, 7, 17, 27) Counter({'valid necessary bracket': 106128, 'both native phases': 1000}) physical orbits 137
+D4, opposite true square corners (0, 8, 21, 25) Counter({'valid necessary bracket': 102608, 'both native phases': 4168}) physical orbits 595
+complete necessary projective diagonal class census Counter({'valid necessary bracket': 664872, 'both native phases': 17976}) unique 2589
+actual metric diagonal branches 0 Counter({('one-axis', 'contradiction'): 1})
+actual metric diagonal branches 1000 Counter({('one-axis', 'contradiction'): 1001})
+actual metric diagonal branches 2000 Counter({('one-axis', 'contradiction'): 2001})
+PASS explicitly retaining singular or nonexcluded diagonal alternatives, total Counter({('one-axis', 'contradiction'): 2589})

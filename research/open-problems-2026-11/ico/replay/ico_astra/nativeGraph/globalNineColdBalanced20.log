@@ -1,0 +1,17 @@
+n 30 parallel support subspace 7 local relation rank 25
+native original all slope orthant 0 coeff size 105
+native original all slope orthant 1 coeff size 80
+native original all slope orthant 2 coeff size 40
+native original all slope orthant 3 coeff size 105
+g++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_original_balanced20.py", line 21, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_original_balanced20.py", line 10, in main
+    pr=Path(tmp)/'chk';subprocess.run(['g++','-O3','-std=c++20','original_balanced_crosscheck.cpp','-o',pr],check=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-std=c++20', 'original_balanced_crosscheck.cpp', '-o', PosixPath('/tmp/original20mi9bea9b/chk')]' returned non-zero exit status 1.

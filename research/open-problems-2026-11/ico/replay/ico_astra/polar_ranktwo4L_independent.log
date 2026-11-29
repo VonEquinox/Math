@@ -1,0 +1,5 @@
+PASS two independent complete planar oriented lists, 1640 charts; >=12 circuits with any opposite pair only {(6, 1, 11)} raw chart count 12
+two true line-generated exceptional positions (0, 2) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {1: 40, 0: 5} H3 stabilizer 4
+two true line-generated exceptional positions (0, 4) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {1: 35, 0: 10} H3 stabilizer 4
+two true line-generated exceptional positions (0, 6) with two different nonline-supported true failure targets: physical pair choices by common-face defect dimension {2: 35, 0: 10} H3 stabilizer 20
+PASS support-positivity-preserving split into balanced virtual label and nonbalanced opposite sheets: exact physical remaining pairs {1: 2250, 0: 510, 2: 210}

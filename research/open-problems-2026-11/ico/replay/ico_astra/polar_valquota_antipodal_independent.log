@@ -1,0 +1,8 @@
+new case polar_valquota_6_7_0 tree chambers 4 mandatory 740 positive verified dyadic 740 positive private-pair incompatibilities a priori 58700 clauses 495666 anch 5
+c detected empty clause; start verification via backward checking
+c 12987 of 495666 clauses in core                            
+c 29222 of 175979 lemmas in core using 1683190 resolution steps
+c 0 RAT lemmas in core; 18277 redundant literals in core lemmas
+s VERIFIED
+c verification time: 32.275 seconds
+PASS exact binary-search dyadic quota records and regenerated private-pair DRAT

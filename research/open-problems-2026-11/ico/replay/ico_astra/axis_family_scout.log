@@ -1,0 +1,8 @@
+VERIFIED: 32x28, all 896 Q(phi) entries, exactly 11 available summands. Missing antipodes: [0, 1] ordinary factor ranks 7 8
+fixed left, missing 0 allowed 2 rank allowed/augmented 2 3
+fixed left, missing 1 allowed 2 rank allowed/augmented 2 3
+grid sizes 49 max fixed left threshold 0.8090169943749477 min 0.8090169943749475 rank pairs {(np.int64(7), np.int64(8))}
+corner [np.float64(0.0), np.float64(1.0), 0.8090169943749476, np.int64(7), np.int64(8)]
+corner [np.float64(0.0), np.float64(2.618033988749895), 0.8090169943749475, np.int64(7), np.int64(8)]
+corner [np.float64(6.47213595499958), np.float64(1.0), 0.8090169943749477, np.int64(7), np.int64(8)]
+corner [np.float64(6.47213595499958), np.float64(2.618033988749895), 0.8090169943749475, np.int64(7), np.int64(8)]

@@ -1,0 +1,4 @@
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 6): 16, (4, 4): 12, (4, 5): 12, (3, 8): 6, (2, 11): 6, (3, 5): 4, (3, 7): 4, (2, 8): 4, (3, 10): 2, (2, 12): 2, (2, 15): 2, (4, 6): 1}) distinct containing subspaces by dimension Counter({3: 32, 4: 25, 2: 14})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 79 Counter({'visits': 12652, 'raw crossing': 79})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 79}) distinct real subspaces by dimension Counter({1: 21})
+PASS alternate exact real four-defect native geometry (0, 1, 6, 27) isolated Counter({30: 12, -1: 5, 28: 4}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0

@@ -1,0 +1,13 @@
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 28 actual failed vertices 3
+prepared H3 target orbits 5 physical 220 input polar_rankone_3.dat
+COMPLETE assignment permutations 840 passed full Γ0 supports 644 passed also private 644 raw target sets remaining 220
+FINAL (0, 2, 4) actual profiles Counter({4: 6}) maximal all-union traces {4: 107, 5: 0}
+FINAL (0, 2, 18) actual profiles Counter({4: 3}) maximal all-union traces {4: 87, 5: 0}
+FINAL (0, 2, 8) actual profiles Counter({4: 4}) maximal all-union traces {4: 83, 5: 0}
+FINAL (0, 4, 12) actual profiles Counter({4: 2}) maximal all-union traces {4: 5, 5: 0}
+FINAL (0, 2, 16) actual profiles Counter({4: 2}) maximal all-union traces {4: 89, 5: 0}
+FINAL replay 0 95 95
+FINAL replay 1 93 93
+FINAL replay 2 93 93
+FINAL replay 3 90 90
+PASS all 220 physical three-sets and all 17 signed-line marks, 371 complete independent certificates after refetching exact height cones. Total polar residual rank two entails at most TWO pentavalent local blocks of rank two.

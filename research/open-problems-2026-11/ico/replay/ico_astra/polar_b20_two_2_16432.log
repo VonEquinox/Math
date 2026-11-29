@@ -1,0 +1,15 @@
+vars clauses shape k nontrivial-pairs anchors 10728 359846 (30, 20) 11 25564 [(27, 17), (17, 8), (28, 12), (15, 9), (5, 6), (1, 11), (21, 1), (16, 3)]
+sha256 94555f237690f532ec83114c1cc0f5a54653930d4b3b196ee7b89e5482dd4c88
+endpoint 2 16432 cut graph at budget 20 cert status 0 rows cols 30 20
+vars clauses shape k nontrivial-pairs anchors 10728 359846 (30, 20) 11 25564 [[27, 17], [17, 8], [28, 12], [15, 9], [5, 6], [1, 11], [21, 1], [16, 3]]
+sha256 94555f237690f532ec83114c1cc0f5a54653930d4b3b196ee7b89e5482dd4c88
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1625, 16099] total clauses 810494 sha a06f83ae979cace5e23bd40ddd3b4abedee9d97b184619adb42494b00f903f46
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 21961 of 810494 clauses in core                            
+c 99501 of 196477 lemmas in core using 7960618 resolution steps
+c 0 RAT lemmas in core; 83550 redundant literals in core lemmas
+s VERIFIED
+c verification time: 191.438 seconds
+PASS jointly certified eleven-label exclusion 0
+RESULT 2 16432 polar_b20_joint_2_16432.drat.gz

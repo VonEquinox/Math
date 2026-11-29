@@ -1,0 +1,18 @@
+input 1 total source types 0
+input 2 total source types 5
+input 3 total source types 5
+input 4 total source types 7
+input 5 total source types 28
+input 6 total source types 44
+input 7 total source types 44
+input 8 total source types 127
+input 9 total source types 128
+input 10 total source types 131
+input 11 total source types 132
+input 12 total source types 132
+input 13 total source types 132
+input 14 total source types 132
+input 15 total source types 132
+PASS exact relabeling H/N 6/35 literal distinct 58 classes 19
+PASS exact relabeling H/N 6/36 literal distinct 1750 classes 88
+PASS exact relabeling H/N 7/34 literal distinct 526 classes 25

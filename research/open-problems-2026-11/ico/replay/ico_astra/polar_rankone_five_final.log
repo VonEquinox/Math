@@ -1,0 +1,23 @@
+on-plane slots ≤6; full polar Γ0 rays,faces 72 680 signed planar circuit-profile isomorphism types 51 actual failed vertices 5
+prepared H3 target orbits 12 physical 792 input polar_rankone_5.dat
+COMPLETE assignment permutations 73440 passed full Γ0 supports 901 passed also private 266 raw target sets remaining 300
+full physical profile orbits 35 label types 22 row catalog counts 10355 D (0, 2, 4, 6, 8)
+PASS exact typed global cover (0, 2, 4, 6, 8) original physical profiles 35 accounted here 30 search nodes 80996
+full physical profile orbits 15 label types 17 row catalog counts 10974 D (0, 2, 4, 6, 16)
+PASS exact typed global cover (0, 2, 4, 6, 16) original physical profiles 15 accounted here 15 search nodes 29
+full physical profile orbits 2 label types 8 row catalog counts 8771 D (0, 2, 4, 8, 10)
+PASS exact typed global cover (0, 2, 4, 8, 10) original physical profiles 2 accounted here 2 search nodes 2
+full physical profile orbits 1 label types 7 row catalog counts 11650 D (0, 2, 4, 12, 14)
+PASS exact typed global cover (0, 2, 4, 12, 14) original physical profiles 1 accounted here 1 search nodes 1
+full physical profile orbits 1 label types 7 row catalog counts 11676 D (0, 2, 4, 12, 23)
+PASS exact typed global cover (0, 2, 4, 12, 23) original physical profiles 1 accounted here 1 search nodes 1
+profile 20 marked/ext 6 5 shape vars 27 positive bounds 76 forced exterior cells 298 pure 201 rect traces 7521
+profile 20 fractional lower 68888894 10000003 5 times max 50000015 strict? True
+profile 24 marked/ext 6 5 shape vars 29 positive bounds 77 forced exterior cells 248 pure 140 rect traces 8927
+profile 24 fractional lower 51250000 10000000 5 times max 50000000 strict? True
+profile 25 marked/ext 5 6 shape vars 25 positive bounds 91 forced exterior cells 605 pure 372 rect traces 10174
+profile 25 fractional lower 74210261 10000003 6 times max 60000018 strict? True
+profile 34 marked/ext 6 5 shape vars 22 positive bounds 60 forced exterior cells 303 pure 183 rect traces 9995
+profile 34 fractional lower 51458968 10000003 5 times max 50000015 strict? True
+PASS independent 20-cell certificate: all 3081 unordered possible pairs of apex-containing Γ0 faces (repetition allowed): 3046 direct original-capacity contradictions, minimum strict charged requirement 53333328 against 5 x 10000000 ; 35 remaining pairs impossible by 35 distinct exact Q(phi) Farkas separators. No primal-basis census used.
+PASS all 792 physical five-target sets and all finite occupancy profiles. In any eleven-vertex six-dimensional outer for Z with intrinsic polar residual rank ONE, there are exactly FOUR genuinely failed pentavalent vertices. No statement of existence or unrestricted rank bound.

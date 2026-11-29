@@ -1,0 +1,205 @@
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 7 4 6 colorder 4 degreeorder 1 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 7 4 6 all incidence orbits 1 physical survivor sets identical 0
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 7 5 5 colorder 25 degreeorder 3 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 7 5 5 all incidence orbits 3 physical survivor sets identical 0
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 3 8 colorder 1 degreeorder 1 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 6 3 8 all incidence orbits 1 physical survivor sets identical 0
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 4 7 colorder 133 degreeorder 27 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 6 4 7 all incidence orbits 16 physical survivor sets identical 0
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 5 6 colorder 2990 degreeorder 182 distinct S_p x S_q 8
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 6 5 6 all incidence orbits 79 physical survivor sets identical 8
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 3 9 colorder 9 degreeorder 3 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 3 9 all incidence orbits 3 physical survivor sets identical 0
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 4 8 colorder 1652 degreeorder 187 distinct S_p x S_q 10
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 4 8 all incidence orbits 111 physical survivor sets identical 10
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 5 7 colorder 102904 degreeorder 5170 distinct S_p x S_q 550
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 5 7 all incidence orbits 1402 physical survivor sets identical 550
+PASS exact graph masks at N=17 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 6 6 colorder 1224042 degreeorder 23071 distinct S_p x S_q 1714
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 6 6 all incidence orbits 3323 physical survivor sets identical 1714
+marking shapes/plans completed file graph_5_3.dat cumulative high/short/fully-determined census []
+marking shapes/plans completed file graph_5_4.dat cumulative high/short/fully-determined census [((5, 4, True), 10)]
+marking shapes/plans completed file graph_5_5.dat cumulative high/short/fully-determined census [((5, 4, False), 23), ((5, 4, True), 537)]
+marking shapes/plans completed file graph_5_6.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204)]
+marking shapes/plans completed file graph_6_3.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204)]
+marking shapes/plans completed file graph_6_4.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204)]
+marking shapes/plans completed file graph_6_5.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204), ((6, 4, True), 8)]
+marking shapes/plans completed file graph_7_4.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204), ((6, 4, True), 8)]
+marking shapes/plans completed file graph_7_5.dat cumulative high/short/fully-determined census [((5, 3, True), 1), ((5, 4, False), 69), ((5, 4, True), 2204), ((6, 4, True), 8)]
+PASS first-principles geometry: all supporting chord arrangements 2235 cyclic native four-sets; exterior poles 2237 actual orthogonal spatial symmetries 120 literal sets 10540 physical orbit labelled anchors 624
+PASS first-principles geometry: all supporting chord arrangements 2235 cyclic native four-sets; exterior poles 2237 actual orthogonal spatial symmetries 120 literal sets 22230 physical orbit labelled anchors 4824
+pure root 0 prefix visits 1 compatibility cache 2 candidates 0
+pure root 200 prefix visits 1622 compatibility cache 1062 candidates 0
+pure root 400 prefix visits 6055 compatibility cache 3466 candidates 0
+pure root 600 prefix visits 8496 compatibility cache 3816 candidates 0
+pure root 0 prefix visits 17 compatibility cache 72 candidates 0
+pure root 200 prefix visits 5960 compatibility cache 1769 candidates 0
+pure root 400 prefix visits 8405 compatibility cache 2173 candidates 0
+pure root 600 prefix visits 11885 compatibility cache 2485 candidates 0
+pure root 800 prefix visits 14829 compatibility cache 2553 candidates 0
+pure root 1000 prefix visits 17338 compatibility cache 2663 candidates 0
+pure root 1200 prefix visits 24320 compatibility cache 3005 candidates 0
+pure root 1400 prefix visits 32630 compatibility cache 3601 candidates 0
+pure root 1600 prefix visits 140768 compatibility cache 8377 candidates 424
+pure root 1800 prefix visits 147083 compatibility cache 8443 candidates 424
+pure root 2000 prefix visits 156109 compatibility cache 8595 candidates 424
+pure root 2200 prefix visits 162123 compatibility cache 8649 candidates 424
+pure root 2400 prefix visits 169356 compatibility cache 8703 candidates 424
+pure root 2600 prefix visits 175260 compatibility cache 8743 candidates 424
+pure root 2800 prefix visits 179157 compatibility cache 8835 candidates 424
+pure root 3000 prefix visits 188547 compatibility cache 8943 candidates 424
+pure root 3200 prefix visits 196124 compatibility cache 8993 candidates 424
+pure root 3400 prefix visits 202548 compatibility cache 9019 candidates 424
+pure root 3600 prefix visits 207961 compatibility cache 9043 candidates 424
+pure root 3800 prefix visits 211584 compatibility cache 9049 candidates 424
+pure root 4000 prefix visits 284605 compatibility cache 9649 candidates 20440
+pure root 4200 prefix visits 292845 compatibility cache 9777 candidates 20970
+pure root 4400 prefix visits 355044 compatibility cache 10015 candidates 36576
+pure root 4600 prefix visits 359296 compatibility cache 10031 candidates 36576
+pure root 4800 prefix visits 497801 compatibility cache 11829 candidates 64496
+PASS pure co-spherical exterior swap necessity roots 4824 shapes 2281 prefix visits 557570 maximal partial plants surviving 84168 chart classes 34
+may-open 12 288
+may-open 13 32
+may-open 15 288
+may-open 23 48
+may-open 30 48
+may-open 31 288
+may-open 32 32
+may-open 145 1440
+may-open 152 72
+may-open 153 240
+may-open 190 32
+may-open 371 1728
+may-open 372 432
+may-open 373 66816
+may-open 376 1200
+may-open 563 192
+may-open 564 32
+may-open 567 192
+may-open 668 64
+may-open 672 64
+may-open 675 64
+may-open 949 352
+may-open 1276 192
+may-open 1277 32
+may-open 1280 192
+may-open 1283 4032
+may-open 1284 224
+may-open 1285 224
+may-open 1288 384
+may-open 1306 48
+may-open 1378 32
+may-open 1381 4032
+may-open 1507 352
+may-open 1835 480
+exact true positive metric chart labels 50000 surviving 0
+PASS native exact Cramer/Q(phi) independent source signs and all 32 true halfspaces; inputs 84168 affirmative fully or partly placed 0 rejections root/sign-or-chord/new-grid/facet 0 1152 0 83016
+
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 4): 20, (3, 6): 16, (4, 5): 10, (3, 5): 8, (3, 7): 4, (3, 4): 4, (3, 9): 4, (2, 10): 4, (2, 11): 4, (2, 13): 2}) distinct containing subspaces by dimension Counter({3: 35, 4: 29, 2: 10})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 990 Counter({'visits': 56876, 'raw crossing': 990})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 988, 3: 2}) distinct real subspaces by dimension Counter({1: 22, 2: 2})
+complete real pencil 0 all strict crossing endpoints 63 all finite/projective open segments checked 63 native metric marks Counter({28: 22, 29: 18, 26: 9, 30: 9, -1: 2, 22: 1, 19: 1, 27: 1}) open intervals Counter({28: 24, 29: 19, 26: 10, 30: 10})
+complete real pencil 1 all strict crossing endpoints 63 all finite/projective open segments checked 63 native metric marks Counter({28: 44, 29: 36, 26: 18, 30: 18, -1: 4, 22: 2, 19: 2, 27: 2}) open intervals Counter({28: 48, 29: 38, 26: 20, 30: 20})
+PASS alternate exact real four-defect native geometry (0, 1, 2, 3) isolated Counter({30: 8, 25: 2, 22: 2, -1: 2, 23: 2, 21: 2, 27: 2, 19: 1, 17: 1}) pencil endpoints Counter({28: 44, 29: 36, 26: 18, 30: 18, -1: 4, 22: 2, 19: 2, 27: 2}) pencil open cells Counter({28: 48, 29: 38, 26: 20, 30: 20}) genuine <=17 points 1
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 6): 14, (4, 4): 12, (4, 5): 12, (3, 8): 6, (3, 5): 5, (3, 7): 5, (2, 11): 4, (2, 15): 3, (2, 9): 2, (3, 10): 2, (2, 8): 2, (2, 4): 1, (2, 7): 1, (4, 6): 1, (2, 10): 1}) distinct containing subspaces by dimension Counter({3: 32, 4: 24, 2: 14})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 614 Counter({'visits': 21034, 'raw crossing': 614})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 612, 3: 2}) distinct real subspaces by dimension Counter({1: 13, 2: 2})
+complete real pencil 5 all strict crossing endpoints 88 all finite/projective open segments checked 88 native metric marks Counter({30: 41, 28: 25, 27: 11, 29: 8, -1: 3}) open intervals Counter({30: 43, 28: 25, 27: 11, 29: 9})
+complete real pencil 9 all strict crossing endpoints 88 all finite/projective open segments checked 88 native metric marks Counter({30: 82, 28: 50, 27: 22, 29: 16, -1: 6}) open intervals Counter({30: 86, 28: 50, 27: 22, 29: 18})
+PASS alternate exact real four-defect native geometry (0, 1, 6, 9) isolated Counter({-1: 6, 28: 5, 19: 1, 22: 1}) pencil endpoints Counter({30: 82, 28: 50, 27: 22, 29: 16, -1: 6}) pencil open cells Counter({30: 86, 28: 50, 27: 22, 29: 18}) genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 5): 13, (3, 6): 12, (4, 4): 10, (3, 5): 6, (3, 7): 4, (3, 10): 3, (2, 8): 2, (2, 7): 2, (2, 12): 2, (2, 11): 2, (3, 9): 2, (2, 13): 2, (2, 19): 1}) distinct containing subspaces by dimension Counter({3: 25, 4: 22, 2: 11})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 693 Counter({'visits': 15692, 'raw crossing': 693})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 687, 3: 6}) distinct real subspaces by dimension Counter({1: 11, 2: 1})
+complete real pencil 5 all strict crossing endpoints 64 all finite/projective open segments checked 64 native metric marks Counter({30: 59, -1: 3, 29: 2}) open intervals Counter({30: 64})
+PASS alternate exact real four-defect native geometry (0, 1, 6, 24) isolated Counter({-1: 7, 27: 2, 29: 2}) pencil endpoints Counter({30: 59, -1: 3, 29: 2}) pencil open cells Counter({30: 64}) genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 6): 16, (4, 4): 12, (4, 5): 12, (3, 8): 6, (2, 11): 6, (3, 5): 4, (3, 7): 4, (2, 8): 4, (3, 10): 2, (2, 12): 2, (2, 15): 2, (4, 6): 1}) distinct containing subspaces by dimension Counter({3: 32, 4: 25, 2: 14})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 79 Counter({'visits': 12652, 'raw crossing': 79})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 79}) distinct real subspaces by dimension Counter({1: 21})
+PASS alternate exact real four-defect native geometry (0, 1, 6, 27) isolated Counter({30: 12, -1: 5, 28: 4}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 4): 12, (4, 5): 12, (3, 6): 8, (3, 4): 6, (3, 5): 6, (2, 7): 4, (3, 7): 4, (3, 9): 4, (2, 11): 4, (3, 8): 2, (2, 14): 2, (2, 8): 2, (2, 6): 2, (2, 9): 2}) distinct containing subspaces by dimension Counter({3: 30, 4: 24, 2: 16})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 60 Counter({'visits': 18977, 'raw crossing': 60})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 60}) distinct real subspaces by dimension Counter({1: 12})
+PASS alternate exact real four-defect native geometry (0, 1, 7, 28) isolated Counter({28: 4, -1: 4, 24: 2, 30: 2}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 5): 16, (3, 6): 14, (4, 4): 8, (3, 7): 4, (3, 9): 4, (2, 6): 2, (2, 13): 2, (3, 10): 2, (2, 14): 2, (2, 11): 2, (2, 15): 1}) distinct containing subspaces by dimension Counter({4: 24, 3: 24, 2: 9})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 241 Counter({'visits': 10113, 'raw crossing': 241})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 241}) distinct real subspaces by dimension Counter({1: 21})
+PASS alternate exact real four-defect native geometry (0, 1, 8, 17) isolated Counter({-1: 13, 28: 6, 30: 2}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 5): 16, (4, 4): 10, (3, 6): 10, (3, 9): 5, (3, 7): 3, (3, 10): 3, (2, 14): 2, (2, 10): 1, (2, 17): 1, (2, 19): 1}) distinct containing subspaces by dimension Counter({4: 24, 3: 19, 2: 5})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 19995 Counter({'visits': 78019, 'raw crossing': 19995})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 19915, 3: 80}) distinct real subspaces by dimension Counter({2: 7, 1: 1})
+complete real pencil 0 all strict crossing endpoints 39 all finite/projective open segments checked 39 native metric marks Counter({-1: 39}) open intervals Counter({-1: 39})
+complete real pencil 1 all strict crossing endpoints 48 all finite/projective open segments checked 48 native metric marks Counter({-1: 42, 30: 22, 25: 16, 29: 7}) open intervals Counter({-1: 39, 30: 24, 25: 17, 29: 7})
+complete real pencil 2 all strict crossing endpoints 36 all finite/projective open segments checked 36 native metric marks Counter({-1: 45, 30: 30, 26: 17, 25: 16, 29: 15}) open intervals Counter({-1: 39, 30: 34, 25: 17, 26: 17, 29: 16})
+complete real pencil 3 all strict crossing endpoints 32 all finite/projective open segments checked 32 native metric marks Counter({-1: 48, 30: 39, 29: 24, 26: 17, 25: 16, 27: 11}) open intervals Counter({30: 45, -1: 39, 29: 25, 25: 17, 26: 17, 27: 12})
+complete real pencil 5 all strict crossing endpoints 48 all finite/projective open segments checked 48 native metric marks Counter({30: 61, -1: 51, 25: 32, 29: 31, 26: 17, 27: 11}) open intervals Counter({30: 69, -1: 39, 25: 34, 29: 32, 26: 17, 27: 12})
+complete real pencil 6 all strict crossing endpoints 37 all finite/projective open segments checked 37 native metric marks Counter({30: 68, -1: 54, 29: 36, 25: 32, 26: 17, 27: 16, 23: 13, 24: 4}) open intervals Counter({30: 78, -1: 39, 29: 37, 25: 34, 27: 18, 26: 17, 23: 13, 24: 4})
+complete real pencil 7 all strict crossing endpoints 39 all finite/projective open segments checked 39 native metric marks Counter({-1: 93, 30: 68, 29: 36, 25: 32, 26: 17, 27: 16, 23: 13, 24: 4}) open intervals Counter({-1: 78, 30: 78, 29: 37, 25: 34, 27: 18, 26: 17, 23: 13, 24: 4})
+PASS alternate exact real four-defect native geometry (0, 1, 8, 20) isolated Counter({-1: 1}) pencil endpoints Counter({-1: 93, 30: 68, 29: 36, 25: 32, 26: 17, 27: 16, 23: 13, 24: 4}) pencil open cells Counter({-1: 78, 30: 78, 29: 37, 25: 34, 27: 18, 26: 17, 23: 13, 24: 4}) genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(4, 5): 16, (3, 6): 16, (4, 4): 8, (3, 7): 4, (3, 9): 4, (2, 14): 4, (3, 10): 2, (2, 13): 2, (2, 11): 2}) distinct containing subspaces by dimension Counter({3: 26, 4: 24, 2: 8})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 209 Counter({'visits': 10774, 'raw crossing': 209})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({4: 209}) distinct real subspaces by dimension Counter({1: 25})
+PASS alternate exact real four-defect native geometry (0, 1, 8, 29) isolated Counter({28: 12, -1: 9, 30: 2, 26: 2}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 18, (2, 6): 6, (2, 10): 5, (3, 4): 4, (2, 7): 3, (1, 11): 2, (2, 4): 1, (2, 9): 1, (1, 24): 1}) distinct containing subspaces by dimension Counter({3: 17, 2: 10, 1: 3})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 1190 Counter({'visits': 8768, 'raw crossing': 1190})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 1190}) distinct real subspaces by dimension Counter({1: 1})
+PASS alternate exact real four-defect native geometry (0, 2, 8, 14) isolated Counter({30: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 14, (3, 4): 10, (2, 6): 10, (2, 7): 5, (2, 8): 2, (2, 9): 2, (2, 10): 2, (1, 8): 1, (1, 16): 1, (1, 15): 1, (1, 17): 1}) distinct containing subspaces by dimension Counter({3: 22, 2: 21, 1: 4})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 10 Counter({'visits': 2275, 'raw crossing': 10})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 10}) distinct real subspaces by dimension Counter({1: 5})
+PASS alternate exact real four-defect native geometry (0, 2, 8, 23) isolated Counter({27: 2, 25: 2, 23: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 13, (3, 4): 10, (2, 6): 10, (2, 7): 4, (2, 5): 2, (2, 9): 2, (2, 10): 2, (1, 15): 2, (2, 8): 1, (1, 16): 1}) distinct containing subspaces by dimension Counter({3: 22, 2: 21, 1: 3})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 3 Counter({'visits': 1814, 'raw crossing': 3})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 3}) distinct real subspaces by dimension Counter({1: 3})
+PASS alternate exact real four-defect native geometry (0, 2, 11, 17) isolated Counter({27: 3}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 14, (3, 4): 10, (2, 6): 9, (2, 7): 3, (2, 9): 3, (2, 10): 2, (1, 11): 2, (2, 5): 1, (1, 8): 1, (2, 4): 1, (1, 7): 1, (1, 10): 1}) distinct containing subspaces by dimension Counter({3: 21, 2: 17, 1: 5})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 44 Counter({'visits': 3420, 'raw crossing': 44})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 44}) distinct real subspaces by dimension Counter({1: 2})
+PASS alternate exact real four-defect native geometry (0, 2, 11, 20) isolated Counter({30: 1, 25: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 16, (3, 4): 8, (2, 6): 6, (2, 7): 4, (2, 10): 3, (2, 9): 3, (1, 12): 2, (2, 5): 1, (1, 22): 1}) distinct containing subspaces by dimension Counter({3: 19, 2: 12, 1: 3})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 293 Counter({'visits': 6302, 'raw crossing': 293})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 293}) distinct real subspaces by dimension Counter({1: 1})
+PASS alternate exact real four-defect native geometry (0, 2, 20, 26) isolated Counter({30: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 4): 16, (2, 6): 12, (3, 5): 11, (2, 7): 6, (2, 9): 4, (2, 5): 3, (1, 11): 3, (1, 7): 2, (1, 10): 1, (2, 4): 1, (1, 6): 1, (1, 13): 1}) distinct containing subspaces by dimension Counter({2: 25, 3: 24, 1: 7})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 25 Counter({'visits': 3741, 'raw crossing': 25})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 25}) distinct real subspaces by dimension Counter({1: 2})
+PASS alternate exact real four-defect native geometry (0, 2, 23, 29) isolated Counter({21: 1, 24: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 14, (3, 4): 11, (2, 6): 9, (2, 7): 3, (2, 9): 3, (2, 10): 2, (2, 8): 1, (1, 19): 1, (1, 12): 1, (1, 14): 1}) distinct containing subspaces by dimension Counter({3: 23, 2: 16, 1: 3})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 21 Counter({'visits': 2927, 'raw crossing': 21})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 21}) distinct real subspaces by dimension Counter({1: 2})
+PASS alternate exact real four-defect native geometry (0, 6, 7, 17) isolated Counter({28: 1, 24: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 17, (3, 4): 8, (2, 9): 4, (2, 10): 4, (1, 4): 2}) distinct containing subspaces by dimension Counter({3: 15, 2: 6, 1: 2})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 1704 Counter({'visits': 17450, 'raw crossing': 1704})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 1704}) distinct real subspaces by dimension Counter({1: 1})
+PASS alternate exact real four-defect native geometry (0, 6, 7, 20) isolated Counter({30: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(2, 6): 16, (3, 4): 12, (3, 5): 12, (2, 7): 4, (2, 9): 4, (1, 10): 4, (1, 7): 2, (1, 9): 2}) distinct containing subspaces by dimension Counter({3: 23, 2: 20, 1: 6})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 6 Counter({'visits': 2001, 'raw crossing': 6})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 6}) distinct real subspaces by dimension Counter({1: 2})
+PASS alternate exact real four-defect native geometry (0, 6, 17, 28) isolated Counter({24: 2}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 4): 12, (3, 5): 12, (2, 6): 8, (2, 4): 4, (1, 7): 4, (2, 7): 4, (2, 10): 2, (2, 8): 2, (1, 10): 2, (1, 12): 2}) distinct containing subspaces by dimension Counter({3: 23, 2: 18, 1: 6})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 4 Counter({'visits': 2729, 'raw crossing': 4})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 4}) distinct real subspaces by dimension Counter({1: 1})
+PASS alternate exact real four-defect native geometry (0, 7, 17, 27) isolated Counter({30: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 16, (3, 4): 10, (2, 6): 9, (2, 7): 4, (2, 10): 4, (2, 8): 2, (1, 13): 2, (1, 11): 2, (1, 21): 1}) distinct containing subspaces by dimension Counter({3: 24, 2: 17, 1: 5})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 150 Counter({'visits': 3592, 'raw crossing': 150})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 150}) distinct real subspaces by dimension Counter({1: 1})
+PASS alternate exact real four-defect native geometry (0, 8, 21, 25) isolated Counter({27: 1}) pencil endpoints Counter() pencil open cells Counter() genuine <=17 points 0
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+PASS independently reconstructed all 19 orbits of 1065 true native four-defect supports; only one projective physical height in one 15-fold orbit, any 17-point representative has xc 12. No bound is claimed for >=5 actual defects here.
+PASS independent sqrt5 arithmetic: all physical row functionals are exactly the 32 physical four-dimensional facets up to positive scaling; 544 exact entries, all factors positive/nonnegative and 960 compositional entries. Thus this T has xc<=12.
+vars clauses shape k nontrivial-pairs anchors 9401 260017 (32, 17) 11 17390 [(17, 1), (16, 12), (11, 15), (7, 4), (15, 6), (4, 14), (29, 5), (30, 11)]
+sha256 110ae102dce6578822e1c7b33ed3ec9b78ec0cf11f4a5f3a6db132b81b7aad66
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [912, 10562] total clauses 565245 sha 099905eb1455fe9c66369aa1afaa27b3688ea11a126c1856d587e6360e19bb29
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 19361 of 565245 clauses in core                            
+c 64919 of 174463 lemmas in core using 4626185 resolution steps
+c 0 RAT lemmas in core; 52568 redundant literals in core lemmas
+s VERIFIED
+c verification time: 123.189 seconds
+PASS jointly certified eleven-label exclusion 1
+PASS independently regenerated intrinsic necessity and checked width11 exclusion: this actual fixed T has exact extension complexity TWELVE. Does not exclude eleven for the original native polytope.
+PASS real projective classification: every four-dimensional real 17-vertex polytope with the regular icosidodecahedron as an actual hyperplane section is the certified unique model. It has xc=12. Every intermediate four-dimensional section of an eleven-vertex polytope with this original section must have at least 18 vertices; original unrestricted xc=11/12 remains undetermined.

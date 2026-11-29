@@ -1,0 +1,8 @@
+PASS all 792 physical five-sets and all signed kernel-line marks, exactly 3 survive local Γ0 {(0, 2, 4, 6, 8): [7, 25], (0, 2, 4, 6, 16): [6]}
+k22a8 unrestricted anchored six-cover CNF 4188 13188 cells 636
+PASS k22a8 636 positive original cells must be covered by at most six arbitrary true supports: impossible. No restriction imposed on exterior height cones.
+k22a16 unrestricted anchored six-cover CNF 4182 13169 cells 635
+PASS k22a16 635 positive original cells must be covered by at most six arbitrary true supports: impossible. No restriction imposed on exterior height cones.
+k23 unrestricted anchored six-cover CNF 4002 12599 cells 605
+PASS k23 605 positive original cells must be covered by at most six arbitrary true supports: impossible. No restriction imposed on exterior height cones.
+PASS for a six-dimensional polar 11-vertex outer with total intrinsic local residual rank 2, at most FOUR of the twelve physical pentavalent local 2-row blocks can have rank 2.

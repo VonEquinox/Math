@@ -1,0 +1,5 @@
+Unequal edge ratios: (0, 8) (1, 11) ((-14, 16), (-32, 32)) ((18, -16), (32, -32))
+Unequal edge ratios: (0, 8) (1, 11) ((-18, 16), (-32, 32)) ((14, -16), (32, -32))
+PASS regular geometry from icosahedral edge centers; all 32 facet support values add; all 28,800 mixed sums; both summands nonhomothetic.
+PASS compact certificate: 20 points, all 400 differences x 32 halfspaces, all 30 hull vertices appear as differences.
+PASS independent Q(sqrt5): rebuilt all 32 supporting facets from the 30 Euclidean vertices; all 435 chord lines; endpoint and mediant test counts [(15, 60), (16, 120), (17, 420), (18, 1290), (19, 1740), (20, 2280), (21, 2280), (22, 1470), (23, 780), (24, 360), (25, 120), (26, 465)] no pole with any native double contact can have >26 singly available natives. A directly verified ideal 13-chord matching (0, 1, [(0, 1), (6, 18), (7, 13), (8, 11), (9, 21), (10, 16), (12, 24), (14, 17), (15, 27), (19, 25), (20, 23), (22, 28), (26, 29)]) plus a physical interior difference independently attain all C(2,q) [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 28, 29, 30]

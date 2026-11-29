@@ -1,0 +1,8 @@
+PASS all u>=0 symbolic canonical endpoint affines; order comparisons certified by BOTH coefficients at phi^2,+infinity; two shores [8, 12] degrees Counter({5: 6, 2: 6, 3: 4, 4: 2, 1: 2}) number exact physical ray vectors at u=0, affine-family [20, 20]
+budget20 actual omitted legal sets 4 maximal [40] sizes [2]
+PASS uniform mother valid row catalogue point0 number rays 20 rank 5 exactly accepted normals 36 with new zero patterns 6 intrinsic pattern sizes [4, 4, 4, 4, 2, 2]
+vars clauses shape k nontrivial-pairs anchors 12786 94014 (36, 20) 11 0 [(31, 13), (32, 16), (26, 9), (27, 10), (33, 4), (15, 5), (5, 17), (7, 11)]
+sha256 edf10dbf742367c46b826d4f213bdbf7b416cfa7ee1d7e7bb7f1ad728aaa9c1c
+ALL-REAL three-level domain point0 native targets [3, 5] anchors [(31, 13), (32, 16), (26, 9), (27, 10), (33, 4), (15, 5), (5, 17), (7, 11)] necessary direct/strict-half/weak-half values 36857 20286 1774 sha 511a51ad861a59b36e40c6d65130af4b259321d8db1e7bc991620b9f7a2e20fb
+physical fixed endpoint matrix uniform point0 solver 20
+PASS DRAT of true continuous three-level endpoint domain point0

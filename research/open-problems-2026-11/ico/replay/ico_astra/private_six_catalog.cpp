@@ -1,0 +1,11 @@
+/* Exhaust six-edge private C6 sets on a 3×3 submatrix that survive every binary ownership test but violate the multiplicative invariant; counts and golden exponent differences. */
+#include <bits/stdc++.h>
+using namespace std;int main(int argc,char**argv){const int n=30,m=32,sz=960,H=8192;int sc[960][3];ifstream f("/tmp/ico_pathexp30.dat");int nn,mm;f>>nn>>mm;assert(nn==n&&mm==m);for(auto&v:sc)f>>v[0]>>v[1]>>v[2];ifstream g("/tmp/ico_quotas30.bin",ios::binary);vector<uint16_t>tab(sz*sz);g.read((char*)tab.data(),2*tab.size());assert(g);
+ set<array<int,3>> allow; if(argc>1){ifstream a(argv[1]);array<int,3>v;while(a>>v[0]>>v[1]>>v[2])allow.insert(v);}
+ ofstream out;if(argc>2)out.open(argv[2]);int perm[6][3],p[]={0,1,2};int t=0;do{copy(p,p+3,perm[t++]);}while(next_permutation(p,p+3));
+ vector<pair<int,int>>test;for(int i=0;i<6;i++)for(int j=0;j<i;j++){int a=i%3,b=j%3;if(a!=b&&(a+(i<3?1:2))%3!=(b+(j<3?1:2))%3)test.emplace_back(i,j);}assert(test.size()==9);
+ map<array<int,3>,long long>hist;long long good=0,bad=0,total=0;
+ for(int i=0;i<m;i++)for(int j=i+1;j<m;j++)for(int k=j+1;k<m;k++){array<int,3>r={i,j,k};if(!allow.empty()&&!allow.count(r))continue;vector<int>cols;for(int b=0;b<n;b++)if(sc[n*i+b][0]!=999&&sc[n*j+b][0]!=999&&sc[n*k+b][0]!=999)cols.push_back(b);
+ for(int c0=0;c0<cols.size();c0++)for(int c1=c0+1;c1<cols.size();c1++)for(int c2=c1+1;c2<cols.size();c2++){int cc[3]={cols[c0],cols[c1],cols[c2]};for(int px=0;px<6;px++){int e[6];for(int a=0;a<3;a++){e[a]=n*r[a]+cc[perm[px][(a+1)%3]];e[3+a]=n*r[a]+cc[perm[px][(a+2)%3]];}total++;bool ok=true;for(auto[x,y]:test)if(tab[sz*e[x]+e[y]]>H){ok=false;break;}if(!ok)continue;array<int,3>d{};for(int a=0;a<3;a++)for(int h=0;h<3;h++)d[h]+=sc[e[a]][h]-sc[e[3+a]][h];if(d==array<int,3>{}){good++;continue;}bad++;array<int,3>dn={-d[0],-d[1],-d[2]};hist[min(d,dn)]++;if(out.is_open())out<<i<<" "<<j<<" "<<k<<" "<<cc[0]<<" "<<cc[1]<<" "<<cc[2]<<" "<<px<<"\n";}
+ }}
+ cout<<"all-positive-3x3-punctured-matching patterns "<<total<<" pair-compatible/cycle-compatible "<<good<<" pair-compatible/cycle-INCOMPATIBLE "<<bad<<" golden signatures from difference up to sign ";for(auto[d,h]:hist)cout<<d[0]<<":"<<d[1]<<":"<<d[2]<<"="<<h<<",";cout<<endl;}

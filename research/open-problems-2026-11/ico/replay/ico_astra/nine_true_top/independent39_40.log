@@ -1,0 +1,5 @@
+N=40 2447 genuine source contractions 1221 ordinary true complete disjunction exclusions 1121 initial literal native alternatives covered by final true-mask family 105 remainder 0
+NATIVE8 0 whole 1406 static 953 genuine exhaustive terminal passes + their necessary alternative unions 444 REMAIN 9 pure-or-one-mixed {'pure': 9} N {35: 7, 36: 2}
+NATIVE8 1 whole 15487 static 1539 genuine exhaustive terminal passes + their necessary alternative unions 5430 REMAIN 8518 pure-or-one-mixed {'pure': 8490, 'mixed': 28} N {34: 822, 35: 1124, 36: 1987, 37: 1409, 38: 1726, 39: 1088, 40: 362}
+N=39 3400 static 654 native complete pure block masks 2715 final true marked relabellings incl possible redundancies 18 checked earlier lower-collinearity native intersection 13 unresolved 0
+PASS all 39 and 40 original nine-axis cases; every relabelled block complete, no open cutoff credited. Total N<=38 now.

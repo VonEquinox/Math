@@ -1,0 +1,89 @@
+m 7 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8)), (1, (1, 8))]), 1: (7, [])}
+m 7 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (12, [(0, (2, 8)), (0, (4, 6)), (0, (4, 8)), (0, (6, 6)), (1, (2, 8)), (1, (3, 6)), (2, (4, 4)), (4, (3, 3))]), 1: (9, [])}
+m 8 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (9, []), 1: (6, [])}
+m 8 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8))]), 1: (7, [])}
+m 9 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (5, []), 1: (4, [])}
+m 9 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (6, []), 1: (5, [])}
+m 10 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (3, []), 1: (3, [])}
+m 10 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (4, []), 1: (3, [])}
+m 11 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+m 11 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+PASS for all m>=9, at least three distinct collinear projective triples; m=8 only (intersection1,z=0,eight plus two three-slot capacities) survives this count.
+PASS true ten local P vertices in the shared-orientation cube+antipodal scenario, IDs [6, 9, 12, 15, 18, 21, 24, 27, 0, 1] (not the whole 30-vertex polytope).
+coplanar quadruples 2235 planes by size {3: 880, 4: 405, 5: 24, 6: 30, 10: 6} max 10
+30 proper projective intersection pairs by location {'endpoint': 12180, 'infinity': 1410, 'outside': 3060, 'interior': 2235} distinct meeting points 3410 finiteinside distinct 1173
+PASS coplanar/geometric pencil supersets: physical projective-cube candidate eight-sets 75 (assignments modulo local axis perm 600); admitting an exterior shared-axis diameter 75, distinct full physical failed ten-sets 225, anchored occurrences 1800.
+cube_diameter_reverse.cpp: In function ‘int main(int, char**)’:
+cube_diameter_reverse.cpp:6:95: error: reference to ‘ends’ is ambiguous
+    6 | int main(int ac,char**av){assert(ac==3);int ep=0;for(int i=0;i<30;i++)for(int j=i+1;j<30;j++){ends[ep]={i,j};edge[i][j]=edge[j][i]=ep++;}ifstream f("/tmp/ico_chords30.dat");int n,m,N;f>>n>>m>>N;assert(n==30&&m==435);map<int,set<int>>pts;while(N--){int a,b,k;f>>a>>b>>k;meet[a][b]=meet[b][a]=k;if(k<0){pts[k].insert(a);pts[k].insert(b);}}assert(f);ifstream g("/tmp/ico_grid.dat");g>>N;while(N--){int a,b,c,d;g>>a>>b>>c>>d;plane4.insert((1u<<a)|(1u<<b)|(1u<<c)|(1u<<d));}ifstream op(av[1]);for(int&i:opp)op>>i;assert(op);long long pencils=0,quads=0,found=0;
+      |                                                                                               ^~~~
+In file included from /usr/include/c++/14/istream:41,
+                 from /usr/include/c++/14/sstream:40,
+                 from /usr/include/c++/14/complex:45,
+                 from /usr/include/c++/14/ccomplex:39,
+                 from /usr/include/x86_64-linux-gnu/c++/14/bits/stdc++.h:127,
+                 from cube_diameter_reverse.cpp:2:
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+cube_diameter_reverse.cpp:7:70: error: reference to ‘ends’ is ambiguous
+    7 |  for(auto&[key,ls]:pts)if(ls.size()>=5){for(int axis:ls){auto[lo,hi]=ends[axis];if(opp[lo]!=hi)continue;pencils++;vector<int>y;for(int a:ls)if(a!=axis)y.push_back(a);for(int u=0;u<(int)y.size();u++)for(int v=u+1;v<(int)y.size();v++)for(int t=v+1;t<(int)y.size();t++)for(int z=t+1;z<(int)y.size();z++){array<int,4>a={y[u],y[v],y[t],y[z]};quads++;bool ok=false;array<int,3>perm={1,2,3};
+      |                                                                      ^~~~
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+cube_diameter_reverse.cpp:8:139: error: reference to ‘ends’ is ambiguous
+    8 |  do{int p[4]={a[0],a[perm[0]],a[perm[1]],a[perm[2]]};for(int s=0;s<8;s++){int h[4][2];for(int i=0;i<4;i++){int w=i?(s>>(i-1)&1):0;h[i][0]=ends[p[i]][w];h[i][1]=ends[p[i]][w^1];}
+      |                                                                                                                                           ^~~~
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+cube_diameter_reverse.cpp:8:161: error: reference to ‘ends’ is ambiguous
+    8 |  do{int p[4]={a[0],a[perm[0]],a[perm[1]],a[perm[2]]};for(int s=0;s<8;s++){int h[4][2];for(int i=0;i<4;i++){int w=i?(s>>(i-1)&1):0;h[i][0]=ends[p[i]][w];h[i][1]=ends[p[i]][w^1];}
+      |                                                                                                                                                                 ^~~~
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+cube_diameter_reverse.cpp:14:114: error: reference to ‘ends’ is ambiguous
+   14 |  if(ok)break;}while(next_permutation(perm.begin(),perm.end()));if(ok){U w=(1u<<lo)|(1u<<hi);for(int j:a){w|=(1u<<ends[j][0])|(1u<<ends[j][1]);}assert(__builtin_popcount(w)==10);all.insert(w);found++;}}}}
+      |                                                                                                                  ^~~~
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+cube_diameter_reverse.cpp:14:131: error: reference to ‘ends’ is ambiguous
+   14 |  if(ok)break;}while(next_permutation(perm.begin(),perm.end()));if(ok){U w=(1u<<lo)|(1u<<hi);for(int j:a){w|=(1u<<ends[j][0])|(1u<<ends[j][1]);}assert(__builtin_popcount(w)==10);all.insert(w);found++;}}}}
+      |                                                                                                                                   ^~~~
+/usr/include/c++/14/ostream:756:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+  756 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+cube_diameter_reverse.cpp:3:90: note:                 ‘std::array<int, 2> ends [435]’
+    3 | using namespace std;using U=uint32_t;int meet[435][435],edge[30][30],opp[30];array<int,2>ends[435];set<U>plane4,all;
+      |                                                                                          ^~~~
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_cube_diameter_ten.py", line 24, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_cube_diameter_ten.py", line 11, in main
+    run(['g++','-O3','-std=c++17','cube_diameter_reverse.cpp','-o',q2]);run([q2,'/tmp/ico_opp30.dat',st])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/verify_cube_diameter_ten.py", line 6, in run
+    def run(a,**kw):return subprocess.run(list(map(str,a)),cwd=h,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'),check=True,**kw)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-std=c++17', 'cube_diameter_reverse.cpp', '-o', '/tmp/cube_diameter_nofjj75b/q']' returned non-zero exit status 1.

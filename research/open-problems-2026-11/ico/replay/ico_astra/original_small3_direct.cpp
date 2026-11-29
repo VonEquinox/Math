@@ -1,0 +1,12 @@
+#define main other_three_d_main
+// source includes its own renamed main, so import just common ring and projective signed determinant via the separate header generated below.
+#include "original_twodef_common.hpp"
+#undef main
+L ab(L x){return x<0?-x:x;}L gg(L x,L y){x=ab(x);y=ab(y);while(y){L a=x%y;x=y;y=a;}return x;}
+using ZZ=array<array<L,2>,32>;using ht=array<Q,32>;
+ZZ nk(ht v){int k=0;while(k<32&&v[k]==Q{})k++;assert(k<32);L a=(L)v[k].a+v[k].b,b=-v[k].b,g=0;ZZ z;for(int i=0;i<32;i++){L x=v[i].a,y=v[i].b;assert(ab(x)<(L(1)<<60)&&ab(y)<(L(1)<<60)&&ab(a)<(L(1)<<60)&&ab(b)<(L(1)<<60));z[i]={x*a+y*b,x*b+y*a+y*b};g=gg(gg(z[i][0],z[i][1]),g);}if(z[k][0]<0)g=-g;for(auto&v:z)for(auto&x:v)x/=g;return z;}
+int main(int ac,char**av){assert(ac==2);ifstream sl(av[1]);ht S[27];for(auto&r:S)for(auto&x:r)sl>>x.a>>x.b;assert(sl);int n,t;cin>>n;vector<U4> W(n);for(auto&r:W)for(Q&x:r)cin>>x.a>>x.b;cin>>t;assert(t==27);vector<vector<Raw4>>RR(t);for(int j=0;j<t;j++){unsigned a,m;cin>>a>>m;for(int i=0;i<(int)m;i++){Raw4 r;cin>>r.m;for(Q&x:r.v)cin>>x.a>>x.b;RR[j].push_back(r);}}
+ set<U4>dirs;for(int i=0;i<n;i++)for(int j=0;j<i;j++)for(int k=0;k<j;k++){U4 v=ray(W[i],W[j],W[k]);if(v[3]!=Q{})dirs.insert(v);}cerr<<"independent candidate geometric extreme-ray overgroup "<<n<<" hyperplanes "<<dirs.size()<<" normalized real slopes"<<endl;
+ map<int,int>hist;bool ex=false;int mi=30;for(auto b:dirs){map<ZZ,int>ids[2];int ne=0,ed[27][2];for(int j=0;j<t;j++){Q lo{},hi{};bool st=true;ht vals{};for(auto&r:RR[j]){Q u=dot4(r.v,b);if(st||sg(u-lo)<0)lo=u;if(st||sg(u-hi)>0)hi=u;for(unsigned m=r.m;m;m&=m-1)vals[__builtin_ctz(m)]=u;st=false;}for(int s=0;s<2;s++){ht z;for(int k=0;k<32;k++){z[k]=(s?hi-vals[k]:vals[k]-lo)*S[j][k];assert(sg(z[k])>=0);}auto h=nk(z);if(!ids[s].count(h))ids[s][h]=ne++;ed[j][s]=ids[s][h];}}
+ int p[56],v0[56]={},e0[56]={};iota(p,p+56,0);auto rt=[&](int i){while(i!=p[i])i=p[i];return i;};set<pair<int,int>>E;for(auto&r:ed){p[rt(r[0])]=rt(r[1]);E.emplace(r[0],r[1]);}assert(E.size()==27);for(int k=0;k<ne;k++)v0[rt(k)]++;for(auto[a,c]:E)e0[rt(a)]++;int w=3;for(int k=0;k<ne;k++)w+=min(v0[k],e0[k]);hist[w]++;if(w<mi){cout<<"new true vector minimum "<<w;for(Q x:b)cout<<" "<<x.a<<" "<<x.b;cout<<endl;}mi=min(mi,w);}
+ cout<<"PASS independent enlarged all-real extreme-plane family and literal 32-entry physical heights: global minimum on three genuinely defective native rows "<<mi<<" hist";for(auto[w,c]:hist)cout<<" "<<w<<":"<<c;cout<<endl;}

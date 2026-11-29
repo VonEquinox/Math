@@ -1,0 +1,35 @@
+PASS independent actual golden icosahedron edge centers, full 32-facet hull, 960 exact factorization entries, 17 mutually support-incomparable extreme rays; transverse counts 5+4+8, four true defects, 4D section exact.
+PASS independent positive 20-column transverse witness: all 960 original sums, span dimension 5, physical hyperplane 10+10, no vertex on section.
+PASS true 4x7 literal affine grid, all28 crossing points in the true 32 halfspaces, independent distinct native contact capacities and row/column bit choices {2: 1, 3: 2, 4: 4, 5: 6, 6: 9, 7: 12, 8: 16, 9: 18, 10: 20, 11: 22} {2: (1, 1), 3: (1, 3), 4: (3, 3), 5: (3, 7), 6: (7, 7), 7: (7, 15), 8: (15, 15), 9: (15, 31), 10: (15, 63), 11: (15, 127)}
+degree one native secant labels on the same physical shore [12, 15, 18]
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+PASS independently reconstructed all 19 orbits of 1065 true native four-defect supports; only one projective physical height in one 15-fold orbit, any 17-point representative has xc 12. No bound is claimed for >=5 actual defects here.
+PASS independent sqrt5 arithmetic: all physical row functionals are exactly the 32 physical four-dimensional facets up to positive scaling; 544 exact entries, all factors positive/nonnegative and 960 compositional entries. Thus this T has xc<=12.
+PASS real projective classification: every four-dimensional real 17-vertex polytope with the regular icosidodecahedron as an actual hyperplane section is the certified unique model. It has xc=12. Every intermediate four-dimensional section of an eleven-vertex polytope with this original section must have at least 18 vertices; original unrestricted xc=11/12 remains undetermined.
+PASS first-principles geometry: all supporting chord arrangements 2235 cyclic native four-sets; exterior poles 2237 actual orthogonal spatial symmetries 120 literal sets 22230 physical orbit labelled anchors 4824
+PASS independent actual golden icosahedron edge centers, full 32-facet hull, 960 exact factorization entries, 17 mutually support-incomparable extreme rays; transverse counts 5+4+8, four true defects, 4D section exact.
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 3 9 colorder 3 degreeorder 1 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 4 3 9 all incidence orbits 1 physical survivor sets identical 0
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 4 8 colorder 762 degreeorder 99 distinct S_p x S_q 2
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 4 4 8 all incidence orbits 62 physical survivor sets identical 2
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 5 7 colorder 48060 degreeorder 2254 distinct S_p x S_q 135
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 4 5 7 all incidence orbits 725 physical survivor sets identical 135
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 4 6 6 colorder 563007 degreeorder 11323 distinct S_p x S_q 531
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 4 6 6 all incidence orbits 1799 physical survivor sets identical 531
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 4 7 colorder 48 degreeorder 8 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 4 7 all incidence orbits 6 physical survivor sets identical 0
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 5 5 6 colorder 1027 degreeorder 94 distinct S_p x S_q 1
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 5 5 6 all incidence orbits 34 physical survivor sets identical 1
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 4 6 colorder 1 degreeorder 1 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 6 4 6 all incidence orbits 1 physical survivor sets identical 0
+PASS exact graph masks at N=16 after native no-K3,5 and unique four-of-five restrictions z,p,q 6 5 5 colorder 5 degreeorder 1 distinct S_p x S_q 0
+PASS reverse orbit-by-orbit single-entry deletion z,p,q 6 5 5 all incidence orbits 1 physical survivor sets identical 0
+PASS pure co-spherical exterior swap necessity roots 4824 shapes 669 prefix visits 141922 maximal partial plants surviving 0 chart classes 0
+
+PASS unrestricted real four-dimensional minimum m4(P)=17. No global eleven-facet claim.
+PASS independent actual golden icosahedron edge centers, full 32-facet hull, 960 exact factorization entries, 19 mutually support-incomparable extreme rays; transverse counts 9+4+6, four true defects, 4D section exact.
+PASS independent positive 20-column transverse witness: all 960 original sums, span dimension 5, physical hyperplane 10+10, no vertex on section.
+PASS both physical witnesses. Full lower-bound replay: add --full.
+PASS sharp complete bounded geometric secant-contact profile C(s), s=2..20: [1, 2, 4, 6, 9, 12, 16, 18, 20, 22, 24, 26, 26, 26, 26, 27, 28, 29, 30] and 30 thereafter. Restriction: all cross-shore intersections lie in P. Original unrestricted xc=11/12 not settled.

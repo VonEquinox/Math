@@ -1,0 +1,10 @@
+bit exact regenerated eight_projective_sign_superset.dat 750081 8fffb6545a9aa7ef44d1673ee230c0c827cfa068811dd5318ba6e2f03b8b355f
+PASS every real eight-point rank-three projective configuration with at least 2 collinear triples represented, charts retained 4554, complete raw signed extensions 102768, fixed-base sorted 32284, never assumed each abstract chart realizable. Equal minimum-base duplicates MAY REMAIN.
+bit exact regenerated eight_sign_three.dat 473085 b28c507f1e931d6da5fcf2529130bef9ea4f1c1058c557e3bf0db261a0dcb389
+PASS all 4554 complete 8-direction GP charts, retained 3185 with >=3 collinear triples; rigorous sign/reorientation canonicalization 2940 distinct, duplicate 245; triple multiplicities 3:1267 4:789 5:412 6:263 7:120 8:43 9:13 10:10 11:11 12:6 13:2 14:1 20:1 21:1 35:1
+bit exact regenerated eight_raw_30.dat 91067206 645ec26906246e13aae3794be3fa8790859bd0e436d7c74551e9565d151891bb
+PASS 8-direction quotiont sorted-metric overcensus, target size 30 minimum failed 10 full signed multiplicities 343203840 enough short 6268560 all plane slices admissible 2198782 modulo signed same-type automorphisms 979710 final slot/positive circuit count 529347; short counts: 10:366357 11:80023 12:68334 13:8272 14:5667 15:570 16:124
+bit exact regenerated eight_reduced_30.dat 26745619 2fde5b46ae2f639be3c4f0b296bae511e0f5b11efc3728d822a97ab0d8587632
+bit exact regenerated eight_provenance_30.dat 18833545 b117acb5d940452b1a7d7bf7828bfb29205e23259bfb44e3882e247cee4351ba
+PASS checked every one of 529347 signed ray reps; simultaneous ordinary-rank and positive-circuit dictionaries 151197, sizes 30:32711 31:12307 32:30144 33:7724 34:21038 35:5860 36:14437 37:2569 38:10615 39:763 40:7924 41:463 42:3916 43:6 44:703 46:17
+PASS complete fresh 151197-class eight-direction enumeration from geometric signed seeds; five archived streams identical; no large duplicate files left.

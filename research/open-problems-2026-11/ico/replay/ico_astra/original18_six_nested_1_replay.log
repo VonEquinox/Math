@@ -1,0 +1,12 @@
+physically forced 32 original height extent, source model 1 fixed rows 31 movable deleted [21]
+vars clauses shape k nontrivial-pairs anchors 9773 291180 (31, 18) 11 19970 [(25, 17), (19, 11), (27, 10), (17, 3), (18, 5), (15, 8), (28, 7), (12, 2)]
+sha256 f7a934abca6bdb5fcdff7b7b46a38c39594a78b1ed8319478894be652799f1af
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1087, 11902] total clauses 631982 sha 382d663b1430ada4e8f13af7de8f5ebd1a717d8629ae2f3c57ca58abc98cdda9
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 16611 of 631982 clauses in core                            
+c 43031 of 135497 lemmas in core using 2879318 resolution steps
+c 0 RAT lemmas in core; 32028 redundant literals in core lemmas
+s VERIFIED
+c verification time: 35.300 seconds
+PASS jointly certified eleven-label exclusion 1

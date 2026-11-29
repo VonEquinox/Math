@@ -1,0 +1,5 @@
+true four target (0, 2, 4, 6) SSS colored starts 23 shape/minor counts {'no_joint_shapes': 0, 'keep': 423, '2real': 3227, 'raw_nonbalance_or_intragroup_minor': 14, 'multiple_group_misses': 1} remaining colored 20
+true four target (0, 2, 4, 16) SSS colored starts 45 shape/minor counts {'no_joint_shapes': 0, 'keep': 1035, '2real': 8356, 'raw_nonbalance_or_intragroup_minor': 18} remaining colored 40
+true four target (0, 2, 8, 12) SSS colored starts 40 shape/minor counts {'no_joint_shapes': 0, 'keep': 804, '2real': 6576, 'raw_nonbalance_or_intragroup_minor': 14} remaining colored 39
+true four target (0, 2, 18, 23) SSS colored starts 22 shape/minor counts {'no_joint_shapes': 0, 'keep': 493, '2real': 4269, 'raw_nonbalance_or_intragroup_minor': 4} remaining colored 19
+PASS shard 0 3 SSS {'no_joint_shapes': 0, 'keep': 2755, '2real': 22428, 'raw_nonbalance_or_intragroup_minor': 50, 'multiple_group_misses': 1} faces tested 25234

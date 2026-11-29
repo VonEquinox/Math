@@ -1,0 +1,7 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS all 12 original zero restrictions have rank3 in the fixed four-space; projected pairs have rank4 except only true axial pair: equal shared cap at 2phi.
+punctured 20 20 fool 6 [[19, 15], [17, 14], [16, 10], [13, 6], [7, 11], [6, 19]]
+vars clauses shape k nontrivial-pairs anchors 5619 148280 (20, 20) 8 14415 [[19, 15], [17, 14], [16, 10], [13, 6], [7, 11], [6, 19]]
+sha256 0fdea870623dfeedb66306b585752b1e89526e2015113d77ddcb6b68f5cfde38
+PASS rank+>=9 for all-one remainder after both polar faces removed.

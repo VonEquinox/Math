@@ -1,0 +1,11 @@
+vars clauses shape k nontrivial-pairs anchors 7716 157009 (31, 15) 11 9165 [(22, 14), (15, 3), (27, 2), (8, 13), (29, 12), (25, 10), (6, 11), (30, 4)]
+sha256 07da6abac210e93abf3f9f3c612f6421fc6300a8ec24bee4c5be4a66fb1a0047
+s UNSATISFIABLE
+c parsing input formula with 7716 variables and 157009 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 13899 of 157009 clauses in core                            
+c 61223 of 227283 lemmas in core using 3531243 resolution steps
+c 0 RAT lemmas in core; 37705 redundant literals in core lemmas
+s VERIFIED
+c verification time: 71.323 seconds

@@ -1,0 +1,25 @@
+PASS global cone-face value capacity [] total integer demand 11515980 maximum single-label charge 1000014 exact lower 1919330/166669 over 11? True field ray/dual inequalities 132 dual column orbit blocks 39 label-face orbit constraints 18
+polar numerical collective quotas [] demand 11515980 max 1000014 per-face necessary minimum 515826 individual viable 588 of 680
+exact two-ray height faces in perfect-matching full-colour templates 15 of 15
+PASS dimension of full balanced height space 9, projected translated-even residual dimension 5, rank-four original slack space is exactly kernel; every 12-label slot must actually touch ≥2 target columns: 515826 > 475070 actual admissible face projected ranks {1: 42, 2: 210, 3: 186, 4: 90, 5: 60} prime and phi 11 4
+NONE identified-paired-geometrically-impossible 15 Pluecker-rank-rejections 435644 exact selected-subfamily joint branches 9675 full cell/charge covers before private tests 15 capacity 1000014
+PASS dimension of full balanced height space 9, projected translated-even residual dimension 5, rank-four original slack space is exactly kernel; every 12-label slot must actually touch ≥2 target columns: 515826 > 475070 actual admissible face projected ranks {1: 42, 2: 210, 3: 186, 4: 90, 5: 60} prime and phi 11 8
+pair Hall compatibility 77578 of 172578, threshold 1515840, M 1000014
+NONE exact paired templates 15 Pluecker-rejections 374691 independent Hall-union integer branches 8278 terminal families 15
+generator pairing [(0, 1), (2, 3), (4, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 1), (2, 4), (3, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 1), (2, 5), (3, 4)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 2), (1, 3), (4, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 2), (1, 4), (3, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 2), (1, 5), (3, 4)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 3), (1, 2), (4, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 3), (1, 4), (2, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 3), (1, 5), (2, 4)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 4), (1, 2), (3, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 4), (1, 3), (2, 5)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 4), (1, 5), (2, 3)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 5), (1, 2), (3, 4)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 5), (1, 3), (2, 4)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+generator pairing [(0, 5), (1, 4), (2, 3)] rank6 all 32 original columns exact; external 3-fiber pencils {} distinct six-sets 0
+PASS all 15 pairings give exact balanced width12 5D outers; complete actual exterior 3-fiber checks by configuration {(0, 0): 15}
+PASS full classification: every balanced width-12 factorization with left ordinary rank at most six has one of the 15 forced pair-of-zone-generator systems up to per-label scales and permutation; each exists at rank six and has no external pencil of three disjoint chords. A 6D width-11 rank-one polar outer would therefore have at most FIVE source slots in its common residual plane.

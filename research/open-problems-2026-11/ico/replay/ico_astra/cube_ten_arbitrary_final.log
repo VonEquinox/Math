@@ -1,0 +1,17 @@
+coplanar quadruples 2235 planes by size {3: 880, 4: 405, 5: 24, 6: 30, 10: 6} max 10
+30 proper projective intersection pairs by location {'endpoint': 12180, 'infinity': 1410, 'outside': 3060, 'interior': 2235} distinct meeting points 3410 finiteinside distinct 1173
+PASS coplanar/geometric pencil supersets: physical projective-cube candidate eight-sets 75 (assignments modulo local axis perm 600); admitting an exterior shared-axis diameter 75, distinct full physical failed ten-sets 225, anchored occurrences 1800.
+PASS independent unrestricted-fiber-first pencils 117, quartets tested 11115, consistent anchored configurations 225; exactly the same 75 physical eight-sets as the independent corner-first computation.
+0_1_2_3_6_8_16_19_27_29 q 269281549/25000000 NONE nodes 3001 full covers tested 0 refined 1
+physical orbit 25 of 176 {'strict': 20, 'integer': 1, 'coloop': 4}
+physical orbit 50 of 176 {'strict': 37, 'integer': 1, 'coloop': 12}
+physical orbit 75 of 176 {'strict': 58, 'integer': 1, 'coloop': 16}
+0_1_4_6_7_17_20_21_27_28 q 68400667/6250000 NONE nodes 142 full covers tested 0 refined 1
+physical orbit 100 of 176 {'strict': 74, 'integer': 2, 'coloop': 24}
+0_1_6_7_8_9_17_20_27_28 q 8318/761 NONE nodes 78 full covers tested 0 refined 1
+0_1_6_7_9_17_20_24_27_28 q 21/2 NONE nodes 17739 full covers tested 2 refined 1
+0_1_6_7_13_17_20_22_27_28 q 130598009/12500000 NONE nodes 383339 full covers tested 2 refined 1
+physical orbit 125 of 176 {'strict': 94, 'integer': 5, 'coloop': 26}
+physical orbit 150 of 176 {'strict': 119, 'integer': 5, 'coloop': 26}
+physical orbit 175 of 176 {'strict': 144, 'integer': 5, 'coloop': 26}
+PASS ALL 17325 physical ten-sets extending one of the 75 projective cube eight-sets, no diameter restriction: 176 H3 orbits, 26 coloop +145 strict weighted +5 complete integer; physical counts {'strict': 14595, 'integer': 210, 'coloop': 2520} . Therefore a width-eleven factorization of the original P with exactly ten genuine balance failures cannot have a projective cube amongst them. Dimension unrestricted.

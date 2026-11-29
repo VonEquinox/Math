@@ -1,0 +1,4 @@
+from pathlib import Path
+h=Path(__file__).resolve().parent;s=(h/'polar_fourlevel_real.cpp').read_text()
+s=s.replace('assert(inside(p));unsigned h[2][32]', 'assert(inside(p,0));unsigned h[2][30]').replace('j<32','j<30').replace('k<32','k<30').replace('assert(own==~0u)','assert(own==((1u<<30)-1))').replace('if(w<=20)','if(w<=22)').replace('cout<<"PASS exact full real four-level class','''for(V sd:tri){set<V>edge;for(V tl:tri){V x=cross(sd,tl);if(inside(x,0))edge.insert(x);}for(auto&pr:raw){auto x=cross(sd,pr.first);if(inside(x,0))edge.insert(x);}vector<V>el(edge.begin(),edge.end());int k=sd[2]==Q{}?2:1;sort(el.begin(),el.end(),[&](V a,V b){return sg(a[k]*b[0]-b[k]*a[0])<0;});for(V p:el)point(p,zero,3);for(int i=1;i<(int)el.size();i++)point(el[i-1]+el[i],zero,4);}cout<<"PASS independent original H3 physical full real rank-five balanced chart''')
+(h/'original_balanced_crosscheck.cpp').write_text(s)

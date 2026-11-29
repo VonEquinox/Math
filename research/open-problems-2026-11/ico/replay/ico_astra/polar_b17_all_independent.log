@@ -1,0 +1,47 @@
+PASS regenerated independent exact signed-complete-cluster SAT and archived DRAT on 102 distinct literal formulas, 304 physical orbit rows, all 16074 non-cut modular projective possibilities.
+PASS strict modular obstruction: all 16,074 nonsplit physical F11 slopes rejected; unknown split outcomes not used.
+PASS all 465 pairs of candidate modular splits span a projective line with a forbidden third point.
+split type 1 orbit 6 all admissible modular physical faces 243 spurious over real 0
+split type 2 orbit 15 all admissible modular physical faces 132 spurious over real 0
+split type 3 orbit 10 all admissible modular physical faces 111 spurious over real 0
+PASS all real <=16 support stacks have exact annihilator rank four and their real common line is one of 31 actual two-level six-generator cut directions, no coefficient-height assumption.
+cut 2 budget 17 total eligible omitted sets 7 actual H3-orbits 3 maximal 6 actual H3-orbits 2 maximal (rep,orbit,cost) [(32, 4, 17), (16384, 2, 17)]
+cut 3 budget 17 total eligible omitted sets 8 actual H3-orbits 3 maximal 7 actual H3-orbits 2 maximal (rep,orbit,cost) [(1, 6, 17), (16384, 1, 16)]
+vars clauses shape k nontrivial-pairs anchors 8847 230633 (30, 17) 11 15094 [[14, 16], [7, 7], [2, 4], [9, 8], [5, 12], [13, 0], [21, 2], [0, 3]]
+vars clauses shape k nontrivial-pairs anchors 8803 223987 (30, 17) 11 14518 [[26, 14], [10, 6], [3, 5], [15, 9], [5, 12], [16, 0], [27, 2], [0, 3]]
+vars clauses shape k nontrivial-pairs anchors 8220 190334 (30, 16) 11 11856 [(28, 1), (22, 6), (24, 3), (12, 11), (21, 13), (10, 4), (3, 9), (23, 7)]
+sha256 3236980aef25b72e254ade57e6ba4492f886ee48e81b1322de24d20a9ffb2f4a
+sha256 462d4c705b13efabce857eb1d14afac99afa0d7af37c2e6c6f34278e96495658
+sha256 0be761e3d7c0adc61a3baf7b11c6ff2115817fd0f17be4ef8e4ecf7341c597c7
+vars clauses shape k nontrivial-pairs anchors 9036 230163 (31, 17) 11 14920 [(28, 14), (17, 13), (4, 4), (30, 7), (26, 8), (1, 11), (13, 9), (16, 6)]
+sha256 a8a4f9abf5ad4bd4e75eb41b4f03f85a48de897afb39fe60c16b57fbe6ffdb71
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1206, 10927] total clauses 547777 sha 2c95aa5840c9089de0214d9f1acc4b8c873fdc48352c54379678766864c80804
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 15842 of 547777 clauses in core                            
+c 48740 of 146821 lemmas in core using 3221401 resolution steps
+c 0 RAT lemmas in core; 31912 redundant literals in core lemmas
+s VERIFIED
+c verification time: 55.658 seconds
+PASS jointly certified eleven-label exclusion 1
+vars clauses shape k nontrivial-pairs anchors 8803 221974 (30, 17) 11 14335 [[26, 14], [21, 0], [7, 4], [22, 7], [8, 11], [14, 15], [2, 6], [0, 3]]
+sha256 1294976b702a50e05b7fb1fabb337fd45f728ea68e7d13117aff6c4c13cdb599
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1162, 10388] total clauses 525442 sha 6b0e4140d70e28bb07406692a107c9bf97a5eecb0cc4e044b486b44625d103e3
+solver/archived code 20
+PASS real cut 2 missing-endpoint maximal envelope 32 all unrestricted eleven common outside-label NMF ruled out.
+PASS real cut 2 missing-endpoint maximal envelope 16384 all unrestricted eleven common outside-label NMF ruled out.
+c detected empty clause; start verification via backward checking
+c 17681 of 190334 clauses in core                            
+c 100487 of 265511 lemmas in core using 6851493 resolution steps
+c 0 RAT lemmas in core; 78858 redundant literals in core lemmas
+s VERIFIED
+c verification time: 198.607 seconds
+PASS independently regenerated all exact rows, CNF and checked DRAT for endpoint case 3
+c detected empty clause; start verification via backward checking
+c 21648 of 525442 clauses in core                            
+c 117798 of 252925 lemmas in core using 9673389 resolution steps
+c 0 RAT lemmas in core; 95200 redundant literals in core lemmas
+s VERIFIED
+c verification time: 196.020 seconds
+PASS jointly certified eleven-label exclusion 0
+PASS every polar 6D eleven-vertex outer of true total residual rank two has at least EIGHTEEN vertices in its completely balanced 4D common-kernel slice. Does not assert unrestricted xc>=12.

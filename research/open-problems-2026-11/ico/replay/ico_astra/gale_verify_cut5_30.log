@@ -1,0 +1,4 @@
+target 30 circuit cap 35 N -> (#exactly excluded, raw multiplicity, #still open): [(30, 122, 560, 0), (31, 147, 907, 0), (32, 105, 536, 0), (33, 157, 956, 0), (34, 110, 593, 0), (35, 118, 619, 0)]
+target 32 circuit cap 36 N -> (#exactly excluded, raw multiplicity, #still open): [(32, 105, 536, 0), (33, 157, 956, 0), (34, 110, 593, 0), (35, 118, 619, 0), (36, 106, 913, 0)]
+independent omissions <=1 done 30 1899
+independent omissions <=1 done 32 1998

@@ -1,0 +1,4 @@
+prospect column oracle 7166 0 113 variables 3440 constraints 15152 nnz 51916
+/workspace/scratch/210b4827bb10/ico_astra/original_column_oracle.py:26: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  b=coo_matrix((vv,(ii,jj)),shape=(na,va)).tocsc();eq='--eq' in sys.argv;z=linprog(np.r_[np.ones(len(F0)),np.zeros(va-len(F0))],A_ub=b[len(E):] if eq else b,b_ub=np.zeros(na-len(E))if eq else np.r_[-np.ones(len(E)),np.zeros(na-len(E))],A_eq=b[:len(E)]if eq else None,b_eq=-np.ones(len(E))if eq else None,bounds=(0,None),method='highs-ds',options={'threads':1,'time_limit':180});print('numeric time-capped',z.status,z.message, (z.fun if z.success else '-'),flush=True)
+numeric time-capped 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 10.951519957497858

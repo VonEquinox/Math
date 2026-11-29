@@ -1,0 +1,3 @@
+PASS direct 2x2 cofactor ordinary original point pairs: all 10110 oriented multiple-chord ratios and 27990 endpoint/scale records literally identical; root images cover all 24360 ordered triples.
+PASS independent two-triple case all104 bases, maximums [3, 6, 9, 12, 14, 16, 17, 18, 20, 22, 24, 24, 24, 24, 24, 24, 24, 24, 25, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27]
+PASS independent pair eligibility via physical threshold max, literal include/exclude enumeration of 11-edge matchings when >10 candidate edges; exact numbers one repeated 2618 two+ repeated 15457 states with >10 raw candidate edges 16 no 12-column 25-contact state. Therefore sharp complete C(3,q) q=1..13: 3,6,9,12,14,16,17,18,20,22,24,24,26 (q=13 by C(16)=26 and 2x13).

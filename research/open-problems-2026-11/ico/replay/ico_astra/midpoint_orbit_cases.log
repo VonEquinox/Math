@@ -1,0 +1,19 @@
+branches 0 1 [((0, 1), 30), ((0, 2), 30), ((0, 7), 30), ((1, 0), 30), ((1, 3), 30), ((1, 4), 30), ((1, 5), 60)]
+branch A_r2_h1_o0 timeout
+branch A_r2_h1_o1 timeout
+branch A_r2_h1_o2 timeout
+branch A_r2_h1_o3 unsat-awaiting-replay
+branch A_r2_h1_o4 timeout
+branch A_r2_h1_o5 timeout
+branch A_r2_h1_o6 unsat-awaiting-replay
+branches 0 2 [((0, 1), 60), ((0, 2), 30), ((0, 7), 60), ((1, 3), 30), ((1, 5), 60)]
+branch A_r2_h2_o0 timeout
+branch A_r2_h2_o1 timeout
+branch A_r2_h2_o2 timeout
+branch A_r2_h2_o3 timeout
+branch A_r2_h2_o4 timeout
+branches 1 2 [((0, 1), 30), ((0, 3), 60), ((0, 4), 60), ((0, 5), 60)]
+branch C_r2_h2_o0 timeout
+branch C_r2_h2_o1 timeout
+branch C_r2_h2_o2 timeout
+branch C_r2_h2_o3 timeout

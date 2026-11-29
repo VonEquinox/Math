@@ -1,0 +1,11 @@
+m 7 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8)), (1, (1, 8))]), 1: (7, [])}
+m 7 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (12, [(0, (2, 8)), (0, (4, 6)), (0, (4, 8)), (0, (6, 6)), (1, (2, 8)), (1, (3, 6)), (2, (4, 4)), (4, (3, 3))]), 1: (9, [])}
+m 8 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (9, []), 1: (6, [])}
+m 8 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (10, [(0, (2, 8))]), 1: (7, [])}
+m 9 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (5, []), 1: (4, [])}
+m 9 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (6, []), 1: (5, [])}
+m 10 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (3, []), 1: (3, [])}
+m 10 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (4, []), 1: (3, [])}
+m 11 intersection 0 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+m 11 intersection 1 zero0/zero1 (max, >=10 possible profiles) {0: (2, []), 1: (0, [])}
+PASS for all m>=9, at least three distinct collinear projective triples; m=8 only (intersection1,z=0,eight plus two three-slot capacities) survives this count.

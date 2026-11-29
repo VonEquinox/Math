@@ -1,0 +1,13 @@
+solver 20 s UNSATISFIABLE
+ 174377
+verification begins 684533 text bytes
+c parsing input formula with 3649 variables and 67198 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 2142 of 67198 clauses in core                            
+c 706 of 4077 lemmas in core using 32481 resolution steps
+c 0 RAT lemmas in core; 382 redundant literals in core lemmas
+s VERIFIED
+c verification time: 1.335 seconds
+
+PASS K5core7 CNF sha256 6a2f37bed866e53fbc54d8f0d79c9073120974ec59246ff5bc931f1d944f35e7 DRAT 117ab3cc6786bae7609c28d3f46834e71cb6b803fab5e602444a364862d15ff7

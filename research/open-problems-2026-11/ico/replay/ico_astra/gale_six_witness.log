@@ -1,0 +1,3 @@
+six selected true positive circuits [19, 21, 37, 41, 73, 67] target vertices (24, 6, 13, 9, 27, 22) x coordinates [(1, 0), (-1, 0), (0, 1), (-1, 0), (1, 0), (0, -1)]
+all assigned face-subset tests pass, no four-circuit union with <=5 slots, no incompatible private pairs or (strict-subunit) joint quota, but alternating triples are strictly separated by x=0.
+side 30 actual assigned vertex count 6 private marks 44 binary incompatible pairs 0 strictly subunit joint contradictions 0

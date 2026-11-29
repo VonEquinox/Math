@@ -1,0 +1,14 @@
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 4, 6) dimension 10 extremal rays 1428 true paired target envelopes 1669
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2) dimension 6 extremal rays 32 true paired target envelopes 45
+begin physical (0, 2, 4, 6) [1, 4, 16, 68, 80] [1, 80] 2 joint tree rays 1 remaining true split families 0 6 distinct joint requirements 0
+RESULT (0, 2, 4, 6) virtual [1, 80] physical face 2 exact shape support capacity {}
+joint partially balanced two-sheet cone over 2 actual balanced directions; bad physical targets (2, 4, 6) dimension 11 extremal rays 2160 true paired target envelopes 2057
+begin physical (0, 2, 4, 6) [1, 4, 17, 68, 80] [1, 80] 1 joint tree rays 2 remaining true split families 0 6 distinct joint requirements 0
+RESULT (0, 2, 4, 6) virtual [1, 80] physical face 1 exact shape support capacity {}
+joint partially balanced two-sheet cone over 2 actual balanced directions; bad physical targets (2, 4, 6) dimension 11 extremal rays 2600 true paired target envelopes 2391
+begin physical (0, 2, 4, 6) [1, 5, 16, 68, 80] [1, 80] 1 joint tree rays 2 remaining true split families 3 6 distinct joint requirements 0
+RESULT (0, 2, 4, 6) virtual [1, 80] physical face 1 exact shape support capacity {}
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 4, 18) dimension 10 extremal rays 1484 true paired target envelopes 2102
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2) dimension 6 extremal rays 32 true paired target envelopes 47
+begin physical (0, 2, 4, 18) [1, 4, 16, 262148, 262160] [1, 262160] 2 joint tree rays 1 remaining true split families 37 9 distinct joint requirements 208
+RESULT (0, 2, 4, 18) virtual [1, 262160] physical face 2 exact shape support capacity {'five_joint_posterior': 208}

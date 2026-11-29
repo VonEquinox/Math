@@ -1,0 +1,14 @@
+17-model leaves by degree [2, 2, 2, 2, 2, 4, 4, 5, 5, 6, 6, 6, 6] one surplus can only unpin at most one of these [4, 9, 12, 13, 15]
+true physical H3 model-stabilizer order 8 degree-two missing atom orbits [(4, [4]), (9, [9, 12, 13, 15])]
+branch data [(4, [4, 5], [4]), (9, [8, 20], [9, 12, 13, 15])]
+vars clauses shape k nontrivial-pairs anchors 10116 309780 (32, 18) 11 21430 [(14, 17), (21, 14), (23, 1), (30, 13), (13, 5), (22, 10), (7, 15), (6, 9)]
+sha256 16532fb3321f614e264612d30760982c54d97e17ad266d954ca74fb2f150b961
+joint half marginal exact physical/intrinsic 1 exact equal/strictly greater half pairs [1184, 12742] total clauses 673176 sha b23a8ccc46a53e9f7b12e916687b850ce7d4f1d6da95d5c405892436ab13e590
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 18654 of 673176 clauses in core                            
+c 54026 of 143469 lemmas in core using 3831529 resolution steps
+c 0 RAT lemmas in core; 40655 redundant literals in core lemmas
+s VERIFIED
+c verification time: 24.981 seconds
+PASS jointly certified eleven-label exclusion 1

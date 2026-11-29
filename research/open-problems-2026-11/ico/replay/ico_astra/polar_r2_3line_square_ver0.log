@@ -1,0 +1,6 @@
+split intrinsic Γ_D face linear dimension 3 vertex pairs 8 joint true target-compatibility faces 17 nonbalanced reachable 6
+virtual complete split (0, 2, 4, 6) 0 5 17 unique maximal target envelopes 3
+split intrinsic Γ_D face linear dimension 3 vertex pairs 8 joint true target-compatibility faces 17 nonbalanced reachable 6
+virtual complete split (0, 2, 4, 6) 0 10 17 unique maximal target envelopes 3
+all joint physical envelopes (0, 2, 4, 6) 0 9 minimum forced by pure support and 3 fixed physical pieces 240
+PASS exact twin-face masks and multiple-label charge against all 5488 Gamma_K traces.

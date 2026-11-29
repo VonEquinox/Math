@@ -1,0 +1,3 @@
+four internally disjoint three-edge paths theta4; source pairs ((1, 7), (2, 7), (2, 6), (1, 8), (3, 8), (3, 6), (1, 9), (4, 9), (4, 6), (1, 10), (5, 10), (5, 6)) target triples ((14, 3, 23), (19, 25, 1), (5, 26, 18), (9, 21, 11)) every one of the SIX simple cycles admits a positive Radon relation, but simultaneous 12×12 cycle system has rank 12 over Q(phi) and F_65521. Thus there are no nonzero common scales even with signs relaxed.
+pass all inspected true face-subset, binary-private and subunit-joint-quota tests? False
+source has no four-cycle, so no short cycle crossing/pencil of the anchor detects this example.

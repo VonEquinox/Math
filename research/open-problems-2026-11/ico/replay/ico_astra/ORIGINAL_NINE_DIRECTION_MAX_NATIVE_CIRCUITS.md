@@ -1,0 +1,32 @@
+# Full original 6D, eleven-source outer, nine distinct transverse directions: at most 40 section circuits
+
+This is an upper bound on possible vertices of a section of the **eleven-slot coefficient simplex**. It is not a bound on the number of distinct physical images of a 6D extension, nor a statement that a 40-circuit candidate occurs. Every old vertex requires a representative; 30≤N. We use the full genuine native imbalance theorem: in any putative width-eleven solution at least 11 native rhombi are genuinely unbalanced, so if a source has exactly 11 short circuits, each must represent a genuinely failed physical vertex.
+
+The rank-three realizable/relaxed chart census, up to oriented relabelling, leaves two same-oriented doubled axes (60,253 records, N≤43) or one same-oriented and one mixed doubled axis (24,012, N≤36); all other multiplicities were excluded by the previously verified original source/small-carrier bounds. At N=43,42,41 all circuits of size <4 are genuine three-slot circuits and number 11. The source stress of each such triple lies along the functional perpendicular to its rank-two carrier. Contracting with a source direction, or with the projective intersection of two carrier planes that have no common source direction, forces certain stresses to be zero or nonzero. Under actual double left-kernel of native balance, one nonzero is impossible; two with at least one nonzero must be native antipodes. Distinct such pairs cannot have exactly one endpoint in common. These tests follow from the true physical 30 five-dimensional stress vectors, whose projective coincident pairs are exactly the fifteen native antipodes.
+
+| N | complete sources | force one nonzero | incompatible antipodes | remaining programs, exhaustively rejected |
+|--|--:|--:|--:|--:|
+| 43 | 31 | 29 | 2 | 0 |
+| 42 | 280 | 182 | 25 | 73 |
+| 41 | 1,487 | 1,006 | 199 | 282 |
+
+Native assignments preserve the actual facet lattice, representative sets, golden ratios and unbalanced stress anchors as described in the earlier six-dimensional native proofs. All positive cells used by a label are actual, not arbitrary optional entries of an enlarged source support. We count no search cutoff as an exclusion.
+
+    PYTHONPATH=.:../ico_mining python3 verify_original_nine_high.py --native
+
+First check is independently computed from the signed chart brackets and native stress kernel; the second audits all 355 fresh direct-native NONE logs. Original sources and replay in `nine_true_top/`. N=40 is a separate, unfinished full-family problem.
+
+### Updated bound N ≤ 38
+
+`verify_original_nine_n39n40.py` now certifies **all** 2447 N=40 cases (1221 contractions, 1121 direct all-mark disjunctions, 105 completed by stronger exhaustive true-mark disjunctions), and **all** 3400 N=39 cases (654 source contractions/role obstructions; 2715 completed basic native block disjunctions; the remaining 31 are covered by exact true marks and earlier verified, fully matched chart geometry). In the N=39 basic disjunction, partition all h signed short circuits into h−10 disjoint nonempty blocks. At least 11 shorts must genuinely fail so at most h−11 do not; some complete block is therefore genuine. Raw partitions and slot-permutation orbit checks are stored. This proof uses the entire actual input, not extrapolation from a success rate. Read `nine_true_top/independent39_40.log`; N≤38 is now valid **on the full six-dimensional nine-direction stratum**. It does not imply that width eleven is impossible.
+
+### Updated bound N ≤ 37 (complete N=38 layer)
+
+All 7,456 potential N=38 source charts of the original six-dimensional, eleven-vertex model with nine projective directions have now been excluded. A duplicate with opposite sources already has N≤36; this beyond-36 layer consists entirely of two same-oriented doubled axes. The independent proof ledger reconstructs each disjoint weak full-mask block and each exact true-status orbit, with a strict distinction: a negative physical search under weak mandatory marks M rules out any true F containing M; an exact-status negative only rules out F itself, up to literal label swaps. It combines only these explicitly justified branches with the earlier reduced-incidence theorem. In one recorded freeze the disjoint explanation was 1,115 static eliminations + 5,351 full block eliminations + 883 actual-status/weak mark combinations + 107 old ≤7-geometry eliminations, with no transfer from the separate eight-incidence frontier and no cutoff treated as a proof. Alternative later eligible certificates change the method partition but not the complete 7,456→0. All canonicalization proposals for N38 were checked and, negatively, no two of the 6,341 post-static source records could be coalesced by the literal all-ranks/signs/circuits symmetry employed. Check with:
+
+    OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:../ico_mining python3 verify_original_nine_n38.py --closed
+
+The K6 flow cut solver used in native subbranches is independently illustrated by two Q-valued cut witnesses in NATIVE_BALANCES_A5_FLOW.md. The N=37 layer originally has 6,497 records; its ongoing exclusions do not yet lower the bound another unit. Even a full closure on nine directions would not remove a ten- or eleven-direction original model, the polar alternatives, or settle unrestricted extension complexity.
+
+## Exhaustion of 37 (original eleven slots, nine transverse directions)
+There are 6,497 signed coefficient charts on the N=37 stratum. On the final independent ledger 1,578 already fail the static necessary conditions, 4,608 more fail the full mandatory-block disjunction, 280 further charts fail their union of allowed exact/weak native-failure status branches, and 31 were covered by the separate complete ≤7 geometric-triple theorem. The disjunction uses at least eleven *distinct* true native failures, and never forces a possible singleton/failure to be present if the counting bound does not require it. The final four individual native-status jobs are 5002/2047,5965/4031,6004/2047,6082/4031. None of these is just a cutoff. All higher N layers were already exhausted and the mixed-pair atlas stops at 36. Thus N≤36. Replay: PYTHONPATH=.:../ico_mining OPENBLAS_NUM_THREADS=1 python verify_original_nine_n37.py --closed. Complete repeat logs: nine_true_top/ALL_N37_FRESH.log, ALL_N37_REPEAT.log. This statement does not put a bound of 36 on other numbers of transverse directions. N=36 starts with 10,150 same-sign-double charts and a separate 573 mixed-pair charts.

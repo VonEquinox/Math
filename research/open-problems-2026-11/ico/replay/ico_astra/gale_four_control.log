@@ -1,0 +1,6 @@
+fourltest_0 n,circuits 25 25 branches 25 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 100 cyclic-mask-trims 0 strict-private-pairs 0 joint-quota 0 subunit-sum 0 six-cycles 600 six-mask-trims 0 six-rejections 0 fiber-empty 0 fiber-cap 0 virtual-additions 6 minors 0 hall 0 FOUND
+assignment fourltest_0 1057 1058 1060 1064 1072 1089 1090 1092 1096 1104 1153 1154 1156 1160 1168 1281 1282 1284 1288 1296 1537 1538 1540 1544 1552
+fourltest_1 n,circuits 20 21 branches 4736 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 63 cyclic-mask-trims 1680 strict-private-pairs 0 joint-quota 240 subunit-sum 240 six-cycles 210 six-mask-trims 0 six-rejections 0 fiber-empty 0 fiber-cap 0 virtual-additions 5 minors 0 hall 0 FOUND
+assignment fourltest_1 1153 1281 1537 1154 1282 1538 1156 1284 1540 1160 1544 1168 1296 1552 1184 1312 1568 1216 1344 1600
+fourltest_2 n,circuits 19 21 branches 25255 projective-rejections 0 inadmissible-intersections 0 cyclic-quads 63 cyclic-mask-trims 5280 strict-private-pairs 0 joint-quota 0 subunit-sum 0 six-cycles 210 six-mask-trims 3600 six-rejections 0 fiber-empty 720 fiber-cap 0 virtual-additions 365 minors 0 hall 0 FOUND
+assignment fourltest_2 1153 1281 1537 1154 1282 1538 1160 1288 1544 1156 1540 1216 1600 1168 1296 1552 1184 1312 1568

@@ -1,0 +1,18 @@
+PASS overgenerous modular survivor set cardinality 166 ALL full projective lines 15 ALL literal two-axis pencils, at most 5 through any point, so no full plane
+mod representative 0 (1, 0, 0, 0, 0) 6 relaxed face count 243 intersection of ALL associated real face spans, dim 1 basis [{0: '(1, 0)'}]
+mod representative 1 (1, 0, 0, 0, 1) 15 relaxed face count 132 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(1, 1), Fraction(0, 1))', 4: '(1, 0)'}]
+mod representative 2 (1, 0, 0, 0, 2) 30 relaxed face count 124 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(3, 1), Fraction(-2, 1))', 4: '(1, 0)'}]
+mod representative 3 (1, 0, 0, 0, 3) 30 relaxed face count 123 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(0, 1), Fraction(1, 1))', 4: '(1, 0)'}]
+mod representative 5 (1, 0, 0, 0, 5) 30 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 7 (1, 0, 0, 0, 7) 30 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 10 (1, 0, 0, 0, 10) 15 relaxed face count 122 intersection of ALL associated real face spans, dim 2 basis [{0: '(1, 0)'}, {4: '(1, 0)'}]
+mod representative 12 (1, 0, 0, 1, 1) 10 relaxed face count 111 intersection of ALL associated real face spans, dim 1 basis [{0: '(Fraction(1, 1), Fraction(0, 1))', 3: '(Fraction(1, 1), Fraction(0, 1))', 4: '(1, 0)'}]
+real lift safe? 0 True containment in physical pencil for every basis? True
+real lift safe? 1 True containment in physical pencil for every basis? True
+real lift safe? 2 True containment in physical pencil for every basis? True
+real lift safe? 3 True containment in physical pencil for every basis? True
+real lift safe? 5 True containment in physical pencil for every basis? True
+real lift safe? 7 True containment in physical pencil for every basis? True
+real lift safe? 10 True containment in physical pencil for every basis? True
+real lift safe? 12 True containment in physical pencil for every basis? True
+PASS modular rigid true planes plus rank-four isolated points wherever common exact face intersection is nonzero.

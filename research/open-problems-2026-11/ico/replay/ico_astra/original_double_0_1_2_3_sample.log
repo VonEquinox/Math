@@ -1,0 +1,6 @@
+witness 28 0 0 0 0 0 0 -1 1 -2 -1 18 15
+witness 25 0 0 0 0 0 0 -1 1 -1 1 7 14
+witness 24 0 0 0 0 1 0 2 0 2 0 14 6
+witness 23 0 0 1 0 1 0 -2 1 2 0 12 7
+witness 20 0 0 2 0 1 0 -2 0 2 0 8 8
+PASS sampled exact golden slopes only (NOT completeness) min 20 hist 20:2 23:19 24:59 25:21 26:47 27:79 28:295 29:920 30:10754

@@ -1,0 +1,8 @@
+NATIVE8 0 whole 1406 static 953 genuine exhaustive terminal passes + their necessary alternative unions 444 REMAIN 9 pure-or-one-mixed {'pure': 9} N {35: 7, 36: 2}
+NATIVE8 1 whole 15487 static 1539 genuine exhaustive terminal passes + their necessary alternative unions 5753 REMAIN 8195 pure-or-one-mixed {'pure': 8167, 'mixed': 28} N {34: 499, 35: 1124, 36: 1987, 37: 1409, 38: 1726, 39: 1088, 40: 362}
+FULL N40 2447 distinct actual geometry+complete signed/native exclusions 2447 remain 0 geometric triples {}
+EIGHT eight-collinearity only, four-axis planes 0 TOTAL 1406 excluded 1406 REMAIN 0 sign types {} circuits {}
+EIGHT eight-collinearity only, four-axis planes 1 TOTAL 15487 excluded 7682 REMAIN 7805 sign types {'pure': 7805} circuits {34: 471, 35: 1124, 36: 1987, 37: 1409, 38: 1726, 39: 1088}
+Native N FULL 38 7456 excluded 6578 PENDING 878 {8: 178, 9: 138, 10: 165, 11: 97, 12: 59, 13: 153, 14: 65, 15: 17, 16: 6}
+EIGHT REFINED 0 1406 REMAIN 0 TOTAL CIRCUITS {}
+EIGHT REFINED 1 15487 REMAIN 1780 TOTAL CIRCUITS {34: 376, 35: 264, 36: 709, 37: 253, 38: 178}

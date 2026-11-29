@@ -1,0 +1,4 @@
+RESIDUE 127 real distinct span annihilators at exceptional residue 11 Counter({2: 6, 1: 4, 0: 1})
+complete algebraic matroid closure Counter({3: 11, 4: 8, 2: 8, 1: 4, 0: 1}) unique exact isolated directions 8
+fixed real slope exact counts (coefficient levels, minimum width) {(2, 23): 2, (3, 28): 1, (3, 30): 1, (3, 32): 1, (4, 32): 1, (5, 32): 2} five-or-more levels width<=20 []
+PASS all rank-four collisions at residue 127 with five or more levels have width at least 21; no numerical discretization.

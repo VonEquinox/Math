@@ -1,0 +1,9 @@
+VERIFIED all 1509714 maximal support rectangles without any group reduction
+case 0 max=907 attained=420
+case 1 max=514 attained=270
+case 2 max=1028 attained=90
+case 3 max=1300 attained=207
+triangle minimum denom 35 weight demand 10860 single rectangle max 907 min#private ceil(883/35)=26
+both minimum denom 16 weight demand 6780 single rectangle max 514 min#private ceil(1126/16)=71
+below one denom 30 weight demand 13800 single rectangle max 1028 min#private ceil(2492/30)=84
+all denom 17 weight demand 17280 single rectangle max 1300 min#private ceil(2980/17)=176

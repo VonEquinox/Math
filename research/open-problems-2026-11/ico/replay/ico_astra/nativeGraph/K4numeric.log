@@ -1,0 +1,3 @@
+/workspace/scratch/210b4827bb10/ico_astra/original_eleven_cellcaps.py:16: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  A0=K.astype(float)/scale;z=linprog(-np.ones(len(E)),A_ub=csc_matrix(A0),b_ub=np.ones(len(Y)),bounds=(0,1),method='highs-ds',options={'threads':1});assert z.success
+FULL_QUOTA 32076336 20 2555 17380952/1666667 10.428569114286177 primal 52142879/5000001 value 17380952/1666667 10.428569114286177 OPEN

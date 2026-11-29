@@ -1,0 +1,32 @@
+target (0, 2, 4, 6) colored base forms 22 shape/face outcomes {'possible_f': 70} missing new uncolored geometries 3 [(1, 4, 5, 16, 64), (1, 4, 16, 17, 64), (1, 4, 16, 20, 64)]
+K (0, 2, 4, 6) scalar slots 4 maximal joint support relaxations 2 underlying faces 2 exterior budget 5 min outside cells 28
+case 0 cert 10000000 5 10000000 new 0 remain 1
+case 1 cert 50000000 5 10000000 new 0 remain 0
+K (0, 2, 4, 6) scalar slots 5 maximal joint support relaxations 7 underlying faces 68 exterior budget 4 min outside cells 12
+case 0 cert 10000000 4 10000000 new 0 remain 6
+case 1 cert 10000000 4 10000000 new 0 remain 5
+case 2 cert 40000000 4 10000000 new 0 remain 4
+case 3 cert 40000000 4 10000000 new 0 remain 3
+case 4 cert 40000000 4 10000000 new 0 remain 2
+case 5 cert 40000000 4 10000000 new 0 remain 1
+case 6 cert 40000000 4 10000000 new 0 remain 0
+RESULT (0, 2, 4, 6) missing shapes 3 remaining [2, 7]
+target (0, 2, 4, 16) colored base forms 16 shape/face outcomes {'possible_f': 32, 'no_nonbal': 8} missing new uncolored geometries 4 [(1, 4, 16, 65536, 65537), (1, 4, 5, 16, 65536), (1, 4, 16, 17, 65536), (1, 4, 16, 20, 65536)]
+K (0, 2, 4, 16) scalar slots 5 maximal joint support relaxations 6 underlying faces 32 exterior budget 4 min outside cells 13
+case 0 cert 20000000 4 10000000 new 0 remain 5
+case 1 cert 30000000 4 10000000 new 0 remain 4
+case 2 cert 40000000 4 10000000 new 0 remain 3
+case 3 cert 40000000 4 10000000 new 0 remain 2
+case 4 cert 40000000 4 10000000 new 0 remain 1
+case 5 cert 40000000 4 10000000 new 0 remain 0
+RESULT (0, 2, 4, 16) missing shapes 4 remaining [6]
+target (0, 2, 8, 12) colored base forms 13 shape/face outcomes {'possible_f': 180} missing new uncolored geometries 4 [(1, 4, 256, 4096, 4352), (1, 4, 256, 257, 4096), (1, 4, 5, 256, 4096), (1, 4, 256, 260, 4096)]
+K (0, 2, 8, 12) scalar slots 5 maximal joint support relaxations 6 underlying faces 180 exterior budget 4 min outside cells 17
+case 0 cert 20000000 4 10000000 new 0 remain 5
+case 1 cert 40000000 4 10000000 new 0 remain 4
+case 2 cert 40000000 4 10000000 new 0 remain 3
+case 3 cert 40000000 4 10000000 new 0 remain 2
+case 4 cert 50000000 4 10000000 new 2 remain 0
+RESULT (0, 2, 8, 12) missing shapes 4 remaining [4]
+target (0, 2, 18, 23) colored base forms 4 shape/face outcomes {} missing new uncolored geometries 3 [(1, 4, 5, 262144, 8388608), (1, 4, 262144, 262145, 8388608), (1, 4, 262144, 8388608, 8650752)]
+RESULT (0, 2, 18, 23) missing shapes 3 remaining []

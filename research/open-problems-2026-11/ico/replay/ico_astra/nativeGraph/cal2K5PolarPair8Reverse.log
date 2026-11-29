@@ -1,0 +1,6 @@
+punctured 20 20 fool 6 [(19, 17), (17, 15), (5, 16), (16, 19), (11, 11), (4, 10)]
+vars clauses shape k nontrivial-pairs anchors 5619 148280 (20, 20) 8 14415 [(19, 17), (17, 15), (5, 16), (16, 19), (11, 11), (4, 10)]
+sha256 8e7c39519eb20fb394254cb7af07bf26253b10df751a81386664ec7ad9bdac4c
+solver 20 s UNSATISFIABLE
+
+PASS rank+>=9 for all-one remainder after both polar faces removed.

@@ -1,0 +1,8 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent;D=p/'ten_ten';s=(p/'ten_nine_grid_templates.cpp').read_text()
+s=s.replace('assert(ac==3);int da=atoi(av[1]),nx=8-da;string dest=av[2];','assert(ac==4);int da=atoi(av[1]),nx=8-da,mixed=atoi(av[3]);string dest=av[2];')
+s=s.replace('ba+=(sg[a]==1&&sg[b]==-1);if(ba<2||da-ba>1||ba==2&&da!=2)continue;','ba+=mixed?(sg[a]!=sg[b]):(sg[a]==1&&sg[b]==-1);int mxBad=mixed?0:min(2,ba-1);if(da-ba>mxBad)continue;vector<int>tm;for(int m=0;m<128;m++)if(!(m&(m<<1))){int e=__builtin_popcount(m);if(da==0&&e<4||da==1&&e<3||da==2&&e<2||da==3&&e<1||!mixed&&da==4&&ba==4&&e<2)continue;tm.push_back(m);}')
+s=s.replace('for(int ties=0;ties<128;ties++){if(ties&(ties<<1))continue;int de=__builtin_popcount(ties);if(de>4||da<=3&&de<2||da==4&&ba==4&&de<2)continue;', 'for(int ties:tm){int de=__builtin_popcount(ties);')
+s=s.replace('if(badh>1)','if(badh>mxBad)').replace('int need=9-da-de','int need=10-da-de').replace('if(bad>1||9-bad+ba<11)return;','if(bad>mxBad||!mixed&&10-bad+ba<11)return;').replace('count(w.begin(),w.end(),0)==9','count(w.begin(),w.end(),0)==10')
+p0=s.index(' for(int de=0;de<=4;de++){ofstream f(dest+');s=s[:p0]+''' for(int de=0;de<=4;de++){ifstream f(dest+"/source_"+(mixed?"mix":"pure")+"_a"+to_string(da)+"_e"+to_string(de)+".dat");assert(f);int i;set<A>ex;while(f>>i){A a;for(auto&x:a){int w;f>>w;x=w;}ex.insert(a);}assert(ex==out[de]);cout<<"PASS independent full slope-order vs matching-first EXACT signed bracket template sets mixed/A/E "<<mixed<<" "<<da<<" "<<de<<" tested "<<trial[de]<<" same count "<<ex.size()<<endl;}}
+''';(D/'reverse10.cpp').write_text(s)

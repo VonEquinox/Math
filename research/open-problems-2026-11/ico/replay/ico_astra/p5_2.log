@@ -1,0 +1,151 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2026
+c Armin Biere, Mathias Fleury, Nils Froleyks, Katalin Fazekas
+c Florian Pollitt, Tobias Faller, Emil Landbeck
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 3.1.0 e4d9bd93af444c6575a908a24da2c4130cb2a1c7
+c g++ (Debian 14.2.0-19) 14.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sat Nov 28 09:25:38 +08 2026 Linux 70cd9758fccd 6.18.57 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 110 seconds real time (due to '-t 110')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/tmp/ico_p5_2.drat'
+c writing binary proof trace to '/tmp/ico_p5_2.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/tmp/ico_p5_2.cnf'
+c opening file to read '/tmp/ico_p5_2.cnf'
+c found 'p cnf 4443 270765' header
+c parsed 270765 clauses in 0.05 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reduction conflicts       size tier2       variables
+c         MB    restarts   redundant    glue  trail         remaining
+c          level     rate       size/glu tier1  irredundant
+c 
+c *  0.05 29  0 0   0  0    0    0 0.0 0 0 2 6  0% 262920 4351 98%
+c {  0.06 29  0 0   0  0    0    0 0.0 0 0 2 6  0% 262920 4351 98%
+c i  0.06 29 14 0   1  1   77   56 4.9 21 4 2 6 53% 262920 4350 98%
+c i  0.06 29 13 0   1  1   97   67 4.4 18 4 2 6 50% 262920 4349 98%
+c i  0.06 29 13 0   7  2  129   92 3.6 18 5 2 6 51% 262919 4292 97%
+c i  0.06 29 13 0   7  2  130   92 3.6 18 5 2 6 50% 262919 4235 95%
+c i  0.06 29 13 0   7  2  131   92 3.6 18 5 2 6 50% 262919 4178 94%
+c i  0.06 29 13 0   8  2  132   92 3.6 17 5 2 6 50% 262919 4121 93%
+c i  0.06 29 13 0   8  2  133   92 3.6 17 5 2 6 49% 262919 4060 91%
+c i  0.06 29 13 0   8  2  135   92 3.6 17 5 2 6 49% 262918 4059 91%
+c i  0.06 30 12 0  15  2  236  166 3.4 17 5 2 6 54% 262914 4058 91%
+c i  0.07 30 11 0  19  2  273  191 3.2 16 5 2 6 54% 262913 4057 91%
+c -  0.08 29 10 1  19  2  304  170 3.1 15 5 2 6 55% 222164 4057 91%
+c i  0.08 31 10 1  19  2  315  176 3.1 15 5 2 6 55% 222164 4055 91%
+c i  0.09 31 10 1  19  2  338  186 3.0 14 5 2 6 55% 222164 4053 91%
+c i  0.09 31 10 1  19  2  344  186 3.0 14 5 2 6 55% 222164 4051 91%
+c i  0.09 31 10 1  19  2  367  206 3.0 14 5 2 6 55% 222164 4050 91%
+c i  0.09 31  9 1  19  2  379  210 3.0 14 5 2 6 55% 222164 4048 91%
+c i  0.09 31  9 1  19  2  397  224 2.9 13 4 2 6 55% 222164 3760 85%
+c i  0.09 31  9 1  19  2  399  225 2.9 13 4 2 6 55% 222164 3759 85%
+c 
+c  seconds  reduction conflicts       size  tier2       variables
+c         MB    restarts   redundant     glue  trail         remaining
+c          level     rate       size/glue tier1  irredundant
+c 
+c i  0.09 31  9 1  19  2  416  239 2.9 13 4 2 6 56% 222163 3758 85%
+c i  0.09 31  9 1  19  2  426  246 2.9 13 4 2 6 56% 222161 3756 85%
+c i  0.09 31  9 1  19  2  441  252 2.9 12 4 2 6 56% 222160 3754 84%
+c i  0.09 31  9 1  19  2  447  257 2.9 12 4 2 6 56% 222160 3752 84%
+c i  0.09 31  9 1  19  2  468  273 2.8 12 4 2 6 56% 222160 3713 84%
+c i  0.09 31  9 1  19  2  485  279 2.8 12 4 2 6 56% 222160 3664 82%
+c i  0.09 31  9 1  19  2  492  284 2.8 12 4 2 6 56% 222160 3609 81%
+c i  0.09 31  9 1  19  2  497  285 2.8 12 4 2 6 56% 222160 1600 36%
+c }  0.09 31  9 1  19  2  499  285 2.8 12 4 2 6 56% 222160 1391 31%
+c 0  0.09 31  9 1  19  2  499  285 2.8 12 4 2 6 56% 222160 1391 31%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file '/tmp/ico_p5_2.drat' closed
+c DRAT 3946 added clauses 7.42%
+c DRAT 49213 deleted clauses 92.58%
+c DRAT 353901 bytes (0.34 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time and ticks taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c       ticks  percent     rate         real   solve
+c 
+c     0.0e+00    0.00%  0.0e+00         0.05  121.24% parse               
+c     1.5e+06   99.99%  3.6e+07         0.04   99.35% search              
+c     1.1e+06   74.81%  3.0e+07         0.04   89.49% unstable            
+c     3.7e+05   25.19%  9.1e+07         0.00    9.86% lucky               
+c     0.0e+00    0.00%  0.0e+00         0.00    0.00% simplify            
+c   ====================================================================
+c     1.5e+06  100.00%  3.6e+07         0.04   45.01% solve               
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c clauses:                        263327
+c collections:                         1      499.00     interval             
+c conflicts:                         499    11983.26 per second               
+c decisions:                         781    18755.37 per second               
+c eager_subsumed:                     77       77.78 %   subsumed             
+c otfs_strengthened:                  40        8.02 %   conflicts            
+c otfs_subsumed:                      11        2.20 %   conflicts            
+c propagations:                   273017        6.56 M   per second           
+c reduced:                            36        8.29 %   learned_clauses      
+c reductions:                          1      499.00     interval             
+c restart:                            19       26.26     interval             
+c reused:                             11        0.58 per restart              
+c searches:                            1
+c shrunken:                         3442       37.67 %   learned_literals     
+c shrunken_minimize:                 622        6.81 %   learned_literals     
+c strengthened:                       40        0.02 %   clauses              
+c subsumed:                           99        0.04 %   clauses              
+c ticks:                         1485180       35.67 M   per second           
+c variables_original:               4443      100.00 %   vars                 
+c vars:                             4443
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ glue usage ] ---------------------------------------------------------
+c 
+c focused glue 2 used 258 clauses 29.96% accumulated 57.02% tier1
+c focused glue 3 used 109 clauses 12.65% accumulated 69.68% tier2
+c 
+c stable glue 2 used 0 clauses 0.000% accumulated 0.000% tier1
+c stable glue 3 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 4 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 5 used 0 clauses 0.000% accumulated 0.000%
+c stable glue 6 used 0 clauses 0.000% accumulated 0.000% tier2
+c 
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.09    seconds
+c total real time since initialization:            0.09    seconds
+c maximum resident set size of process:           31.20    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

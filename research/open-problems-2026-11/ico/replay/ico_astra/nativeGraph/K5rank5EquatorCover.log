@@ -1,0 +1,15 @@
+row 3 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 4 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 5 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 8 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 11 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 12 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 13 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('0', '2') relative 1 -1
+row 14 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 15 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('0', '2') relative 1 -1
+row 16 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 22 dependent on hinge 6 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+row 23 dependent on hinge 0 affine-normalizing amplitude ('1', '0') cap ('-1', '2') relative 1 -1
+rank4 needed motif {(1, -1): 12}
+ALL allowed, one unique projectively fixed rank4 residual; source row min(support) histogram {24: 10, 27: 10, 25: 2}
+PASS upward kernel normalizes both hinge heights +1 and annihilates every all-one residual row. At each of 10 equatorial targets, core fixes a distinct genuine edge between two old native projected extrema; the unique positive interpolation needs a strictly DOWNWARD extra lift. Every projected point hits at most two of these edges; their endpoints form cycles [10] of degree two. Therefore when any one a_i<1 rules out that downward ray, EVERY actual intermediate body has >=(number of forced off-equator vertices)+5 vertices, not only +1.

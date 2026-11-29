@@ -1,0 +1,25 @@
+// Every fully selected pair in one actual source context must be exactly ONE physical mirror orbit. List all partial cubical product motifs (source orbit size <=8), allowing any true vertex position including omitted mates. Upper-bound simultaneous capacity by explicit integer weights on the actual vertices AND the short/long resource. No floating point, no solver timeout.
+#include<bits/stdc++.h>
+using namespace std;using U=uint32_t;int pc(U a){return __builtin_popcount(a);}int ct(U a){return __builtin_ctz(a);}struct Profile{int id;vector<int>Gs,ct0,old,win;};struct Price{U mask;int a,b,eta,rhs;array<int8_t,16>co{};};int H[30],permR[30][30],native[32];
+int main(int ac,char**av){assert(ac==7);ifstream geom(av[1]),raw(av[2]),mi(av[3]),pd(av[4]);ofstream o(av[5]),cc(av[6]);int nr;mi>>nr;for(int i=0;i<nr;i++){mi>>H[2*i]>>H[2*i+1];for(int j=0;j<30;j++)mi>>permR[2*i][j],permR[2*i+1][j]=permR[2*i][j];}for(int i=0,w;i<30;i++)pd>>w>>w;for(auto&i:native)pd>>i;map<vector<int>,vector<Profile>>P0;string l;int num=0;
+ while(getline(raw,l)){istringstream s(l);int pid,kk;s>>pid>>kk;vector<int>key(kk);for(int&i:key)s>>i;int n=key[0];vector<int>g(key.begin()+1,key.begin()+1+n);int L;s>>L;vector<int>old(L);for(int&i:old)s>>i;int J=1<<n;vector<int>v(2*J);int K=1;for(int u:g)K*=1+u;for(int b=0;b<J;b++){int j=0,w=1;for(int h=0;h<n;h++){if(b>>h&1)j+=w;w*=1+g[h];}v[b]=key[2+n+j];v[b+J]=key[2+n+K+j];}P0[g].push_back({pid,g,v,old,old});assert(pid==num++);}
+ int n;long long nm=0,cmp=0,ex=0;U all=(1u<<30)-1;
+ while(geom>>n){vector<int>g(n),wt(n);int K=1,e=0;for(int i=0;i<n;i++)geom>>g[i],wt[i]=K,K*=g[i]+1,e+=g[i]*(g[i]-1)/2;int L;geom>>L;int J=1<<n,total=0,before=0;
+ for(int pos=0;pos<L;pos++){int perp;geom>>perp;vector<int>rr(e),count(K),sig(30);for(int&r:rr)geom>>r;for(int&v:count)geom>>v;for(int&v:sig)geom>>v;
+ bool any=false;for(auto&t:P0[g])if(t.old[pos]==-1){any=true;break;}if(!any)continue;int ed[3][4][4]={},ptr=0;for(int i=0;i<n;i++)for(int a=0;a<g[i];a++)for(int b=a+1;b<g[i];b++)ed[i][a][b]=ed[i][b][a]=rr[ptr++];assert(ptr==e);
+ vector<vector<U>>reps(J);vector<U>atoms(K);for(int i=0;i<30;i++)atoms[sig[i]]|=1u<<i;
+ for(int mask=0;mask<J;mask++){vector<array<int,3>>node;for(int s=0;s<K;s++){array<int,3>a{-1,-1,-1};int m=0;for(int i=0;i<n;i++){a[i]=s/wt[i]%(g[i]+1)-1;if(a[i]>=0)m|=1<<i;}if(m==mask)node.push_back(a);}int M=node.size();assert(M<=8);vector<U>allowed(M);vector<vector<pair<int,int>>>edge(M);
+ for(int k=0;k<M;k++){for(int p=0;p<30;p++){bool good=true;for(int i=0;i<n;i++)if(node[k][i]>=0&&sig[p]/wt[i]%(g[i]+1)!=node[k][i]+1)good=false;if(good)allowed[k]|=1u<<p;}
+ for(int h=0;h<k;h++){int d=0,j=-1;for(int i=0;i<n;i++)if(node[k][i]!=node[h][i])d++,j=i;if(d==1)edge[k].emplace_back(h,ed[j][node[k][j]][node[h][j]]);}}
+ int place[8];auto dfs=[&](auto&&self,int k,U used)->void{if(k==M){reps[mask].push_back(used);return;}place[k]=-1;self(self,k+1,used);U allowed0=allowed[k]&~used;for(auto[h,r]:edge[k])if(place[h]>=0)allowed0&=1u<<permR[r][place[h]];for(U z=allowed0;z;z&=z-1){place[k]=ct(z);self(self,k+1,used|(1u<<place[k]));}};dfs(dfs,0,0);auto&v=reps[mask];sort(v.begin(),v.end());v.erase(unique(v.begin(),v.end()),v.end());nm+=v.size();}
+ set<U>tests{0,all};auto put=[&](U m){tests.insert(m);tests.insert(m^all);};for(int j=0;j<30;j++){put(H[j]);put(all^U(H[j^1]));}for(int j=0;j<32;j++)put(native[j]);for(int j=0;j<K;j++)if(atoms[j]){put(atoms[j]);for(int h=0;h<j;h++)if(atoms[h])put(atoms[h]|atoms[j]);}for(int r:rr)for(int s:rr)for(int a:{0,1})for(int b:{0,1}){put(H[r^a]&H[s^b]);put((all^U(H[r^a]))&(all^U(H[s^b])));}
+ vector<Price>price;set<vector<int>>seen;
+ for(U t:tests){int sz=pc(t);array<array<int,9>,8>A{};for(int j=0;j<J;j++){A[j].fill(-20);for(U x:reps[j])A[j][pc(x)]=max(A[j][pc(x)],pc(x&t));}
+ for(int aa:{1,2,3})for(int bb:{-1,0,1,2})if(aa>=bb)for(int eta:{0,1,2}){int demand=aa*sz+bb*(30-sz)-20*eta;if(demand<=0)continue;Price p{t,aa,bb,eta,demand};vector<int>key{demand};for(int w0=0;w0<2;w0++)for(int j=0;j<J;j++){int mx=0;for(int u=0;u<=8;u++)if(A[j][u]>=0)mx=max(mx,(aa-bb)*A[j][u]+(bb-w0*eta)*u);p.co[j+J*w0]=mx;key.push_back(mx);}if(seen.insert(key).second)price.push_back(p);}}
+ for(auto&t:P0[g])if(t.old[pos]==-1){before++;int witness=-1;for(int i=0;i<(int)price.size();i++){auto&p=price[i];int cap=inner_product(t.ct0.begin(),t.ct0.end(),p.co.begin(),0);cmp++;if(p.rhs>cap){witness=i;cc<<t.id<<" "<<pos<<" "<<p.mask<<" "<<p.a<<" "<<p.b<<" "<<p.eta<<" "<<p.rhs<<" "<<cap<<"\n";break;}}if(witness>=0)t.win[pos]=-2,ex++;else total++;}
+ }
+ cout<<"MOTIF native cluster size";for(int u:g)cout<<" "<<u;cout<<" previous literal configurations "<<before<<" remaining "<<total<<" exact Hall positive profiles "<<P0[g].size()<<endl;
+ }
+ vector<tuple<int,int,int>>s;for(auto&[g,p]:P0)for(auto&t:p)s.emplace_back(t.id,count(t.old.begin(),t.old.end(),-1),count(t.win.begin(),t.win.end(),-1));sort(s.begin(),s.end());for(auto[a,b,c]:s)o<<a<<" "<<b<<" "<<c<<"\n";
+ cout<<"PASS native root-paired motif quotas across "<<num<<" profiles; exact one-orbit legal placement target sets "<<nm<<"; strict numerical quota failures "<<ex<<" complete profile/config cost checks "<<cmp<<endl;
+}

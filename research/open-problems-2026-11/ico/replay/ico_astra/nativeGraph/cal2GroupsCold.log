@@ -1,0 +1,16 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS exact common-direction group 127 size 7 certified bound 6
+PASS exact common-direction group 223 size 7 certified bound 7
+PASS exact common-direction group 247 size 7 certified bound 7
+PASS exact common-direction group 251 size 7 certified bound 7
+PASS exact common-direction group 255 size 8 certified bound 8
+PASS exact common-direction group 351 size 7 certified bound 7
+PASS exact common-direction group 367 size 7 certified bound 6
+PASS exact common-direction group 381 size 7 certified bound 6
+PASS exact common-direction group 383 size 8 certified bound 7
+PASS exact common-direction group 415 size 7 certified bound 6
+PASS exact common-direction group 447 size 8 certified bound 6
+PASS exact common-direction group 479 size 8 certified bound 7
+PASS exact common-direction group 495 size 8 certified bound 7
+PASS exact common-direction group 511 size 9 certified bound 8

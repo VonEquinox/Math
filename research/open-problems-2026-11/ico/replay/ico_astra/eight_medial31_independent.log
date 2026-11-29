@@ -1,0 +1,11 @@
+PASS actual golden matrix has at each vertex two triangular and two pentagonal facets with true same-type and opposite-type intersections
+In file included from /tmp/fib31regenjbdoqhib/src.cpp:3:
+/workspace/scratch/210b4827bb10/ico_astra/eight_medial_surplus.cpp: In function ‘int basic_scout_main(int, char**)’:
+/workspace/scratch/210b4827bb10/ico_astra/eight_medial_surplus.cpp:16:235: warning: control reaches end of non-void function [-Wreturn-type]
+   16 |  cout<<"PASS complete eight-direction fiber-vertex selections; budget/canonical shard "<<want<<" "<<sh<<"/"<<mod<<" raw "<<all<<" refuted "<<no<<" feasible relaxed "<<possible<<" node-open "<<open0<<" true subset tests "<<tests<<endl;}
+      |                                                                                                                                                                                                                                           ^
+PASS 31-choice physical medial pair-deletion census, shard 2/3 total 3994 all31 already ruled out by batch bitset 3689 passed deletion tests 1327 checked 1327 full excluded/weakly feasible/open 3994 0 0
+PASS 31-choice physical medial pair-deletion census, shard 0/3 total 4143 all31 already ruled out by batch bitset 3815 passed deletion tests 1438 checked 1438 full excluded/weakly feasible/open 4143 0 0
+PASS 31-choice physical medial pair-deletion census, shard 1/3 total 4170 all31 already ruled out by batch bitset 3841 passed deletion tests 1278 checked 1278 full excluded/weakly feasible/open 4170 0 0
+PASS independently rebuilt 31-circuit weak bit atlas; 4043 individual deletions need independent CNF
+PASS third independent twelve-thousand chart recheck: raw physical face culling plus independent native facet CNFs and every 4043 DRAT decoded and verified. All 381517 possible 31-to-30 selections ruled out.

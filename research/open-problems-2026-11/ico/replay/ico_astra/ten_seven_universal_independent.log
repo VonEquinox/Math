@@ -1,0 +1,58 @@
+PASS first-principles geometry: all supporting chord arrangements 2235 cyclic native four-sets; exterior poles 2237 actual orthogonal spatial symmetries 120 literal sets 22230 physical orbit labelled anchors 4824
+PASS all directed native chord maps identified from raw regular coordinates
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+four-deformation support (0, 1, 2, 3) full H3 15 res dim 2 oriented open chambers + rays 16 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2126, 'both heavy': 1214, 'all five': 738})
+four-deformation support (0, 1, 6, 9) full H3 60 res dim 2 oriented open chambers + rays 10 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2167, 'both heavy': 1304, 'all five': 727})
+four-deformation support (0, 1, 6, 24) full H3 60 res dim 2 oriented open chambers + rays 14 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2113, 'both heavy': 1261, 'all five': 756})
+four-deformation support (0, 1, 6, 27) full H3 30 res dim 2 oriented open chambers + rays 12 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2155, 'both heavy': 1262, 'all five': 620})
+four-deformation support (0, 1, 7, 28) full H3 30 res dim 2 oriented open chambers + rays 8 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2103, 'both heavy': 1205, 'all five': 522})
+four-deformation support (0, 1, 8, 17) full H3 60 res dim 2 oriented open chambers + rays 6 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2113, 'both heavy': 1378, 'all five': 694})
+four-deformation support (0, 1, 8, 20) full H3 60 res dim 2 oriented open chambers + rays 14 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2171, 'both heavy': 1791, 'all five': 1043})
+four-deformation support (0, 1, 8, 29) full H3 30 res dim 2 oriented open chambers + rays 16 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2153, 'both heavy': 1511, 'all five': 822})
+four-deformation support (0, 2, 8, 14) full H3 60 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2080, 'both heavy': 1555, 'all five': 1101})
+four-deformation support (0, 2, 8, 23) full H3 120 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2016, 'both heavy': 1047, 'all five': 608})
+four-deformation support (0, 2, 11, 17) full H3 60 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2011, 'both heavy': 841, 'all five': 268})
+four-deformation support (0, 2, 11, 20) full H3 120 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2014, 'both heavy': 767, 'all five': 262})
+four-deformation support (0, 2, 20, 26) full H3 60 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2155, 'both heavy': 1297, 'all five': 659})
+four-deformation support (0, 2, 23, 29) full H3 60 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2085, 'both heavy': 872, 'all five': 425})
+four-deformation support (0, 6, 7, 17) full H3 120 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2046, 'both heavy': 953, 'all five': 441})
+four-deformation support (0, 6, 7, 20) full H3 30 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2114, 'both heavy': 1004, 'all five': 424})
+four-deformation support (0, 6, 17, 28) full H3 30 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 1912, 'both heavy': 656, 'all five': 122})
+four-deformation support (0, 7, 17, 27) full H3 30 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2112, 'both heavy': 734, 'all five': 304})
+four-deformation support (0, 8, 21, 25) full H3 30 res dim 1 oriented open chambers + rays 2 actual feasible native contact cones across all geometric K23 placements Counter({'total': 2100, 'both heavy': 1223, 'all five': 796})
+PASS continuous residual cone concurrence five true signed sources across 5270 literal K23 motifs and all19 true four-defect H3 classes; Counter({'total': 39746, 'both heavy': 21875, 'all five': 11332}) surviving native10 orbits 5290
+actual Galilean five-height physical source configurations, up to exact target H3 5867 requested all native ten sets? True
+real five-height boxes 0 Counter({'open': 1}) native10 open so far 1
+real five-height boxes 300 Counter({'contradiction': 197, 'open': 104}) native10 open so far 99
+real five-height boxes 600 Counter({'contradiction': 472, 'open': 129}) native10 open so far 124
+real five-height boxes 900 Counter({'contradiction': 765, 'open': 136}) native10 open so far 131
+real five-height boxes 1200 Counter({'contradiction': 1045, 'open': 156}) native10 open so far 151
+real five-height boxes 1500 Counter({'contradiction': 1333, 'open': 167, 'zero': 1}) native10 open so far 162
+real five-height boxes 1800 Counter({'contradiction': 1628, 'open': 169, 'zero': 4}) native10 open so far 164
+real five-height boxes 2100 Counter({'contradiction': 1918, 'open': 179, 'zero': 4}) native10 open so far 174
+real five-height boxes 2400 Counter({'contradiction': 2187, 'open': 208, 'zero': 6}) native10 open so far 201
+real five-height boxes 2700 Counter({'contradiction': 2485, 'open': 209, 'zero': 7}) native10 open so far 202
+real five-height boxes 3000 Counter({'contradiction': 2785, 'open': 209, 'zero': 7}) native10 open so far 202
+real five-height boxes 3300 Counter({'contradiction': 3075, 'open': 219, 'zero': 7}) native10 open so far 212
+real five-height boxes 3600 Counter({'contradiction': 3367, 'open': 227, 'zero': 7}) native10 open so far 220
+real five-height boxes 3900 Counter({'contradiction': 3661, 'open': 233, 'zero': 7}) native10 open so far 226
+real five-height boxes 4200 Counter({'contradiction': 3954, 'open': 240, 'zero': 7}) native10 open so far 233
+real five-height boxes 4500 Counter({'contradiction': 4254, 'open': 240, 'zero': 7}) native10 open so far 233
+real five-height boxes 4800 Counter({'contradiction': 4512, 'open': 282, 'zero': 7}) native10 open so far 274
+real five-height boxes 5100 Counter({'contradiction': 4787, 'open': 307, 'zero': 7}) native10 open so far 298
+real five-height boxes 5400 Counter({'contradiction': 5082, 'open': 312, 'zero': 7}) native10 open so far 303
+real five-height boxes 5700 Counter({'contradiction': 5376, 'open': 318, 'zero': 7}) native10 open so far 309
+PASS exact golden bounds on nonnegative joint three private-pair transfers at 5 actual source vertices; 5867 joint contact patterns Counter({'contradiction': 5536, 'open': 324, 'zero': 7}) native10 sets still possible 313 with Γ inventory Counter({'strict': 175, 'missing': 63, 'coloop': 30, 'integer': 27, 'weak': 18})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 0 Counter({'strict': 1})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 40 Counter({'strict': 41})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 80 Counter({'strict': 81})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 120 Counter({'strict': 121})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 160 Counter({'strict': 161})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 200 Counter({'strict': 201})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 240 Counter({'strict': 241})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 280 Counter({'strict': 281})
+opposite real ray/target Galois lattice, reconstructed all labelled source roles 320 Counter({'strict': 321})
+PASS alternate six labelled capacity menus and exact rational weights; census Counter({'strict': 324}) least strict demand / summed true role capacity 106/105 literal bottleneck ('0 1 2 3 4 5 7 19 16 28', 636, [0, 12, 168, 118, 134, 198])
+PASS universal no-ten-failure doubled-axis three-paired-lines plus four true off-axis singles motif for an eleven-source original six-dimensional outer. Combined with degree-four and small line counts, ten transverse directions require at least EIGHT collinear triples. Also both doubles must share a positive flat in the nine-direction exactly-five-triple stratum. Unrestricted xc remains 11 or 12.

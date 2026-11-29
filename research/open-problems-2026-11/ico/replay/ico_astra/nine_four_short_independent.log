@@ -1,0 +1,5 @@
+PASS four collinear directions on the same projective line, even relaxed outside pair weight: maximum short capacity 8
+z0 triple pure extreme configurations [(10, (0, 1, 1, 1), (1, 3, 3, 3)), (12, (1, 1, 1, 1), (3, 3, 3, 3))]
+z0 triple mixed extreme configurations [(10, (1, 1, 1, 1), (2, 2, 2, 2))]
+z0 doubles pure extreme configurations [(10, (1, 1, 1, 3), (2, 2, 2, 4)), (10, (1, 1, 2, 3), (2, 2, 2, 4)), (10, (1, 2, 2, 3), (2, 2, 2, 4)), (10, (2, 2, 2, 3), (2, 2, 2, 4))]
+PASS all-nine-direction, exactly-four-collinear, genuine short h>=10: no h=11, only one doubly-pure 4+2+2+2 pattern or central tripled pure 12/10 or central tripled mixed 10. Pure-tripled 3+3+3+1 contradicts single-supported nonzero physical stress. Every all-central case has local residual rank <=2.

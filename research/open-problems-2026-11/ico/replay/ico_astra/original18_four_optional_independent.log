@@ -1,0 +1,26 @@
+In file included from /tmp/tmpk6apl7i8/all.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+TRUE18 D (0, 1, 2, 3) original projective point/pencil occurrences Counter({(5, 8, 0): 26}) unique full height/shore/open Counter({(5, 8, 0): 1}) planes left 0
+TRUE18 D (0, 1, 6, 24) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 1, 6, 27) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 1, 6, 9) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 1, 7, 28) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 1, 8, 17) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 1, 8, 20) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 1
+TRUE18 REAL PLANE (0, 1, 8, 20) PASS true upper-closed shore Pareto on all projective planes by lower-semicontinuous endpoint equality, candidate pairs 1,25*26 3,19*208 3,20*130 3,21*180 3,22*54 3,25*26 4,17*252 4,18*216 4,21*60 4,22*18 6,10*24 6,11*1208 6,12*5060 6,13*928 6,14*2088 6,15*730 6,16*1168 6,17*5138 6,18*4404 6,19*2400 6,20*1500 6,21*2060 6,22*618 6,25*52 10,14*10 10,18*4 10,19*12 10,23*8 10,24*2
+TRUE18 D (0, 1, 8, 29) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 11, 17) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 11, 20) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 20, 26) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 23, 29) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 8, 14) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 2, 8, 23) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 6, 17, 28) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 6, 7, 17) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 6, 7, 20) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 7, 17, 27) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+TRUE18 D (0, 8, 21, 25) original projective point/pencil occurrences Counter() unique full height/shore/open Counter() planes left 0
+PASS one additional direct target, separate side quotas at a second prime, independently actual 32-facet column equalities and all open projective pencils, only genuine real height [('0_1_2_3_one_direct_real.json', [{'p': 5, 'q': 8, 'open': False, 'beta': [['1', '0'], ['-1', '-1'], ['-1', '-1'], ['2', '0'], ['-2', '-2']]}])]

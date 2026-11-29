@@ -1,0 +1,8 @@
+rank-cap actual (6, 7) raw 840
+real cell result (6, 7) checked 840 orbits 10 status {'feasible': 360, 'zero': 480}
+rank-cap actual (5, 5) raw 2904
+real cell result (5, 5) checked 2904 orbits 31 status {'feasible': 1080, 'zero': 1380, 'open': 444}
+rank-cap actual (4, 4) raw 300
+real cell result (4, 4) checked 300 orbits 4 status {'feasible': 120, 'open': 60, 'zero': 120}
+rank-cap actual (6, 6) raw 26730
+real cell result (6, 6) checked 26730 orbits 243 status {'feasible': 6870, 'zero': 13140, 'open': 3900, 'contradiction': 2820}

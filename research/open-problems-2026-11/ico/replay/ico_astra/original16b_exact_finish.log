@@ -1,0 +1,23 @@
+complete mod outputs 8880 distinct labelled native matrices up to physical H3 only 2284 by chart [(2, 1536, 384), (4, 1536, 384), (6, 768, 192), (12, 256, 64), (25, 8, 4), (27, 256, 64), (30, 64, 24), (36, 64, 16), (143, 1536, 384), (148, 256, 64), (169, 16, 8), (317, 128, 64), (319, 64, 32), (388, 128, 32), (391, 128, 32), (413, 32, 8), (421, 1536, 384), (423, 512, 128), (430, 32, 8), (436, 16, 4), (438, 8, 4)]
+exact physical label cases graph 2 {'nonpositive-chord': 384}
+exact physical label cases graph 4 {'nonpositive-chord': 384}
+exact physical label cases graph 6 {'nonpositive-chord': 192}
+exact physical label cases graph 12 {'nonpositive-chord': 64}
+exact physical label cases graph 25 {'nonpositive-chord': 4}
+exact physical label cases graph 27 {'nonpositive-chord': 64}
+exact physical label cases graph 30 {'nonpositive-chord': 24}
+exact physical label cases graph 36 {'nonpositive-chord': 16}
+exact physical label cases graph 143 {'nonpositive-chord': 384}
+exact physical label cases graph 148 {'nonpositive-chord': 64}
+exact physical label cases graph 169 {'nonpositive-chord': 8}
+exact physical label cases graph 317 {'nonpositive-chord': 64}
+exact physical label cases graph 319 {'nonpositive-chord': 32}
+exact physical label cases graph 388 {'nonpositive-chord': 32}
+exact physical label cases graph 391 {'nonpositive-chord': 32}
+exact physical label cases graph 413 {'nonpositive-chord': 8}
+exact physical label cases graph 421 {'nonpositive-chord': 384}
+exact physical label cases graph 423 {'nonpositive-chord': 128}
+exact physical label cases graph 430 {'nonpositive-chord': 8}
+exact physical label cases graph 436 {'nonpositive-chord': 4}
+exact physical label cases graph 438 {'nonpositive-chord': 4}
+PASS complete actual signed golden reconstruction final rejection hist {'nonpositive-chord': 2284} no genuine 16-vertex four-dimensional outer.

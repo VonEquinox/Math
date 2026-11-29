@@ -1,0 +1,4 @@
+vars clauses shape k nontrivial-pairs anchors 5156 110560 (20, 16) 9 8728 []
+sha256 9610e393545561fd61ef95e164dbdcba4ee538dad58e362f16f8836eacc6709d
+log bounds CNF: new vars 79021 new clauses 457165 total 84177 568049
+PASS: exact 9-factor rank/log/saturation coding deduced from arithmetic on all 320 entries; independent SAT with all support and potential bits fixed.

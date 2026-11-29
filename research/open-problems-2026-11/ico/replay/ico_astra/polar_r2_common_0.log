@@ -1,0 +1,31 @@
+physical K (0, 2, 4, 6) common-space ID 0 dimension 13 positive extremal rays 237 nonempty candidate Γ rectangles 3080
+physical K (0, 2, 4, 6) common-space ID 1 dimension 11 positive extremal rays 76 nonempty candidate Γ rectangles 1148
+physical K (0, 2, 4, 6) common-space ID 2 dimension 14 positive extremal rays 230 nonempty candidate Γ rectangles 5494
+physical K (0, 2, 4, 6) common-space ID 3 dimension 13 positive extremal rays 237 nonempty candidate Γ rectangles 3080
+physical K (0, 2, 4, 6) common-space ID 4 dimension 11 positive extremal rays 178 nonempty candidate Γ rectangles 1540
+PASS (0, 2, 4, 6) distinct common global source-height spaces by dimension {13: 2, 11: 2, 14: 1}
+physical K (0, 2, 4, 16) common-space ID 0 dimension 13 positive extremal rays 299 nonempty candidate Γ rectangles 3335
+physical K (0, 2, 4, 16) common-space ID 1 dimension 13 positive extremal rays 235 nonempty candidate Γ rectangles 3173
+physical K (0, 2, 4, 16) common-space ID 2 dimension 13 positive extremal rays 299 nonempty candidate Γ rectangles 3335
+physical K (0, 2, 4, 16) common-space ID 3 dimension 13 positive extremal rays 252 nonempty candidate Γ rectangles 3053
+physical K (0, 2, 4, 16) common-space ID 4 dimension 14 positive extremal rays 243 nonempty candidate Γ rectangles 4916
+physical K (0, 2, 4, 16) common-space ID 5 dimension 13 positive extremal rays 289 nonempty candidate Γ rectangles 3309
+physical K (0, 2, 4, 16) common-space ID 6 dimension 13 positive extremal rays 252 nonempty candidate Γ rectangles 3053
+physical K (0, 2, 4, 16) common-space ID 7 dimension 13 positive extremal rays 289 nonempty candidate Γ rectangles 3309
+PASS (0, 2, 4, 16) distinct common global source-height spaces by dimension {13: 7, 14: 1}
+physical K (0, 2, 8, 12) common-space ID 0 dimension 13 positive extremal rays 150 nonempty candidate Γ rectangles 2782
+physical K (0, 2, 8, 12) common-space ID 1 dimension 13 positive extremal rays 153 nonempty candidate Γ rectangles 3176
+physical K (0, 2, 8, 12) common-space ID 2 dimension 13 positive extremal rays 204 nonempty candidate Γ rectangles 3472
+physical K (0, 2, 8, 12) common-space ID 3 dimension 11 positive extremal rays 95 nonempty candidate Γ rectangles 1195
+physical K (0, 2, 8, 12) common-space ID 4 dimension 13 positive extremal rays 153 nonempty candidate Γ rectangles 3176
+physical K (0, 2, 8, 12) common-space ID 5 dimension 13 positive extremal rays 225 nonempty candidate Γ rectangles 3373
+physical K (0, 2, 8, 12) common-space ID 6 dimension 13 positive extremal rays 206 nonempty candidate Γ rectangles 3485
+physical K (0, 2, 8, 12) common-space ID 7 dimension 13 positive extremal rays 150 nonempty candidate Γ rectangles 2782
+physical K (0, 2, 8, 12) common-space ID 8 dimension 13 positive extremal rays 202 nonempty candidate Γ rectangles 3738
+physical K (0, 2, 8, 12) common-space ID 9 dimension 13 positive extremal rays 225 nonempty candidate Γ rectangles 3373
+PASS (0, 2, 8, 12) distinct common global source-height spaces by dimension {13: 9, 11: 1}
+physical K (0, 2, 18, 23) common-space ID 0 dimension 13 positive extremal rays 565 nonempty candidate Γ rectangles 4153
+physical K (0, 2, 18, 23) common-space ID 1 dimension 13 positive extremal rays 418 nonempty candidate Γ rectangles 3868
+physical K (0, 2, 18, 23) common-space ID 2 dimension 13 positive extremal rays 571 nonempty candidate Γ rectangles 4144
+physical K (0, 2, 18, 23) common-space ID 3 dimension 13 positive extremal rays 637 nonempty candidate Γ rectangles 4712
+PASS (0, 2, 18, 23) distinct common global source-height spaces by dimension {13: 4}

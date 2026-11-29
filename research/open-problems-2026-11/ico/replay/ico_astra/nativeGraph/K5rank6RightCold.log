@@ -1,0 +1,3 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+PASS all genuine real-parameter K5 candidates have right factor rank >=7; alternate 19-rank calibrated positive cone, 352 extreme rays, 626 maximal-by-closure source rectangles; exact weights {'single': 44, 'private-pair': 66} target demand 11028336 > 11 x 1000002 = 11000022

@@ -1,0 +1,5 @@
+side 0 22 20 native eq 20 rank 16 full balanced cone ambient dimension 6 non-simple physical vertices 20
+side 1 20 22 native eq 14 rank 12 full balanced cone ambient dimension 8 non-simple physical vertices 12
+independent complete 2 4 ordered assignments 48
+independent complete 3 3 ordered assignments 0
+PASS final unique physical K2,4 by K1,2: twelve genuine cells exceed sum of 9 independently optimized supplier capacities (10); no aggregate-phase assumption even needed.

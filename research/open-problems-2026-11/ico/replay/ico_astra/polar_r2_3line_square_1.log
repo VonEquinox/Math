@@ -1,0 +1,27 @@
+split intrinsic Γ_D face linear dimension 5 vertex pairs 32 joint true target-compatibility faces 89 nonbalanced reachable 30
+virtual complete split (0, 2, 4, 6) 1 3 89 unique maximal target envelopes 28
+split intrinsic Γ_D face linear dimension 5 vertex pairs 32 joint true target-compatibility faces 89 nonbalanced reachable 30
+virtual complete split (0, 2, 4, 6) 1 12 89 unique maximal target envelopes 28
+all joint physical envelopes (0, 2, 4, 6) 1 784 minimum forced by pure support and 3 fixed physical pieces 252
+required (0, 2, 4, 6) 1 0 numeric demand exact 61406251 single cap 10000002 strict elimination 220 still 564 weak 0
+required (0, 2, 4, 6) 1 1 numeric demand exact 61406248 single cap 10000002 strict elimination 161 still 403 weak 0
+required (0, 2, 4, 6) 1 2 numeric demand exact 55416664 single cap 10000001 strict elimination 19 still 384 weak 0
+required (0, 2, 4, 6) 1 3 numeric demand exact 55416670 single cap 10000002 strict elimination 19 still 365 weak 0
+required (0, 2, 4, 6) 1 28 numeric demand exact 57500000 single cap 10000001 strict elimination 45 still 320 weak 0
+required (0, 2, 4, 6) 1 29 numeric demand exact 57500000 single cap 10000001 strict elimination 45 still 275 weak 0
+required (0, 2, 4, 6) 1 54 numeric demand exact 62531193 single cap 10000001 strict elimination 35 still 240 weak 0
+required (0, 2, 4, 6) 1 55 numeric demand exact 62531192 single cap 10000001 strict elimination 25 still 215 weak 0
+required (0, 2, 4, 6) 1 56 numeric demand exact 62531194 single cap 10000001 strict elimination 34 still 181 weak 0
+required (0, 2, 4, 6) 1 57 numeric demand exact 62531194 single cap 10000001 strict elimination 24 still 157 weak 0
+required (0, 2, 4, 6) 1 58 numeric demand exact 62531192 single cap 10000001 strict elimination 24 still 133 weak 0
+required (0, 2, 4, 6) 1 59 numeric demand exact 62531191 single cap 10000001 strict elimination 15 still 118 weak 0
+required (0, 2, 4, 6) 1 60 numeric demand exact 62531192 single cap 10000001 strict elimination 14 still 104 weak 0
+required (0, 2, 4, 6) 1 61 numeric demand exact 62531191 single cap 10000001 strict elimination 9 still 95 weak 0
+required (0, 2, 4, 6) 1 74 numeric demand exact 61375660 single cap 10000001 strict elimination 32 still 63 weak 0
+required (0, 2, 4, 6) 1 75 numeric demand exact 61375658 single cap 10000001 strict elimination 29 still 34 weak 0
+required (0, 2, 4, 6) 1 76 numeric demand exact 61375657 single cap 10000001 strict elimination 12 still 22 weak 0
+required (0, 2, 4, 6) 1 77 numeric demand exact 61375661 single cap 10000001 strict elimination 11 still 11 weak 0
+required (0, 2, 4, 6) 1 233 numeric demand exact 60000000 single cap 10000000 strict elimination 1 still 10 weak 0
+required (0, 2, 4, 6) 1 236 numeric demand exact 59999995 single cap 10000001 strict elimination 1 still 9 weak 0
+required (0, 2, 4, 6) 1 260 numeric demand exact 55000000 single cap 10000000 strict elimination 9 still 0 weak 0
+RESULT (0, 2, 4, 6) 1 joint real possibilities 784 unclosed 0

@@ -1,0 +1,15 @@
+vars clauses shape k nontrivial-pairs anchors 10101 314025 (30, 19) 11 21824 [(14, 16), (7, 6), (2, 4), (9, 7), (5, 11), (13, 0), (21, 2), (0, 3)]
+sha256 819f4367dc3344b802ee6cecd6d6bddcb7fec34564e48e0cf83f879d53bbe116
+endpoint 2 16448 cut graph at budget 19 cert status 0 rows cols 30 19
+vars clauses shape k nontrivial-pairs anchors 10101 314025 (30, 19) 11 21824 [[14, 16], [7, 6], [2, 4], [9, 7], [5, 11], [13, 0], [21, 2], [0, 3]]
+sha256 819f4367dc3344b802ee6cecd6d6bddcb7fec34564e48e0cf83f879d53bbe116
+joint half marginal exact physical/intrinsic 0 exact equal/strictly greater half pairs [1418, 13858] total clauses 707121 sha 52e6872637d9cbe96a7d7bcbedc940a42f28cf3873b618d5f306b41d2f9bdb21
+solver/archived code 20
+c detected empty clause; start verification via backward checking
+c 22769 of 707121 clauses in core                            
+c 86856 of 185339 lemmas in core using 7068897 resolution steps
+c 0 RAT lemmas in core; 71696 redundant literals in core lemmas
+s VERIFIED
+c verification time: 194.393 seconds
+PASS jointly certified eleven-label exclusion 0
+new

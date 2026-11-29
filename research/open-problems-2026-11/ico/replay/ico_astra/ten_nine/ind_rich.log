@@ -1,0 +1,7 @@
+A on rich line, all high multiplicity tuples [(2, 1, 5, 3), (2, 2, 4, 3), (2, 2, 5, 2), (2, 2, 5, 3)]
+projected actual 4-section source cap [(2, 1), (1, 1), (1, 1), (1, 1)] maximum 18 spectrum [18]
+projected actual 4-section source cap [(2, 1), (1, 1), (1, 1), (1, 0), (1, 0)] maximum 21 spectrum [15, 16, 17, 18, 19, 20, 21]
+PASS native triple ray transport <=21 {('0_6_9', 20): 1, ('0_8_20', 20): 3, ('0_18_21', 20): 1, ('0_18_21', 21): 3} actual K2,4 events {('0_18_21', 20): 3, ('0_18_21', 21): 6} original full eleven-defect orbits 2 masks ['27535573', '1586119']
+PASS no Hall filtering needed: full ordinary native gamma masks 27535573 rays 48 faces 721 positive cell weights 34 strict charged demand 12
+PASS no Hall filtering needed: full ordinary native gamma masks 1586119 rays 43 faces 811 positive cell weights 12 strict charged demand 12
+PASS ten directions/nine total geometric triples has NO four-direction line. All nine are simple; this only rules out the rich subfamily, not the full nine-triple stratum.

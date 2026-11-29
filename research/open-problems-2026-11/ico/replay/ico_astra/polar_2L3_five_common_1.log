@@ -1,0 +1,21 @@
+BEGIN (0, 2, 4, 6, 16) [3, 12, 5, 10, 16] common linear source dim 15
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (2, 6, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (2,) allowable marked split families 31
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 4, 16) dimension 6 extremal rays 40 true paired target envelopes 64
+group (3,) allowable marked split families 31
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 92 all true zero-column faces 1076
+LOOSE compatible nonnegative two-sheet supports 25460
+group (4,) allowable marked split families 1223
+triple transverse intersection dimension 15 rays 359 positive ext rectangles 8248
+RESULT (0, 2, 4, 6, 16) [3, 12, 5, 10, 16] {'nodes': 49, 'verified_joint_clique': 10, 'verified_reused_clique': 13} open 0
+BEGIN (0, 2, 4, 6, 16) [5, 10, 3, 12, 16] common linear source dim 15
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (4, 6, 16) dimension 8 extremal rays 176 true paired target envelopes 285
+group (2,) allowable marked split families 121
+joint partially balanced two-sheet cone over 1 actual balanced directions; bad physical targets (0, 2, 16) dimension 8 extremal rays 128 true paired target envelopes 147
+group (3,) allowable marked split families 68
+LOOSE individual Γ_D faces (0, 2, 4, 6) allowed source sum rays 1 underlying rays 79 all true zero-column faces 932
+LOOSE compatible nonnegative two-sheet supports 20494
+group (4,) allowable marked split families 14919
+triple transverse intersection dimension 15 rays 333 positive ext rectangles 7024
+hierarchical verified nodes Counter({'nodes': 40000, 'verified_reused_clique': 7241, 'verified_joint_clique': 6478, 'consistency': 1073, 'intrinsic_group_overlap': 23}) unfrozen endpoints 0
+RESULT (0, 2, 4, 6, 16) [5, 10, 3, 12, 16] {'nodes': 83795, 'verified_joint_clique': 13121, 'verified_reused_clique': 15174, 'consistency': 2560, 'intrinsic_group_overlap': 67} open 0

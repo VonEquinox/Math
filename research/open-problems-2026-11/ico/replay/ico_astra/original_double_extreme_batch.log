@@ -1,0 +1,32 @@
+all 27,405 native four-row subsets, nullity and genuinely all four possible [((0, False), 17280), ((1, False), 9060), ((1, True), 720), ((2, True), 345)]
+source orbit sizes by extra dimension [(1, 720, 11), (2, 345, 8)]
+native four-defect literal geometric orbit representatives [((0, 1, 2, 3), 15, 2), ((0, 1, 6, 9), 60, 2), ((0, 1, 6, 24), 60, 2), ((0, 1, 6, 27), 30, 2), ((0, 1, 7, 28), 30, 2), ((0, 1, 8, 17), 60, 2), ((0, 1, 8, 20), 60, 2), ((0, 1, 8, 29), 30, 2), ((0, 2, 8, 14), 60, 1), ((0, 2, 8, 23), 120, 1), ((0, 2, 11, 17), 60, 1), ((0, 2, 11, 20), 120, 1), ((0, 2, 20, 26), 60, 1), ((0, 2, 23, 29), 60, 1), ((0, 6, 7, 17), 120, 1), ((0, 6, 7, 20), 30, 1), ((0, 6, 17, 28), 30, 1), ((0, 7, 17, 27), 30, 1), ((0, 8, 21, 25), 30, 1)]
+complete actual shareable signed contact cones (0, 1, 6, 9) {1: 5, 2: 28, 3: 49, 4: 49, 5: 20}
+complete actual shareable signed contact cones (0, 1, 2, 3) {1: 4, 2: 27, 3: 46, 4: 50, 5: 21}
+complete actual shareable signed contact cones (0, 1, 6, 24) {1: 5, 2: 27, 3: 43, 4: 45, 5: 20}
+0_1_2_3 PASS exact genuine four nonzero defect extreme-ray shard 0/1 distinct 4802746 min 17 hist 17:1 19:1 20:2 21:19 22:16 23:91 24:741 25:325 26:2171 27:3567 28:32270 29:150971 30:4612571
+complete actual shareable signed contact cones (0, 1, 6, 27) {1: 4, 2: 28, 3: 42, 4: 47, 5: 20}
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/original_double_extreme_batch.py", line 9, in <module>
+    with ThreadPoolExecutor(max_workers=2)as pool:list(pool.map(run,[d for d,n,b in get()if b==2]))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/210b4827bb10/ico_astra/original_double_extreme_batch.py", line 7, in run
+    with f.open('w')as o:subprocess.run(['/tmp/ico_double_ex',h/f'original_double_{k}_cones.dat','0','1'],stdin=(h/f'original_double_{k}_native.dat').open(),stdout=o,stderr=o,check=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/ico_double_ex', PosixPath('/workspace/scratch/210b4827bb10/ico_astra/original_double_0_1_6_9_cones.dat'), '0', '1']' died with <Signals.SIGKILL: 9>.

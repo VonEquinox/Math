@@ -1,0 +1,20 @@
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+In file included from /workspace/scratch/210b4827bb10/ico_astra/nearfull_grid_extremal_planes.cpp:6:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp: In function ‘int inherited_geometry()’:
+/workspace/scratch/210b4827bb10/ico_astra/polar_fourlevel_real.cpp:34:1: warning: control reaches end of non-void function [-Wreturn-type]
+   34 | }
+      | ^
+direct five fail all crossed (0, 1, 2, 7, 16) points/pencils subspaces 14 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 2, 8, 11) points/pencils subspaces 34 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 2, 8, 23) points/pencils subspaces 34 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 2, 10, 22) points/pencils subspaces 33 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 2, 20, 26) points/pencils subspaces 46 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 4, 6, 15) points/pencils subspaces 28 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 4, 6, 21) points/pencils subspaces 30 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 4, 7, 25) points/pencils subspaces 18 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 4, 9, 21) points/pencils subspaces 42 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 6, 7, 8) points/pencils subspaces 10 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 6, 7, 20) points/pencils subspaces 11 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 6, 8, 28) points/pencils subspaces 25 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0
+direct five fail all crossed (0, 1, 6, 11, 16) points/pencils subspaces 17 distinct genuine finite points/open witnesses Counter() feasible necessary planes/all 0 0 unsearched higher 0

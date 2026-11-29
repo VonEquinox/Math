@@ -1,0 +1,4 @@
+PASS all genuine >=4-target sharing faces via inverse ray/vertex closure, projected rank and number of users Counter({(3, 5): 13, (2, 6): 10, (3, 4): 10, (2, 7): 4, (1, 15): 2, (2, 9): 2, (2, 10): 2, (2, 5): 2, (1, 16): 1, (2, 8): 1}) distinct containing subspaces by dimension Counter({3: 22, 2: 21, 1: 3})
+all compatible physical high-face families reaching the 13 units, without impossible mod-rank-5 symbolic stacks 3 Counter({'visits': 1723, 'raw crossing': 3})
+PASS independently recomputed REAL highface feasible span dimension locus incl every allowed terminal signature Counter({3: 3}) distinct real subspaces by dimension Counter({1: 3})
+COMPLETE general real highface screen (0, 2, 11, 17) higher-dimensional candidate flats not evaluated 0 genuine open intervals at width<=17 0 literal boundaries or representative points 0 isolated bins Counter({27: 3}) line boundaries Counter() open Counter()

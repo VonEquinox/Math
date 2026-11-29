@@ -1,0 +1,5 @@
+from pathlib import Path
+import subprocess,os
+from eight_selected_physical import data
+h=Path(__file__).resolve().parent;s=(h/'eight_private_monomial_gate.hpp').read_text();old='monoSub+=sub;mEx(';new='''monoSub+=sub;if(sub){static int nrec=0;if(nrec++<100){std::cerr<<"MONO_LITERAL cell "<<h<<" marked";for(int ll=0;ll<11;ll++){std::set<int> mm(pri[ll].begin(),pri[ll].end());mm.insert(listQ[ll].begin(),listQ[ll].end());std::cerr<<" "<<ll<<":";for(int e:mm)std::cerr<<e<<",";}std::cerr<<std::endl;}}mEx(''';assert s.count(old)==1;s=s.replace(old,new);(h/'eight_monomial_expl_gate.hpp').write_text(s);s=(h/'eight_cone_monomial.hpp').read_text().replace('eight_private_monomial_gate.hpp','eight_monomial_expl_gate.hpp');(h/'eight_cone_expl.hpp').write_text(s);s=(h/'gale_eightP_monomial.cpp').read_text().replace('eight_cone_monomial.hpp','eight_cone_expl.hpp');(h/'gale_eightP_expl.cpp').write_text(s);subprocess.run(['g++','-O3','-std=c++17',h/'gale_eightP_expl.cpp','-lgmpxx','-lgmp','-o','/tmp/ico_8expl'],check=True)
+subprocess.run(['/tmp/ico_8expl','60000','8'],input=data({4262}),text=True,cwd=h,env=dict(os.environ,ICO_MINFAILED='10',ICO_PHYSICAL_TEN='0'),check=True)

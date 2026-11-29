@@ -1,0 +1,26 @@
+START 6 all 17875 literal 177100 seed uncovered 15148
+PASS_COVER 6 mask 1_2_3_6_10_12_15_26_28 size 9 score 10.407987518402496 uncovered 15069 explicit weak 0
+WEAK 6 mask 1_4_5_10_15_17_23_28_29 size 9 score 9.582225525332342 uncovered 15069 explicit weak 0
+PASS_COVER 6 mask 1_2_3_4_6_11_17_22_26 size 9 score 10.493466650653335 uncovered 14989 explicit weak 0
+WEAK 6 mask 1_2_3_4_12_15_17_23_25 size 9 score 9.880770011923 uncovered 14989 explicit weak 0
+PASS_COVER 6 mask 1_2_4_6_9_16_17_18_22 size 9 score 10.517410848258915 uncovered 14912 explicit weak 0
+PASS_COVER 6 mask 2_3_4_5_10_11_13_21_24 size 9 score 10.335133866486613 uncovered 14834 explicit weak 0
+PASS_COVER 6 mask 1_3_6_9_10_12_20_25_27 size 9 score 10.312517737496453 uncovered 14755 explicit weak 0
+PASS_COVER 6 mask 1_6_10_11_13_16_22_24_27 size 9 score 10.032717893456422 uncovered 14679 explicit weak 0
+WEAK 6 mask 1_3_12_18_20_21_25_28_29 size 9 score 9.96685080331492 uncovered 14679 explicit weak 0
+PASS_COVER 6 mask 1_2_10_11_15_17_21_23_25 size 9 score 10.318619436276112 uncovered 14600 explicit weak 0
+PASS_COVER 6 mask 1_2_4_9_10_12_17_24_25 size 9 score 10.770949722905028 uncovered 14524 explicit weak 0
+WEAK 6 mask 1_2_10_16_18_21_23_27_28 size 9 score 9.412885834845666 uncovered 14524 explicit weak 0
+WEAK 6 mask 1_2_3_4_6_15_21_24_29 size 9 score 9.811948618805138 uncovered 14524 explicit weak 0
+PASS_COVER 6 mask 1_3_6_13_18_21_22_24_25 size 9 score 10.075292084941584 uncovered 14446 explicit weak 0
+WEAK 6 mask 1_2_4_12_15_16_20_27_29 size 9 score 9.871963825607235 uncovered 14446 explicit weak 0
+WEAK 6 mask 1_2_4_10_16_17_21_25_28 size 9 score 9.76293194741361 uncovered 14446 explicit weak 0
+PASS_COVER 6 mask 1_4_10_11_13_15_25_26_27 size 9 score 10.03757789624221 uncovered 14368 explicit weak 0
+WEAK 6 mask 1_2_4_13_15_17_23_26_28 size 9 score 9.865126226974754 uncovered 14368 explicit weak 0
+PASS_COVER 6 mask 1_2_4_13_17_20_25_27_28 size 9 score 10.476723052327694 uncovered 14291 explicit weak 0
+PASS_COVER 6 mask 1_2_3_6_15_18_21_28_29 size 9 score 10.022775095444981 uncovered 14216 explicit weak 0
+PASS_COVER 6 mask 1_4_6_9_11_22_25_26_27 size 9 score 10.826085917391408 uncovered 14140 explicit weak 0
+PASS_COVER 6 mask 1_4_9_11_13_16_21_22_23 size 9 score 10.278308116507565 uncovered 14063 explicit weak 0
+PASS_COVER 6 mask 1_2_4_5_18_20_23_24_26 size 9 score 10.478344752165524 uncovered 13990 explicit weak 0
+WEAK 6 mask 1_3_4_5_10_12_16_23_27 size 9 score 9.897952520409495 uncovered 13990 explicit weak 0
+PASS_COVER 6 mask 2_4_9_10_11_15_20_25_27 size 9 score 10.78924136322759 uncovered 13913 explicit weak 0

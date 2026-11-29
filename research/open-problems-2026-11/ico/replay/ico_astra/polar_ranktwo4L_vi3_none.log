@@ -1,0 +1,6 @@
+split intrinsic Γ_D face linear dimension 5 vertex pairs 32 joint true target-compatibility faces 89 nonbalanced reachable 30
+physical K (0, 2, 4, 6) virtual slot 3 exceptional D (0, 2) maximal numerical marked coverage sets 43 minimum forced ext 550 q 6
+case 0 exact exterior demand/cap 71346924 10000003 q 6 good 41 remaining 2
+case 5 exact exterior demand/cap 70655022 10000002 q 6 good 1 remaining 1
+case 6 exact exterior demand/cap 70655026 10000003 q 6 good 1 remaining 0
+FINAL exact K22 gamma-D virtual split (0, 2, 4, 6) (0, 2) weak []

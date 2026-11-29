@@ -1,0 +1,14 @@
+exact native anchor 0 nodes 3 checks 17 real partial/full hits 0 cached true differences 4474
+exact native anchor 400 nodes 547 checks 5118 real partial/full hits 0 cached true differences 4474
+exact native anchor 800 nodes 963 checks 9253 real partial/full hits 0 cached true differences 4475
+exact native anchor 1200 nodes 1445 checks 14322 real partial/full hits 0 cached true differences 4475
+exact native anchor 1600 nodes 7157 checks 102271 real partial/full hits 0 cached true differences 4478
+exact native anchor 2000 nodes 7725 checks 108383 real partial/full hits 0 cached true differences 4480
+exact native anchor 2400 nodes 8269 checks 114667 real partial/full hits 0 cached true differences 4480
+exact native anchor 2800 nodes 8725 checks 119826 real partial/full hits 0 cached true differences 4480
+exact native anchor 3200 nodes 9539 checks 127953 real partial/full hits 0 cached true differences 4480
+exact native anchor 3600 nodes 10161 checks 134289 real partial/full hits 0 cached true differences 4480
+exact native anchor 4000 nodes 13025 checks 170889 real partial/full hits 0 cached true differences 4482
+exact native anchor 4400 nodes 15821 checks 218380 real partial/full hits 240 cached true differences 4482
+exact native anchor 4800 nodes 20353 checks 291583 real partial/full hits 240 cached true differences 4482
+PASS DIRECT REAL Q(phi) native exact trie: 4824 roots, 206 graph charts, 356 distinct closure prefixes, 21404 real propagation nodes, 310390 actual chord candidates tested with every physical crossing, 240 real partly or fully placed marked grids in 3 graph types. No modular reduction or numeric tolerance.

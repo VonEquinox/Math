@@ -1,0 +1,25 @@
+orthant-stratum active 0 all exact-affine uniform facets 34 positive entries incl physical points 509 vis support sizes {7: 1, 5: 16, 4: 17}
+orthant-stratum active 1 all exact-affine uniform facets 34 positive entries incl physical points 512 vis support sizes {7: 1, 5: 16, 4: 17}
+orthant-stratum active 2 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+orthant-stratum active 3 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+orthant-stratum active 4 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+orthant-stratum active 5 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+orthant-stratum active 6 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+orthant-stratum active 7 all exact-affine uniform facets 31 positive entries incl physical points 466 vis support sizes {7: 1, 5: 16, 4: 14}
+target 1 anchor 8 shape 34 20
+target 2 anchor 8 shape 31 20
+target 0 anchor 8 shape 34 20
+ordinary truncated true extra-facet support trial 2 status 0 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+ordinary truncated true extra-facet support trial 1 status 0 clauses 13640 anchor [(19, 2), (27, 13), (10, 8), (13, 12), (11, 0), (31, 10), (21, 6), (22, 9)]
+ordinary truncated true extra-facet support trial 0 status 0 clauses 13604 anchor [(20, 18), (19, 5), (32, 12), (7, 7), (28, 8), (4, 0), (22, 3), (5, 6)]
+target 3 anchor 8 shape 31 20
+target 5 anchor 8 shape 31 20
+target 4 anchor 8 shape 31 20
+ordinary truncated true extra-facet support trial 5 status 0 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+target 6 anchor 8 shape 31 20
+ordinary truncated true extra-facet support trial 3 status 20 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+target 7 anchor 8 shape 31 20
+ordinary truncated true extra-facet support trial 4 status 20 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+ordinary truncated true extra-facet support trial 6 status 20 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+ordinary truncated true extra-facet support trial 7 status 20 clauses 12428 anchor [(23, 2), (26, 13), (11, 4), (10, 7), (13, 9), (7, 11), (12, 6), (28, 10)]
+FINAL uniform facet support by stratum [0, 0, 0, 20, 20, 0, 20, 20]

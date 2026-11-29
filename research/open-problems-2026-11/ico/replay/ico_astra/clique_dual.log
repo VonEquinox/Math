@@ -1,0 +1,24 @@
+it 0 constraints 13291 dual upper 15.457599103515896 w [22876 39655 13163     0   178   971   408 17043     0 11058]
+rects=13482 priced=13436 violating=13394 peak=1039651 clique_nodes=223718
+it 1 constraints 26673 dual upper 14.875033244153236 w [21988 38134 12587   100    52   860   240 16728    62 10825]
+rects=13482 priced=13416 violating=13358 peak=1038139 clique_nodes=303324
+it 2 constraints 40027 dual upper 14.33488111167363 w [21240 36657 12159     0    45   840   201 16305     0 10524]
+rects=13482 priced=13402 violating=13304 peak=1036662 clique_nodes=273371
+it 3 constraints 53320 dual upper 13.831527775131299 w [20499 35358 11682    74     4   677   180 15796     5 10231]
+rects=13482 priced=13364 violating=13216 peak=1035350 clique_nodes=433421
+it 4 constraints 66530 dual upper 13.361049856550586 w [19800 34098 11311     0   128   465   129 15324     0 10030]
+rects=13482 priced=13318 violating=13071 peak=1034108 clique_nodes=329112
+it 5 constraints 79589 dual upper 12.923615971523438 w [19143 32909 10867    82   184   181    97 14730    85  9912]
+rects=13482 priced=13252 violating=12838 peak=1032913 clique_nodes=547326
+it 6 constraints 92422 dual upper 12.5163948045343 w [18495 31858 10610     0   202   243    91 14317    77  9624]
+rects=13482 priced=13185 violating=12537 peak=1031859 clique_nodes=401315
+it 7 constraints 104943 dual upper 12.13335474448439 w [17918 30794 10283    74   225   190     8 13932    45  9416]
+rects=13482 priced=13077 violating=12031 peak=1030795 clique_nodes=1008845
+it 8 constraints 116969 dual upper 11.776886328509203 w [17351 29838 10040     0   303    63     0 13491     0  9400]
+rects=13482 priced=12896 violating=11198 peak=1029846 clique_nodes=326658
+it 9 constraints 128162 dual upper 11.439554917516084 w [16810 28961  9734    77   295     0     0 13073    62  9137]
+rects=13482 priced=12705 violating=10110 peak=1028969 clique_nodes=562958
+it 10 constraints 138269 dual upper 11.122445930999964 w [16267 28126  9560     0   330     0    71 12767     0  8899]
+rects=13482 priced=12393 violating=8623 peak=1028130 clique_nodes=316297
+it 11 constraints 146881 dual upper 10.837163357613656 w [15412 26014  7519  2183   443   660     0 10713   901  8428]
+Weighted private-clique relaxation cannot certify 12 even before full separation.

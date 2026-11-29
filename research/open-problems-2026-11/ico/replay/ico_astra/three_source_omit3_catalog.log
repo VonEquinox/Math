@@ -1,0 +1,2 @@
+n 30 parallel support subspace 7 local relation rank 25
+PASS all physical omit-three orbits by exact balanced cone dimension Counter({7: 3480, 8: 580}) unbalanced representatives [((0, 1, 2), 30, 8), ((0, 1, 4), 30, 8), ((0, 1, 6), 120, 8), ((0, 1, 7), 120, 8), ((0, 1, 8), 120, 8), ((0, 6, 9), 60, 8), ((0, 8, 17), 60, 8), ((0, 8, 20), 20, 8), ((0, 18, 21), 20, 8)]
