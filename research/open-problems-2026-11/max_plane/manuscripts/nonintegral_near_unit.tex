@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={An effective near-unit classification for nonintegral Boolean hyperplanes}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\title{An effective near-unit classification for nonintegral Boolean hyperplanes}
+\author{Research working note}\date{28 November 2026 $\,\cdot\,$ Unpublished}
+\begin{document}\maketitle
+\begin{abstract}
+For real hyperplanes on the Boolean cube with at least one nonintegral normalized coefficient, we characterize the families whose Clifton--Huang weight is $1-O(1/n)$. Apart from boundedly many exceptional labels, the coefficients must be integers at most one with uniformly positive mean. More precisely, all nonintegral labels and positive integer overshoots must be counted among the exceptions, as may boundedly many additional negative labels. We give a single computable statistic and finite inequalities with sharp power dependence. The proof compares a sampling-without-replacement queue with a random directed matching. The purely integral part of the general near-unit question is not settled here.
+\end{abstract}
+
+For $c\in\mathbb R^n$ write
+\[
+ w(c)=\sum_{\emptyset\ne I\subseteq[n]:\,\sum_{i\in I}c_i=1}
+                    \frac1{|I|\binom n{|I|}}.
+\]
+The normalized equation is $c\cdot x=1$; we do not assume the Boolean trace is maximal. Das, Djaljapayan, Lin and Yu ask which hyperplanes have weight $1-O(1/n)$ \cite[Question 13]{stability}.
+
+Call a label \emph{exceptional} if its coefficient is not integral or is an integer at least two. Let $b$ be their total number, $t$ the number nonintegral. The other $N=n-b$ labels are ordinary with integer coefficients $x_i\le1$.
+
+\begin{thm}\label{t:main}
+For families with $n\to\infty$ and $t\ge1$, the following are equivalent:
+\begin{enumerate}
+\item $n(1-w(c))$ is bounded.
+\item $b$ is bounded, and after deleting boundedly many additional ordinary labels, the remaining ordinary coefficients have mean bounded away from zero on the positive side.
+\item $b$ is bounded and $H+\sqrt S=\Omega(N)$, where $H,S$ are the coefficient statistics defined next.
+\end{enumerate}
+The exceptional coefficients can have any magnitude or sign.
+\end{thm}
+For $N\ge1$, put $d_i=1-x_i$. If $\sum d_i\le N$ use $e_i=d_i$. Otherwise let $L$ be the least integer with $\sum_i\min(d_i,L)\ge N$. Set $e_i=\min(d_i,L-1)$, then raise as many coordinates with $d_i\ge L$ by one as needed to reach $\sum e_i=N$. The multiset of the $e_i$ is independent of tie-breaking. Set
+\[
+ H=N-\sum e_i,\qquad S=\sum e_i(e_i-1),\qquad \rho=\frac{N}{1+H+\sqrt S}.
+\]
+Sorting the degrees and finding the common threshold takes $O(N\log N)$ arithmetic operations.
+
+\section{From fractional labels to first passage}
+In a uniform permutation of all labels write $S_j$ for the sums of its first $j$ coefficients, $S_0=0$. At the first positive integer prefix $S_\tau$, let $D_\tau$ count the distinct residues modulo $\Z$ among $S_0,\ldots,S_{\tau-1}$. Then
+\begin{equation}\label{eq:cycle}
+ w(c)=\E\frac{\ind_{\{S_\tau=1\}}}{D_\tau},\qquad
+ n(1-w(c))\ge b-t/2,
+\end{equation}
+with zero contribution when $\tau$ does not exist. To see the identity, $n!w$ counts objects consisting of a sum-one set, a cyclic ordering of that set and a linear ordering of its complement. In the cyclic word of sum one, record the first maximum of the pre-step heights in each residue class modulo $\Z$. Rotating the word to one of these marks makes its endpoint the first positive integer partial sum: a later height in the same class is no larger, and an earlier one is at least one lower before it gains one upon wrapping. Conversely these are all the good rotations. They give distinct full permutations across different objects since the first positive integer identifies the prefix. Each of the $D_\tau$ rotations contributes its reciprocal. A first integer overshoot pays zero; a first nonintegral label pays at most a half. Taking expectations gives the inequality.
+
+In a random permutation of the ordinary labels let $T$ be the first time their partial sum reaches one, or infinity. Set $Z=\min(T,N)$ and $W=\min(T,n)$. These differ by at most $b$. If $Q$ is the probability that in the full order an exceptional label precedes this ordinary hit (always true when $T=\infty$), then
+\begin{equation}\label{eq:reduce}
+ \frac{t}{2b}\frac{\E W}{n}\le \frac{t}{2b}Q\le1-w(c)\le Q\le\frac{b\E W}{n}.
+\end{equation}
+Indeed, a hit before the first exception contributes exactly one in \eqref{eq:cycle}. If the first exception precedes the hit and is nonintegral, the residue class changes and the eventual contribution is at most a half. The type of the first exceptional label is independent of its position and of the ordinary order. Given $T=k<\infty$, the probability that the first $k$ positions contain an exception lies between $k/n$ and $bk/n$, using one fixed exception and the union bound. This proves \eqref{eq:reduce}. Consequently near-unit weight is equivalent to bounded $b$ and bounded $\E Z$.
+
+\section{A finite-population queue and a matching}
+For a uniform order of the ordinary degrees $d_i$, start one job, remove one job per step and add $d_i$ jobs until the queue empties or all $N$ labels have been read. The number read is $Z$ since the queue length is one minus the corresponding partial coefficient sum. Encodings of prescribed-degree trees by permutation walks are classical; see, for example, Broutin and Marckert~\cite{trees}. We give the finite matching estimate directly and do not invoke a tree scaling limit.
+
+\begin{lem}\label{l:match}
+For any integers $0\le e_i\le d_i$ with $\sum e_i\le N$, let $E_j(e)$ be the elementary symmetric polynomial of degree $j$. Then
+\[
+ \E Z\ge R(e):=\sum_{j=0}^{N-1}(1-j/N)\,\frac{E_j(e)}{\binom Nj}.
+\]
+\end{lem}
+\begin{proof}
+Reducing the degrees cannot extend the queue, so consider the reduced degrees $e_i$. Give each vertex $i$ its $e_i$ outgoing ports and pad with $N-\sum e_i$ external ports. Uniformly match the $N$ vertex labels to the $N$ ports. The edges of ordinary ports point from their owner to the matched label. Take an independent uniform root.
+
+Explore the root's reachable set. On revealing an outgoing port, its image is uniform among the yet-unexposed target labels. Only the initial root can already be discovered; discard the port if that happens. Extend the revealed image sequence to a uniform permutation by revealing all remaining ports after stopping. Delete the root label from this sequence; the root followed by the resulting order is a uniform queue order. Up to a repeated root the two explorations coincide, and encountering the root consumes an extra port only in the graph exploration. Hence the reachable set is no bigger than the reduced queue length.
+
+Each vertex has indegree at most one, so distinct simple paths from the root have distinct endpoints: a path is recovered backwards from its endpoint. For a prescribed path on distinct labels $i_0,\ldots,i_j$, the root condition has probability $1/N$ and there are $\prod_{h<j}e_{i_h}$ choices of its source ports. Each assignment of its $j$ distinct images has probability $1/(N)_j$, with falling factorial notation. Summing first over the $N-j$ terminal labels and then over the ordered distinct source labels gives the summand for $j$; the empty path contributes one.
+\end{proof}
+
+There is also a deletion upper bound. After deleting $r$ labels, if the remaining coefficients have positive total $s$, then
+\begin{equation}\label{eq:delete}
+                       \E Z\le(r+1)N/s.
+\end{equation}
+Every remaining order hits one by the end, since the positive steps are at most one. At a pre-hit height $S_j\le0$ the conditional next mean $(s-S_j)/(N-r-j)$ is at least $s/(N-r)$. Summing before the bounded stopping time $T'$ gives $\E T'\le(N-r)/s$. A uniform reinsertion among $r$ positions interferes with probability at most $rT'/N$, and on interference one can use the trivial bound $Z\le N$. This proves \eqref{eq:delete}.
+
+\section{Effective bounds and the structural criterion}
+\begin{thm}\label{t:birthday}
+For the thresholded degrees specified above,
+\[
+                     \rho/8\le\E Z\le36\max(1,\rho^2).
+\]
+The exponent two is necessary in general.
+\end{thm}
+\begin{proof}
+The factor $E_j(e)/\binom Nj$ in Lemma~\ref{l:match} is the probability that $j$ different uniformly sampled ports contain neither an external port nor two from a common owner. Its complement is bounded by
+\[
+              jH/N+\tbinom j2 S/[N(N-1)].
+\]
+For $j\le\rho/4$, this is at most $1/4+1/16$ when $N\ge2$, and $1-j/N\ge3/4$. Summing those terms proves the lower bound; $\rho<8$ is already covered by $Z\ge1$.
+
+If $H\ge\max(1,\sqrt S)$, no truncation occurred and \eqref{eq:delete} gives $\E Z\le N/H\le3\rho$. If $H=S=0$, use $Z\le N$. Otherwise $\sqrt S\ge\max(1,H)$, so $N^2/S\le9\rho^2$. If no truncation occurred, delete a maximum degree $M$: $M-1\ge S/N$ and the residual drift is $H+M-1$. Formula \eqref{eq:delete} gives $\E Z\le2N^2/S$. If truncation occurred with $L\le2$, then $S\le N$ and again $Z\le N$ suffices. If $L\ge3$, remove all $r\ge1$ labels with $d_i\ge L$. All unchanged remaining degrees sum to $N-\sum_{d_i\ge L} e_i$, so the residual drift is at least $r(L-2)$. Since $S\le N(L-1)$, \eqref{eq:delete} yields $\E Z\le2N/(L-2)\le4N^2/S$.
+
+For sharpness let $N=q^2$ and set exactly $q$ degrees to $N$, all others to zero. A first zero terminates immediately, while a first large degree forces all $N$ labels to be read. Thus $\E Z=1+q(1-1/N)$. The thresholded degrees are $q$ copies of $q$ and otherwise zero, giving $\rho\asymp\sqrt q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By \eqref{eq:cycle}--\eqref{eq:reduce} and Theorem~\ref{t:birthday}, (i) and (iii) are equivalent. Condition (ii) implies bounded $\E Z$ by \eqref{eq:delete}. Conversely suppose $H+\sqrt S\ge\delta N$. Where $H\ge\delta N/2$ there is already positive drift. Otherwise $S\ge\delta^2N^2/4$. Without truncation a maximum degree satisfies $M-1\ge S/N$, so deleting it suffices. With truncation, $L-1\ge S/N$; hence $L$ is linear in $N$, and there are only $O_\delta(1)$ labels with $d_i\ge L$ because their $e_i$ are each at least $L-1$ and sum to at most $N$. Deleting them leaves linear positive drift as in the previous proof.
+\end{proof}
+
+\paragraph{A critical example.}
+Take $p$ copies each of $1$ and $-1$ and one arbitrary nonintegral coefficient; $n=2p+1$. Ordinary bridge failure has probability $1/(p+1)$. With one exceptional label no progress toward an integer level is possible after it, so $n(1-w)=n\PP(T=\infty)+\E[T;T<\infty]$. At each $k$ a sum-one integer cyclic word has one good rotation, whence $\PP(T=k)=\PP(S_k=1)/k$. Summing over the possible odd prefix lengths gives
+\[
+ 1-w=\frac{4^p}{(2p+1)\binom{2p}{p}}
+       \sim\sqrt{\frac{\pi}{2n}},
+\]
+using $\sum_{h\ge0}\binom{2h+1}h z^h=((1-4z)^{-1/2}-1)/(2z)$ to evaluate the binomial convolution. One nonintegral coefficient need not preserve an ordinary critical bridge's $1/n$ deficit.
+
+\begin{thebibliography}{9}
+\bibitem{trees} N.~Broutin and J.-F.~Marckert, \emph{Asymptotics of trees with a prescribed degree sequence and applications}, Random Struct. Algorithms 44 (2014), 290--316. \href{https://doi.org/10.1002/rsa.20463}{doi:10.1002/rsa.20463}.
+\bibitem{stability} S.~Das, V.~Djaljapayan, Y.-C.~R.~Lin and W.-H.~Yu, \emph{Stability for Hyperplane Covers}, Electron. J. Combin. 33 (2026), Paper P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

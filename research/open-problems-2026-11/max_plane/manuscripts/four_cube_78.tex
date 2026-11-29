@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.82in,vmargin=.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={The fourth degree saving on the Boolean four-cube}}
+\newtheorem{theorem}{Theorem}\renewcommand{\labelitemi}{$\circ$}
+\newcommand{\ff}{\mathbb F_{173}}\newcommand{\RR}{\mathbb R}
+\title{The fourth degree saving on the Boolean four-cube}\author{}\date{}
+\begin{document}\maketitle\vspace{-3.3em}
+\begin{abstract}\noindent
+A real polynomial that is nonzero at one vertex and vanishes to order $k$ at the other fifteen vertices of the four-cube has least degree $2k-3$ for $60\le k\le78$. The first saving of four degrees, relative to $2k$, occurs at either $79$ or $80$ over the reals. Over $\ff$ it already occurs at $79$: an explicit polynomial has degree $154$ and the required multiplicities. The latter construction is not a characteristic-zero lifting argument. The lower bound uses a projectively symmetric first-order operator and exact finite-field rank certificates.
+\end{abstract}
+\section{A white point and fifteen red points}
+Let $p_{4,K}(k)$ denote the least degree above, with arbitrary (not necessarily split) polynomials over $K$. This is the small-dimensional regime of the problem of L.~Sauermann and Y.~Wigderson, \href{https://arxiv.org/abs/2010.00077}{\emph{Polynomials that vanish to high order on most of the hypercube}}, Sec.\ 4.1. It is not the corresponding hyperplane-cover problem. The preceding certificates give an integer degree-$39$ separator of order $20$. Its cube supplies the order-$60$, degree-$117$ upper bound used below.
+\begin{theorem}
+For $60\le k\le78$, $p_{4,\RR}(k)=2k-3$. Moreover $154\le p_{4,\RR}(79)\le155$, whereas $p_{4,\ff}(79)=154$.
+\end{theorem}
+After changing each Boolean coordinate to a sign and homogenizing, the vertices are the $16$ points $[u_1:\cdots:u_5]$ with all $u_i=\pm1$ modulo simultaneous negation. The white point has all signs equal. Averaging a homogeneous separator over $S_5$ preserves its white value. At every sign point put
+\[
+ B=\frac15\sum_i u_i^2,\qquad t_i=\frac{1-u_i^2/B}{4},\qquad \sum_i t_i=0.
+\]
+These are nonsingular projective parameters: on each branch $u_i/\sqrt B=\epsilon_i\sqrt{1-4t_i}$, with only the simultaneous sign choice redundant. Write $e_j$ for the elementary symmetric functions of $t$.
+For even degree $D$, decompose the polynomial as $F=\sum_{|T|\,\mathrm{even}}u_T F_T(u_1^2,\ldots,u_5^2)$; the block indexed by $T$ has degree $(D-|T|)/2$ in the squares. Let $P$ be the truncation of $F/(16B^{D/2})$ on the white branch at total order $k-1$. The sixteen sign characters give an invertible Walsh transform. Thus all red jets vanish exactly when
+\[
+ [P H_T]_j=0\quad\big((D-|T|)/2<j<k\big),\qquad
+ H_T=\prod_{i\in T}(1-4t_i)^{-1/2}.
+\]
+In fact $P H_T$ is the normalized jet of the block $F_T$. Conversely one homogenizes these truncated blocks with $B$ and sums over $T$. The empty block gives $P\in K[e_2,e_3,e_4,e_5]$ of weighted degree at most $D/2$; the white value is protected iff $P(0)\ne0$. These steps work over both fields in the theorem.
+\newpage
+\section{A prolongation that preserves coordinate symmetry}
+For a homogeneous polynomial of degree $D$ set
+\[
+ V_i=\tfrac12u_i(u_i^2-B),\qquad T_k F=kBF-\sum_i V_i\partial_iF.
+\]
+At a sign point $a$, $B=1$, $V=0$ and $dV_a(h)=h-a(a\cdot h)/5$. The last map is the identity on projective tangent space. In the chart $u_5=a_5$ the derivative uses $V_i-u_iV_5/u_5$ and a scalar $D V_5/u_5$; the scalar is zero to first order or better in the sense that its constant term vanishes. Consequently, on the initial red form of order $k$ the derivative agrees with the Euler operator. Subtracting it increases the vanishing order to at least $k+1$. Also $T_kF(w)=kF(w)$ and the homogeneous degree increases by two.
+Set $C=(16/5)\sum t_i^2=-32e_2/5$, $E=\sum t_i\partial_i$, $D_2=\sum t_i^2\partial_i$ and $D_0=\sum\partial_i$. From $VB=B^2C$ and $Vt_i=B(1-4t_i)(t_i+C/4)$, the chain rule gives the induced map
+\[
+ L_k=(k-E)+4D_2-\tfrac C4D_0+C(E-D/2).
+\]
+The aggregate is tangent to $e_1=0$. The three parts preserve weight, increase it by one, and increase it by two, respectively. The middle derivation sends
+\[
+ e_r\longmapsto -4(r+1)e_{r+1}+\tfrac85(6-r)e_2e_{r-1}
+ \quad (2\le r\le5),\qquad e_1=e_6=0.
+\]
+Although $P$ is given only through order $k-1$, the first term $k-E$ kills the entire unknown order-$k$ layer, and the other terms start at least one weight higher. Hence $L_kP$ gives the complete output through order $k$. If $D=2k-4$, its degree is at most $k-1$: the coefficient of the two-weight rise vanishes at source weight $D/2=k-2$.
+\paragraph{Exact descent.}
+At $(k,D)=(79,154)$ there are $17{,}633$ allowed monomials. Each direction $t=zv$, $\sum v_i=0$, gives true rational linear equations: the two forbidden layers $77,78$ for every pair, and the three layers $76,77,78$ for every four-set. Choose $16$ of these $35$ rows per direction on $1{,}285$ fixed directions. The resulting matrix $A$ of size $20{,}560\times17{,}633$ has rank $17{,}591$ modulo $173$. Its entire sampled kernel has dimension $42$. Sampling is used only as a necessary condition here.
+For $L=L_{78}$, the $16{,}814$ source coefficients of weights $d\le76$ are successively determined in any preimage, since the diagonal is $78-d\ne0$ in $\ff$. After back substitution on the $42$ sampled kernel columns, the top $819$ coordinates at weight $77$ impose a matrix of rank $42$. A specified $42\times42$ minor has determinant $71$ modulo $173$. Thus $A L$ is injective over $\ff$ and over $\RR$: its entries are rational with denominators prime to $173$. This rules out a protected real $78$-fold polynomial of degree $152$.
+If an earlier $60\le k\le78$ saved four degrees, repeated prolongation would contradict that exclusion. Repeated prolongation of the order-$60$ witness supplies the matching upper bounds, including $155$ at $79$. A homogeneous degree-$153$ order-$79$ separator would have a white-nonzero first derivative by Euler's identity, violating the order-$78$ bound. This gives $154$ as a lower bound in both fields. The fourth power of the order-$20$ witness attains degree $156$ at $80$.
+\newpage
+\section{Positive finite-field certificate and reproducibility}
+A normalized vector $P$, with constant term $1$, is supplied over $\ff$. To check all of its polynomial identities rather than further random directions, split the labels into $T$ and its complement.
+For $|T|=2$ let $x,b$ be the pair's elementary variables, and the triple's be $-x,c,d$. Then
+\[
+ (e_2,e_3,e_4,e_5)=(b+c-x^2,d+xc-xb,xd+bc,bd),
+ \quad H_T(zt)=(1-4xz+16bz^2)^{-1/2}.
+\]
+For $|T|=4$ let the single label be $x$ and the four elementary variables be $-x,b,c,d$. Now
+\begin{align*}
+ (e_2,e_3,e_4,e_5)&=(b-x^2,c+xb,d+xc,xd),\\
+ H_T(zt)&=(1+4xz+16bz^2-64cz^3+256dz^4)^{-1/2}.
+\end{align*}
+In a fixed homogeneous layer we may set $x=1$ without losing a coefficient. The remaining weights are $(2,2,3)$ or $(2,3,4)$, respectively. For either $w$, evaluate on every nonnegative integer point $\alpha$ with $w\cdot\alpha\le78$. The multivariate Newton basis $\prod_i\binom{y_i}{\alpha_i}$ is triangular with diagonal $1$ there, and all relevant factorials are units in $\ff$. The $7{,}658$ and $3{,}969$ sites, respectively, certify that every forbidden layer vanishes as a polynomial. The Walsh reconstruction on page~1 therefore supplies a genuine $79$-fold, degree-$154$ polynomial over $\ff$. Unlike the negative minor, this positive result does not imply solvability over the reals.
+\paragraph{Replay.}
+The companion note \texttt{FOUR\_78\_DESCENT\_ZH.md} lists complete commands and SHA-256 digests. The following files form the core verification set (all paths relative to the evidence directory).
+\begin{itemize}
+\item \texttt{five\_centered\_even\_blocks.py} constructs necessary rows; \texttt{five\_centered\_kernel.py} does the full exact rank and kernel reconstruction. Row and column choices are reproducible. The packed single-precision products are exactly representable integers: each positive panel sum is bounded by $512(173-1)^2+173<2^{24}$ before modular reduction.
+\item \texttt{descend\_78\_prolongation.py} computes the shell constraints by pushing forward source terms. Independently, \texttt{verify\_78\_source\_and\_shell.py} enumerates each target's predecessors, checks the ordinary-coordinate chain rule at $8{,}000$ monomial--point pairs and independently evaluates the specified shell determinant. These two checks share the large sampled kernel.
+\item \texttt{four\_79\_mod173.json} is the normalized finite-field positive witness. \texttt{verify\_79\_split\_witness.py} performs the complete Newton-grid tests. Checking only that stored basis vectors lie in the sampled kernel cannot replace the full upper-rank replay.
+\end{itemize}
+\paragraph{Remaining question.}
+Which is $p_{4,\RR}(79)$, $154$ or $155$? A rational white-nonzero witness would settle it in the first direction. A characteristic-zero obstruction would settle it in the second. Neither follows from the finite-field witness.
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.89in,vmargin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={The first Hilbert discrepancy when a fat point is removed}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathbb P}\newcommand{\kk}{\Bbbk}\newcommand{\ord}{\operatorname{ord}}
+\title{\vspace{-.8em}The first Hilbert discrepancy when a fat point is removed}
+\author{Research note}\date{}
+\begin{document}\maketitle\vspace{-1.3em}
+\begin{abstract}Let $X$ be a reduced zero-dimensional projective complete intersection of multidegree $(a_1,\ldots,a_n)$, where $a_1$ is smallest and at least one degree is larger. Removing an entire $m$-fold point from $mX$ first changes the Hilbert function in degree $(m-1)a_1+\sum_i(a_i-1)$. This proves the numerical prediction in Remark 2.3 of Guardo and Van Tuyl for arbitrary plane complete intersections of unequal degrees. We also evaluate the first jump whenever the degree spread is at least two. The method detects one specified term of the leading local jet by regarding it as a socle element in a complete intersection of unequal powers.\end{abstract}
+
+\section{Statement and prior question}
+Let $X\subset\PP^n_{\kk}$ consist of the $\prod_i a_i$ distinct common points of hypersurfaces $F_i=0$ of degrees $a_1\le\cdots\le a_n$, over an algebraically closed field. Fix $P\in X$. Denote by $Z=mX$ the uniform fat point scheme and by $Y=m(X\setminus\{P\})$ the one obtained by omitting the entire fat point at $P$. Thus $Y$ imposes \emph{no} vanishing or nonvanishing requirement at $P$. Write $H_W(t)$ for the Hilbert function of the homogeneous coordinate ring of $W$.
+\begin{theorem}\label{t:main}
+If $a_n>a_1$, the first $t$ with $H_Z(t)\ne H_Y(t)$ is
+\[
+                 D_*=(m-1)a_1+\sum_{i=1}^n(a_i-1).
+\]
+The functions differ in every higher degree. If $a_n\ge a_1+2$ and exactly $r$ of the $a_i$ equal $a_1$, then
+\[
+             H_Z(D_*)-H_Y(D_*)=\binom{m+r-2}{r-1}.
+\]
+\end{theorem}
+In the plane, the first degree for $a<b$ is $am+b-2$, and the first difference is one if $b\ge a+2$. Guardo and Van Tuyl had proposed the plane formula in Remark 2.3 of \href{https://ms.mcmaster.ca/~vantuyl/papers/ciminuspt.pdf#page=5}{\emph{Some results on fat points whose support is a complete intersection minus a point}} (2005), after proving it in Theorem~2.2(2) under an extra inequality. The present statement concerns all multiplicities and all transverse realizations. The behavior when all degrees coincide can be different. Separators obtained by reducing the multiplicity of one point by \emph{one}, rather than removing that point, are a distinct problem; see \href{https://arxiv.org/abs/0902.3030}{Guardo, Marino and Van Tuyl (2010)}.
+
+\section{A local socle test}
+\begin{lemma}\label{l:socle}
+Suppose $K=(K_1,\ldots,K_n)$ is a zero-dimensional projective complete intersection with $\deg K_i=d_i$. If a homogeneous form $B$ is zero in the local algebras at every support point except $P$, and is a nonzero socle element at $P$, then $\deg B\ge\sum_i(d_i-1)$.
+\end{lemma}
+\begin{proof}
+Choose a linear form $z$ nonvanishing at every support point. Its image is regular on the one-dimensional Cohen--Macaulay ring $A=\kk[x_0,\ldots,x_n]/K$. The class of $B$ is nonzero and is annihilated by the homogeneous ideal of $P$: this holds in each local algebra and may be checked after dehomogenizing by $z$. Divide out the highest possible power of $z$ in $A$, leaving a homogeneous $B'$ nonzero modulo $z$. Regularity of $z$ ensures that the ideal of $P$ also annihilates $B'$. Linear forms through $P$ span the degree-one part of $A/(z)$, so the residue of $B'$ is a nonzero socle element of this Artinian complete intersection.
+
+For completeness, its socle is one-dimensional exactly in degree $\sum_i(d_i-1)$. After eliminating $z$, the Koszul resolution of the remaining regular sequence over an $n$-variable polynomial ring has last module of rank one with shift $\sum_i d_i$. Computing that same last Tor by the Koszul complex of the $n$ variables identifies it with the socle shifted by $n$. Thus $\deg B\ge\deg B'=\sum_i(d_i-1)$, as claimed.
+\end{proof}
+
+Choose an affine chart containing all base points, with $P$ the origin. The dehomogenized $s_i=F_i$ form regular parameters at every base point. Suppose $f$ has degree at most $D$, vanishes to order $m$ at every point of $X\setminus\{P\}$, and has exact order $e<m$ at $P$. For any nonzero term $s^\gamma$ in its leading homogeneous part at $P$ (so $|\gamma|=e$), put $h=m-1-e$, and choose an affine linear form $L$ whose linear term at the origin equals that of $s_n$. Put $\beta=\gamma+h\mathbf e_n$. The homogeneous powers $F_i^{\beta_i+1}$ form a complete intersection with the same finite support as $X$.
+
+In its local algebras the last nonzero total order is $|\beta|=m-1$; it is spanned by $s^\beta$. Consequently $fL^h$ vanishes in every other local algebra. At $P$, its last surviving term is exactly the selected nonzero coefficient times $s^\beta$; every other monomial in that total degree is zero in the local powers quotient. Homogenizing and applying Lemma~\ref{l:socle} gives the central estimate
+\begin{equation}\label{e:jet}
+   D\ \ge\ \sum_i(a_i-1)+\sum_i a_i\gamma_i+(a_n-1)(m-1-e).
+\end{equation}
+This argument is algebraic and does not assume characteristic zero.
+
+\section{The first degree, its witnesses and its dimension}
+The right side in \eqref{e:jet} is
+\[
+ D_*+(a_n-a_1-1)(m-1-e)+\sum_i(a_i-a_1)\gamma_i.
+\]
+All terms after $D_*$ are nonnegative. Thus the quotient $(I_Y/I_Z)_D$ vanishes when $D<D_*$. To construct an element at equality, write the dehomogenized forms in affine coordinates as $F_i=\sum_j x_j A_{ij}$ with $\deg A_{ij}\le a_i-1$, and put $T=\det(A_{ij})$. At a different common zero the nonzero vector $x$ lies in the kernel of $A$, whereas $T(P)$ is the nonzero Jacobian at the origin. Thus $T$ has degree at most $\sum_i(a_i-1)$ and separates $P$ from all the other reduced points. The form $TF_1^{m-1}$ has the desired multiplicities, is nonzero in the quotient, and has degree at most $D_*$. Multiplying by a homogeneous linear form nonvanishing at $P$ gives a nonzero quotient in each larger degree.
+
+Under a spread of at least two, equality in \eqref{e:jet} requires $e=m-1$ and requires \emph{every} leading monomial to involve only parameters of degree $a_1$. The map to the leading jet therefore injects the quotient at $D_*$ into the space of degree-$m-1$ homogeneous polynomials in these $r$ parameters. Conversely, $T$ times all the degree-$m-1$ monomials in $F_1,\ldots,F_r$ realizes their independent initial jets. This proves both parts of Theorem~\ref{t:main}.
+
+\paragraph{Example.} For a transverse plane $CI(3,5)$ with tenfold multiplicities, deleting a point first changes the Hilbert function in degree $33$, by one. For $CI(3,4)$ the corresponding degree is $32$, but the jump need not be one. In a separate extension, for $a\ge2,b=a+1$ the sharp possible jumps in the first degree are $2,\ldots,\min(m,a+1)$ for $m\ge2$: the generic value is two. The argument for Theorem~\ref{t:main} does not require this finer classification.
+\end{document}

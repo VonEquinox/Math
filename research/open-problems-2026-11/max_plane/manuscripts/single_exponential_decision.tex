@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.94in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{center}{\LARGE\bfseries A linear exceptional kernel for\par near-unit Boolean hyperplanes}\par\medskip
+{\small Research manuscript, 28 November 2026. Not peer reviewed.}\end{center}
+\begin{abstract}
+For the Clifton--Huang weight $w$ of a Boolean hyperplane, write
+$r=n(1-w)$. We prove that at most $6r$ visible coefficients lie outside
+the integers in $[-p,1]$, where $p$ is the number of coefficients equal
+to one. Thus arbitrary-height rational input permits an exact test of
+$w\ge1-R/n$ in time $2^{6R}\operatorname{poly}(n,L)$ and polynomial
+working space, where $L$ is the input bit length. The rational-threshold decision is PP-complete and has no subexponential dependence on $R$ under ETH, even on positive inputs approaching unit weight. The bound on exceptional
+coefficients holds for arbitrary reals. The key estimate charges a
+marked giant-negative initial step to a reversed narrow-band visit;
+its frequency is bounded by a harmonic potential for sampling without
+replacement.
+\end{abstract}
+
+\section{Statement and the elementary circular budget}
+For $H=\{x:c\cdot x=1\}$ put
+\[
+ w=\sum_{\varnothing\ne S\subseteq[n],\ \sum_{i\in S}c_i=1}
+        \frac1{|S|\binom n{|S|}}.
+\]
+The study of this weight originates with Clifton and Huang~\cite{ch};
+its near-unit regime is Question~13 of Das et al.~\cite{ddly}. We give a
+structural estimate and an exact algorithmic consequence, not a claim that
+all classical cycle-counting tools are new. Fix a chart, i.e. the $n$
+coefficients above. Let $p$ count its units, $u$ its integers at least two
+and $t$ its nonintegers. Call the latter two types exceptional, and let
+$b=u+t$, $d=u+t/2$. A \emph{giant} is a remaining integer strictly less
+than $-p$; denote their number by $q$.
+
+\begin{theorem}\label{th}
+Set $r=n(1-w)$. If $b>0$, then
+\[
+ r\ge d,\qquad r\ge d+q-d\Phi(q,b-1),\quad
+ \Phi(g,h)=2+\frac{3h}{g+1}+\frac{h(h-1)}{(g+1)(g+2)} .
+\]
+If $b=0$ then $q\le r$. In particular $q\le4r$ and $q+b\le6r$ without
+any restrictions on the reals $c_i$.
+\end{theorem}
+
+Here is the weight representation used throughout. Read a uniform
+labelled ordering and let $\tau$ be the first prefix of strictly positive
+\emph{integer} sum. If this prefix exists and has height one, pay the
+reciprocal of the number of residues modulo one seen strictly before
+$\tau$, initial zero included. Otherwise pay zero. Then $w$ is precisely
+the expected payment. To verify this, fix a hitting set $S$, a circular
+ordering of it and a linear ordering of its complement.
+Within each residue of the circle of total height one, cut at the first
+position attaining that residue's maximum height. The cut word sees
+no earlier positive integer: later same-residue heights are no higher,
+while earlier ones were at least one lower before wraparound. Conversely
+these inequalities force precisely this cut. Thus there is one good
+rotation per residue, their payments total one, and a paying permutation
+recovers its unique initial hitting object at $\tau$. Each hitting
+$s$-set has $(s-1)!(n-s)!$ objects among the $n!$ orderings, as claimed.
+A large integer first pays zero; a noninteger first pays at most one
+half. Therefore $r\ge d$.
+
+\section{The harmonic two-giant budget}
+During a uniform shuffle call some labels $G$ and some $X$, ignoring
+the others to form a coarse word. Each full label, not just its type,
+may be revealed. A candidate is recognized from the current prefix,
+immediately after a $G$. Impose one rule: if the next two coarse letters
+after a candidate are both $G$, there is at most one more candidate
+(the first such $G$) and no candidate after the second.
+\begin{lemma}\label{harm}
+With $g$ labels of type $G$ and $h$ labels of type $X$, the expected
+number of candidates is at most $\Phi(g,h)$.
+\end{lemma}
+\begin{proof}
+The three functions $(h)_j/(g+1)^{\overline{j}}$, $j=0,1,2$, are
+harmonic in the remaining counts: at the next removal the two
+probability numerators times the new ratios are $(g+j)$ and $(h-j)$
+times the old ratio. This is read as zero if $h<j$. Parentheses and
+overlines denote falling and rising factorials. Thus $\Phi$ is
+harmonic while $g>0$ and superharmonic at $g=0$. An ignored label does
+not change it; conditional on any full history the next coarse label
+is uniform among the remaining ones.
+
+Stop at the first candidate. If none is received there is nothing to
+bound. Conditional on receipt with $g,h$ now remaining, $g\le1$ allows
+at most $1+g\le\Phi(g,h)$ payments including this one. For $g\ge2$,
+the current candidate costs one and if the next letter is $G$ at most
+one additional candidate may be charged before examining the second
+letter. On $GG$ the process then dies. On $X$ or $GX$ restart from the
+new state, bounding all future candidates by induction on the remaining
+population (the known history is allowed). The conditional total is
+therefore bounded by
+\[
+ 1+\PP(G)+\PP(X)\Phi(g,h-1)+\PP(GX)\Phi(g-1,h-1)=\Phi(g,h).
+\]
+Indeed two-step harmonicity supplies the last two terms and the skipped
+$GG$ branch pays exactly
+\[
+ \PP(GG)\Phi(g-2,h)=
+ \frac{g(g-1)}{(g+h)(g+h-1)}
+ \frac{(2g+h)(g+h-1)}{g(g-1)}=1+\PP(G).
+\]
+Absent paths have term zero. Optional stopping of the bounded
+supermartingale until the first candidate gives the assertion.
+\end{proof}
+
+\section{Reversing at the last exceptional step}
+If the first step is a giant, ordinary integers alone can never reach
+one, since their total positive mass is at most $p$. For a paying
+ordering starting this way, mark the last exceptional label before or
+at $\tau$, say its value is $B$. Its post-step height $z$ is integral
+because subsequent steps through the hit are integral. Also
+$1-p\le z\le1$. Its pre-height $s=z-B$ therefore belongs to a fixed
+coset $-B+\Z$ and to $[a,a+p]$, $a=1-p-B$.
+
+For a fixed candidate mark, reverse its entire preceding block and
+leave its location and all following labels intact. This is a bijection.
+After deleting the mark its former insertion gap is uniform among $n$
+gaps of the remaining ordering. To recover a paying history, this gap
+must immediately follow a giant, formerly the first label. Its height is
+$s$. All reverse-prefix heights in the coset $-B+\Z$ up to that gap
+are at least $s\ge a$: they are $s-S_j$ for original \emph{integral}
+pre-heights $S_j$, which were all nonpositive before $\tau$. No
+constraint on another coset is asserted.
+
+Count every gap meeting these necessary conditions. If its next two
+coarse letters are giants, with no other exception, all intervening
+steps remain in the marked coset. Despite all $p$ possible unit gains,
+the height after the second giant is at most
+$(a+p)-2(p+1)+p=a-2$. The coset's earlier minimum is then below $a$
+forever, so this word of candidates satisfies Lemma~\ref{harm}.
+The mark deleted has left $q$ giants and $b-1$ exceptions.
+Consequently its available gaps have expectation at most $\Phi(q,b-1)$.
+A fractional mark is inside the paying prefix and requires at least
+two residues, so its payment is at most one half; an integral mark
+pays at most one. Thus giant-first orderings recover total expected
+payment at most $d\Phi(q,b-1)/n$. All giant-first positions initially
+cost $q/n$, disjoint from the first-exception cost of at least $d/n$.
+This proves the main bound. If $q>4r$, then $b\le2d\le2r$ and
+$\Phi(q,b-1)\le2+3/2+1/4<4$, forcing
+$q\le r+d(\Phi-1)<4r$. The case $b=0$ follows directly from the
+impossibility of a giant-first hit, and $b+q\le6r$ follows.
+
+\section{Exact decision in polynomial working space}
+For rational input and rational $R\ge0$, reject if a stated necessary
+bound fails with $R$ in place of $r$. In particular reject if $d>R$
+or $q>4R$. On all continuing inputs there are at most $6R$ exceptional
+or giant labels. All remaining entries are integers in $[-p,1]$.
+Their subset counts by size $k$ and sum $s$ are the coefficients
+$D_{k,s}$ of $\prod_i(1+yz^{c_i})$, where $i$ here ranges over the
+ordinary labels. The sum range is contained in $[-np,p]$, so the
+usual integer recurrence costs at most $O(n^4)$ additions and
+$O(n^3)$ counters. Each count has $O(n)$ bits.
+
+Stream the subsets $J$ of the exceptional kernel in binary Gray order,
+updating their size $j$ and exact sum $x$ by one entry each time.
+If $v=1-x$ is an integer in range, add
+\[
+        \sum_{k:\, j+k>0}D_{k,v}(j+k-1)!(n-j-k)!
+\]
+to a single accumulator. After all subsets the accumulator is $n!w$.
+It suffices to compare integers against the rational threshold; accepted
+inputs also return the exact weight. A common denominator for exceptional
+values has bit length at most their input bit length. Thus the algorithm
+takes $2^{6R}\operatorname{poly}(n,L)$ time and $\operatorname{poly}(n,L)$
+working space. No height bound on a large exceptional input, matrix
+optimizer, or full Boolean-cube enumeration is required.
+
+\section{A matching exponent class under ETH}
+Consider a CNF formula with $v$ variables and $k$ clauses of at most
+three literals. Use decimal positions for a selector per variable, a
+slack selector per clause, and a true-literal counter per clause. The
+two integers for a variable each have its selector digit one; their
+counter digits give this variable's true literal occurrences under its
+two truth values. The three slack integers for a clause have its slack
+selector one and its counter digit respectively $1,2,3$. All unstated
+digits are zero. The target integer $T$ has every selector one and every
+counter four. Even selecting all integers leaves each counter at most
+$3+1+2+3=9$, so there is no carry. In a target subset exactly one value
+is chosen per variable and exactly one slack per clause; $s$ true
+literals require slack $4-s$, available uniquely for $1\le s\le3$ and
+unavailable for $s=0$. Thus target subsets biject to satisfying
+assignments and all have the same size $\ell=v+k$.
+
+The $m=2v+3k$ integers $a_i$ are positive and strictly below $T$
+on nontrivial formulas. Use $a_i/T$ as coefficients, plus $P=m^2$
+units, and put $n=m+P$. Positivity forces any hitting set either to be
+a singleton unit or to be one of exactly $\#\mathrm{SAT}$ hard subsets.
+Consequently
+\[
+             n(1-w)=m-\frac{\#\mathrm{SAT}}{\binom{n-1}{\ell-1}}.
+\]
+This yields counting hardness for exact weight and PP-hardness for
+arbitrary rational decision thresholds: compare the number of
+assignments to any supplied integer $K$ by taking
+$R=m-K/\binom{n-1}{\ell-1}$. A threshold-counting circuit reduces to a
+three-clause-width CNF with unique auxiliary values per assignment;
+one does not assume fixed-majority three-CNF is PP-complete.
+Conversely $n!w$ is in $\#\mathrm P$: guess a full labelled permutation
+and a nonempty prefix length, require prefix height one and its first
+label to be the least in that prefix. Each hitting subset contributes
+its cyclic orders times the complement permutations. Comparison with
+a polynomial-bit computable integer threshold is in PP. This proves
+PP-completeness, even for positive coefficients in the displayed
+family with $w\ge1-O(n^{-1/2})$.
+
+For sparse three-CNF, $k=O(v)$. Taking $K=1$ gives $R=O(v)$ and a
+polynomial-size output. A $2^{o(R)}\operatorname{poly}(n,L)$ algorithm
+would thus give subexponential sparse three-SAT, contrary to the
+sparse form of ETH~\cite{ipz}. This is a conditional exponent-class
+statement, not an optimal base. The decision lower bound here allows
+a rational threshold, not solely integer thresholds. For the stronger
+task that returns exact weights on accepted inputs, integer $R=m$
+already suffices for the same lower bound.
+
+\begin{thebibliography}{3}
+\bibitem{ch} A. Clifton and H. Huang, \emph{On almost $k$-covers of hypercubes},
+Combinatorica 40 (2020), 511--526. \href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{ddly} S. Das, V. Djaljapayan, Y.-c. R. Lin and W.-H. Yu,
+\emph{Stability for hyperplane covers}, Electron. J. Combin. 33 (2026),
+P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\bibitem{ipz} R. Impagliazzo, R. Paturi and F. Zane,
+\emph{Which problems have strongly exponential complexity?},
+J. Comput. System Sci. 63 (2001), 512--530.
+\href{https://doi.org/10.1006/jcss.2001.1774}{doi:10.1006/jcss.2001.1774}.
+\end{thebibliography}
+\end{document}

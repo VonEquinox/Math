@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=0.94in,vmargin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A coefficient characterization of near-unit\\[2pt]
+Boolean hyperplane weights}\par\medskip
+{\small Research manuscript, 28 November 2026}
+\end{center}
+\begin{abstract}
+We give a necessary and sufficient condition in terms of the real coefficients
+of a hyperplane for its Clifton--Huang weight to be $1-O(1/n)$, as asked
+in Question~13 of Das, Djaljapayan, Lin and Yu. After boundedly many exceptional
+entries are set aside, a single truncated sum of the ordinary negative
+coefficients decides the asymptotic property. The truncation scale is the
+active dimension if any coefficient is nonintegral, but can be much smaller
+for an integral vector with large positive jumps. The proof combines
+finite-population stopping martingales with a positive enumeration of
+one-sided paths by forests. No maximality, bounded-height or
+uniform-integrability assumption is imposed. This is an unrefereed research
+manuscript.
+\end{abstract}
+
+\section{The criterion}
+Write $H=\{x:c\cdot x=1\}$, $c(S)=\sum_{i\in S}c_i$, and
+\[
+ w(H)=\sum_{\varnothing\ne S\subseteq[n]:\,c(S)=1}
+       \frac1{|S|\binom n{|S|}},\qquad
+ d=(c_1,\ldots,c_n,2-\textstyle\sum_i c_i).
+\]
+A hit is equivalently a bipartition of the $n+1$ augmented labels into two
+parts each of sum $1$. Its weight $(s-1)!(n-s)!/n!$ is the same on either
+side, so any augmented entry can be omitted to form a chart. Zero entries
+can be deleted without changing the weight, by Pascal's identity for these
+weights. The ambient $n$ still matters for comparison with $1/n$.
+
+Call an augmented entry exceptional if it is nonintegral or is an integer
+of size at least $2$. Write $E$ for the set of exceptional labels, $p$ for
+the number of unit entries, and $-a_1,\ldots,-a_q$ for the strictly negative
+\emph{integer} entries, with $a_i\ge1$. Set $N=p+q$.
+
+\begin{theorem}\label{main}
+Consider a sequence of such real hyperplanes, with $n\to\infty$.
+At indices where $E$ is empty, $w=1$. On the remaining indices put
+\[
+ s=\begin{cases}
+ N,&\text{if there is a nonintegral augmented entry},\\
+ \min\{B-1,N\},\quad B=\max_{i\in E}d_i,&\text{otherwise}.
+ \end{cases}
+\]
+Then $w=1-O(1/n)$ if and only if $|E|=O(1)$, $p=\Omega(n)$, and for some
+fixed $K\ge1$ and $\eta>0$, eventually
+\begin{equation}\label{criterion}
+   \sum_{i=1}^q\min\{a_i+1,L\}\le(1-\eta)N,\qquad
+   L=\max\{1,\lfloor s/K\rfloor\}.
+\end{equation}
+The conditions apply only to indices with $E\ne\varnothing$. All constants
+are uniform in the ambient dimension.
+\end{theorem}
+For a unit step the ordinary branching degree is zero; that of $-a_i$
+is $a_i+1$. Thus \eqref{criterion} says that after clipping large degrees
+at a fixed fraction of the indicated scale, the total is linearly below
+the population size. In contrast to a formula enumerating the cube, it
+requires just a sum over the coefficients. The question and the weight
+under study are due to \cite{ddly} and \cite{ch}; no claim about the
+historical provenance of the individual ballot or forest identities is
+needed.
+
+\section{Permutations and the nonintegral branch}
+There is a useful finite expression for real steps $c_i$ in any chart.
+Read a uniform labelled ordering. Let $\tau$ be its first prefix of
+\emph{positive integral} sum. If the sum at $\tau$ is $1$, let $J$ be
+the number of distinct residues modulo one among the sums strictly
+before $\tau$ (including the initial zero). Then
+\begin{equation}\label{rotation}
+       w=\E\,[\ind_{\{\tau\ \mathrm{exists},\ S_\tau=1\}}/J],
+\end{equation}
+where the payment is zero off that event. To see this, fix a hitting
+$s$-set, a cyclic ordering of it and a linear ordering of its complement.
+Among the positions of each residue in the cycle of total one, cut at
+the first occurrence of its maximum height. The ensuing rotation first
+reaches a positive integer exactly at the end, at one: later positions
+of the same residue are no higher, and earlier ones are at least one
+lower before wraparound. Conversely these inequalities force precisely
+this cut. All $J$ rotations pay $1/J$, and a paying full word recovers
+its unique hit prefix. There are $(s-1)!(n-s)!$ fixed objects on each
+hit. This proves \eqref{rotation}. In the integral case $w$ is simply
+the probability that the first strictly positive prefix has sum one.
+In any chart a big positive integer placed first pays zero, and a
+noninteger placed first pays at most $1/2$. Consequently the number of
+visible exceptions is at most $2n(1-w)$. The omitted entry changes this
+count by at most one. If $E$ is empty every chart has integral steps at
+most one and total at least one, hence weight one.
+
+Here is the elementary finite-population fact that will also handle
+macroscopic integral jumps. A failure to hit is assigned first-passage
+time $+\infty$.
+\begin{lemma}\label{queue}
+Let $m\to\infty$ and uniformly order integer steps $1-b_i$, $b_i\ge0$.
+Let $T$ be their first passage to one. Then $\E\min(T,m)=O(1)$ if and
+only if after deleting boundedly many of the largest degrees the remaining
+average step has a uniform positive lower bound. Equivalently,
+$\sum_i\min(b_i,\lfloor m/K\rfloor)\le(1-\eta)m$ for some fixed
+$K,\eta>0$.
+\end{lemma}
+\begin{proof}
+The two arithmetic conditions are equivalent: each item meeting a cutoff
+of order $m$ consumes order $m$ of the budget; conversely if at most
+$k$ deletions suffice, take $K$ large relative to $k$ and the positive
+margin. With average at least $\delta>0$, before hitting one the
+remaining mean is at least $\delta$, as the current sum is nonpositive.
+All orderings hit by the end; summing stopped conditional expectations
+gives $\E T\le1/\delta$. Reinsert the deleted $k$ steps. The probability
+of a reinsertion before an ordinary hit in $j$ steps is at most $kj/m$
+(up to replacing $m$ by $m-k$, which is equivalent). This bounds the
+truncated expectation by a constant.
+
+For necessity, let $\E\min(T,m)\le C$. If no uniform cutoff works, pass
+diagonally to a subsequence and reduce degrees to integers $b'_i\le b_i$
+with $\max b'_i=o(m)$ and $(1-o(1))m\le\sum b'_i\le m$: cap at
+$\lfloor m/K\rfloor$ with $K\to\infty$ sufficiently slowly, then reduce
+any excess above $m$. Decreasing degrees only brings first passage
+forward in the same ordering, since integer up-steps are at most one.
+Thus $L_0=\min(T',\lfloor m/2\rfloor)$ has $\E L_0\le C$.
+The steps $1-b'_i$ have mean $0\le\mu=o(1)$ and variance $v=o(m)$.
+
+We record the stopped variance estimate used twice below. For any fixed
+real population of mean $\mu$ and variance $v$, its centered partial
+sums $Z_j$ in an ordering have $Z_j/(m-j)$ a martingale until half time.
+Its conditional increment variance is at most $8v/m^2$: the remaining
+second moment is at most $mv/(m-j+1)$ and the centered innovation is
+divided by $m-j$. For any stopping time $L_0\le m/2$,
+\begin{equation}\label{stop}
+ \E Z_{L_0}^2\le8v\E L_0,\qquad
+ \E Z_{L_0}=-\E\frac{L_0Z_{L_0}}{m-L_0},\qquad
+ \E\frac{L_0^2}{(m-L_0)^2}\le 2\E L_0/m.
+\end{equation}
+The filtration may reveal the original label, not just its truncated
+value. By Cauchy--Schwarz the stopped uncentered sum now has mean $o(1)$.
+But off the half-time boundary it equals one; the boundary has probability
+$O(1/m)$ and negative contribution at most $\sqrt{o(m)O(1/m)}$. This
+contradiction proves the lemma.
+\end{proof}
+
+Suppose the augmented array has a noninteger. So does the original
+chart, since if all its entries were integral the omitted one would be
+integral too. Let $b$ be the visible exception count, of which $t\ge1$
+are nonintegral. Conditional on the ordinary integer order, let $T$ be
+its first passage to one. The first exceptional label is uniform among
+the $b$ and independent of the insertion positions. If the ordinary hit
+precedes all exceptional labels, \eqref{rotation} pays one. If an
+exception precedes the ordinary hit and is nonintegral, the payment
+is at most $1/2$, even if a later prefix hits one. The probability an
+exception precedes the ordinary hit is between
+$\E\min(T,n)/n$ and $b\E\min(T,n)/n$: for a hit at $j$ use the probability
+that the first $j$ full positions include some exceptional label; for
+no hit it is one. Hence
+\[
+  \frac{t}{2b}\E\min(T,n)\le n(1-w)\le b\E\min(T,n).
+\]
+Along a near-unit sequence $b=O(1)$ by \eqref{rotation}, so boundedness
+of the truncated expectation is equivalent to Lemma~\ref{queue}'s
+arithmetic criterion. It forces linearly many unit entries even with
+zeros counted in the dimension. Conversely positive trimmed drift is
+sufficient. Augmenting the chart changes its ordinary multiset by at most
+one; a new negative outlier can be included in the allowed finite
+deletions. Once $p=\Omega(n)$, including or omitting zeros and exchanging
+$N$ and $n$ changes only fixed factors in the positive margin. This proves
+\eqref{criterion} with $s=N$.
+
+\section{Integral jumps: macroscale and sign counts}
+Assume henceforth that $E$ comprises $e\ge1$ integers $B_j\ge2$. Write
+$D=\sum B_j$, $B=\max B_j$, $M=\sum a_i=p+D-2$. First, a near-unit
+sequence has $e=O(1)$ and $p=\Omega(n)$. Except in the trivial weight-zero
+case in which the only active entry is 2, omit a nonbig active entry:
+placing a big first shows $1-w\ge e/(N+e-1)$, so the active size is
+$\Omega(n)$. To see that the units themselves contribute linearly, omit
+a positive entry. In any labelled real walk with $q$ negative steps,
+the probability of first entering $(0,\infty)$ at exactly one using any
+specified positive label $a$ is at most $1/(q+1)$. Indeed reverse its
+preceding block; success means the mark immediately follows a weak
+running minimum of height $1-a$. Treat the mark as an extra negative
+slot and fix the sign word and the orders of all the other positive
+and genuinely negative labels. The mark is uniform over $q+1$ slots.
+Every candidate prefix agrees with the single reference word in which
+genuine negatives occupy the first $q$ negative slots. Passing an
+eligible slot makes the running minimum strictly below $1-a$ forever,
+so at most one slot works. Summation gives $w\le(p+e-1)/(q+1)$.
+Since $w>1/2$ eventually, $q=O(p+e)$ and $p=\Omega(n)$ as asserted.
+We may therefore use $N\asymp n$ and ignore actual zero entries below.
+
+For necessity retain all $e$ positive exceptions by omitting a unit.
+There are $m=N-1$ ordinary steps. Let $T$ be their first passage to one,
+$\sigma$ their first passage to a level $\le1-B$, and put
+$h=\lfloor m/2\rfloor$, $L_0=\min(T,\sigma,h)$. If the first exception is
+a particular marked $B$ and arrives before these first $L_0$ ordinary
+steps are finished, the ordinary prefix is nonpositive and currently
+in $[2-B,0]$, so the first positive height is at least two. Consequently
+\begin{equation}\label{EL}
+               \E L_0\le e(n(1-w)).
+\end{equation}
+If $B\ge\epsilon N$, then $M/B\le p/B+e=O(1)$. The expected negative
+mass read by $L_0$ is at most $(2M/m)\E L_0$, by conditioning step by
+step before half time. Reaching $\sigma$ costs at least $B-1$; reaching
+$h$ has probability at most $\E L_0/h$. Therefore
+\[
+ \E\min(T,m)\le\E L_0\left(1+2M/(B-1)+m/h\right)=O(1).
+\]
+Lemma~\ref{queue} proves necessity of positive trimmed drift. Conversely
+that drift permits an ordinary hit of bounded mean before reinserting
+boundedly many exceptions, so the full failure probability is $O(1/n)$.
+Here $s=\Theta(N)$ and positive trimmed drift is exactly
+\eqref{criterion}, as in the lemma.
+
+\section{Sublinear jumps: absence of size-biased mass is impossible}
+Suppose $B\to\infty$, $B=o(N)$ and $e$ is bounded. The ordinary degree
+mass is $M+q=N+D-2=(1+o(1))N$. Hence \eqref{criterion} is equivalent to
+\begin{equation}\label{tail}
+       \sum_{i:a_i+1\ge cB}(a_i+1)\ge\theta N
+                       \quad\text{for fixed }c,\theta>0 .
+\end{equation}
+Indeed linear removed mass requires a linear mass of items above the
+cutoff. Conversely clip below half the threshold in \eqref{tail} to
+remove a linear amount.
+
+Suppose a near-unit subsequence violates \eqref{tail}. By diagonal
+subselection, for every fixed $c>0$ the relative mass beyond $cB$ tends
+to zero. In the ordinary population after omission of a unit write
+$b_i=0$ on units and $b_i=a_j+1$ otherwise. Choose $\varepsilon\downarrow0$
+slowly enough that $\varepsilon B\to\infty$ and
+$\sum_{b_i>\varepsilon B}b_i/m=o(\varepsilon)$. Then the proportion of
+labels exceeding this cutoff is $o(1/B)$. The truncated population
+$x_i=1-\min(b_i,\varepsilon B)$ has mean $\mu=o(1)$ and variance
+$v=o(B)$, since its truncated degrees have bounded average and maximum
+$o(B)$. Stop still at the \emph{true}, untruncated $L_0$ in
+\eqref{EL}. By \eqref{stop}, $\E Z_{L_0}^2=o(B)$ and
+$\E Z_{L_0}=o(1)$, whence the expected truncated sum $S'_{L_0}$ is $o(1)$.
+
+In fact that sum equals one except on a set of probability $o(1/B)$.
+The half-time probability is $O(1/m)=o(1/B)$.
+The chance of exposing any above-cutoff label by $L_0$ is bounded by
+twice its population fraction times $\E L_0$, hence is $o(1/B)$.
+On reaching $\sigma$ without such exposure, $S'_{L_0}\le1-B$; hence
+either $|Z_{L_0}|\ge B/3$ or $|\mu|L_0\ge B/3$. The respective
+probabilities are $o(B)/ (B/3)^2$ and $3|\mu|\E L_0/B$, both $o(1/B)$.
+Otherwise $L_0=T$ and $S'_{L_0}=1$. The negative contribution of the
+exceptional event is at most
+$\sqrt{o(B)o(1/B)}+|\mu|\E L_0=o(1)$, contradicting the previously
+obtained $o(1)$ expectation. This proves \eqref{tail} is necessary,
+without a uniform-integrability assumption on untruncated negative steps.
+
+\section{A terminal and an occupation bound from forests}
+Take $m=p_0+q$ ordinary steps, now \emph{negated}: $p_0$ steps $-1$
+and $q$ labelled steps $+a_i$. A meander is a word whose prefixes
+are nonnegative. Put $G_i(z)=1+z+\cdots+z^{a_i}$. We need the following
+finite bounds.
+\begin{lemma}\label{forest}
+Let $0<z<1$ and $H\ge0$. Let $V_H$ count meander prefixes of a uniform
+ordering whose terminal height lies in $[0,H]$, including the empty
+prefix. Then
+\[
+ \E V_H\le z^{-H}\sum_{j=0}^q(\textstyle\sum_i G_i(z)/m)^j.
+\]
+If all $m$ steps have total $t=\sum a_i-p_0\ge0$ and $p_0\ge1$, the
+probability $F_t$ that the full ordering is a meander satisfies
+\[
+ mF_t\le z^{-t}(m+t)p_0^{-1}
+       \sum_{j=1}^q j(\textstyle\sum_i G_i(z)/(m-1))^{j-1}.
+\]
+\end{lemma}
+\begin{proof}
+Use $x$ for a down step and formal variables $y_i$ for up steps. The
+meander series $F(u)$, marked by terminal height $u$, including the
+empty word, obeys
+\[
+ F(u)=1+\sum_i y_i u^{a_i}F(u)+x u^{-1}(F(u)-F(0)).
+\]
+The formal tree series $T=x+\sum_i y_i T^{a_i+1}$ satisfies
+$T=xF(0)$ by substituting $T$ for $u$ after clearing the negative power.
+Factoring the cleared kernel by $u-T$ gives the positive spine expansion
+\begin{equation}\label{spine}
+ F(u)=\left(1-\sum_i y_i\sum_{r=0}^{a_i}u^rT^{a_i-r}\right)^{-1}.
+\end{equation}
+All identities are graded by word length, and only one copy of each
+chosen up-label is retained. Down steps may be distinguished afterwards.
+
+For a spine of $j$ distinct ordered up-labels and ports
+$0\le r_k\le a_{i_k}$, the terminal height is $\sum r_k$ and the forest
+has $b=\sum(a_{i_k}-r_k)$ roots. For prefix occupation the unused
+labels after these trees form a free suffix. In an ordering of the other
+$m-j$ labels, at most one prefix codes a complete $b$-root ordered
+forest: it ends at the first visit to $-b$ of the degree-minus-one walk;
+for $b=0$ only the empty forest works. This gives at most $(m-j)!$
+labelled possibilities. Divide by $m!$, use
+$\ind_{\{\sum r_k\le H\}}\le z^{-H}z^{\sum r_k}$ and sum the ports.
+The ordered distinct products of $G_i$ divided by $(m)_j$ are at most
+$(\sum_i G_i/m)^j$ by the elementary symmetric mean inequality, padding
+the list to length $m$ with zeros. This proves the first assertion.
+
+For the terminal count there is no free suffix. A fixed labelled
+population of $m-j$ remaining vertices of total degree-minus-one $-b$
+forms $b(m-j-1)!$ possible $b$-root forests if $b>0$, and none if
+$b=0$ since $p_0\ge1$. Indeed steps are at least $-1$, so each cyclic
+order of total $-b$ has exactly $b$ cuts reaching $-b$ for the first time
+at the end: its strict descending absolute records in a period decrease
+one level at a time and their total decrease is $b$. Thus for a fixed
+$j$-set $I$, writing $a(I)=\sum_{i\in I}a_i$ and
+$C_I(t)=[v^t]\prod_{i\in I}G_i(v)$, its contribution to $mF_t$ is
+\[
+ j\frac{(j-1)!}{(m-1)_j}(a(I)-t)_+ C_I(t).
+\]
+The factor $(j-1)!(a(I)-t)_+ C_I(t)$ counts ordered labels and ports
+on $I$ whose port sum first \emph{exceeds} $t$ on the last label.
+Indeed, for a specified last owner and preceding sum $v\le t$, there
+are $(a_{\rm last}-t+v)_+$ crossing ports; summing over the choice
+of last owner accounts for $a(I)-t$ on each port vector of total $t$.
+The preceding $j-1$ ports therefore have total at most $t$, and the
+last owner has at most $\sum_i(a_i+1)=m+t$ available ports when all
+labels are allowed. Repeat the preceding symmetric-mean bound, this
+time padding to $m-1$ and dividing the extra factor by
+$m-j\ge p_0$. Summation proves the second assertion. Here $(m)_j$
+denotes the falling factorial.
+\end{proof}
+
+\section{Sufficiency, including multiple large jumps}
+Suppose first \eqref{tail} holds for $B\to\infty$, $B=o(N)$.
+Take $z=\exp[-1/(D+1)]$. Since $D\le eB$ and $e$ is bounded, a fixed
+positive fraction of the ordinary port mass lies on labels with
+$a_i\ge c'(D+1)$. For these at least half the ports are at least
+$a_i/2$, whence $G_i(z)/(a_i+1)\le1-\kappa$ for a fixed $\kappa>0$.
+The full port mass is $N+D-2=(1+o(1))N$. Hence $\sum_iG_i(z)\le
+(1-\delta)N$ for a fixed $\delta>0$, and $z^{-D}\le\exp(1)$.
+For the remaining bounded-$B$ case the same two estimates hold with
+a different bounded constant in place of $\exp(1)$: $p=\Omega(n)$
+implies $q/N\le1-\delta_0$, so choose a fixed sufficiently small $z$
+and use $\sum_iG_i(z)\le q/(1-z)$. In this case \eqref{criterion}
+is automatic by taking $L=1$.
+
+We finish by an exact finite identity, also useful on its own. For each
+big label $i$, let $F_i$ be the probability that all prefixes in a
+uniform ordering of the other augmented labels have nonpositive sum.
+Then for every integral augmented array of sum two,
+\begin{equation}\label{cyclicdef}
+                         1-w=\sum_{i:d_i\ge2} F_i.
+\end{equation}
+Indeed, form a uniform circular ordering of the $n+1$ augmented
+labels and extend it periodically, its height increasing by two each
+period. Absolute strict upper records have positive integer increments
+summing to two per period. If there are two, their successive increments
+are one: the two blocks between them yield a hitting bipartition and a
+cyclic order within each part. Conversely a circle of integer steps of
+total one admits a unique cut with all proper prefix sums nonpositive,
+at its unique strict record per period. Glue the two blocks at these
+canonical cuts. They recover exactly the original two-record circle.
+There are $(s-1)!(n-s)!$ objects per bipartition, with $s$ the size of
+the side avoiding a fixed label, out of $n!$ circles. Hence this case has
+probability $w$. In the other case a unique record jumps by two. With
+its responsible label $i$ placed last, the preceding prefixes are all
+nonpositive, and $d_i\ge2$. Conversely each such order yields that
+unique record. This proves \eqref{cyclicdef} by disjoint cases.
+
+For each $F_i$, lower the remaining $e-1$ big entries to units. This
+can only increase the no-positive-prefix probability. The reduced
+population has $p'=p+e-1$, $m'=N+e-1$ and total \emph{negated} height
+$t=D-e-1\ge0$, independently of $i$. The terminal estimate of
+Lemma~\ref{forest} bounds its probability by $O(1/N)$, since
+$m'+t=O(N)$, $p'=\Omega(N)$, $t\le D$, and the tilted mean has the
+strict margin already established. By \eqref{cyclicdef} there are
+boundedly many terms, so $1-w=O(1/N)=O(1/n)$.
+
+Finally the constants can be chosen over oscillating sequences.
+If fixed \eqref{criterion} held but the deficiencies $n(1-w)$ were
+unbounded, extract a diverging subsequence and then one with $B$ bounded,
+with $B\to\infty$, $B/N\to0$, or with $B/N$ bounded away from zero.
+Their respective sufficiency arguments contradict divergence.
+Conversely if no common $K,\eta$ existed on a near-unit sequence, take
+increasing indices failing $K=j,\eta=1/j$ and make the same subsequence
+choice. Each regime gives fixed eventual constants $K_0,\eta_0$ there;
+$j\ge K_0$ only lowers the cutoff and $1/j<\eta_0$ only relaxes the
+requirement. This proves Theorem~\ref{main}.
+
+\paragraph{Why the integral cutoff is smaller.}
+Let $A,q\to\infty$, $p=A(q-1)$ and take augmented entries
+$(A+2,1^p,(-A)^q)$, with exponents denoting multiplicities. The ordinary
+mean tends to zero even after boundedly many negative steps are deleted.
+But clipping the negative degrees at a fixed small fraction of $A$ removes
+a linear mass. The integer branch is therefore near-unit. For a
+noninteger perturbation that leaves this same ordinary population and
+boundedly many exceptions, the ordinary positive-drift condition would
+instead fail. Thus treating all rare exceptional jumps identically would
+not characterize the phenomenon.
+
+\begin{thebibliography}{2}
+\bibitem{ch} A. Clifton and H. Huang, \emph{On almost $k$-covers of
+hypercubes}, Combinatorica 40 (2020), 511--526.
+\href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{ddly} S. Das, V. Djaljapayan, Y.-c. R. Lin and W.-H. Yu,
+\emph{Stability for Hyperplane Covers}, Electronic Journal of Combinatorics
+33 (2026), P4.37, Question 13.
+\href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

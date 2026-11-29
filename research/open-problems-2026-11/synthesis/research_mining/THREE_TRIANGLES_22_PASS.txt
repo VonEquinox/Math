@@ -1,0 +1,4 @@
+PASS: 22 distinct exact circular contacts
+Q signs off the circle {(0, 0, 0): 1, (1, 0, 0): 1, (2, 1, 0): -1, (2, 2, 1): 1, (2, 2, 2): 1}
+All homogeneous heights > 0; distinct contacts separated in a coordinate by > 1/1000
+All projected x coordinates strictly between -1 and 1

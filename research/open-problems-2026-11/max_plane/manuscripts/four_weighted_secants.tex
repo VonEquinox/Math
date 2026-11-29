@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=.86in,vmargin=.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={A strict weighted inequality on the punctured four-cube}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\PP}{\mathbf P}
+\begin{document}
+\begin{center}{\LARGE\bfseries A strict weighted inequality on the punctured four-cube}\\[5pt]
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+A real polynomial which vanishes to order $k$ on fifteen vertices of a four-cube but not at the sixteenth must have degree strictly greater than $27k/14$. We prove a weighted version distinguishing the five singleton cuts from the ten double cuts. When the two prescribed orders have opposite parity, the integer obstruction strengthens by three units. A common two-dimensional section is governed by two oriented-point valuations; their simultaneous boundary is ruled out by a first-order identity forced by three equal labels.
+\end{abstract}
+Homogenize the cube $\{\pm1\}^4$ to five projective signs, modulo simultaneous reversal. The white point is $[1:1:1:1:1]$. A nonwhite sign partition with smaller side of size one or two is called a singleton or double cut. Protection of the white point is essential throughout. Write $p_4(k)$ for the least degree at uniform multiplicity $k$; the fixed-dimension problem is discussed by \href{https://doi.org/10.1112/jlms.12637}{Sauermann and Wigderson (2022, Sec.~4.1)}.
+\begin{theorem}\label{main}
+If a degree-$D$ real polynomial is nonzero at white and vanishes to order at least $A$ at every singleton and $B$ at every double cut, put $c=A+B-D$. For $c>0$,
+\[
+       14D\ \ge\ 11A+16B+1+3\big((A-B)\bmod 2\big).
+\]
+In particular $14p_4(k)>27k$ for all $k>0$. This last strict inequality is pointwise and does not exclude equality for the limiting slope.
+\end{theorem}
+\paragraph{Normalization.} Averaging over the five labels does not change the white value. Let $H=\prod_{i<j}(u_i+u_j)$. Its local orders are $4,6$ at the two red types and its degree is $10$. Multiplication preserves $c$ and $K=3A-2B$ while decreasing $s=A-B$ by two. Conversely if $s<2c$, restriction to an opposite plane gives two singleton and six double points, whose summed demand exceeds $4D$. A nonzero restriction cannot do this: the sum of the multiplicities on an affine Boolean three-cube is at most four times its degree, by the \href{https://doi.org/10.1137/100783704}{multiplicity Schwartz--Zippel bound of Dvir, Kopparty, Saraf and Sudan}. Thus every opposite plane divides the form, and division by $H$ increases $s$ by two. We may assume from now on that our symmetric form $G$ has data
+\[
+ a-b=s=2c+e,\quad e\in\{0,1\},\qquad d=a+b-c .
+\]
+A formally negative lower bound is harmless. The invariants $K$ and $c$ are unchanged.
+\paragraph{The $2+2+1$ slice.} Write $P(x,y,z)=G(x,x,y,y,z)$. This is nonzero because it contains white. On $G(X,X,Y,Z,T)$ the three planes $Y+Z=0$, $Y+T=0$, $Z+T=0$ simultaneously divide to power $c$. Indeed each contains four points, no three collinear, with demands $a,a,b,b$. A general conic through them forces degree at least $a+b$ unless the plane divides. Removing the three planes together drops degree by three and the two demands seen on each such plane by two each, so the forcing gap drops by one each round. On $P$ this gives $y^c\mid P$, and by exchanging $x,y$ also $x^c\mid P$.
+
+Three macro-points with only $x,y,z$, respectively, negative have demands $b,b,a$. The line joining two points of orders $i,j$ in a degree-$h$ plane form has multiplicity at least $i+j-h$, by using the two points as coordinate axes and bounding monomial exponents. Apply this after $(xy)^c$ is removed. With $A_0=x+y$, $B_0=x+z$, $C_0=y+z$,
+\begin{equation}\label{strip}
+ P=(xy)^c A_0^{3c-s}B_0^{3c} C_0^{3c}R,\qquad m=a-6c .
+\end{equation}
+Here $3c-s=c-e\ge0$. The degree of $R$ is $2m$ and its order at each of the three macro-points is at least $m$.
+\paragraph{An oriented-point estimate.} On the first three-dimensional slice use the four odd sign points as axes, by $z_i=\sum x_j-2x_i$ for the four labels $(X,Y,Z,T)$. Their demands are $(m_i)=(b,a,a,a)$. The common plane has coordinates $[p:q:q:u]$ with
+\[
+                p=-x+2y+z,\qquad q=x+z,\qquad u=x+2y-z .
+\]
+If $S$ denotes the first slice written on the odd axes, the coordinate reciprocal
+\[
+ S^\sharp(Z)=\prod_{i=1}^4 Z_i^{d-m_i}S(1/Z_1,\ldots,1/Z_4)
+\]
+is a polynomial of degree $g=3d-3a-b$, because each original monomial has $i$th exponent at most $d-m_i$. The two even points $[1:1:-1:-1]$ and $[1:-1:1:-1]$ are projectively fixed by the reciprocal, a local isomorphism there. Their orders remain at least $b$. Consequently $S^\sharp$ vanishes to order at least $2b-g$ along their entire joining line: after taking them as axes the other two exponents sum to at least $2b-g$.
+
+Set $q=1,p=t,u=-t+\gamma t^2$ with $\gamma$ an indeterminate. In the original plane this arc computes the $(1,2)$-weighted order at $M_y=[1:0:1]$ with tangent $y=0$, since $y=(p+u)/4$ and the indeterminate prevents cancellation. In the reciprocal chart take $Z=(u/t,u,u,1)$, tending to $[-1:0:0:1]$ on the joining line. Exact homogeneity gives
+\[
+ S^\sharp(Z)=(u/t)^{d-b}u^{d-2a}P\big|_{(p,q,u)=(t,1,u)}.
+\]
+The weighted order of $P$ at $M_y$ is therefore at least $(2a-d)+(2b-g)=s+4c$. At $M_x=[0:1:1]$ one gets the same bound with tangent $x=0$. Among the factors stripped in \eqref{strip} only $y^c$ or $x^c$, respectively, is not a unit. Both weighted orders of $R$ are hence at least $s+2c$.
+
+\paragraph{The second reciprocal and its boundary.} The three macro-points are the axes on $(A_0,B_0,C_0)$. The three order-$m$ conditions on $R$ are equivalent to
+\[
+ R=(A_0B_0C_0)^mW(S,T,U),\qquad (S,T,U)=(1/A_0,1/B_0,1/C_0),\qquad \deg W=m .
+\]
+Both oriented points lie in this torus; their images are $A_*=(1,1,1/2)$ and $B_*=(1,1/2,1)$. The tangents and the joining line are
+\[
+ L_A=S+T-4U,\qquad L_B=S+U-4T,\qquad L_0=3S-2T-2U .
+\]
+For example $x=0$ becomes $(S+T)U-ST=0$, with tangent $L_A=0$ at $A_*$. An invertible local coordinate change preserving the tangent preserves the $(1,2)$-valuation: its action on the two initial coordinates is invertible triangular, allowing a square of the weight-one coordinate in weight two. The three lines are independent. Every monomial $L_A^i L_0^j L_B^\ell$ occurring in $W$ thus satisfies
+\[
+           2i+j\ge s+2c,\qquad j+2\ell\ge s+2c,\qquad i+j+\ell=m.
+\]
+Adding proves $m\ge s+2c$, i.e. $b\ge8c$.
+
+Suppose equality. Then $i=\ell$ for every monomial, so $W=L_0^m J(h)$, where $J$ is a nonzero ordinary polynomial and $h=L_A L_B/L_0^2$. Restoring all factors gives
+\[
+ P=g_0^c (B_0C_0L_0)^e J(h),\qquad
+ g_0=xy A_0^5 B_0^7 C_0^7 L_0^4.
+\]
+Symmetry of $G$ forces $NP=0$ on $x=z$, where $N=\partial_x-2\partial_z$: three equal original labels have identical partial derivatives. On $x=z=1,y=v$ direct substitution gives $h=5/v-1$ and
+\[
+ \frac{Ng_0}{g_0}=\frac{12h^2+9h-8}{2(h+6)},\quad
+ \frac{N(B_0C_0L_0)}{B_0C_0L_0}=\frac{3h(h+1)}{2(h+6)},\quad
+ \frac{Nh}{h}=-\frac{(h+1)(6h+1)}{2(h+6)} .
+\]
+Taking the logarithmic derivative of $P$ on this line and tending to $h=0$ forces $-2c/3-\ord_0(J)/12=0$, impossible. Thus $b\ge8c+1$, and $K=b+3s\ge14c+1+3e$, which is Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{What is established computationally.} In the uniform case the first three values of $k$ for which $2k-p_4(k)$ reaches $1,2,3$ are $20,40,60$, respectively. These finite thresholds do not imply a formula in the limit. For the first one, normalize the five squared signs to mean one, writing $1-4t_i$ with $\sum t_i=0$. A symmetric white jet is then a polynomial in $e_2(t),\dots,e_5(t)$. At $D=2k-1$ the parity-block Fourier inversion reduces all conditions to $\deg P\le k-3$ and the single split-ring equation
+\[
+ [z^{k-1}]P(zt)\sqrt{(1-4t_1z)(1-4t_2z)}=0.
+\]
+Let $a=t_1+t_2,b=t_1t_2,c=e_2(t_3,t_4,t_5),d=t_3t_4t_5$. The four full invariants are $b+c-a^2,d+ac-ab,ad+bc,bd$, and the square root is $\sqrt{1-4az+16bz^2}$. The ordinary rational matrix at $k=19$ has rank $101$ out of $101$ columns ($148$ rows); at $k=20$ it has rank $117$ out of $119$ ($166$ rows), with a 109-term integer solution nonzero at white. Rebuilding this solution in the original four affine coordinates verifies all $8,855$ jet entries at each red vertex. For $k=59,D=115$, a Catalan reduction and a separate five-label squared-coordinate reduction give nonzero minors of sizes $13,114$ and $6,351$ modulo $131$ and $137$. Cubing the $20$-fold separator achieves $p_4(60)=117$; any degree at most $116$ would yield, by a homogeneous derivative nonzero at white, a forbidden degree at most $115$ at order $59$.
+
+\end{document}

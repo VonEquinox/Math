@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[top=0.88in,bottom=0.91in,left=0.94in,right=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Sharp singleton stability for real hyperplanes on the Boolean cube}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}\newcommand{\ZZ}{\mathbb Z}\newcommand{\ind}{\mathbf 1}
+\title{Sharp singleton stability for real hyperplanes on the Boolean cube}
+\author{Research working note}\date{28 November 2026 $\cdot$ Unpublished}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}\maketitle
+\begin{abstract}
+For the Clifton--Huang weight of an origin-avoiding real hyperplane, let $p$ be the number of weight-$1/n$ cube vertices it contains. We prove that every hyperplane of weight less than one has weight at most $\max\{1/2,p/(p+1)\}$, and classify all equality cases, without assuming maximality. Thus a nonunit trace of weight at least $1-r/n>1/2$ contains at least $n/r-1$ of the $n+1$ top-weight vertices. The key base case is a two-sided strict ladder identity: without a unit step, a random first strict upcrossing lands at height one at most as often as it overshoots one.
+\end{abstract}
+
+For $n\ge2$ and $c\in\mathbb R^n$, let $T=\{x\in\{0,1\}^n:c\cdot x=1\}$ and
+\[
+ w(T)=\sum_{x\in T} L_n(|x|),\qquad L_n(s)=\frac1{s\binom ns}.
+\]
+Clifton and Huang introduced these weights for covering the punctured cube by hyperplanes \cite{CH}. Das, Djaljapayan, Lin and Yu proved stability of the bound $w\le1$ and asked which hyperplanes have weight $1-O(1/n)$ \cite[Question 13]{stability}. The following necessary condition, sharp at every fixed singleton count, is not a complete solution of that question.
+
+Augment $c$ by $d_{n+1}=2-\sum_i c_i$, writing $d=(c,d_{n+1})$. Each Boolean vertex is an unordered split of the $n+1$ labels, represented by the side omitting $n+1$. It belongs to $T$ when both sides sum to one. Its weight $L_n(s)=(s-1)!(n-s)!/n!$ is unchanged on replacing the side by its complement. We may omit any label as a coordinate chart; $p=\#\{j:d_j=1\}$ counts the points $e_1,\ldots,e_n,\ind$ in $T$.
+
+\begin{theorem}\label{main}
+If $w(T)<1$, then $w(T)\le\max\{1/2,p/(p+1)\}$. For every $p$ this bound is sharp. The cases of equality are given in Section~\ref{equality}.
+\end{theorem}
+
+\section{The strict two-ladder identity}
+Treat the $n$ step labels as distinct. In a commutative algebra let $z_i^2=0$, and write $[u][v]=[u+v]$ for the group algebra of the additive real numbers. The weight of a word on distinct labels is $z_S[u]$, with $S$ its label set and $u$ its total height. Each letter sum, geometric inverse and logarithmic series below is finite in positive degrees. Set $\mu=\sum_i z_i[c_i]$. We use the following word enumerators:
+\begin{itemize}
+\item $A$ and $B$ are the words ending at their first strictly positive and first strictly negative prefix, respectively.
+\item $G$ is the nonempty word ending at the first nonnegative prefix, with all nonempty proper prefixes negative; $Z$ is its height-zero part.
+\end{itemize}
+Then
+\[
+ 1-\mu=(1-G)(1-B)=(1-Z)(1-A)(1-B).                                      \tag{1}
+\]
+To prove the first equality after taking geometric inverses, cut any word at its \emph{last} global maximum, allowing the initial height zero. Its initial part splits at successive weak upper records into $G$ words. The reversal of its tail ends at a strict minimum and splits at strict lower records into $B$ words. Conversely concatenate the first factor with the reversal of the second. This is a bijection, and reversal preserves the commutative weight. The other equality follows from $A=(1-Z)^{-1}(G-Z)$: a strict upcrossing is a string of weak returns to zero followed by a positive weak-up word.
+
+Let $U$ be the first strictly positive forward prefix height in a uniform random permutation, and $V$ the first strictly negative prefix height when read backwards; either may be undefined. If they both exist then their words do not overlap. Indeed, if these words have lengths $a,b$ with $a>n-b$, forward partial heights satisfy $S_{n-b}\le0$ and the reverse crossing gives $S_n<S_{n-b}$. The shorter suffix of length $n-a$ has nonnegative sum, so $S_a\le S_n<0$, a contradiction.
+
+If no visible coefficient is one, take height one in
+\[
+ \mu/(1-Z)=Z/(1-Z)+A+B-AB .
+\]
+The only surviving equality is $A^{=1}=(AB)^{=1}$. Applying the linear functional $z_S[u]\mapsto(n-|S|)!/n!$ gives
+\[
+        \PP(U=1)=\PP(U,V\hbox{ exist},\ U+V=1)\le\PP(U>1).                  \tag{2}
+\]
+Indeed two words on disjoint labels occur as a prescribed prefix and reversed suffix with precisely the factorial probability in this functional. The no-overlap assertion is necessary: independence of the two ends is not being assumed.
+
+Taking a formal logarithm in (1) and selecting height one gives the same component in $\sum_{j\ge1}\mu^j/j$ and $\sum_{j\ge1}A^j/j$: the $B$ and $Z$ contributions have nonpositive heights. After applying the functional the first expression is $w(T)$. The second pays $1/j$ to a permutation if one is its $j$th strict upper record, and zero otherwise. In particular a first record $U=1$ pays one; $U>1$ or undefined pays zero; $0<U<1$ pays at most $1/2$. Consequently
+\[
+         w(T)\le\PP(U=1)+\tfrac12\PP(0<U<1)\le\tfrac12 .                  \tag{3}
+\]
+This establishes Theorem~\ref{main} for $p\le1$: omit the sole unit if present. It also provides precise equality tests: every permutation has a first strict upper record; when it lies in $(0,1)$ its second record is exactly one; when it exceeds one the reverse strict lower record exists and sums with it to one.
+
+\section{The induction}
+We record two elementary bounds. First, if $b,t$ count the visible integer steps at least two and the visible nonintegral steps, respectively, then
+\[
+                         n(1-w)\ge b+t/2.                                   \tag{4}
+\]
+Indeed $n!w$ counts a hit set with a cyclic order on its labels and a linear order on its complement. For each residue class modulo $\ZZ$ attained by the pre-edge heights of that cycle of sum one, cut at the first highest point of that class. The next positive integer height occurs precisely at the end of the cycle and equals one: same-class later heights are at most the chosen height, and earlier ones are at least one lower before wrapping. These permutations identify their own cycle and tail by that first positive integer. An integral cycle has one good cut, a nonintegral one at least two. Pay one to permutations starting with an integer at most one, half to those starting nonintegrally, and zero to those starting with an integer at least two (which cannot give a good cut). The rotations pay at least one per object, proving (4). In particular $w=1$ exactly when all augmented coefficients are integers at most one: necessity follows by choosing a chart retaining any exception; sufficiency follows because the visible integral walk has total at least one, rises by at most one and always hits one. In the latter case the unique cyclic cut gives one representative per hit object.
+
+Second, for an integral multiset of steps at most one with $p$ unit steps and total nonpositive, the probability of never reaching one is at least $1/(p+1)$, exactly this when the total is zero. Raising negative steps towards zero until the total is zero can only help success. For the zero-sum word add a distinguished unit. Each cyclic order of the resulting labels, of total one, has precisely one rotation first reaching one at the last place, by the first-maximum argument above. Its last step is a unit; the distinguished one occupies this place with probability $1/(p+1)$ by symmetry. Removing it identifies the original permutations never reaching one. For any integral steps (including overshoots) the rotation argument in (4) also gives $w=\PP(\text{first positive prefix has height one})$.
+
+Merge augmented labels $i,j$ to $d_i+d_j$ and denote the smaller-dimensional weight by $w_{ij}$. For fixed $j$ one has
+\[
+               n w=\ind_{d_j=1}+\sum_{i\ne j}w_{ij}.                         \tag{5}
+\]
+A hit split with $s\ge2$ labels on $j$'s side survives $s-1$ such merges, and $(s-1)L_{n-1}(s-1)=nL_n(s)$. A singleton side gives the correction. Zero labels can be dropped without changing $w$ or $p$, since $L_n(s)+L_n(s+1)=L_{n-1}(s)$ in a chart where the zero is visible.
+
+We induct on dimension, deleting zeros, and assume $p\ge2$. The one-dimensional case is immediate. A unique large integer and otherwise integral augmented labels form a special case: omit that integer, and the nonpositive-total bridge bound above applies. Otherwise, if $n\ge(p+1)(p+2)$, merge a unit $j$ using (5). Every contraction remains nonunit: a nonintegral label or a large integer persists. There are $p-1$ partners giving $p-2$ units and $n+1-p$ giving $p-1$. For $p\ge3$, induction yields
+\[
+ n(1-w)\ge -1+(p-1)/(p-1)+(n+1-p)/p> n/(p+1),
+\]
+where $n>p^2-1$. For $p=2$ every contracted weight is at most half, so $w\le1/2+1/n<2/3$.
+
+For $n<(p+1)(p+2)$, denote now by $b,t$ the augmented counts: omitting a unit retains them in (4). Unless (4) is already strict relative to $n/(p+1)$, $b\le n/(p+1)<p+2$. If there is no negative integer, $n+1=p+b+t$; there are at least two nonunits, since a sole nonunit would be $2-p\le0$. Consequently $b+t/2\ge(n+1-p)/2\ge n/(p+1)$, with equality requiring $b=0,n=p+1$. Otherwise fix a negative integer $d_j$. No contraction is unit, since either nonintegrality survives this integer merge or at least two large integers were present. There are $p$ contractions with $p-1$ units, and $u\le b<p+2$ with $p+1$, namely partners of value $1-d_j$; the rest have $p$. For $f(p)=p/(p+1)$, induction gives
+\[
+ nw\le nf(p)+p(f(p-1)-f(p))+u(f(p+1)-f(p))
+ =nf(p)-\frac1{p+1}+\frac{u}{(p+1)(p+2)}<nf(p).
+\]
+This proves the inequality.
+
+\section{All extremizers}\label{equality}
+Arbitrary augmented zero labels may be dropped and restored in the following list.
+\begin{itemize}
+\item For $p\ge2$, the nonunit labels are exactly one of:
+(i) $2$ and negative integers with absolute values summing to $p$;
+(ii) $B,-(p+B-2)$ for an integer $B>2$;
+(iii) two nonintegral numbers summing to $2-p$.
+\item For $p=0$, all augmented coefficients are half-integral and at most $1/2$.
+\item For $p=1$, omit the unit. The remaining nonzero list is either
+(i) two numbers $a,1-a$ with $a\notin\{0,1\}$;
+(ii) half-integral, with all entries at most $1/2$;
+or (iii) $r$ copies of two and $2r-1$ copies of minus one, for some $r\ge1$.
+\end{itemize}
+
+For $p\ge2$ the strict steps of the induction leave only the bridge and the case of two nonintegrals and $p$ units. The latter clearly attains $p/(p+1)$ by omitting one noninteger. In the bridge write $A=\sum_{i=1}^q a_i\ge p$ for the sum of absolute negative steps. If $A=p$ the zero-sum bridge attains the bound. If $q=1$ then $a_1\ge p$ cannot participate in a hit, also attaining the bound. Suppose $A>p,q\ge2$. If some $a_i\le p$, put $-a_i$ then $a_i$ units first, followed by all remaining negatives and then all remaining units: no prefix is positive. Raising $-a_i$ by one now makes it successful, and cannot destroy any old successes. If all $a_i>p$, only the $p$ unit singletons can hit after zero deletion and $w=p/(p+q)<p/(p+1)$. Within the list for $p\ge2$, inclusion-maximal traces occur exactly in (i) with all $a_i\le p-1$: those negative coordinates can each be exposed using $a_i+1$ units, and zeros using one unit. These independent directions with the unit rows span the ambient space. If one is forbidden, full rank fails; in (ii),(iii) one visible coordinate cannot be exposed. A nonfull-rank trace can always be enlarged by prescribing value one at a unit vector outside its linear span; a full-rank trace fixes the normalized form.
+
+For $p=0$, equality in (3) forces the visible total in every chart to be at least one, since placing negatives first and positives last otherwise has no record one and either has no positive record or a first in $(0,1)$. Thus all augmented entries are at most one, and none equals one. At least three are positive. Take any two positive labels first in a chart omitting neither: the second record must be one, so all positives are $1/2$. If $-a<0$ is not half-integral, place it first and then enough positive halves to cross zero; this is possible since the augmented total is two. The first record is below $1/2$, making the second below one. Conversely half-integral upper steps at most $1/2$ and visible total at least $3/2$ force the first two records $1/2,1$.
+
+For $p=1$ the chart omitting the unit has sum one. If any positive is below one, starting with it and any other positive requires their sum to be one. There must be at least two positives. If exactly two, there are no negatives; if at least three all are halves and the same test on a negative enforces half-integrality. Otherwise there is a positive above one and at least one negative. Starting with any such $A$ and ending with any $-d$ forces $A-d=1$ by (2). Thus all positives equal $A$, all negatives equal $-d$. A single positive forces a single negative. With at least two positives there are more negatives than positives. If $d<1$, beginning $-d,-d,A,A$ gives first record $1-d$ and second record two. If $d>1$, begin with $A$ and place at the other end, in backwards order, $A,-d,-d$: the first reverse negative is $1-d\ne -d$. Both contradict equality. The remaining possibility is $d=1$, with the stated counts. Here the first positive is one or two; when it is two, the total one ensures a reverse negative prefix, and unit downsteps make its first negative exactly minus one. Equation (2) makes both cases equiprobable. The two-step and half-integral types attain equality directly. This completes the classification.
+
+\begin{thebibliography}{9}
+\bibitem{CH} A.~Clifton and H.~Huang, On almost $k$-covers of hypercubes, \emph{Combinatorica} \textbf{40} (2020), 511--526, \href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{stability} S.~Das, V.~Djaljapayan, Y.-c.~R.~Lin and W.-H.~Yu, Stability for hyperplane covers, \emph{Electron. J. Combin.} \textbf{33} (2026), P4.37, \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

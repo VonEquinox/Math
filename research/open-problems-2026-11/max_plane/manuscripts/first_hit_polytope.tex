@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.95in,vmargin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={First-hit marginals and the Boolean subset-sum polytope}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Prob}{\mathbb P}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf1}\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}{\LARGE\bfseries First-hit marginals and the\\[2pt] Boolean subset-sum polytope}\par\medskip
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+Permute a finite list of real numbers uniformly, fix a nonzero target, and record the label
+which completes its first exact hit. We prove that this subprobability vector, divided
+by the Clifton--Huang mass of the target hyperplane, belongs to the convex hull of its
+Boolean solutions. Thus the mass is at most the reciprocal of the sparsest solution,
+even with arbitrary signs and irrational entries. The proof marks the leaves of a
+positive expansion of the finite ladder factorization. We determine exactly which
+solutions receive positive mass by a transportation-tree criterion, classify equality,
+extend the result to simultaneous vector equations, and solve the fractional cover
+problem for every upper Hamming ideal when all smaller layers are forbidden.
+\end{abstract}
+For $c_1,\ldots,c_n\in\R$ and $h\ne0$, put $c(S)=\sum_{i\in S}c_i$ and let
+\[
+ \mathcal F_h=\{S\subseteq[n]:c(S)=h\},\qquad
+ w_h=\sum_{S\in\mathcal F_h}\frac1{|S|\binom n{|S|}}.
+\]
+This is the Boolean point mass used in fractional hyperplane covers~\cite{CH,DDLY}.
+Permute the labels uniformly. Let $\tau$ be the first time a partial sum equals $h$,
+with $\tau=\infty$ if there is no hit, and put $p_i=\Prob(\tau<\infty,\pi_\tau=i)$.
+Write $I=\{i:c_i\ne0\}$. We assume $w_h>0$ in convex-hull statements.
+\begin{thm}\label{main}
+There are $\alpha_A\ge0$, indexed by $A\subseteq I$ with $c(A)=h$, such that
+\[
+   \sum_A\alpha_A=w_h,\qquad \sum_{A\ni i}\alpha_A=p_i.
+\]
+In particular $p/w_h\in\conv\{\one_A:A\subseteq I,\ c(A)=h\}$ and $c\cdot p=hw_h$.
+For $d=\min_{S\in\mathcal F_h}|S|$,
+\[
+                    d w_h\ \le\ \Prob(\tau<\infty)\ \le\ 1.
+\]
+The bound $w_h\le1/d$ is attained for every $n\ge d$ by $c_i=h/d$.
+\end{thm}
+\noindent The convex statement retains signed linear tests of each label, not just their sum.
+For example a proven bound $b(A)\ge t$ on every exact solution gives
+$\sum b_i p_i\ge t w_h$ without requiring $b_i\ge0$.
+
+\section{A positive marked ladder expansion}
+Use the commutative algebra of square-zero labels $z_i$ over $\mathbb Q$, and the
+group algebra of heights, written $[s][v]=[s+v]$ for $s,v\in\R$.
+An ordered word without repeated labels uses the monomial $z_S[c(S)]$; coefficients
+count all orders producing it. Products sharing a label vanish. Logarithms, inverses
+of $1$ plus positive-degree terms, and the recursions below terminate by degree.
+Write $X_s$ for the label polynomial at height $s$. For
+$\mu=\sum_i z_i[c_i]$, the series $D=(1-\mu)^{-1}$ counts all words.
+
+Let $P$ count words ending at their first strict positive height, and $M$ those
+ending at their first weak nonpositive height, measured after the initial time.
+A word has a unique first position of its global maximum, including time zero.
+Before and through that position the word uniquely splits at successive strict
+records into a sequence of $P$-words. The remaining suffix has all relative
+prefixes nonpositive, so its reversal ends at a weak minimum and uniquely splits
+at successive weak lower records into $M$-words. Conversely these two sequences
+reconstruct the original word with the prescribed first maximum. Reversal preserves
+commutative word weight. Writing $Z=M_0$ gives
+\[
+ 1-\mu=(1-P)(1-M)=(1-Z)(1-P)(1-K),\qquad K=(1-Z)^{-1}(M-Z).
+\]
+Indeed, to reach a first strict negative height, peel at the successive first weak
+nonpositive heights: each zero hit is a $Z$-word and the last segment has negative
+height. Thus all heights in $K$ are strictly negative, those in $P$ strictly positive.
+
+For each $i\in I$ put $B_i=z_i[c_i]/(1-Z)$ and introduce a marker $t_i$. Define
+polynomials $L_s$ with their heights attached, for $s\ne0$, by
+\[
+ L_s=\sum_{i:c_i=s}t_i B_i+\!\!\!\sum_{\substack{u>0,\ v<0\\u+v=s}}\!\! L_uL_v .
+\]
+This uniquely defines all label coefficients by increasing degree. They are
+nonnegative. Marked leaves are different native labels of an exact subset of
+height $s$; the neutral decorations in $B_i$ change no height. At $\mathbf t=1$,
+the nonzero-height components of the last factorization show that $L_s=P_s[s]$
+for $s>0$ and $L_s=K_s[s]$ otherwise. For general markers write
+\[
+ P(t)=\sum_{s>0}L_s,\quad K(t)=\sum_{s<0}L_s,\quad
+ C=P(t)+K(t)-P(t)K(t)=C_0+\sum_{i\in I}t_i B_i,\quad G=(1-C)^{-1}.
+\]
+The possibly signed term $C_0$ is entirely at height zero. As
+$1-C=(1-P(t))(1-K(t))$, $\log G$ has no component of height zero and for $h>0$
+\[
+ H_h:=(\log G)_h=\left(\sum_{j\ge1}P(t)^j/j\right)_h .
+\]
+For negative $h$ replace $P$ by $K$, or negate the inputs. All coefficients
+of $H_h$ are nonnegative. The monomials in the markers are square-free because
+their native labels occur in their square-zero word weights.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Differentiate $\log G$ in $t_i$. Its height-zero part vanishes, so
+\[
+ 0=(GB_i)_0+G_0\partial_iC_0,\qquad
+ \partial_i H_h=(GB_i)_h-(G_h/G_0)(GB_i)_0.
+\]
+Here $G_0$ has unit constant term. At $\mathbf t=1$ one has $G=(1-Z)D$,
+whence $GB_i=z_i[c_i]D$ and $G_h/G_0=D_h/D_0$. Consequently
+\begin{equation}\label{end}
+ \partial_i H_h(\mathbf1)
+ =z_i\big(D_{h-c_i}-(D_h/D_0)D_{-c_i}\big).
+\end{equation}
+Every word at $h$ splits uniquely at its first hit into a first-hit word and
+an arbitrary zero-sum suffix. The generating polynomial of first-hit words is
+therefore $F_h=D_h/D_0$. All words ending in label $i$ at $h$ have polynomial
+$z_iD_{h-c_i}$. Those that hit earlier split at their first hit, with
+remaining word ending in $i$ and its previous part summing to $-c_i$.
+Precisely \eqref{end} remains. A zero step cannot finish a first hit.
+
+For the linear functional $\Phi(z_S)=(n-|S|)!/n!$ counting probabilities of
+a specified ordered prefix, set $\alpha_A=\Phi([t_A]H_h)$. At $\mathbf t=1$
+the logarithms of $G$ and $D$ agree at all nonzero heights. The coefficient
+of $z_S$ in $(\log D)_h$ is $(|S|-1)!\,\one_{c(S)=h}$. Applying $\Phi$ gives
+the sum of the $\alpha_A$; applying it to \eqref{end} gives their $i$-th
+marginal because the marks are multilinear. Summing the marginals gives
+$d\sum_A\alpha_A\le\sum_A|A|\alpha_A=\Pr(\tau<\infty)$.
+\end{proof}
+Without applying $\Phi$, the coefficient of $z_S$ for $c(S)=h$ gives a
+local statement: the number of orders of $S$ first reaching $h$ at their
+last position is at least $(|S|-1)!\min_{A\subseteq S:\,c(A)=h}|A|$.
+
+\section{Which exact solutions carry positive mass?}
+Assume $h>0$. For an exact $A\subseteq I$ put $P_A=\sum_{i\in A}\max(c_i,0)$.
+Let $g_A$ be the positive generator of $\sum_{i\in A}\Z c_i$ if the latter
+is discrete, and $0$ otherwise.
+\begin{thm}\label{transport}
+The particular coefficients above satisfy
+$\alpha_A>0$ if and only if $P_A\ge |A| g_A$.
+The same is true of $[z_S t_A]H_h$ for each $S\supseteq A$ with $c(S)=h$.
+\end{thm}
+\begin{proof}
+The marked expansion first makes binary merges of opposite-signed clusters
+with nonzero resulting sum, then combines positive remaining roots.
+Dropping all neutral decorations leaves a bare such scheme on precisely $A$.
+Conversely any scheme contributes positively. To use all additional labels
+of $S\setminus A$, their sum is zero: order nonnegative labels first, then
+negative labels, and split at successive returns to zero. The resulting
+sequence consists of $Z$-words and can decorate any one leaf.
+
+Treat positive steps as supplies, negative magnitudes as demands, and add a
+dummy demand $h$. A bare scheme exists exactly when the complete bipartite
+transportation problem on these margins admits a feasible flow supported on
+a spanning tree. Indeed, at each unequal opposite-sign merge send the
+smaller residual between its two active representatives and keep the larger
+representative. Each merge connects disjoint trees. Finally send all
+surviving positive residuals to the dummy. In reverse, root a positive-flow
+tree at the dummy and peel leaves toward it, except for its final neighbors.
+The parent of a peeled leaf has a positive exiting parent edge, hence stays
+nonzero after absorbing the leaf. Its final neighbors are positive supply roots.
+
+For integral margins the following spanning-tree test is the connected
+case of Varma--Maguluri~\cite[Prop.~3]{VM}, previously given with the stitching argument
+by Pakovich--Zvonkin~\cite[Thms.~3.1, 3.3]{PZ}. Here is that argument including
+incommensurate real margins; see also Lu--Song~\cite[Rem.~1.7, Eq.~(1.6)]{LS} for the real-weight criterion. Every tree edge is a signed sum of margins
+on one side of its cut, so a positive tree needs $|A|$ edges of mass at
+least $g_A$. Conversely choose a feasible forest with the largest possible
+number of positive edges; an initial forest exists by greedily matching a
+remaining supply and demand, eliminating at least one endpoint each time.
+If edges $ij$ and $kl$ from different components carry $x>y>0$, add $y$
+on $il$ and $kj$ and subtract $y$ on each old edge. One old edge disappears,
+its two pieces attach separately to the other component, and the forest
+gains an edge. Thus if the maximal forest is disconnected every cross-component
+pair of edges has the same flow $g>0$, forcing every edge to have that flow.
+All margins are multiples of $g$, and each edge is a signed sum of margins,
+so $g=g_A$. There are fewer than $|A|$ edges and $P_A<|A|g_A$.
+\end{proof}
+
+\begin{cor}\label{eq}
+Delete zero steps, let $T=\sum c_i$, and keep the same $d$ and $h>0$.
+If $T<h$ equality in $w_h\le1/d$ is impossible. If $T>h$, equality holds
+exactly when every positive step is $h/d$ and all steps lie in $(h/d)\Z$.
+If $T=h$, equality holds exactly when $P_A<|A|g_A$ for every exact
+$A$ with $|A|>d$.
+\end{cor}
+\begin{proof}
+Equality forces every order to hit $h$. With negative steps first this
+excludes $T<h$. If $T>h$, put positive steps first in any order; the later
+descending tail cannot hit $h$. A strictly interior level hit in every
+ordering of positive steps forces them all equal: pick a subset summing to
+$h$ and interchange its last term with the next, choosing any pair on
+opposite sides. Each such interchange must preserve the hit.
+Write their common size as $b$. Putting each negative step first, then all
+positive steps, then the other negatives forces its size into $b\Z$.
+A hit needs at least $h/b$ labels and that number of positive labels suffices,
+so $b=h/d$. Conversely this skip-free lattice reaches $h$ as its $d$-th
+strict ascending record in every order. The expansion $(\log D)_h
+=(\sum_{j\ge1}P^j/j)_h$ at unmarked variables computes $w_h$ as the
+expected reciprocal of that record's index, or zero if it is not a
+record; hence $w_h=1/d$. When $T=h$ every order hits. Thus equality means
+all positive $\alpha_A$ occur at size $d$, and Theorem~\ref{transport} applies.
+\end{proof}
+\section{All equality cases in explicit form}
+\begin{thm}\label{all}
+Delete zero steps and orient $h>0$. Equality in Theorem~\ref{main} holds
+precisely for the union of the following lists:
+\begin{enumerate}
+\item there are exactly $d$ nonzero entries and the whole list is the only hit;
+\item all positive entries equal $h/d$, all entries lie in $(h/d)\Z$, and the
+total is at least $h$;
+\item the entries take values in $\{dh,-h\}$ and their total is $h$.
+\end{enumerate}
+The cases may overlap. At $d=1$ the second case alone suffices.
+\end{thm}
+\begin{proof}
+Only the balanced case $T=h$ with more than $d$ labels remains after
+Corollary~\ref{eq}. Call a nonempty balanced list \emph{indecomposable}
+if it has no nonempty proper zero-sum sublist. Every such list admits
+a positive-flow spanning tree: marking a negative label as a dummy
+leaves a target list having just one possible hit, so its bare tree
+coefficient is positive by Theorem~\ref{main} and the bare-tree construction.
+In detail, the full-set coefficient is $(s-1)!$ in a list of $s$ native labels
+with no smaller hit, since there cannot be any other marked support.
+
+Choose an inclusion-minimal hit $A$ and decompose its nonempty zero-sum
+complement into indecomposable blocks $B_j$. The list $A$ with the dummy
+$-h$ is indecomposable as well. Consequently every inclusion-minimal hit
+is a positive atom and has exactly $d$ labels at equality.
+If a chosen tree of $A\cup\{*\}$ and a tree of some $B_j$ have two edges of
+different flows, the stitching move in Theorem~\ref{transport} gives a
+positive tree on their union. This yields a positive atom $A\cup B_j$
+of size greater than $d$, a contradiction. Thus all edges of all these
+chosen trees have one common flow $g>0$.
+
+An indecomposable passport whose chosen tree has constant edge flow $g$
+is a star. Indeed, normalize by $g$: its $p$ supplies and $q$ demands
+are positive integers of common total $P=p+q-1$. In arbitrary orders,
+the $p-1$ proper supply prefix sums and the $q-1$ proper demand prefix
+sums are disjoint by indecomposability. They therefore exhaust
+$1,\ldots,P-1$. Fixing one order, the proper prefix-sum set of the other
+is invariant under all permutations. Swapping two adjacent unequal
+entries would change it, so all supplies are equal, and separately all
+demands are equal. Thus $p,q$ both divide $P$; if both exceeded one,
+$p\mid q-1$ and $q\mid p-1$ would be impossible.
+
+If the dummy is the unique demand of its star, $A$ is $d$ positive
+leaves of mass $g$ and $h=dg$. Every other star has either a negative
+center and positive unit leaves or a positive center $kg$ and $k$ leaves
+$-g$. In the second case $2\le k\le d$ is impossible: the center and
+$d-k$ leaves of $A$ give a shorter hit. If $k>d$, take this center and
+$k-d$ of its negative leaves. This is a new inclusion-minimal hit, again
+with a nonempty balanced complement. Its augmented star has two demand
+leaves of unequal masses $g$ and $h=dg$ when $d>1$. This contradicts
+the same stitching argument just applied to the new minimal hit.
+For $d=1$ the new hit has $k>1$ labels, already a contradiction.
+We obtain case 2.
+
+Otherwise $A$ with the dummy has a unique supply center and $d$ demand
+leaves. The dummy gives $g=h$, so $A$ is one $dh$ and $d-1$ copies of
+$-h$. For $d\ge2$ no other star can have a positive leaf $h$, which would
+itself hit. Its center $kh$ and $k-1$ of its $-h$ leaves form a minimal
+hit, hence $k=d$. This is case 3. The case $d=1$ was already included.
+
+For sufficiency only case 3 remains. Its hits contain $t\ge1$ positive
+and $dt-1$ negative labels. Their positive mass is $dth$, their size is
+$(d+1)t-1$, and their lattice spacing is $h$ when negatives are present
+(the remaining case is a lone label at $d=1$). The transport threshold
+holds exactly when $t=1$. Thus every positive atom has $d$ labels and
+every ordering hits since the total is $h$. It follows that $d w_h=1$.
+\end{proof}
+
+\begin{cor}
+For vector steps $v_i$ in a real vector space and a nonzero vector target
+$b$, the same marginal convex-hull assertion holds with the \emph{simultaneous}
+equation $\sum_{i\in A}v_i=b$. If the nonzero steps do not belong to a common
+cyclic additive subgroup, equality $w_b=1/d$ holds precisely when all
+nonzero labels together form the unique solution after zeros are removed.
+\end{cor}
+\begin{proof}
+Choose a real functional injective on the countable additive group generated
+by the finitely many steps and $b$: avoid countably many proper hyperplanes
+in the finite-dimensional dual of their span. Choose its sign so that
+$h=\ell(b)>0$. This preserves all subset hits, prefix hits, and cyclic
+subgroup relations. If the total is not $b$, Corollary~\ref{eq} would force
+all steps into a single cyclic group. If it is $b$, noncommensurability
+makes the full nonzero set have positive marked mass by
+Theorem~\ref{transport}, excluding a shorter hit at equality. The converse
+follows either from the mass of the unique hit after deleting zero steps,
+or from Theorem~\ref{transport} and automatic final hitting. Deleting zero
+steps preserves the mass, e.g.\ by the beta integral
+$w_h=\int_0^1\Pr(\sum c_i X_i(t)=h)\,dt/t$ for independent
+$\mathrm{Bernoulli}(t)$ indicators.
+\end{proof}
+
+\section{Fractional hyperplane covers avoiding the lower layers}
+Fix $1\le d\le n$. Write $\mathcal U_d=\{S\subseteq[n]:|S|\ge d\}$ and require
+every hyperplane of positive mass to avoid the entire complement. Let
+$\tau_{n,d}^*$ be the minimum total mass of a fractional cover of
+$\mathcal U_d$ by such real affine hyperplanes.
+\begin{thm}\label{fractional}
+With $H_0=0$ and $H_k=\sum_{j=1}^k1/j$,
+\[
+ \tau_{n,d}^*=d(H_n-H_{d-1}).
+\]
+The unique pointwise dual optimum is $y_S=d/(|S|\binom n{|S|})$.
+Using just the hyperplanes $|S\cap T|=d$ $(T\in\mathcal U_d)$ gives
+an optimal primal cover, with mass $y_T$ on the $T$-column.
+Every optimal cover is pointwise exact and uses only the traces in
+Theorem~\ref{all} with minimum solution size $d$.
+\end{thm}
+\begin{proof}
+Every admissible trace has minimum solution size at least $d$.
+Theorem~\ref{main} makes $y$ dual feasible. On a fixed vertex of size
+$s\ge d$, the proposed primal coverage is
+\[
+ \binom sd\sum_{t=d}^n\binom{n-s}{t-d}\frac{d}{t\binom nt}=1.
+\]
+Indeed, insert $d\int_0^1u^{n-t}(1-u)^{t-1}\,du$ and use the binomial
+formula to get $d\binom sd\int_0^1u^{s-d}(1-u)^{d-1}\,du=1$.
+Primal and dual have the same stated objective. For uniqueness, let
+$B_{S,T}=\one_{|S\cap T|=d}$ and $Z_{S,A}=\one_{A\subseteq S}$ on
+$\mathcal U_d$. Binomial inversion gives
+\[
+ B=Z\,\mathrm{diag}\bigl((-1)^{|A|-d}\tbinom{|A|}{d}\bigr) Z^{\mathsf T}.
+\]
+Thus $B$ is nonsingular. All these primal masses are positive, so every
+optimal dual must solve $B^{\mathsf T}y=\one$ and is unique. Conversely the
+positive dual forces exact coverage and zero slack on each used column.
+Any admissible tight column can in fact occur in an optimum, by giving
+it a small mass and correcting the positive $B$-basis solution.
+\end{proof}
+The case $d=1$ is the Clifton--Huang fractional cover~\cite{CH}. The
+symmetric-set integer covering theory of Venkitesh~\cite{V} and Ghosh
+et al.~\cite{G} studies related but different questions; in particular
+the latter treat the multiplicity pair $(k,k-1)$ rather than protection
+of the complement at multiplicity zero. For the present integral $k$-fold
+problem, scaling the rational optimum gives exact equality with $k\tau_{n,d}^*$
+on all multiples of a common denominator, and rounding its individual
+coefficients gives $k\tau_{n,d}^*+O_n(1)$ for arbitrary $k$.
+
+\paragraph{Relation to earlier results.}
+Strict/weak ladder factorization and permutation exchangeability are
+classical~\cite{SA,Brandt,Spitzer}; they should not be attributed to this
+argument. The extra step here is the nonnegative marked recursion and
+the interpretation of its derivatives as exact first-hit last-label
+marginals. The covering papers~\cite{CH,DDLY} provide the original point
+weight and established $w_h\le1$ and stability results. The bare marked coefficients count
+weighted plane transportation trees: the children of each non-dummy vertex are
+ordered by absorption, and the final surviving supplies are cyclically ordered
+at the dummy. Such trees were enumerated by Kochetkov~\cite{K}; their
+positive-real-weight permutation model is due to Lu--Song~\cite{LS}.
+We do not claim
+a comprehensive historical novelty audit.
+
+\begin{thebibliography}{9}\small
+\bibitem{Brandt} A.\ Brandt, A generalization of a combinatorial theorem
+of Sparre Andersen about sums of random variables, \emph{Math.\ Scand.}
+9 (1961), 352--358. \href{https://www.mscand.dk/article/view/10640}{Article}.
+\bibitem{CH} A.\ Clifton and H.\ Huang, On almost $k$-covers of hypercubes,
+\href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{DDLY} S.\ Das, V.\ Djaljapayan, Y.-c.\ R.\ Lin and W.-H.\ Yu,
+Stability for hyperplane covers, \emph{Electron.\ J.\ Combin.} 33(4) (2026), P4.37.
+\href{https://doi.org/10.37236/12528}{DOI}.
+\bibitem{G} A.\ Ghosh, C.\ Kayal, S.\ Nandi and S.\ Venkitesh,
+On higher multiplicity hyperplane and polynomial covers for symmetry preserving subsets of the hypercube,
+\href{https://arxiv.org/abs/2307.16881}{arXiv:2307.16881}.
+\bibitem{V} S.\ Venkitesh, Covering symmetric sets of the Boolean cube by affine hyperplanes,
+\emph{Electron. J. Combin.} 29(2) (2022), P2.22.
+\href{https://doi.org/10.37236/10600}{DOI}.
+\bibitem{K} Y.\ Kochetkov, Enumeration of one class of plane weighted trees,
+\href{https://arxiv.org/abs/1310.6208}{arXiv:1310.6208}.
+\bibitem{LS} S.\ Lu and Y.\ Song, Enumeration of weighted plane trees by a permutation model,
+\href{https://arxiv.org/abs/2601.07544}{arXiv:2601.07544}, Thm.~2.11.
+\bibitem{PZ} F.\ Pakovich and A.\ K.\ Zvonkin, Minimum degree of the difference of two polynomials over $\overline{\mathbb Q}$, and weighted plane trees, \emph{Selecta Math.} 20 (2014), 1003--1065.
+\href{https://pakovich.github.io/der.pdf}{Authors' PDF}.
+\bibitem{SA} E.\ Sparre Andersen, An algebraic treatment of fluctuations
+of sums of random variables, \emph{Proceedings of the Fifth Berkeley
+Symposium}, Vol.\ II, Part 1 (1967).
+\href{https://digicoll.lib.berkeley.edu/record/113065}{Proceedings article}.
+\bibitem{Spitzer} F.\ Spitzer, A combinatorial lemma and its application to
+probability theory, \emph{Trans.\ Amer.\ Math.\ Soc.} 82 (1956), 323--339.
+\href{https://doi.org/10.1090/S0002-9947-1956-0079851-X}{DOI}.
+\bibitem{VM} S.\ M.\ Varma and S.\ T.\ Maguluri, Transportation polytope
+and its applications in parallel server systems,
+\href{https://arxiv.org/abs/2108.13167}{arXiv:2108.13167}, v2, Prop.~3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+# 格点多项式与重数
+
+同一方向可能有早期、较弱结果与后续闭合结论。以总表标出的主稿及其适用范围为准。
+
+- [任意正坐标网格的尖锐重数门槛与 Huang–Wang–Wang 的相邻维完整解](../derivations/08-polynomial-grid-01.md#item-88548f8a2b00)  <code>CARTESIAN_HIGH_DIMENSION_BOUNDARY_ZH.md</code>
+- [四维七重最优覆盖：全部 1,004 个带标号原始系统](../derivations/08-polynomial-grid-01.md#item-3e11870fab2d)  <code>FOUR15_COMPLETE_TEMPLATES_ZH.md</code>
+- [四维布尔立方体：实数的第四道门槛只剩 79 或 80，有限域 173 的门槛恰为 79](../derivations/FOUR_78_DESCENT_ZH.md)  <code>FOUR_78_DESCENT_ZH.md</code>
+- [四维实际切面数：任意重数和总张数的完整离散谱](../derivations/08-polynomial-grid-01.md#item-f662f852ba32)  <code>FOUR_ALL_CUT_SPECTRUM_ZH.md</code>
+- [四维第四次省次数：60至69重精确为 2k−3](../derivations/08-polynomial-grid-01.md#item-303feff839e6)  <code>FOUR_CATALAN_FOURTH_ZH.md</code>
+- [四维第三个节省门槛：40 至 59 重精确为 2k−2，60 重恰为 117](../derivations/08-polynomial-grid-01.md#item-61767e0503f6)  <code>FOUR_CATALAN_THIRD_ZH.md</code>
+- [四维受保护多项式：第一次做到低于 2k 次恰在 k=20](../derivations/08-polynomial-grid-01.md#item-688e9ed99b2b)  <code>FOUR_CATALAN_THRESHOLD_ZH.md</code>
+- [四维立方体上覆盖张数与真切张数：所有重数的精确下边界](../derivations/08-polynomial-grid-01.md#item-6996bbfdf7b7)  <code>FOUR_COMPLETE_CUT_FRONTIER_ZH.md</code>
+- [联合锥曲线的首个非零 jet：四维斜率提高到 119/62](../derivations/08-polynomial-grid-01.md#item-c40fedca36be)  <code>FOUR_CONIC_JET_CAPACITY_ZH.md</code>
+- [恰有四个非整数增广系数：半整数刚性与可解权层](../derivations/08-polynomial-grid-01.md#item-38c180d56a60)  <code>FOUR_FRACTIONAL_ZH.md</code>
+- [两个降维证明必须在共享平面给出同一个式：四维联合容量下界](../derivations/08-polynomial-grid-01.md#item-c60e3a978910)  <code>FOUR_JOINT_CAYLEY_CAPACITY_ZH.md</code>
+- [四维任意重数，最多有多少张完整真切？](../derivations/08-polynomial-grid-01.md#item-c7d0d34ec3ed)  <code>FOUR_MAX_CUT_FRONTIER_ZH.md</code>
+- [四维单、双割的整数强化：奇数差还要多付三格](../derivations/08-polynomial-grid-01.md#item-321e6f002023)  <code>FOUR_MIXED_PARITY_ZH.md</code>
+- [四维布尔覆盖里，切面到底值多少：关于任意重数的锐整数容量](../derivations/08-polynomial-grid-01.md#item-5b80c604f043)  <code>FOUR_MODULAR_CUT_CAPACITY_ZH.md</code>
+- [四维始终不能任意指定异号片：饱和迹的完整导子条件](../derivations/08-polynomial-grid-01.md#item-1c8734ae197a)  <code>FOUR_OPPOSITE_TRACE_ZH.md</code>
+- [四维共享锥线上的双向容量：两侧的未知重数恰好抵消](../derivations/08-polynomial-grid-01.md#item-c88428f81d7f)  <code>FOUR_RECIPROCAL_CAPACITY_ZH.md</code>
+- [共享锥曲线排除四维 65/34 的每一个正整倍数等号](../derivations/08-polynomial-grid-01.md#item-7061f61e776e)  <code>FOUR_TORIC_STRICT_GAP_ZH.md</code>
+- [四维保护布尔点：两个有切向的点给出 27/14，三标号对称排除所有有限等号](../derivations/08-polynomial-grid-01.md#item-765b305414f8)  <code>FOUR_WEIGHTED_SECANTS_STRICT_ZH.md</code>
+- [多轴联合路径证书：保护原点的第二精确平台延长到二次长度](../derivations/08-polynomial-grid-01.md#item-68c458c2abee)  <code>JOINT_RIORDAN_GRID_ZH.md</code>
+- [穿孔布尔立方体：两种奇偶部的稀疏性给出 Pascal 门槛；五、六、七维至少 60、160、399 重](../derivations/08-polynomial-grid-01.md#item-0b683a719dc8)  <code>PASCAL_WHITE_THRESHOLDS_ZH.md</code>
+- [七个立方体顶点的重消失：九次五重、四节点 Cayley 三次与多项式／超平面严格分离](../derivations/08-polynomial-grid-01.md#item-7896d33229f1)  <code>PUNCTURED_CUBE_CAYLEY_ZH.md</code>
+- [单位根格穿孔：一个正次数节省在每次降维时至少放大 q 倍](../derivations/08-polynomial-grid-01.md#item-629e364d8534)  <code>PUNCTURED_DEFICIT_AMPLIFICATION_ZH.md</code>
+- [固定维布尔穿孔问题的构造性全维严格上界](../derivations/08-polynomial-grid-01.md#item-8b456c6476ea)  <code>PUNCTURED_EXPLICIT_ANNIHILATOR_ZH.md</code>
+- [固定维的穿孔网格分离子：保护点时仍能严格低于每重 q 次](../derivations/08-polynomial-grid-01.md#item-311998ef2c06)  <code>PUNCTURED_NOETHER_GAP_ZH.md</code>
+- [穿孔方体：由三维的 9/5 向所有维递推](../derivations/08-polynomial-grid-01.md#item-a38b8742e6f4)  <code>PUNCTURED_RESTRICTION_RECURSION_ZH.md</code>
+- [正实矩形的精确等号阈值、方形三重问答和四重形状参数](../derivations/08-polynomial-grid-01.md#item-225a622b456b)  <code>RECTANGULAR_SHARP_THRESHOLD_ZH.md</code>
+- [论文长方形上界何时真的最坏？方形接触阶与非方形整段精确式](../derivations/08-polynomial-grid-01.md#item-535ea64265ae)  <code>RECTANGULAR_WORST_SHAPES_ZH.md</code>
+- [正根坐标格的次数下界阶梯：不交路径给出第二精确平台](../derivations/08-polynomial-grid-01.md#item-2a8a2b523d6a)  <code>RIORDAN_GRID_PLATEAUX_ZH.md</code>
+- [不要求单位根：每坐标任意 q 个复数时，平均多重数的正缺口](../derivations/08-polynomial-grid-01.md#item-a641cafa1b45)  <code>SCHWARTZ_ZIPPEL_CARTESIAN_GAP_ZH.md</code>
+- [三维第一严格缺损的所有不可约面：每个三角次数恰八个](../derivations/08-polynomial-grid-01.md#item-d9f534abbb7b)  <code>SCHWARTZ_ZIPPEL_ELLIPTIC_EQUALITY_ZH.md</code>
+- [单位根直积网格上：重数 Schwartz–Zippel 完整等号分类](../derivations/08-polynomial-grid-01.md#item-be91d4094620)  <code>SCHWARTZ_ZIPPEL_EQUALITY_ZH.md</code>
+- [多重数 Schwartz–Zippel 的首个严格缺口：四维起不可能只差一](../derivations/08-polynomial-grid-01.md#item-592d90da1a10)  <code>SCHWARTZ_ZIPPEL_GAP_ONE_ZH.md</code>
+- [布尔网格重数 Schwartz–Zippel 的锐隙：平均重数非最优就至少亏 1/8](../derivations/08-polynomial-grid-01.md#item-4b20a06b3689)  <code>SCHWARTZ_ZIPPEL_SHARP_GAP_ZH.md</code>
+- [另一项降维：对称根多项式在任意重合轨道的阶数，可用仿射线性 Hermite 坐标精确判定](../derivations/08-polynomial-grid-01.md#item-bbe38c7b7d77)  <code>SYMMETRIC_HERMITE_FLAGS_ZH.md</code>
+- [被保护的三次单位根平面：两类重数的完整整数成本](../derivations/08-polynomial-grid-01.md#item-750c9f8b20e2)  <code>TERNARY_ROOT_PLANE_ZH.md</code>
+- [实三元格三重覆盖的等号候选：低阶矩、去坐标层与对称性障碍](../derivations/08-polynomial-grid-01.md#item-42a2b8aa452f)  <code>TERNARY_SPLIT_COVER_OBSTRUCTIONS_ZH.md</code>
+- [三维穿孔立方体：总次数与每个坐标次数的完整整数代价](../derivations/08-polynomial-grid-01.md#item-3bfa4cafc5f8)  <code>THREE_AXIS_BUDGET_ZH.md</code>
+- [角点 Möbius 对偶：重数插值等价于删角整数格上的普通分离](../derivations/08-polynomial-grid-01.md#item-cceb3b954b95)  <code>TORIC_BOX_SEPARATOR_DUAL_ZH.md</code>
+- [两端有限标签背包：上冲统一界与整数回落容量](../derivations/08-polynomial-grid-01.md#item-9fc846fbfa14)  <code>TWO_KNAPSACK_CAPACITIES_ZH.md</code>
+- [单曲线射流旗标容量：全维无红点的基数界及一段全次数锐例](../derivations/08-polynomial-grid-01.md#item-ef2e1dd17b50)  <code>UNIVARIATE_FLAG_CAPACITY_ZH.md</code>
+- [七个立方体顶点的非均匀重数：一般多项式与真实超平面的完整二参数整数成本](../derivations/08-polynomial-grid-01.md#item-2800d246e600)  <code>WEIGHTED_PUNCTURED_CUBE_ZH.md</code>
+- [六维十八面七重覆盖至少需要五张真切面](../derivations/08-polynomial-grid-02.md#item-bee00943a0cb)  <code>FOUR_WALSH_PROOF_ZH.md</code>

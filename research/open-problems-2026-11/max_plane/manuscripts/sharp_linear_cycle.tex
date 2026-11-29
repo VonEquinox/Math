@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref,enumitem}
+\hypersetup{hidelinks,pdftitle={A sharp stability bound for Boolean hyperplane weights}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\ind}{\mathbf 1}
+\title{A sharp stability bound for Boolean hyperplane weights}
+\author{Research working note}\date{28 November 2026 $\,\cdot\,$ Unpublished}
+\begin{document}\maketitle
+\begin{abstract}
+For the weight $w$ of a Boolean hyperplane with real normal $c$, we prove that the number of nonintegral coefficients is at most $2n(1-w)$. The constant is best possible, with all equality cases classified. This settles the linear-order expectation stated after Theorem 8 of Das, Djaljapayan, Lin and Yu. The proof counts cyclic orderings with a prescribed first positive integral partial sum: each residue class of partial heights contributes exactly one admissible rotation. The same identity gives explicit stability in terms of noncomplementary residue pairs, and different coordinates can be charged against different additive subgroups.
+\end{abstract}
+\section{The cyclic identity}
+For $c=(c_1,\ldots,c_n)\in\R^n$ let $c(S)=\sum_{i\in S}c_i$,
+\[
+ w(c)=\sum_{S\subseteq[n]:\,c(S)=1}\frac1{|S|\binom n{|S|}},
+ \qquad t=\#\{i:c_i\notin\Z\}.
+\]
+There is no assumption on signs, rank or maximality. This is the weight used in the study of almost covers of the cube by hyperplanes avoiding the origin. Theorem 8 of \cite{ddly} shows that $w>1-r/n$ implies $t\le2r^2-1$, and the authors suggest a linear bound. The following constant is optimal.
+\begin{thm}\label{thm:main}
+For every normalized real hyperplane, $n(1-w)\ge t/2$. All $c_i=1/2$ attain equality for every $n\ge2$.
+\end{thm}
+\begin{proof}
+An object consists of a hit set $S$, a directed cyclic order of $S$, and a linear order of its complement. There are $(s-1)!(n-s)!$ objects for a particular $s$-element hit set, so their total number is $n!w$.
+
+Cut the cycle arbitrarily and write $h_0=0,h_1,\ldots,h_{s-1}$ for its pre-step heights, with $h_s=1$. For each class represented by the $h_i$ modulo $\Z$, choose the \emph{first} occurrence $i$ of its maximum. Rotate the cycle to start at $i$ and then append the ordered complement. The first \emph{positive integer} partial sum of this full order occurs at the end of the cycle, where it is $1$. Indeed, later pre-step heights in the same class are at most $h_i$; earlier ones are at most $h_i-1$ and gain $1$ upon wrapping. Other classes give nonintegral differences. Conversely, this first-passage property forces the start to be the first class maximum. There is thus precisely one good rotation per class.
+
+The associated full orders of different objects are disjoint: their first positive integral prefix recovers the set and its cyclic order, and the tail is already ordered. Give a full order mass $1$ if its first coefficient is integral and $1/2$ otherwise. An integral cycle has its one good order of mass $1$. A cycle containing a nonintegral step visits at least two classes and yields at least two orders, each of mass at least $1/2$. Consequently
+\[
+ n!w\le(n-1)!\bigl(n-t+t/2\bigr).
+\]
+Finally all $c_i=1/2$ give exactly the two-element hit sets.
+\end{proof}
+For a uniform permutation, let $S_j$ be its partial sums, $S_0=0$, and let $\tau$ be the first visit to a positive integer. Put $D=|\{S_0,\ldots,S_{\tau-1}\}\bmod\Z|$. We have in fact proved
+\begin{equation}\label{eq:identity}
+ w=\E\left[\frac{\ind_{\{S_\tau=1\}}}{D}\right],
+\end{equation}
+with zero contribution if $\tau$ is undefined. For each object, its $D$ good orders all see the same number of classes. Notice that an earlier \emph{nonintegral} positive height does not end the search.
+
+\section{Defects, residue pairs, and mixed denominators}
+Let $u=\#\{i:c_i\in\Z,\ c_i\ge2\}$: orders starting at those labels never contribute. Define $B$ to be the number of \emph{ordered} pairs of distinct nonintegral labels with nonintegral sum.
+\begin{cor}\label{cor:pairs}
+For $t\ge2$,
+\[
+ n(1-w)\ \ge\ u+\frac t2+\frac{B}{6(t-1)}.
+\]
+If $o$ of the $t$ nonintegral coefficients do not belong to $\tfrac12+\Z$, then $B\ge o(2t-1-3o/2)\ge o(t-2)/2$.
+\end{cor}
+\begin{proof}
+Condition on the first label being nonintegral. The next nonintegral label is uniform among the other $t-1$. Intervening integral steps cannot return to the zero residue. If the pair is counted by $B$, the partial heights have assumed three different residues before any positive integral value can occur. Such an order contributes at most $1/3$, not $1/2$, in \eqref{eq:identity}. For the last assertion, the number of complementary ordered pairs is at most $(t-o)(t-o-1)+o^2/2$: opposite non-half classes of sizes $a,b$ give $2ab\le(a+b)^2/2$ pairs.
+\end{proof}
+\begin{cor}\label{cor:group}
+Let $G$ be an additive subgroup of $\R$ containing $1$. Suppose that no nonempty set of fewer than $q\ge2$ labels outside $G$ has sum in $G$. If $t_G$ labels lie outside $G$, then
+\[
+ n w\le n-(1-1/q)t_G .
+\]
+More generally assign a valid pair $(G_i,q_i)$ to each label $i$ with $c_i\notin G_i$, or use $q_i=1$ for any unassigned label. Then $nw\le\sum_i 1/q_i$.
+\end{cor}
+\begin{proof}
+Any hit cycle with an outside label contains at least $q$ such labels. The heights immediately before $q$ successive outside steps represent $q$ different $G$-cosets: otherwise the intervening, nonempty, fewer-than-$q$ outside steps would sum into $G$. As $\Z\subseteq G$, the cycle also visits at least $q$ classes modulo $\Z$. Charge the full orders by $1$ or $1/q$ according to the first label. For label-specific certificates, use a label of largest $q_i$ in the given cycle: every one of its at least $q_i$ good orders has mass at least $1/q_i$. No nesting of the groups is required.
+\end{proof}
+
+\section{All equality cases}
+\begin{thm}\label{thm:eq}
+Equality in Theorem~\ref{thm:main} holds precisely in the following cases.
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item $t=0$: all coefficients are integers at most $1$, of total at least $1$.
+\item $0<t<n$: there are just two nonintegral coefficients $a,b$; the remaining $n-2$ entries equal $1$ and $a+b=3-n$.
+\item $t=n=2$: the two coefficients sum to $1$. If $t=n\ge3$, the coefficients are $c_i=1/2-a_i$ with $a_i\in\Z_{\ge0}$ and $\sum a_i\le\lfloor n/2\rfloor-1$. There is no all-nonintegral equality case for $n=1$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Equality requires (A) every full order first visits the positive integers at $1$, and (B) every hit cycle containing a nonintegral step visits exactly two residues and both good orders start with a nonintegral step. These conditions are also sufficient, by the counting proof. In the integral case, an entry at least $2$ can start an overshoot, while nonpositive total allows all nonpositive entries to be placed first with no positive prefix. Conversely, increments at most $1$ and total at least $1$ force first passage at $1$.
+
+For the mixed case augment $c$ by $d_{n+1}=2-\sum c_i$. A hit corresponds to an unordered nontrivial bipartition of the $n+1$ labels with both sides of sum $1$; its weight is $L_n(j)=(j-1)!(n-j)!/n!$ for a side of size $j$. Omitting any label gives a chart with the same weight. An omitted nonintegral label would therefore make the inequality strict (omit a visible integral label instead to see $t+1$ nonintegers). There are thus $p=n+1-t\ge2$ integral augmented labels. If an integral label $j$ is not $1$, merge it with each label $i\ne j$. A hit with $j$ on a side of size $s$ survives in $s-1$ terms, giving $(s-1)L_{n-1}(s-1)=nL_n(s)$; the singleton exception does not occur. Hence $nw=\sum_{i\ne j}w_{ij}$. Each lower-dimensional instance still has an integral label and still has $t$ nonintegral entries, so $n(1-w)\ge nt/[2(n-1)]>t/2$.
+
+All integral augmented entries are therefore $1$, and the entire visible sequence has sum $1$. If $t\ge3$, start its cycle with any two nonintegral labels $a,b$. By (B), $0,a,a+b$ represent at most two residues, so $a+b$ is an integer. Thus all nonintegrals are half-integers. Their sum is $s=2-p\le0$; the largest two $x,y$ satisfy $x+y>s$, since $2s/t>s$ for $s<0$, and equality for $s=0$ would force every entry zero. Start the order with $x$, then all $p-1$ visible ones, then $y$: its first integer sum is $x+y+p-1>1$, contradicting (A). One nonintegral augmented entry is impossible. In the remaining two-entry family every hit bipartition places the two nonintegrals together and singles out one of the $p$ ones on the other side, yielding $w=p/n$ as required.
+
+Finally assume $t=n\ge3$. If a first pair of entries is not complementary modulo $\Z$, three residues have already occurred prior to the first positive integer, contrary to (A)--(B). All entries are therefore half-integers; each pair must sum to at most $1$ by (A). If some coefficient is at least $3/2$, the others are at most $-1/2$. Putting them first prevents any positive integral prefix: for odd $n$ the final total is nonintegral, and for even $n\ge4$ it is at most zero. Thus $c_i=1/2-a_i$ with $a_i\ge0$. If the displayed deficit bound holds, all orders have last even prefix of sum at least $1$ and their successive even sums increase by at most $1$; (A) holds, and (B) is automatic. Conversely arrange the $a_i$ in decreasing order. Even-prefix sums $j-\sum_{i\le2j}a_i$ are convex in $j$ and maximal at an endpoint. Except when every $a_i\ge1$ (no hit is possible), the last even prefix contains the full deficit. If the displayed bound fails, both endpoints are nonpositive. The one- and two-label cases follow directly.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{ch} A. Clifton and H. Huang, On almost $k$-covers of hypercubes, \emph{Combinatorica} 40 (2020), 511--526. \href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{ddly} S. Das, V. Djaljapayan, Y. Lin and W. Yu, Stability for hyperplane covers, \emph{Electron. J. Combin.} 33(4) (2026), P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

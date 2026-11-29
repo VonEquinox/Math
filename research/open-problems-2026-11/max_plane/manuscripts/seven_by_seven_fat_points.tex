@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.88in,vmargin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref,booktabs}
+\hypersetup{hidelinks,pdftitle={A seven-by-seven counterexample for fat point grids}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\CC}{\mathbb C}\newcommand{\ord}{\operatorname{ord}}\newcommand{\res}{\operatorname{Res}}
+\title{A seven-by-seven counterexample for fat point grids}\author{Research note}\date{}
+\begin{document}\maketitle\vspace{-1.5em}
+\begin{abstract}On a grid of two families of seven projective lines, a curve of degree 259 may be necessary to pass through all but one of the intersections with multiplicity 37. We certify this for an explicit integer Cartesian grid and hence for general projective line grids. The generic last multiplicity at which the initial degree is $7m$ is exactly 37, rather than 36 as predicted by Guardo and Van Tuyl. The lower bound uses two univariate partial-fraction identities and a specified determinant modulo 251. A residue dimension count yields the next-multiplicity upper bound for arbitrary line grids.\end{abstract}
+\section{The question and the counterexample}
+Consider $a$ lines in each of two families in $\PP^2$, with $a^2$ distinct intersections. Omit one intersection $P$. Write $\alpha_a(m)$ for the least degree of a nonzero homogeneous form vanishing to order at least $m$ at the other $a^2-1$ points. There is \emph{no} condition at $P$. The product of either family raised to the $m$th power gives $\alpha_a(m)\le am$. In \href{https://doi.org/10.1515/9783110199703.257}{Conjecture 2.5(1) of Guardo and Van Tuyl (2005)}, equality was predicted precisely for $m\le(a-1)^2$.
+\begin{theorem}\label{t:main}Take the Cartesian grid $S\times T$ in the real affine plane, where
+\[
+ S=\{0,1,2,3,4,5,6\},\qquad T=\{0,1,2,3,4,5,7\},\qquad P=(0,0).
+\]
+The 48 remaining points, each of multiplicity 37, have initial degree 259 over $\CC$. For Zariski-general pairs of seven-line families, the last $m$ for which $\alpha_7(m)=7m$ is 37.\end{theorem}
+The predicted threshold was 36. The example is not evidence about the distinct conjecture for intersections of two general, not necessarily split curves.
+\section{A necessary local system with 666 unknowns}
+Write $a=7$, $m=37$ and $h=m-1=36$. Let
+\[
+ P_x(x)=x\!\!\prod_{c\in S\setminus\{0\}}(1-x/c),\qquad P_y(y)=y\!\!\prod_{c\in T\setminus\{0\}}(1-y/c).
+\]
+Denote their compositional inverses at zero by $b(s)$ and $c(t)$. Suppose that $f$ has degree at most $am-1$ and has all the required zeros. Define its local response, truncated past degree $h$, by
+\[
+ W(s,t)=\frac{f(b(s),c(t))}{P_x'(b(s))P_y'(c(t))}\pmod{(s,t)^m}.
+\]
+For every $i+j=h$ and every $u+v\le a-2$, sum the iterated residues over the cartesian grid of
+\[
+         \frac{f(x,y)x^uy^v\,dx\,dy}{P_x(x)^{i+1}P_y(y)^{j+1}}.
+\]
+The sum vanishes: for a monomial in the numerator to contribute nonzero sums of finite residues in both variables, its exponents must be at least $a(i+1)-1$ and $a(j+1)-1$. Its degree would be at least $a(m+1)-2$, whereas the numerator has degree at most $a(m+1)-3$. This is the elementary univariate partial-fraction identity applied along each axis. Locally $s=P_x,t=P_y$ are regular parameters, so all other 48 residues vanish by the multiplicity assumption. The remaining residue is $[s^it^j]W b(s)^u c(t)^v$. Consequently
+\[
+ W_h=0,\qquad [Wb(s)^uc(t)^v]_h=0 \quad(1\le u+v\le5),                       \tag{1}
+\]
+where a subscript denotes the homogeneous part. The first equation comes from $u=v=0$.
+\section{A reproducible minor}
+Order the remaining unknowns $[s^w t^{e-w}]W$ by $(e,w)$, where $0\le w\le e<h$. Their number is $\binom{37}{2}=666$. Order the equations lexicographically by the integers $(u,v,i)$ with $u,v\ge0$, $1\le u+v\le5$ and $u\le i\le36-v$. The other coefficients are identically zero. In this order there are 670 rows, with entries
+\[
+ A_{(u,v,i),(e,w)}=([z^{i-w}] b(z)^u)([z^{36-i-e+w}] c(z)^v).              \tag{2}
+\]
+Negative subscripts give zero; the zeroth power gives the constant one. The determinant of the first 666 rows of (2), with all 666 columns, is $223\pmod{251}$. The following pseudocode specifies the certificate including the coefficient calculation; the supplied short C++ implementation uses no libraries beyond the standard library.
+\begin{quote}\small
+For $n=1,\ldots,36$ start with $Q=1$. For each nonzero coordinate $x$ on the first axis, replace $Q$ by $Q\sum_{j=0}^{n}\binom{n+j-1}{j}x^{-j}z^j\pmod {z^{n+1}}$. Set $B_{n,u}=(u/n)[z^{n-u}]Q$ for $1\le u\le\min(n,5)$, and set $B_{0,0}=1$, all other entries zero. Build $C$ from the second axis in the same way. Form (2) with $B$ and $C$, discard the last four rows, and use row elimination over $\F_{251}$, tracking the sign of row swaps.\end{quote}
+The coefficient formula follows from univariate Lagrange inversion; none of its denominators vanishes modulo 251. Nonzero determinant implies independence over the rationals and hence over $\CC$. Thus (1) forces $W=0$. The form would now have order $m$ at $P$ as well. This is impossible in degree below $am$: on each of the $a$ vertical lines the sum of the required orders is $am$, so all those lines must be factors. Strip their product and repeat $m$ times. This proves the asserted lower bound.
+
+The uncompressed original conditions at the 48 points are first-order through order-36 Taylor coefficients, including values. Their matrix, on the vector space of degree at most 258, has full column rank at this particular grid. Its entries are rational functions of the coordinates of the fourteen labelled lines on the open chart of transverse finite intersections. Full column rank is open. Thus the lower bound also holds on a nonempty Zariski-open set of line families. Relabelling the lines and intersecting finitely many opens makes the conclusion simultaneous for all choices of omitted intersection. This argument does not require the generic grid to remain Cartesian.
+\section{The upper bound at the next multiplicity}
+Consider now an arbitrary split $a$-by-$a$ complete intersection. Choose affine coordinates in which all grid points are finite, $P=(0,0)$, and the two lines through $P$ are $x=0,y=0$. Write the two generators as $F=xU$, $G=yV$, normalizing $U(0)=V(0)=1$, and put $J=\det\partial(F,G)/\partial(x,y)$. Locally $s=F,t=G$ give inverse branches $X,Y$ with $s\mid X,t\mid Y$ at $P$. Write $W=f(X,Y)/J(X,Y)$ there.
+\begin{lemma}\label{l:bnd}For $m\ge a-2$, the vector space of forms of degree $am-1$ with the prescribed $a^2-1$ fat zeros has dimension at least
+\[
+           \binom m2-\Bigl(\binom a2-1\Bigr)m+2\binom a3.                  \tag{3}
+\]
+\end{lemma}
+\begin{proof}First allow arbitrary order-$<m$ jets at all $a^2$ points. The jets representing polynomials of degree at most $am-1$ satisfy $m\binom a2$ residue conditions, one for each $i+j=m-1$ and each monomial $x^u y^v$ of degree at most $a-2$. Indeed the rational form $fx^uy^v\,dx\,dy/(F^{i+1}G^{j+1})$ homogenizes with no additional pole divisor at infinity, since its numerator has degree at most the sum of denominator degrees minus three. The global residue theorem on $\PP^2$ makes the sum of local residues zero. In local parameters these are precisely the coefficients of bidegree $(i,j)$ of $fx^uy^v/J$.
+
+These linear conditions on unrestricted jets are independent. Test on jets of $F^{i'}G^{j'}B$ with $i'+j'=m-1$: only $(i,j)=(i',j')$ can contribute. Here $B$ takes arbitrarily prescribed values at the grid points. A linear combination of the test monomials vanishing at every point must vanish identically, since its degree is at most $a-2$. Thus no dependencies occur. The degree-$\le am-1$ polynomial space injects into the unrestricted jet space by the repeated line-stripping argument. The difference of dimensions is
+\[
+        a^2\binom{m+1}{2}-\binom{am+1}{2}=m\binom a2,
+\]
+so the residue conditions are also sufficient.
+
+Set all jets except the one at $P$ to zero. After $W_{m-1}=0$, exactly $\binom m2$ unknown coefficients remain. For each $1\le u+v\le a-2$, divisibility by $s^ut^v$ in $X^uY^v$ leaves at most $m-u-v$ conditions. Subtracting their sum gives (3).\end{proof}
+At $a=7,m=38$ the bound is $703-690=13>0$: a degree at most 265 form exists for every such grid. Multiplication by one generator transfers any strict saving to all later $m$; conversely a saving anywhere below 37 would transfer to 37 itself. This completes the proof of Theorem~\ref{t:main}.
+
+\paragraph{An independent projective check.} The nonparallel case can also be verified directly, without specialization from a Cartesian arrangement. For $a=7$ take $F=x\prod(1+cx+dy)$ and $G=y\prod(1+cx+dy)$ using respectively the two ordered lists
+\begin{align*}
+ &(212,189),(110,44),(87,49),(179,98),(98,18),(1,138),\\
+ &(91,215),(5,227),(122,173),(131,82),(208,150),(35,17).
+\end{align*}
+Modulo 251 every two lines have distinct directions and no three concur. In the same order of equations and columns as in (2), the first square minor now has determinant $225\pmod {251}$. One may compute the bivariate inverse functions by substitution, or independently use the formal residue change of variables
+\[
+ [s^it^j]X^uY^v=[x^{i-u}y^{j-v}]\,J\,U^{-i-1}V^{-j-1}.
+\]
+Both computations give full column rank.
+
+\paragraph{Other checks.}Applying the same residue matrix with two genuinely nonparallel line families gives the following generic last multiplicities for $a=2,\ldots,9$ respectively:
+\[
+                1,\quad4,\quad9,\quad16,\quad25,\quad37,\quad50,\quad65.
+\]
+The lower-rank certificates and an independent integer bivariate-residue checker accompany the note. Lemma~\ref{l:bnd} gives positive dimensions $1,2,3,3,1,13,10,3$ at the respective next multiplicities. These numerical claims beyond $a=7$ are not needed for the counterexample.
+\paragraph{Scope.} The existence of the minors proves a characteristic-zero statement by specialization, with no approximation to line positions. The result says that the threshold in Conjecture~2.5(1) is false for the named split line grids, including a general one. The generic square-curve problem in Conjecture~2.5(2) is a different family; specialization of a \emph{lower} bound does not disprove its different predicted threshold. No statement about priority among subsequent work is needed for the calculation.
+
+\noindent\textit{Primary source:} E.~Guardo and A.~Van Tuyl, \href{https://ms.mcmaster.ca/~vantuyl/papers/ciminuspt.pdf}{Some results on fat points whose support is a complete intersection minus a point}, Conjecture~2.5, p.~263 (2005).\par
+\end{document}

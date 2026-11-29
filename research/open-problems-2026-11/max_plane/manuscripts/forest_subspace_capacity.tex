@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.95in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Subspace containment in a random forest with prescribed offspring}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}\newcommand{\one}{\mathbf1}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Subspace containment in a random forest\par with prescribed offspring}\par\medskip
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+We determine how much of a fixed real subspace a random labelled rooted forest can contain, when the number of children is prescribed at each vertex. For an $E$-edge forest on $N$ vertices, the probability that its edge differences span a given $k$-space is at most $\binom{E}{k}/\binom{N-1}{k}$. We determine all equality cases and the strict second maximum. We also give the two largest distinct cyclic-partition agreements at every prescribed family size and describe all common partitions above an explicit cardinality threshold. Two blocks specialize to the common point mass of maximum-weight Boolean hyperplanes.
+\end{abstract}
+Fix $1\le m\le N$, $E=N-m$, and $p\in\mathbb Z_{\ge0}^N$ with total $E$. Let $F$ be a uniformly random forest of $m$ rooted labelled trees on $[N]$ in which $i$ has exactly $p_i$ children. Set
+\[
+ L_F=\operatorname{span}\{e_i-e_j:ij\in F\}
+ =\{x:\sum_{i\in D}x_i=0\text{ for every component }D\}.
+\]
+This space has dimension $E$. Write $W_X=\{x:\supp x\subseteq X,\ \sum_i x_i=0\}$, and
+$B(N,E,k)=\binom Ek/\binom{N-1}k$.
+
+\begin{thm}\label{main}
+For any $k$-dimensional real $V\subseteq\one^\perp$ one has $\Prob(V\subseteq L_F)\le B(N,E,k)$. In the nontrivial range $m\ge2$, $1\le k\le E$, equality holds exactly when $V=W_X$ for a $(k+1)$-set $X$ containing $\supp p$.
+\end{thm}
+\begin{proof}
+Joining the $m$ roots to a common new vertex gives degree excesses $(p_1,\ldots,p_N,m-1)$, so the Pr\"ufer count is $(N-1)!/[(m-1)!\prod_i p_i!]$. Fix a leaf label $i$ with $p_i=0$. It forms a singleton tree with probability $(m-1)/(N-1)$ or has parent $j$ with probability $p_j/(N-1)$. By the same counting ratios the forest left after deletion is uniform. In the parent case merge coordinates $i,j$ by adding them on $j$ and deleting $i$. The component-sum condition passes exactly to $C_{ij}V$ on the smaller forest, where $\ker C_{ij}=\R(e_i-e_j)$.
+
+The cases $k=0$, $m=1$, $k>E$ are immediate. If some vector in $V$ has $x_i\ne0$, the singleton case fails and every attachment leaves rank at least $k-1$. Thus the bound follows inductively from
+\[
+  \frac{E}{N-1}B(N-1,E-1,k-1)=B(N,E,k).
+\]
+If $x_i=0$ throughout $V$, all branches preserve $k$ and the same result follows from
+\[
+  \frac{m-1}{N-1}B(N-1,E,k)+\frac E{N-1}B(N-1,E-1,k)=B(N,E,k).
+\]
+The latter branch has $k\le N-2$.
+
+Define $i\sim j$ if $e_i-e_j\in V$; this is an equivalence relation. Call $i$ active if the $i$th coordinate does not vanish identically on $V$. For every active leaf $i$, equality requires $i\sim j$ for \emph{every} $j$ with $p_j>0$: an attachment retaining rank $k$ gives a strictly smaller upper bound. If there is any active leaf, all active labels and all positive-offspring labels thus lie in one equivalence class $X$. Then $W_X\subseteq V\subseteq W_X$.
+
+If there is no active leaf, choose an active $i$ and attach $p_i$ distinct inactive leaves successively to it, deleting each after attachment. There are at least $m+p_i-1$ leaves. These positive-probability branches do not change $V$ or its rank, and equality propagates along them. There are at least $k+1$ active labels, all initially of positive offspring; thus even after $p_i$ deletions at least $k$ offspring remain, so the bound on the branch stays nonzero. The resulting active leaf $i$ reduces necessity to the preceding case.
+
+A prescribed component partition with block sizes $|D|$ has probability zero unless $p(D)=|D|-1$ in every block, and otherwise probability $(m-1)!\prod_D(|D|-1)!/(N-1)!$: on each block sum the Pr\"ufer count over its root. If $V=W_X$ and $\supp p\subseteq X$, containment means that $X$ occupies one tree. That block has $E+1$ labels, all others singleton. Choose its $E-k$ additional labels in $\binom{N-k-1}{E-k}$ ways and use the block probability. This gives equality.
+\end{proof}
+
+\section{The strict second maximum}
+\begin{thm}\label{second}
+Among the non-extremal $(V,p)$ in Theorem~\ref{main}, the largest containment probability for $1\le k<E$ is
+\[
+ S(N,E,k)=\binom{E-1}{k}\big/\binom{N-2}{k}.
+\]
+At $k=E\ge2$ the strict second value is $B(N,E,k)/k$, and at $k=E=1$ it is zero.
+\end{thm}
+\begin{proof}
+At $k=E$ a positive result requires $V=L_F$ and prescribes the component partition uniquely. Writing its block sizes as $1+s_i$ with $\sum_i s_i=E$, its weight is proportional to $\prod_i s_i!$. The largest non-extremal product is $(E-1)!$ from $E-1,1$, if $E\ge2$.
+
+Suppose $k<E$. If there are active leaves but the configuration is not extremal, some active leaf $i$ has at least one parent port $j\not\sim i$. Indeed, otherwise all active labels and all positive parents would be equivalent. In the case $k=1$, the total parent weight that can kill the line is at most $E-1$. All the other attachments have bound $B'=B(N-1,E-1,1)$. This gives $[(E-1)+B']/(N-1)=S(N,E,1)$.
+
+For $k\ge2$ a rank-retaining attachment has bound $B'=B(N-1,E-1,k)$. A non-extremal rank-dropping attachment has bound $S'=S(N-1,E-1,k-1)$ inductively. Here $B'=(E-1)S'/(N-2)$. With at least one rank-retaining port the resulting bound is $[(E-1)S'+B']/(N-1)=S(N,E,k)$, unless a rank drop yields an extremal configuration.
+
+In that exception $i\sim j$, $C_{ij}V=W_Y$ with $|Y|=k$, and the remaining offspring are supported in $Y$. The original $V$ is the whole inverse image of $W_Y$. If $j\in Y$ this was already an extremal configuration, excluded. Otherwise $V=W_Y\oplus\R(e_i-e_j)$, with $p_i=0,p_j=1,p(Y)=E-1$. The $Y$-labels must be together and $i,j$ together. Count whether those two groups share a block or are separate, using the block weights from Theorem~\ref{main}. If separate the $i,j$-block has size two and the $Y$-block has size $E$. The exact result is
+\[
+ \frac{\fall E{k+1}+(m-1)\fall{E-1}{k-1}}{\fall{N-1}{k+1}}
+ \le S(N,E,k),
+\]
+using $E-k\ge1$ and the notation $\fall xr=x(x-1)\cdots(x-r+1)$.
+
+If there is no active leaf then necessarily $E\ge k+2$: $E=k+1$ would force exactly $k+1$ active labels of unit offspring and give the main extremum. Delete an inactive leaf. In the singleton branch the problem stays non-extremal. An attachment can become extremal only if $V=W_X$ and one port at its parent is the sole original port outside $X$. This exceptional parent has weight at most one. Using the first bound there and the second everywhere else gives
+\[
+ \frac{m-1}{N-1}\frac{\fall{E-1}k}{\fall{N-3}k}
+ +\frac1{N-1}\frac{\fall{E-1}k}{\fall{N-2}k}
+ +\frac{E-1}{N-1}\frac{\fall{E-2}k}{\fall{N-3}k}
+ =S(N,E,k).
+\]
+At $m=2$ the first branch bound is one, as it should be.
+
+For sharpness when $k<E$, take $V=W_X$, $|X|=k+1$, and only one port outside $X$, at $h$. If $X,h$ share a component, the contribution is $B(N,E,k+1)$. If they do not, the $X$-block has size $E$ and the $h$-block size two. Counting these complementary branches gives $[\fall E{k+1}+(m-1)\fall{E-1}k]/\fall{N-1}{k+1}=S(N,E,k)$.
+\end{proof}
+
+\section{Families of normalized rows}
+For $q$ distinct integer coefficient rows $a^{(j)}\le1$ of length $N$ and total $m$, let $W$ be $(m-1)!/(N-1)!$ times the number of simultaneous unit-sum partitions, with each block cyclically ordered. Put $p^{(j)}=\one-a^{(j)}$.
+\begin{cor}
+Among all such families the maximum $W$ is $B(N,E,k_*)$, where $k_*$ is the least $k$ with $q\le\binom{E+k}k$. For $m\ge2$ and $1\le k_*\le E$, the extremal families are exactly those whose offspring rows are all supported on a single set of $k_*+1$ labels.
+\end{cor}
+\begin{proof}
+Anchor a forest at row one. The common-block condition is containment of the span $V$ of all row differences. If its dimension is $k$, projection onto $k$ suitably chosen coordinates is injective in the affine row space; the projected tuples are nonnegative integers of sum at most $E$. Hence $q\le\binom{E+k}k$. Apply Theorem~\ref{main} and its equality criterion. Choosing any $q$ rows supported on a common $(k_*+1)$-set attains the bound.
+\end{proof}
+At $\binom{2E-1}{E-1}<q\le\binom{2E}{E}$, a positive $W$ allows just one component partition. Its possible weights are $(m-1)!\prod_i s_i!/(N-1)!$, where $s_i\ge0$, $\sum_i s_i=E$ and $q\le\prod_i\binom{2s_i}{s_i}$. The product counts all possible inside-block offspring rows for block sizes $1+s_i$ and the rank threshold forces uniqueness. For $m=2$, $N=n+1$, $W$ is the common Clifton--Huang point mass of $q$ Boolean-cube hyperplanes of maximum weight~\cite{DDLY}; its maximum is exactly $1-k_*/n$. This concerns the \emph{largest possible} common mass, not simultaneous intersection of every family.
+\section{The two largest values at every family size}
+The cardinality in the preceding corollary need not leave room for an extremizer of the fixed-rank second bound. There is nonetheless an exact second value for every $q$.
+
+\begin{thm}\label{qsecond}
+Put $k=k_*$ and $K=\binom{E+k-1}k$. If $1\le k<E$, the second largest \emph{distinct} value of $W$ is $S(N,E,k)$ for $q\le K$ and $B(N,E,k+1)$ for $q>K$. If $k=E\ge2$ it is $B(N,E,E)/E$ for $q\le 2\binom{2E-2}{E-1}$ and zero otherwise. There is only one value if $q=1$, $k>E$, or $k=E=1$.
+\end{thm}
+
+We first establish the required elementary anticoncentration. Split $d+e$ positions into two nonempty groups, with $1\le d<e$, and sample a uniform $d$-subset. The largest point probability of its count in the first group is at most $e/(d+e)$. When $e=d+1$, write the group lengths $2s,2t+1$, where $s\ge1$, $s+t=d$. Each factor in the hypergeometric numerator is bounded by its central binomial coefficient; Vandermonde's identity and just its central and two adjacent terms give
+\[
+\binom{2d}d\ge\binom{2s}s\binom{2t}t
+ \left(1+\frac{2st}{(s+1)(t+1)}\right)\ge
+ \binom{2s}s\binom{2t+1}t .
+\]
+For larger $e$, first declare a uniform position unselected and then sample a $d$-subset of the others. If both groups have at least two positions, induction applies after deletion; if one is a singleton the assertion is immediate. Consequently, whenever $\sum d_j=r<E$, $\sum e_j\le E$ and at least two groups have $d_j\ge1$ (with all retained $d_j$ positive), we have
+\[
+           \prod_j\binom{e_j+d_j}{d_j}\le\binom{E+r-1}r.       \tag{4}
+\]
+Indeed, allocate unused offspring first, coalesce factors to two by Vandermonde and apply the point probability bound.
+
+\begin{thm}\label{star}
+Let $r$ denote the actual affine rank of the family and $Y$ the union of its offspring supports. If $1\le r<E$ and $q>\binom{E+r-1}r$, its common partitions are exactly those with one $(E+1)$-element block containing $Y$ and all other blocks singletons. Thus $W=B(N,E,|Y|-1)$, with zero when $|Y|>E+1$.
+\end{thm}
+\begin{proof}
+In a common partition the offspring total on a block $D$ is fixed at $e_D=|D|-1$. Choose $r$ pivot coordinates on which the affine row space projects injectively; write $d_D$ for their number in each block. Singleton coordinates vanish in every row and cannot be pivots. Suppose two blocks have positive offspring. If one has no pivot, the total available to all pivots is at most $E-1$, giving at most $\binom{E+r-1}r$ rows. Otherwise their number is at most $\prod_D\binom{e_D+d_D}{d_D}$ and (4) gives the same bound. Hence there is exactly one nontrivial block, necessarily as stated. Conversely each such block works; choosing its $E+1-|Y|$ additional labels gives the claimed mass.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{qsecond}]
+For the low-$q$ range, the dimension is at least $k$; rank $k$ has the strict upper bound of Theorem~\ref{second}, and higher rank has upper bound $B(N,E,k+1)<S(N,E,k)$. Fix one external offspring and put all the others in a fixed $(k+1)$-set. Any $q$ of the $K$ rows fill affine dimension $k$ by the rank threshold and give precisely the sharp example in Theorem~\ref{second}. For the high-$q$ range and rank $k$, Theorem~\ref{star} applies. Unless the family attains its primary maximum, $|Y|\ge k+2$, hence $W\le B(N,E,k+1)$, also valid for larger rank. Conversely, $q\ge k+2$ and a family containing the $k+2$ extremes in a $(k+2)$-label face has full dimension there and attains this value.
+
+At $k=E\ge2$ a positive value prescribes its unique partition. If at least two $s_i$ in the preceding product formula are positive, both $\prod_i s_i!$ and the row capacity $\prod_i\binom{2s_i}{s_i}$ are largest at $E-1,1$: merging positive parts increases the upper bound and the successive ratios for both sequences are increasing. The displayed thresholds and the positive second value follow. Beyond its capacity the empty intersection is attained by taking $E+2$ different extreme rows, then filling the family to size $q$. When $E=k=1$ the two rows are distinct extremes and always extremize.
+\end{proof}
+For the Boolean specialization $m=2$, $1\le k<E$, the two branches of the second value in Theorem~\ref{qsecond} are respectively $1-k/(n-1)$ and $1-(k+1)/n$. Direct cubical trace enumeration in dimension six checked all $739\,359$ attainable pairs of an intersection trace and an exact family size, not just the upper closure of the attainable traces.
+
+\begin{thebibliography}{9}
+\bibitem{DDLY} S. Das, V. Djaljapayan, Y.-C. R. Lin and W.-H. Yu, Stability for hyperplane covers, \emph{Electron. J. Combin.} 33(4) (2026), P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

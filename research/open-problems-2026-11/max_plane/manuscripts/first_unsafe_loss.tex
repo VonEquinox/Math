@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.87in,vmargin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={The exact loss at the first unsafe puncture}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\pos}[1]{[#1]_+}
+\title{The exact loss at the first unsafe puncture\hfill}\author{}\date{}
+\begin{document}\maketitle\vspace{-3.5em}
+\begin{abstract}\noindent
+On a smooth transverse plane complete intersection of type $(a,b)$, mark a set of allowed points and require order $m$ vanishing everywhere else. Up to a known sharp cardinality the first degree of a nonzero supported jet is an ordinary translate. If one more point is allowed, its largest possible failure is unbounded in $m$ only for a conic. For every other degree type the failure increases linearly and then saturates at an explicit integer, often just one. One smooth rationally defined configuration, with every geometric point real, realizes the extremum simultaneously in every multiplicity. A finer bound keeps track of each individual contact with the line of allowed points.
+\end{abstract}
+\section{The one-point-over-budget problem}
+Work over an algebraically closed field of characteristic zero. Let $2\le a<b$, $g=b-a$, $h=(a-1)(a-2)/2$. Let $X=V(F,G)\subset\mathbb P^2$ be transverse of type $(a,b)$ with $C=V(F)$ smooth. Choose a common affine chart. For $T\subset X$ let $V_m(T,D)$ be the degree-$\le D$ jet image whose order-$<m$ jets vanish on $R=X\setminus T$; a nonzero jet is required at some allowed point, not necessarily a nonzero value. Let $d_m(T)=\min\{D:V_m(T,D)\ne0\}$. Put $\rho(T)=\min\{D:\mathcal P_D\twoheadrightarrow k^T\}$. Ordinary complete-intersection duality gives $d_1=a+b-2-\rho(T)$. We use the sharp uniform threshold
+\[
+ s_* =\max(g,ag-h),\qquad |T|\le s_*\ \Longrightarrow\ 
+                d_m=(m-1)a+d_1 .
+\]
+Its proof and the width-dependent sharp examples are in the companion \emph{A sharp puncture budget on smooth plane complete intersections}. In particular at $|T|=ag-h+1$ in the range $a\le2g+2$, there is an example with $d_1=2a-2$ and a degree-$3a-3$ double separator nonzero on $T$; a totally real version is recorded in the companion note. For $a=3$ a nontrivial two-torsion class on a plane cubic suffices. We do not suppose every configuration past the threshold is exceptional.
+\begin{theorem}\label{thm}For $|T|=s_*+1$, the maximal value over all configurations of $(m-1)a+d_1-d_m$ is
+\[
+ \boxed{\quad
+ \begin{cases}
+   \lfloor m/2\rfloor,&a=2,\\
+   \min\{m-1,\max(1,\lfloor a/(g+1)\rfloor-1)\},&a\ge3 .
+ \end{cases}\quad}
+\]
+For each $(a,b)$ one pair of smooth rationally defined equations and one marked set attain this in every $m$. All $ab$ intersection points may be real algebraic; rationality of all point coordinates is not asserted.
+\end{theorem}
+\paragraph{Three red points.} For $a=2$ the first unsafe size leaves exactly three red points on a smooth conic. Removing its exact power $p<m$ from any candidate of degree $D$ gives $2(D-2p)\ge3(m-p)$. Conversely, use powers of the three sides of the red triangle, adding two sides in odd multiplicity. No side meets a marked point, hence $d_m=\lceil3m/2\rceil$ and $d_1=2$.
+\paragraph{Genus-limited widths.} Let $a\ge3$, $a\le2t$, $t=g+1$. Then $|R|=a^2+h-1$. If $\rho(T)<g$, the usual socle multiplier already forces translation. Otherwise $d_1\le2a-2$. After peeling $F^p$ let $e=m-p$. If $e=1$ the remaining section is an ordinary separator, so there is no loss. If $e\ge2$, B\'ezout gives $D\ge ma+\lceil e(h-1)/a\rceil\ge ma+a-3$, since $2(h-1)=a(a-3)$. This proves the unit upper bound; the double separator above times $F^{m-2}$ proves equality for all $m\ge2$ in the same geometry.
+\section{The narrow widths: upper bound and actual local word}
+Now $a\ge2t$ and $|T|=t$. If $T$ is not collinear, $\rho(T)\le t-2<g$: to separate one point use a secant of two others missing it, then one line for each remaining point. So take $T$ on $L:y=0$ and $d_1=2a-2$. If a residual section has multiplicity $e$, its saving in degree is at most $e-1$. One direct socle proof: at a nonzero jet of minimal order $j$ multiply by $L^{e-1-j}$ and by a degree-$t-1$ indicator on $T$; some surviving monomial of total order $e-1$ is a single-point socle element in the rectangular complete intersection $(F^{i+1},G^{e-i})$. Its degree bound $a+b-2+ai+b(e-1-i)$ gives the assertion. The same standard argument, choosing a multiplier with first jet in the $G$ direction, proves translation when $\rho(T)<g$.
+Peeling the exact power of $F$ and applying B\'ezout to the $a(a+t-1)-t$ red points also bounds the saving by
+\[
+                 a-2-e(t-1)+\lfloor et/a\rfloor .
+\]
+Write $a=qt+r$, $0\le r<t$. For $e\le q$ the first estimate suffices. For $e\ge q+1$ the displayed expression is nonincreasing and at $q+1$ equals $q+r-t\le q-1$. Thus the total saving is at most $\min(m-1,q-1)$.
+
+\paragraph{White-only test used below.} Write $\sigma=a+b-2$ and local parameters $(s,\tau)=(F,G)$, with inverse point $x_i(s,\tau)$. After dividing the unknown jet by the local Jacobian, the degree-$D$ image is cut out precisely by
+\[
+ \sum_i [s^u\tau^v] w_i(s,\tau)Q(x_i(s,\tau))=0,\quad
+ u+v=m-1,\quad\deg Q\le \sigma-1+au+bv-D .
+\]
+This follows by the free graded $k[z,F,G]$ basis of the homogeneous polynomial ring and its complete-intersection residue pairing (see companion \emph{Local parity checks for jets on complete intersections}). It applies to non-Cartesian intersections; it is not justified by replacing the actual Jacobian by $1$ in a prescribed codeword.
+
+\paragraph{Constant multiplier.} Let $H(x)=\prod_{i=1}^t(x-x_i)$ with distinct rational $x_i$. Suppose up to order $m-1$ the white parameters are $(y,H(x))$. At $D=ma+a-2-k$, each $s^l$ block of the unknown separates. With $d=m-1-l$, tests $y^hQ(x)$ give precisely
+\[
+ \sum_i[\tau^j]w_i(\tau)Q(x_i(\tau))=0,
+ \quad 0\le j\le d,\quad \deg Q\le t(j+1)-2-(d-k),
+ \qquad H(x_i(\tau))=\tau .
+\]
+Indeed $h=d-j$. Normalize by representing $w_i(H(x))H'(x)$ jointly modulo $H^{d+1}$ by a unique $E$ of degree $<t(d+1)$. At level $j$ an ordinary univariate residue gives $\deg(E\bmod H^{j+1})\le d-k$. The last level implies all earlier ones. Thus the block has dimension $\pos{d-k+1}$, the full dimension is $\binom{m-k+1}{2}$ for $0\le k<m$, and it is zero for $k\ge m$. At $k=m-1$ the unique word has $E=1$ and all its values are nonzero.
+
+\section{Why the equality can be totally real}
+There is a small but essential freedom: replacing both local parameters by a common unit times themselves does not change the supported-space dimensions. For an arbitrary unit $U(t)$, $t=(s,\tau)$, the coordinate residue change at $|\beta|=m-1$ has denominator factor $U^{m+1}$ independent of $\beta$. It is canceled, together with the Jacobian of $t\mapsto Ut$, by a single invertible change of the white unknown. One need not appeal to multivariate residues: the coefficient check on the monomial $t^\alpha$ reduces to the homogeneous part of degree $d=|\beta|-|\alpha|>0$ of
+\[
+                 U^{-d}(1+\mathcal E U/U)
+                  =U^{-d}-\mathcal E(U^{-d})/d ,
+\]
+which vanishes for the Euler operator $\mathcal E$. Coefficients are integral polynomials in the coefficients of $U$ and its inverse constant, so the identity persists in small characteristic as well.
+
+Choose $E(y)=\prod_{j=1}^{a-1}(y-z_j)$ with distinct nonzero rational roots and set $G_0=H(x)E(y)$. Choose a product $A$ of $a$ rational lines, with $q$ lines through each $(x_i,0)$; the other $r$ are general. Require that on every horizontal $y=z_j$ these give $a$ distinct roots away from vertical grid nodes, with no root at infinity. Put $F=yE(y)+\epsilon A$. On each vertical column the original $a$ distinct real roots remain real simple for small $\epsilon\ne0$; on every horizontal the roots are exactly those of $A$. No node is counted twice. The result is $ab$ distinct real affine points. Small variation of $A$ within the system of $q$-fold marked points preserves this open property. That system is base-point-free outside the marks ($tq\le a$); the marked gradients of $F$ were nonzero to start with. Bertini gives smooth $F$. Finally replace $G_0$ by $G_0+F B_{t-1}$ to make the second equation smooth without moving the intersection. Rational parameter choices exist in the real open sets. At the marks the original two parameters are $E(y)(y,H(x))$ through order $q-1$; consequently the preceding computation works simultaneously for $m\le q$. Multiply the optimal $q$-word by $F^{m-q}$ for $m>q$ and apply the upper bound. This proves Theorem~\ref{thm} in the narrow case.
+
+\paragraph{A small example.} For $(a,b)=(6,7)$, two allowed points, the maximal losses are $0,1,2,2,2,\ldots$ and the first degrees are $10,15,20,26,32,\ldots$. A different totally real pair with the same marking size has first degrees $10,16,21,27,33,\ldots$. In both examples the proposed curves have rational equations and 42 distinct real intersections, certified by linear factors on the rows and signed rational intervals on the columns. The full spectrum concerns a maximum, not a claim about a general pair.
+
+\paragraph{A finer contact law.} In the collinear case let $c_i=I_{P_i}(C,L)$. For every $k\ge1$ an independent refinement is
+\[
+ \dim V_m(T,ma+a-2-k)\ \le\ 
+     \sum_{e=1}^{m}\pos{e-k-\sum_i(e-c_i)_+}.
+\]
+Moreover, one totally real pair attains this for every $m,k$ at once for each prescribed list $c_i\ge1$, $\sum c_i\le a$. One tangential layer after removing $F$ has length $te$ and annihilates ordinary forms of degree $(t-1)e+k-1$. The classical short-scheme line lemma forces every such functional onto $L$, leaving the bracketed dimension. For equality use the real construction above with $c_i$ rather than $q$ lines at each mark; choose $U(x)$ of degree $\le e-1-k$ divisible by $\prod_i(x-x_i)^{(e-c_i)_+}$. The normalized unknown $U(x_i(\tau))/H'(x_i(\tau))$ kills the error of order $c_i$ between the actual normal coordinate and $y$. It therefore realizes every permitted tangential degree of freedom. The associated graded dimensions add by the exact white restriction kernel $F V_{e-1}(T,D_e-a)$. Full details and the separate all-order equality test for a fixed pair are in the accompanying proof notes.
+\end{document}
