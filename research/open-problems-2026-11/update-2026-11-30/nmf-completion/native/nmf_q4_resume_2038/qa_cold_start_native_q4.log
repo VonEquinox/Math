@@ -1,0 +1,25 @@
+true universal template bank 4 142 79 3
+true universal template bank 5 4112 2881 10
+true universal template bank 6 174380 113498 13
+true universal template bank 7 1204936 1019512 15
+correct immutable binary table verified_atlas43_v2 9088152 d41c1c10b3ac075df6f2af1e40bdbea0610483d87bf11f8d0fa9ca82ae4c6913
+constructed native shadow_orbits43 6cb8013af5b06c7782aad5f37c599cb0db43f19b9bc7688ab68d68549098d379
+multi-deletion orbit layer 4 sources 4 enumerated 31960 distinct keys 1521 degree words 31
+multi-deletion orbit layer 5 sources 81 enumerated 863236 distinct keys 164133 degree words 35
+multi-deletion orbit layer 6 sources 129 enumerated 644976 distinct keys 408740 degree words 23
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+correct immutable binary table verified_ordered43_ext5 4595928 f43b1103d4bcbad1f68c02ef677f5db4db467dcc6efa70d231878cb734be8f25
+constructed native r8_43gen_hyphub43 0d1a02b726d2371cd8a9f7d69335f746e1198da44ad41b778f9a1ec4e7b190f5
+constructed native r8_43post af9c82595ba553022a1441e8451adff525c02accf4c448ac2e7b1717248e0b7a
+constructed native sig8groups 2d711007e6e9878bf59d21343f231a484ea83d69a537cbeef61c0510d207e3f7
+/usr/bin/ld: cannot open output file REPLAY_ROOT/nmf_q4_resume_2038/rank7fresh35/universal_colors7.tmp: No such file or directory
+collect2: error: ld returned 1 exit status
+Traceback (most recent call last):
+  File "REPLAY_ROOT/nmf_q4_resume_2038/restore_cold_native_q4.py", line 22, in <module>
+    native(src,path)
+  File "REPLAY_ROOT/nmf_q4_resume_2038/restore_cold_native_q4.py", line 13, in native
+    sp.run(['g++',*flags,'--param','ggc-min-expand=15','--param','ggc-min-heapsize=16384','-std=c++17',src,'-o',tmp],check=True);tmp.replace(dst);print('constructed native',dst.name,SHA(dst.read_bytes()),flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O1', '--param', 'ggc-min-expand=15', '--param', 'ggc-min-heapsize=16384', '-std=c++17', 'universal_colors7.cpp', '-o', PosixPath('REPLAY_ROOT/nmf_q4_resume_2038/rank7fresh35/universal_colors7.tmp')]' returned non-zero exit status 1.

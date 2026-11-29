@@ -1,0 +1,6 @@
+n 1 normals 8 different true S_n traces 2
+n 2 normals 36 different true S_n traces 5
+n 3 normals 120 different true S_n traces 15
+n 4 normals 330 different true S_n traces 48
+n 5 normals 792 different true S_n traces 147
+PASS all finite fingerprints agree exactly with complete Boolean masks quotiented by n! permutations

@@ -1,0 +1,33 @@
+ n=1 affine dimension=0 #traces=1
+antichain traces 1 proper-layer candidates 0 native maxima at rank n
+PASS n=1 all attainable nonempty nonorigin real hyperplane traces=1 attained equality=1 per min: 1:1/1
+ n=2 affine dimension=0 #traces=3
+ n=2 affine dimension=1 #traces=3
+antichain traces 4 proper-layer candidates 2 native maxima at rank n 1:0/2
+PASS n=2 all attainable nonempty nonorigin real hyperplane traces=6 attained equality=4 per min: 1:5/3 2:1/1
+ n=3 affine dimension=0 #traces=7
+ n=3 affine dimension=1 #traces=21
+ n=3 affine dimension=2 #traces=11
+antichain traces 18 proper-layer candidates 15 native maxima at rank n 1:0/6 2:0/6
+PASS n=3 all attainable nonempty nonorigin real hyperplane traces=39 attained equality=15 per min: 1:28/10 2:10/4 3:1/1
+ n=4 affine dimension=0 #traces=15
+ n=4 affine dimension=1 #traces=105
+ n=4 affine dimension=2 #traces=205
+ n=4 affine dimension=3 #traces=95
+antichain traces 136 proper-layer candidates 132 native maxima at rank n 1:6/12 2:4/12 3:0/12
+PASS n=4 all attainable nonempty nonorigin real hyperplane traces=420 attained equality=56 per min: 1:277/35 2:123/15 3:19/5 4:1/1
+ n=5 affine dimension=0 #traces=31
+ n=5 affine dimension=1 #traces=465
+ n=5 affine dimension=2 #traces=2515
+ n=5 affine dimension=3 #traces=4935
+ n=5 affine dimension=4 #traces=2629
+antichain traces 2275 proper-layer candidates 2270 native maxima at rank n 1:33/60 2:20/60 3:15/60 4:0/60
+PASS n=5 all attainable nonempty nonorigin real hyperplane traces=10575 attained equality=220 per min: 1:6296/126 2:3686/66 3:556/21 4:36/6 5:1/1
+ n=6 affine dimension=0 #traces=63
+ n=6 affine dimension=1 #traces=1953
+ n=6 affine dimension=2 #traces=25865
+ n=6 affine dimension=3 #traces=152635
+ n=6 affine dimension=4 #traces=353563
+ n=6 affine dimension=5 #traces=223559
+antichain traces 105166 proper-layer candidates 105160 native maxima at rank n 1:36/60 2:20/60 3:15/60 4:12/60 5:0/60
+PASS n=6 all attainable nonempty nonorigin real hyperplane traces=757638 attained equality=852 per min: 1:374229/462 2:325725/270 3:54713/84 4:2901/28 5:69/7 6:1/1

@@ -1,0 +1,24 @@
+peel 11
+A,B,D 35 13 44 matrix (249, 1)
+full minor True 1
+peel 10
+A,B,D 39 19 54 matrix (874, 203)
+pivots 96 of 203
+full minor True 203
+peel 9
+A,B,D 43 25 64 matrix (2265, 1289)
+pivots 96 of 1289
+full minor True 1289
+peel 8
+A,B,D 47 31 74 matrix (4881, 3841)
+pivots 96 of 3841
+pivots 2016 of 3841
+full minor True 3841
+peel 7
+A,B,D 51 37 84 matrix (9289, 8359)
+pivots 96 of 8359
+pivots 2016 of 8359
+pivots 3936 of 8359
+pivots 5856 of 8359
+pivots 7776 of 8359
+full minor True 8359

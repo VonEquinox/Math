@@ -1,0 +1,17 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W20 H3 orbit 10 b reps [1, 4, 5] size 12
+scope patterns 20 24 raw-short templates by T {(2, 4, 4): 11, (4, 2, 4): 43, (4, 3, 3): 2, (4, 4, 2): 57}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W20 N24 root 0 group 0/4 F 2560 signed 28160 liveRaw 28160 all3 1210 joins 113984 15936 left 0
+LOCAL W20 N24 root 0 group 1/4 F 5120 signed 138240 liveRaw 138240 all3 5940 joins 560768 86528 left 0
+LOCAL W20 N24 root 0 group 2/4 F 15280 signed 158560 liveRaw 158560 all3 9208 joins 786752 152288 left 0
+LOCAL W20 N24 root 0 group 3/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 1 group 0/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 1 group 1/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 1 group 2/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 1 group 3/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 2 group 0/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 2 group 1/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 2 group 2/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+LOCAL W20 N24 root 2 group 3/4 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 left 0
+FINISH W20 N24 F 17840 signed 304480 liveRaw 304480 all3 15478 joins 1382848 252704 survivors 0 beforeFull 12320 fullCover 2560/12320 global support geos 17600 remainders 17600 independent 0 joined 0

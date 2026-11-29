@@ -1,0 +1,75 @@
+WEDGE starts 185405440 1
+185405440 1 positive needs 42 responders 734 physical subset 4709
+ opt 185405440 0 450 165 -0.14333
+PASS global complete twofold plus original integer feasibility certificate 185405440 1 3
+WEDGE solve 185405440 1 1 [0, 1, 0, 0, 0]
+WEDGE FAMILY 185405440 0 unresolved
+WEDGE starts 185729552 1
+185729552 1 positive needs 42 responders 811 physical subset 5037
+ opt 185729552 0 450 369 -0.14133
+PASS global complete twofold plus original integer feasibility certificate 185729552 1 5
+WEDGE solve 185729552 1 1 [0, 1, 0, 0, 0]
+WEDGE FAMILY 185729552 0 unresolved
+WEDGE starts 207685640 1
+207685640 1 positive needs 42 responders 766 physical subset 4905
+ opt 207685640 0 450 179 -0.15553
+PASS global complete twofold plus original integer feasibility certificate 207685640 1 5
+WEDGE solve 207685640 1 1 [0, 1, 0, 0, 0]
+WEDGE FAMILY 207685640 0 unresolved
+WEDGE starts 111480832 2
+111480832 1 positive needs 42 responders 954 physical subset 5180
+ opt 111480832 0 450 26 -0.18281
+PASS global complete twofold plus original integer feasibility certificate 111480832 1 2
+111480832 1 positive needs 42 responders 663 physical subset 4537
+ opt 111480832 0 450 4 -0.1953
+PASS global complete twofold plus original integer feasibility certificate 111480832 1 1
+WEDGE solve 111480832 1 2 [0, 2, 0, 0, 0]
+WEDGE FAMILY 111480832 0 unresolved
+WEDGE starts 218400768 3
+218400768 1 positive needs 35 responders 1388 physical subset 7131
+ opt 218400768 0 450 420 -0.33333
+PASS global complete twofold plus original integer feasibility certificate 218400768 1 6
+218400768 1 positive needs 35 responders 1131 physical subset 6487
+ opt 218400768 0 450 420 -0.33333
+PASS global complete twofold plus original integer feasibility certificate 218400768 1 5
+218400768 1 positive needs 35 responders 1017 physical subset 6078
+ opt 218400768 0 450 420 -0.44444
+PASS global complete twofold plus original integer feasibility certificate 218400768 1 3
+WEDGE solve 218400768 1 3 [0, 3, 0, 0, 0]
+WEDGE FAMILY 218400768 0 unresolved
+WEDGE starts 119605256 3
+119605256 1 positive needs 42 responders 876 physical subset 5164
+ opt 119605256 0 450 287 -0.09715
+PASS global complete twofold plus original integer feasibility certificate 119605256 1 5
+119605256 1 positive needs 42 responders 757 physical subset 4927
+ opt 119605256 0 450 59 -0.1191
+PASS global complete twofold plus original integer feasibility certificate 119605256 1 5
+119605256 1 positive needs 42 responders 695 physical subset 4806
+ opt 119605256 0 450 25 -0.18791
+PASS global complete twofold plus original integer feasibility certificate 119605256 1 1
+WEDGE solve 119605256 1 3 [0, 3, 0, 0, 0]
+WEDGE FAMILY 119605256 0 unresolved
+WEDGE starts 172363780 3
+172363780 1 positive needs 42 responders 929 physical subset 5509
+ opt 172363780 0 450 91 -0.11147
+PASS global complete twofold plus original integer feasibility certificate 172363780 1 3
+172363780 1 positive needs 42 responders 800 physical subset 5193
+ opt 172363780 0 450 41 -0.12801
+PASS global complete twofold plus original integer feasibility certificate 172363780 1 4
+172363780 1 positive needs 40 responders 915 physical subset 5336
+ opt 172363780 0 450 334 -0.12047
+PASS global complete twofold plus original integer feasibility certificate 172363780 1 4
+WEDGE solve 172363780 1 3 [0, 3, 0, 0, 0]
+WEDGE FAMILY 172363780 0 unresolved
+WEDGE starts 184844420 3
+184844420 1 positive needs 40 responders 1061 physical subset 5632
+ opt 184844420 0 450 286 -0.12602
+PASS global complete twofold plus original integer feasibility certificate 184844420 1 5
+184844420 1 positive needs 40 responders 979 physical subset 5570
+ opt 184844420 0 450 257 -0.08838
+PASS global complete twofold plus original integer feasibility certificate 184844420 1 3
+184844420 1 positive needs 40 responders 979 physical subset 5672
+ opt 184844420 0 450 238 -0.07455
+PASS global complete twofold plus original integer feasibility certificate 184844420 1 4
+WEDGE solve 184844420 1 3 [0, 3, 0, 0, 0]
+WEDGE FAMILY 184844420 0 unresolved

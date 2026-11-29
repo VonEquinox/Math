@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.96in,vmargin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Prb}{Pr}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A sharp sign bound for Boolean hyperplane weights}\par\medskip
+{\small Research note, 28 November 2026}
+\end{center}
+\noindent
+For a real hyperplane $c\cdot x=1$ put
+\[
+ w(c)=\sum_{\substack{\varnothing\ne S\subseteq[n]\\\sum_{i\in S}c_i=1}}
+            \frac{1}{|S|\binom{n}{|S|}},
+ \qquad d=(c_1,\dots,c_n,2-\textstyle\sum_i c_i).
+\]
+We show that just two statistics determine the greatest possible weight
+of an integral hyperplane: the numbers of positive and negative entries of
+$d$. The proof uses a marked step in a walk sampled without replacement.
+For arbitrary real entries it gives a quantitative sign-balance condition
+for the near-unit regime of Das, Djaljapayan, Lin and Yu's Question~13
+\cite{ddly}; it is not a complete classification of that regime.
+
+\begin{theorem}\label{main}
+Write $P=\#\{i:d_i>0\}$, $Q=\#\{i:d_i<0\}$ and $A=\#\{i:d_i\ge1\}$.
+If $d$ is integral, then
+\[
+ w(c)\ \le\ \min\{1,(P-1)/(Q+1)\}.
+\]
+This is sharp for every feasible pair $P,Q$. If $P>Q+2$, equality holds
+exactly when every positive entry is $1$. If $P\le Q+2$, all equality
+cases, ignoring zero entries, are as follows.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $P=1$: the weight is zero.
+\item $P=2$: either the positive entries are $1,D+1$, where $D$ is the
+total absolute negative mass, or all negative magnitudes are one number
+$g\ge1$ and both positive entries are $1\pmod g$.
+\item $P\ge3$: every negative entry is $-1$.
+\end{enumerate}
+For arbitrary real $d$, $2w(c)-1\le\min\{1,(A-1)_+/(Q+1)\}$.
+\end{theorem}
+
+\paragraph{Two elementary representations.}
+An augmented split is an unordered bipartition of the $n+1$ labels into
+two sets of sum $1$. If one part has size $s$, its weight
+$(s-1)!(n-s)!/n!$ is unchanged by replacing it by its complement.
+Thus any entry of $d$ can be omitted to form a chart $c$, without
+changing $w$. A zero step can be deleted by Pascal's identity for these
+weights; it can also be ignored in a random ordering.
+
+Consider the successive strictly increasing positive record heights of a
+uniform ordering of the visible steps, with $0$ included as the initial
+level. If $1$ is its $k$th such record, pay $1/k$, otherwise pay zero.
+The expected payment is $w$. Here is a direct count. Fix a set of sum
+$1$, a cyclic ordering of it, and a linear ordering of all remaining
+steps. Extend the ordered cycle periodically; its unwrapped height
+increases by exactly $1$ per period. The times that strictly exceed
+every earlier height are periodic, and there is some positive number $k$
+of them in each period (one may test a single preceding period). A cut
+yields a linear record at height $1$ on completing the period precisely
+when the cut itself is such a time. Each of these $k$ cuts arrives at
+the $k$th positive record, so their payments sum to one. Conversely a
+paying ordering specifies its unique prefix ending at record height $1$,
+and so recovers the fixed object. There are $(s-1)!(n-s)!$ objects on an
+$s$-element hit, which proves the formula. In the integral case a record
+of height $1$ can only be the first strictly positive height $U$, hence
+$w=\Prb(U=1)$. In all cases $2w-1\le\Prb(U=1)$.
+
+\begin{lemma}[Marked negative slot]\label{slot}
+Read a uniformly random ordering of nonzero labelled real steps. For a
+fixed label of value $a$ and $h>0$, the probability that this step ends
+the first strictly positive prefix at exactly $h$ is zero if $a<h$, and
+at most $1/(Q+1)$ otherwise, where $Q$ is the number of negative steps.
+\end{lemma}
+\begin{proof}
+Reverse the entire block strictly preceding the marked label; this
+involution preserves uniformity. The original success condition becomes
+the following one: immediately before the mark, height $h-a$ is a weak
+running minimum, including the initial height in the comparison. Indeed,
+in the reversed block the heights are $h-a$ minus the original prefixes.
+
+Regard the mark as an extra negative slot. Fix a uniformly chosen
+word of slot signs, and fix independently the relative orders of the
+other positive and the genuinely negative labels. Choose the marked slot
+uniformly from the $Q+1$ negative slots; fill the others in their fixed
+orders. For each candidate slot, its prefix is that of the \emph{same}
+reference word: place the genuine negative labels into the first $Q$
+negative slots and any negative dummy in the last. At most one candidate
+can immediately follow a weak minimum of the prescribed height. If that
+candidate is passed, the next step of the reference word is negative,
+placing the running minimum strictly below the target forever. This
+argument is independent of the dummy's value; unequal genuine negative
+steps are not treated as identically valued.
+\end{proof}
+
+\begin{proof}[Proof of the bounds]
+When an augmented entry is at least $1$, omit one such entry. First
+passage at $1$ must end at one of the $A-1$ other entries of size at least
+$1$. Apply Lemma~\ref{slot} to these mutually exclusive possibilities
+and use the two record formulas above. When $A=0$, no first positive
+height can equal $1$ and the real bound follows. Integral augmented
+entries have positive sum $2$ and hence $P=A\ge1$.
+\end{proof}
+
+\paragraph{Sharpness.}
+Suppose all negative entries are $-1$. Omit a positive label $B$ and
+mark another positive label $a$. Set the dummy to $-1$. The terminal
+height of the reference word is $2-B-a-1\le-a$. All descents have size
+one, so the first visit to $-a$ comes immediately after a weak minimum
+at $1-a$. The unique admissible slot exists in every reference word:
+each visible positive label contributes exactly $1/(Q+1)$. Thus
+$w=(P-1)/(Q+1)$ for \emph{every} positive integer composition of
+$Q+2$ into $P$ parts. This realizes any $1\le P\le Q+2$. For $P>Q+2$
+take $P$ positive units and negative magnitudes summing to $P-2$.
+Upon omitting a unit the terminal height is $1$, and positive steps
+are at most one, so $w=1$. Conversely if an integral entry exceeds
+one, omit another entry and order the large jump first, giving $w<1$.
+The case $Q=0$ is already included: the positive parts then sum to two.
+
+\paragraph{Necessity of the equality types.}
+For $P=1$ omit the unique positive. Otherwise let $P\le Q+2$. Choose any
+two positive labels $a,B$ (marked and omitted). Equality requires a valid
+slot for every reference word. Put all negative slots first: every
+ordering of the genuine negative magnitudes must have a prefix summing
+to $a-1\in[0,D]$, with empty and full prefixes allowed.
+
+If all orderings of a positive list of total $D$ attain $x\in(0,D)$ as
+a prefix sum, all its entries are equal. Indeed, choose a nonempty proper
+subcollection of sum $x$. Place an arbitrary entry of it last and an
+arbitrary complementary entry immediately after it. Swapping those two
+must preserve a prefix of sum $x$; strict positivity forces equality of
+the swapped entries. Conversely an equal list attains exactly the
+multiples of its entry. Hence if the negative magnitudes are unequal,
+every positive is either $1$ or $D+1$. If a $D+1$ occurs, the other
+positives sum to $1$, leaving precisely the two stated entries.
+Otherwise $P=D+2\ge Q+2$, with equality only if the magnitudes were
+actually all one.
+
+If all negative magnitudes equal $g\ge2$, every positive is
+$1\pmod g$. For $P\ge3$ put a third positive $b$ first and then all
+$Q+1$ negative slots; take the dummy to be $-g$. At each negative
+slot the preceding height is $b-jg\equiv1\pmod g$, never $1-a\equiv0$.
+This reference word has no eligible slot. For $P=2$, on omitting $B$
+only $a$ remains positive. Equality means precisely that every negative
+ordering does have a prefix of mass $a-1$, which gives and proves
+sufficiency of exactly the two cases above. This proves the theorem.
+
+\begin{corollary}
+If $w\ge1-r/n>1/2$, then $A\ge2$ and
+$Q-A+2\le 2r(Q+1)/n\le2r$. In the integral case
+$Q-P+2\le r(Q+1)/n\le r$.
+\end{corollary}
+\noindent
+Indeed, apply the respective bounds and use $A+Q\le n+1$. The
+gap in sign counts is bounded even if steps have arbitrary magnitudes.
+For example $(2^s,(-1)^{2s-2})$, where exponents denote multiplicities,
+has weight $(s-1)/(2s-1)$ exactly.
+
+\begin{thebibliography}{1}
+\bibitem{ddly} S. Das, V. Djaljapayan, Y.-c. R. Lin and W.-H. Yu,
+\emph{Stability for Hyperplane Covers}, Electronic Journal of
+Combinatorics 33 (2026), P4.37.
+\href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

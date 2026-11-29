@@ -1,0 +1,6 @@
+physical harder original prefix 7 3 unsat new overlap plans 12 old 128 source incidence 7 tally Counter({('unsat', True): 1})
+physical harder original prefix 7 225 unsat new overlap plans 1 old 72 source incidence 3 tally Counter({('unsat', True): 2, ('sat', False): 2})
+physical harder original prefix 7 283 unsat new overlap plans 2 old 72 source incidence 3 tally Counter({('unsat', True): 3, ('sat', False): 3})
+physical harder original prefix 7 342 sat new overlap plans 1 old 150 source incidence 3 tally Counter({('sat', False): 4, ('unsat', True): 3, ('sat', True): 1})
+physical harder original prefix 7 384 unsat new overlap plans 7 old 96 source incidence 3 tally Counter({('sat', False): 5, ('unsat', True): 4, ('sat', True): 1})
+FINAL 7 11 Counter({('sat', False): 5, ('unsat', True): 4, ('sat', True): 2})

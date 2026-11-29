@@ -1,0 +1,6 @@
+n 30 parallel support subspace 7 local relation rank 25
+affine feasible at mandatory native reverse-pair or triangle 120 (0, 1, 4, 6, 7, 12, 17, 20, 23) [8, 10, 15]
+affine feasible at mandatory native reverse-pair or triangle 120 (0, 1, 4, 6, 7, 12, 17, 20, 23) [3, 8, 26]
+affine feasible at mandatory native reverse-pair or triangle 120 (0, 1, 4, 6, 7, 12, 17, 20, 23) [8, 27, 28]
+affine feasible at mandatory native reverse-pair or triangle 120 (0, 1, 4, 6, 7, 12, 17, 20, 23) [8, 29]
+all exact gauge topology tests {((30, 3), 'test'): 42, ((30, 2), 'test'): 8, ((120, 2), 'test'): 16, ((120, 3), 'test'): 116, ((120, 3), 'affine'): 3, ((120, 2), 'affine'): 1}

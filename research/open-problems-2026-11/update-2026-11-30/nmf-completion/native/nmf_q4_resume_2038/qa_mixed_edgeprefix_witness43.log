@@ -1,0 +1,16 @@
+mixed 10x9_7279.words independent full-shape exact witness: 671 481 558 342 824 968 752 896 896
+mixed 10x9_7653.words independent full-shape exact witness: 679 347 732 248 804 904 912 864 960
+mixed 10x9_7653.words independent full-shape exact witness: 423 603 760 220 804 904 912 864 960
+mixed 9x9_1175.words independent full-shape exact witness: 499 311 317 474 492 112 208 416 448
+mixed 9x9_1175.words independent full-shape exact witness: 499 311 317 474 492 112 400 224 448
+mixed 9x9_2393.words independent full-shape exact witness: 499 423 429 250 476 112 304 448 448
+mixed 9x9_2393.words independent full-shape exact witness: 499 423 429 474 252 112 304 448 448
+PASS 7 distinct excluded input witnesses on all signs in mixed sampling
+edgeprefix 10x9_7279.words independent full-shape exact witness: 671 481 558 342 824 968 752 896 896
+edgeprefix 10x9_7653.words independent full-shape exact witness: 679 347 732 248 804 904 912 864 960
+edgeprefix 10x9_7653.words independent full-shape exact witness: 423 603 760 220 804 904 912 864 960
+edgeprefix 9x9_1175.words independent full-shape exact witness: 499 311 317 474 492 112 208 416 448
+edgeprefix 9x9_1175.words independent full-shape exact witness: 499 311 317 474 492 112 400 224 448
+edgeprefix 9x9_2393.words independent full-shape exact witness: 499 423 429 250 476 112 304 448 448
+edgeprefix 9x9_2393.words independent full-shape exact witness: 499 423 429 474 252 112 304 448 448
+PASS 7 distinct excluded input witnesses on all signs in edgeprefix sampling

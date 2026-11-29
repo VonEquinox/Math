@@ -1,0 +1,12 @@
+all terminal 7D original traces PASS; 3022 sorted types, 2908 types via true layer price, 299222 full-labelled native rows explicitly evaluated, 22 overprice real rows each excluded by certified contraction; target 817610
+native positive twofold grid 4 63 812910 817610
+PASS integer signed capacity; same price fails absent penalty 01113cf8e1c004e6b6b1c401 [['77371547603241446534283264', 2, 1404]]
+all terminal 7D original traces PASS; 3155 sorted types, 3000 types via true layer price, 531174 full-labelled native rows explicitly evaluated, 0 overprice real rows each excluded by certified contraction; target 766259
+native positive twofold grid 6 868 746070 766259
+PASS integer signed capacity; same price fails absent penalty 035227d4846afdc5d1aedadc [['50', 2, 5934]]
+all terminal 7D original traces PASS; 3155 sorted types, 3046 types via true layer price, 307510 full-labelled native rows explicitly evaluated, 6 overprice real rows each excluded by certified contraction; target 784110
+native positive twofold grid 6 868 766000 784110
+all terminal 7D original traces PASS; 3155 sorted types, 3046 types via true layer price, 307510 full-labelled native rows explicitly evaluated, 6 overprice real rows each excluded by certified contraction; target 784770
+native positive twofold grid 6 868 769280 784770
+PASS verified physical signed price; unneeded on this proof row 138d97bc3cc87fcf2def1abc
+observed signed-price dependency 2 of 3, not a graph completion

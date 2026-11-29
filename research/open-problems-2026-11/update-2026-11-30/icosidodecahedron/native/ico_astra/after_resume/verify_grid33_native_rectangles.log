@@ -1,0 +1,3 @@
+n 30 parallel support subspace 7 local relation rank 25
+PASS all exact native rectangles (2235), reverse extension canonical layouts (1080), independently matched same literal 270 nine sets
+PASS each of 270 receiver sets has exactly one layout hash under row/column permutations and transposition, and exactly four distinct minimum-base presentations

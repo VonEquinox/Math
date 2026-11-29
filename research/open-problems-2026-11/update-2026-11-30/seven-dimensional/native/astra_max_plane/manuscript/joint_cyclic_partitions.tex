@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.92in,vmargin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Sharp simultaneous balance for cyclic set partitions}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\one}{\mathbf1}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\setlength{\emergencystretch}{1.7em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Sharp simultaneous balance for cyclic set partitions}\par\medskip
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+Two lists of $N$ integers at most one have common positive sum $m$. We partition the labels into $m$ blocks of sum one in both lists, equipping each block with a cyclic order. The number of such objects is at least $(N-m)!$. We classify the equality cases and determine the second-smallest value. Under the natural normalized measure we also determine the two largest agreement probabilities of distinct lists. For two distinct maximum-weight hyperplanes of the Boolean cube, this gives the two ends of their common-weight spectrum, including a single exceptional second minimum in dimension five. The proofs use a pairing of marked ports and deletion of a leaf in a random forest with fixed offspring counts.
+\end{abstract}
+
+Let $1\le m\le N$ and let two vectors $a,b\in\mathbb Z^N$ have entries at most one and equal total $m$. A set partition $\Pi$ is \emph{balanced} for $a$ if every block has $a$-sum one; it then has $m$ blocks. Set
+\[
+ p_i=1-a_i,\quad q_i=1-b_i,\quad E=N-m,\qquad
+ F=\sum_{\Pi\ \text{balanced for }a,b}\prod_{D\in\Pi}(|D|-1)!,
+ \qquad W=\frac{(m-1)!}{(N-1)!}F .
+\]
+Each factorial counts labelled cyclic orders in its block. In Section~\ref{sec:forests} we verify that $W$ is the proportion of the $a$-balanced cyclic partitions which also balance $b$. If $m=1$, or $E=0$, then $W=1$ throughout. For $m\ge2$ the four endpoints below concern the lower end over all lists and the upper end over \emph{distinct} lists.
+\begin{thm}\label{main}
+The minimum of $F/E!$ is one. For $m\ge2$ equality holds exactly when, after possibly exchanging the rows, $a=\one_X$ for an $m$-set $X$ and $b_i=1$ on $X^c$. If $E\ge1$, the next distinct value is
+\[
+ 1+(m-1)\gamma_{E,m},\quad
+ \gamma_{1,m}=1,\qquad
+ \gamma_{E,m}=\min\!\left\{\frac1E,\frac{\max(1,E-m-1)}{\binom E2}\right\}\quad(E\ge2).
+\]
+For $p\ne q$, the largest value of $W$ is $E/(N-1)$, attained exactly when $|\supp p\cup\supp q|=2$. If $E\ge2$ the next distinct value is $(E-1)/(N-2)$.
+\end{thm}
+
+\section{Pairing ports}
+At vertex $i$ give names to $q_i$ outgoing and $p_i$ incoming ports. A bijection $\sigma$ from the outgoing to the incoming ports gives a directed multigraph (loops permitted). There are $E!$ such bijections. For a weak component $C$ the deficit $t_C=|C|-|E(C)|$ is an integer at most one; the deficits sum to $m$. Deficit one is equivalent to being a tree, including an isolated vertex.
+
+A partition is compatible with $\sigma$ if each block is a union of weak components of total deficit one. There is always at least one. If every component is a tree, take the components. Otherwise, writing $-h$ for the total deficit of the non-trees, join all non-trees to any $h+1$ of the $m+h$ tree components, leaving the other $m-1$ separate. Every resulting block $D$ has both its incoming and outgoing port sums equal to $|D|-1$. Conversely, a partition balanced for both rows is compatible with exactly $\prod_D(|D|-1)!$ bijections: its matched ports must simply stay inside each block. Thus, using the uniform random bijection,
+\begin{equation}\label{pair}
+  F/E!=\EE_\sigma\,\#\{\Pi:\Pi\text{ compatible with }\sigma\}
+       \ \ge\ 1+(m-1)\Prob(\text{an undirected cycle}).
+\end{equation}
+Indeed, whenever there is a cycle the construction gives at least $\binom{m+h}{h+1}\ge m$ distinct partitions. A single unicyclic component gives exactly $m$ choices.
+
+For $m\ge2$ equality $F=E!$ holds precisely when every matching is a forest. A vertex with $p_iq_i>0$ allows a loop; if the supports are disjoint but there are $p_i\ge2$, $q_j\ge2$, two parallel edges are possible. Otherwise the supports are disjoint and one side consists entirely of singleton ports, so all matchings are disjoint unions of stars. With $p_i\le1$ this says precisely that $a=\one_X$ and $q$ is supported on $X$. Such lists exist for every $N,m$: assign one incoming port to each of the $E$ labels outside $X$ and distribute the $E$ outgoing ports arbitrarily on $X$.
+
+\section{The next value and a collision bound}
+\begin{lem}\label{collide}
+Consider two partitions of $E\ge2$ objects, neither discrete, with $E-\alpha$ and $E-\beta$ blocks. After a uniformly random relabelling, the probability that some two distinct objects are co-blocked in both partitions is at least
+\[
+       \min\bigl\{1/E,(\alpha+\beta-1)/\tbinom E2\bigr\}.
+\]
+\end{lem}
+\begin{proof}
+Regard each partition as vertex-disjoint cliques. Exchange them to give their clique graphs $A\le B$ edges respectively, so $A\ge\alpha,B\ge\beta$. Write $M=\binom E2$. Testing one edge of the first graph gives probability $B/M$, enough if $B\ge(E-1)/2$. In the other case, if the first graph has two disjoint edges, their joint hit probability is at most
+\[
+ \frac{B(B-1)}{M\binom{E-2}{2}}\le\frac1M.
+\]
+Here $E\ge4$ and $((E-1)/2)((E-3)/2)\le\binom{E-2}{2}$. The union probability is at least $(2B-1)/M\ge(\alpha+\beta-1)/M$. If there is no disjoint pair, the nontrivial part of the first graph is a single edge or a triangle. In the first case $\alpha=1$. In the second, $\alpha=2$; if the second graph has a clique of size at least three then $B\ge\beta+1$. Otherwise the second graph is a matching, so testing two adjacent triangle edges gives disjoint hit events of total probability $2B/M$.
+\end{proof}
+
+If the equality conditions already proved fail, a mixed port label allows a specified loop with probability $1/E$. Otherwise the two port supports are disjoint and each has a repeated label. Partition each side's $E$ ports by label. The above parameters satisfy $\alpha+\beta\ge E-m$ because the two supports contain at most $N$ vertices altogether; also $\alpha,\beta\ge1$. A common clique edge gives parallel matched edges. Lemma~\ref{collide} and~\eqref{pair} establish the lower bound for the second value when $E\ge2$. For $E=1$ only the loop case is possible.
+
+For sharpness of the $1/E$ candidate let $E$ labels each emit one port, one of them $u$ receive one port, and put all other incoming ports outside these $E$ labels. A cycle occurs precisely when $u$ has a loop. Its component is unicyclic and there are no other cycles. If $t=\max(1,E-m-1)$ and $t/\binom E2\le1/E$, use $E-1$ pure emitters with degrees $2,1,\ldots,1$. On disjoint recipients place $t$ degrees two and $E-2t$ degrees one. This uses $2E-1-t\le N$ labels and $t\le(E-1)/2$. The only possible cycle is a parallel pair between the double emitter and a double recipient, of probability $t/\binom E2$. In either construction~\eqref{pair} is exact. This proves the lower two endpoints of Theorem~\ref{main}.
+
+\section{The two upper endpoints}\label{sec:forests}
+In a uniform rooted forest with prescribed numbers $p_i$ of children, the vertex blocks are distributed as the normalized $a$-balanced cyclic partitions. Indeed, join the $m$ roots to a new vertex $\rho$ to obtain a tree with degree excesses $(p_1,\ldots,p_N,m-1)$. The Pr\"ufer enumeration gives $(N-1)!/[(m-1)!\prod_i p_i!]$ forests. A block $D$ with $s=|D|$ has $(s-1)!/\prod_{i\in D}p_i!$ possible rooted trees: for $s\ge2$ the sum over roots is $(s-2)!\sum_{i\in D}p_i/\prod p_i!$, and $s=1$ is immediate. Thus $W$ is the probability that this forest partition balances $b$ as well.
+
+Delete a fixed $p$-leaf $i$ ($p_i=0$). It is a singleton component with probability $(m-1)/(N-1)$, and is attached to vertex $j$ with probability $p_j/(N-1)$. These follow by forest count ratios, since a deleted forest has a unique reinsertion at the prescribed place. In the singleton case $q_i=0$ is necessary and $m$ falls by one. In the $j$ case use $p'_j=p_j-1,\ q'_j=q_j+q_i-1$ and delete $i$; other entries are unchanged. All contractions below have $q'_j\ge0$.
+
+If the supports differ we can take $p_i=0<q_i$, exchanging the two rows if necessary. The singleton branch fails, so $W\le E/(N-1)$. If the supports agree, some common zero leaf exists because $E<N$. After its deletion the rows remain distinct in every branch. Induction gives
+\[
+ W\le\frac{m-1}{N-1}\frac{E}{N-2}
+       +\frac E{N-1}\frac{E-1}{N-2}=\frac{E}{N-1}.
+\]
+When $m-1=1$ the first branch bound is exactly one, and the case $E=1$ has differing supports.
+
+Now suppose $|\supp p\cup\supp q|\ge3$ (hence $E\ge2$). For a mismatched leaf $p_i=0<q_i$, an attachment can make the residual rows equal only if the original difference is supported on $i$ and that parent $j$. At most one parent does this, with $p_j\le E-1$ by the support-union assumption. The first upper bound on all other attachments yields
+\[
+ W\le\frac{E-1}{N-1}+\frac{1}{N-1}\frac{E-1}{N-2}=\frac{E-1}{N-2}.
+\]
+If the supports agree, delete a common zero leaf. In the singleton branch the support union is unchanged. An attachment can reduce it to size two only when it originally has size three and $p_j=q_j=1$. The two differing rows must differ elsewhere in at least two places, so there is at most one such exceptional parent, of weight one. Use the first bound on that attachment, and the second bound inductively on all the others. It follows that
+\[
+ W\le\frac{m-1}{N-1}\frac{E-1}{N-3}
+       +\frac1{N-1}\frac{E-1}{N-2}
+       +\frac{E-1}{N-1}\frac{E-2}{N-3}
+     =\frac{E-1}{N-2}.
+\]
+If $m-1=1$ the singleton ratio is one. If $E-1=1$ a non-exceptional attachment requiring the second bound cannot arise. The current case always has $N\ge4$.
+
+If the support union consists precisely of $u,v$, simultaneous balance means they have to be in the same component. All other original labels are leaves; equivalently the enlarged tree must contain the edge $uv$. In an $M$-vertex tree with prescribed degree excesses $r_i$ this edge has probability $(r_u+r_v)/(M-2)$: contract the edge, then choose $r_u$ of the $r_u+r_v$ incident edges to reattach to $u$ and apply Pr\"ufer enumeration. Thus here $W=E/(N-1)$. For the next value take three labels $i,j,h$ with $p_i=0,p_j=E-1,p_h=1$, other entries zero, and move one unit in $q$ from $j$ to $i$. Deleting $i$, attachment to $j$ makes the rows coincide; attachment to $h$ leaves two distinct rows on a two-label support union. The mismatched-leaf inequality is consequently exact. This completes the proof of Theorem~\ref{main}.
+
+\section{Boolean hyperplanes and several simultaneous tests}
+The point with nonempty native support $S\subseteq[n]$ has mass $1/(|S|\binom n{|S|})$ in the Clifton--Huang bound~\cite{CH}. With $N=n+1$ labels it is the unordered split $S\mid S^c$ (the omitted reference label is in $S^c$). Its weight is $(|S|-1)!(|S^c|-1)!/(N-1)!$. By the characterization of Das et al.~\cite{DDLY}, normals of weight-one hyperplanes are exactly augmented integer rows $a_i\le1$ of sum two, hitting the splits with $a(S)=1$. Thus for $m=2$, $W$ is precisely the common point mass of two such planes. Among distinct planes the largest common mass is $1-1/n$, then $1-1/(n-1)$ for $n\ge3$. The minimum is $1/n$, attained when one plane separates two labels and the other has all entries one off those labels. The next minimum for $n\ge2$ is $1/(n-1)$ except for $n=5$, when it is $7/30$.
+
+There is also a useful joint lower bound that does \emph{not} require each prescribed triple to intersect. For a fixed unit row $a$, let $T$ be uniform on trees with degrees $2-a_i$. A split $S\mid S^c$ is an edge cut with probability $n w(S\mid S^c)$ if $a(S)=1$, and with probability zero otherwise. This follows by the rooted-block count above on the two sides. On each such tree any other unit row $b$ balances at least one edge: otherwise orient every edge towards the side of $b$-sum at least two. The branches at a sink have sums at most zero, contradicting total two and $b_i\le1$. For $K=qn+r$ other unit rows, $0\le r<n$, let $h_e$ count those balancing edge $e$. Then $\sum_e h_e\ge K$ on every tree, whence by integer convexity
+\[
+ \sum_{|J|=\ell} w\!\left(A\cap\bigcap_{j\in J} B_j\right)
+  =\frac1n\EE\sum_e\binom{h_e}{\ell}
+  \ge\binom q\ell+\frac rn\binom q{\ell-1}\qquad(\ell\ge1).
+\]
+The example $A:\sum x_i=1$, with the $n$ coordinate planes repeated as evenly as possible, attains every such bound. These aggregate bounds are not Helly statements.
+
+\begin{thebibliography}{9}
+\bibitem{CH} A. Clifton and H. Huang, On almost $k$-covers of hypercubes, \emph{Combinatorica} 40 (2020), 511--526. \href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{DDLY} S. Das, V. Djaljapayan, Y.-C. R. Lin and W.-H. Yu, Stability for hyperplane covers, \emph{Electron. J. Combin.} 33(4) (2026), P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

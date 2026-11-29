@@ -1,0 +1,11 @@
+independent split grid 219169796 64 possible true responders, 8 initial candidate groups, 5 orbit representatives
+PROMO start 219169796 28 5 hullpure
+PROMO replay manifest astra_max_plane/verification_logs/frozen_atlas83.tsv astra_max_plane/certificate_examples/seven19_promotion/frozen26.json astra_max_plane/certificate_examples/seven19_promotion/g219169796hp hullpure 7
+Traceback (most recent call last):
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/seven19_promotion_tree.py", line 95, in <module>
+    if __name__=='__main__':go(*sys.argv[1:])
+                            ^^^^^^^^^^^^^^^^^
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/seven19_promotion_tree.py", line 79, in go
+    if d.once(g,M,zz,H,T,F1,floor,virtual,matching,reuse=pure):shutil.copyfile(zz/'cert',f)
+       ^^^^^^
+AttributeError: 'set' object has no attribute 'once'

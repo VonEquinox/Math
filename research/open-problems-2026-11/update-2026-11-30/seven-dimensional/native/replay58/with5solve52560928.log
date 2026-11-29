@@ -1,0 +1,537 @@
+independent split grid 52560928 82 possible true responders, 72 initial candidate groups, 18 orbit representatives
+six/five/four starts 52560928 6 18 solve
+exact replay configuration astra_max_plane/certificate_examples/seven19_five_hull/52560928 7 3 0 1 0 0 0
+52560928 2 positive needs 25 responders 3223 physical subset 24685
+ opt 52560928 0 450 161 -0.17637
+PASS global complete fold plus original integer feasibility certificate 52560928 2 4
+52560928 2 positive needs 25 responders 3236 physical subset 24655
+ opt 52560928 0 450 184 -0.06217
+PASS global complete fold plus original integer feasibility certificate 52560928 2 2
+52560928 2 positive needs 26 responders 3207 physical subset 24383
+ opt 52560928 0 450 112 -0.01394
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 25 responders 3236 physical subset 24655
+ opt 52560928 0 450 119 -0.04327
+PASS global complete fold plus original integer feasibility certificate 52560928 2 3
+52560928 2 positive needs 25 responders 3217 physical subset 24650
+ opt 52560928 0 450 189 -0.04915
+PASS global complete fold plus original integer feasibility certificate 52560928 2 4
+52560928 2 positive needs 25 responders 3217 physical subset 24650
+ opt 52560928 0 450 224 -0.05725
+ opt 52560928 5 568 2 -0.01435
+PASS global complete fold plus original integer feasibility certificate 52560928 2 6
+52560928 2 positive needs 25 responders 3311 physical subset 25140
+ opt 52560928 0 450 142 -0.07057
+PASS global complete fold plus original integer feasibility certificate 52560928 2 5
+52560928 2 positive needs 26 responders 3221 physical subset 24356
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 25 responders 3311 physical subset 25140
+ opt 52560928 0 450 206 -0.00363
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 26 responders 3157 physical subset 24238
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 25 responders 3168 physical subset 24595
+ opt 52560928 0 450 139 -0.06255
+PASS global complete fold plus original integer feasibility certificate 52560928 2 4
+52560928 2 positive needs 26 responders 3218 physical subset 24173
+ opt 52560928 0 450 100 -0.00396
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 26 responders 3217 physical subset 24356
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 26 responders 3191 physical subset 24347
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 26 responders 3191 physical subset 24347
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 25 responders 3311 physical subset 25140
+ opt 52560928 0 450 67 -0.02585
+PASS global complete fold plus original integer feasibility certificate 52560928 2 2
+52560928 2 positive needs 26 responders 3157 physical subset 24238
+OPEN 52560928 2 fractional gross
+52560928 2 positive needs 25 responders 3168 physical subset 24595
+ opt 52560928 0 450 139 -0.03788
+PASS global complete fold plus original integer feasibility certificate 52560928 2 2
+six/five/four level 52560928 2 18 {'price': 9, 'raw next': 96} next 81
+52560928 3 positive needs 24 responders 2834 physical subset 23015
+ opt 52560928 0 450 22 -0.08873
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 3049 physical subset 23623
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2841 physical subset 22968
+ opt 52560928 0 450 58 -0.05196
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2741 physical subset 23080
+ opt 52560928 0 450 16 -0.07334
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2694 physical subset 22800
+ opt 52560928 0 450 23 -0.05911
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 25 responders 3054 physical subset 23788
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2972 physical subset 23524
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 3137 physical subset 23870
+ opt 52560928 0 450 43 -0.17908
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 19 responders 2846 physical subset 23394
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2838 physical subset 23006
+ opt 52560928 0 450 102 -0.10721
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2576 physical subset 22279
+ opt 52560928 0 450 100 -0.03723
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2919 physical subset 22755
+ opt 52560928 0 450 41 -0.0909
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2827 physical subset 22430
+ opt 52560928 0 450 46 -0.0701
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 3004 physical subset 23212
+ opt 52560928 0 450 23 -0.07842
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2782 physical subset 22375
+ opt 52560928 0 450 74 -0.06461
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2932 physical subset 22732
+ opt 52560928 0 450 74 -0.1253
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 25 responders 2999 physical subset 23426
+ opt 52560928 0 450 52 -0.13352
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 25 responders 2874 physical subset 22640
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2894 physical subset 23189
+ opt 52560928 0 450 73 -0.02998
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 24 responders 2762 physical subset 23057
+ opt 52560928 0 450 101 -0.04586
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2717 physical subset 22780
+ opt 52560928 0 450 244 -0.00191
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 25 responders 3004 physical subset 23212
+ opt 52560928 0 450 50 -0.06843
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2977 physical subset 23663
+ opt 52560928 0 450 52 -0.04279
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2695 physical subset 22756
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 25 responders 3076 physical subset 23766
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2994 physical subset 23505
+ opt 52560928 0 450 96 -0.09024
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2971 physical subset 23391
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 3066 physical subset 24219
+ opt 52560928 0 450 67 -0.11839
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2958 physical subset 23437
+ opt 52560928 0 450 73 -0.08666
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 3145 physical subset 23848
+ opt 52560928 0 450 147 -0.09432
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 3167 physical subset 24317
+ opt 52560928 0 450 60 -0.1085
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 19 responders 2853 physical subset 23382
+ opt 52560928 0 450 167 -0.07325
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 19 responders 2850 physical subset 23812
+ opt 52560928 0 450 87 -0.07804
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2863 physical subset 22979
+ opt 52560928 0 450 104 -0.10742
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2606 physical subset 22243
+ opt 52560928 0 450 109 -0.01427
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 19 responders 2824 physical subset 23930
+ opt 52560928 0 450 127 -0.04901
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 3137 physical subset 24220
+ opt 52560928 0 450 123 -0.06886
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2912 physical subset 23640
+ opt 52560928 0 450 39 -0.15328
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2732 physical subset 22927
+ opt 52560928 0 450 135 -0.05194
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 2801 physical subset 23108
+ opt 52560928 0 450 106 -0.09421
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 24 responders 2498 physical subset 22335
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 18 responders 2506 physical subset 22907
+ opt 52560928 0 450 60 -0.05398
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 19 responders 2369 physical subset 22521
+ opt 52560928 0 450 24 -0.03321
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 23 responders 2869 physical subset 22742
+ opt 52560928 0 450 45 -0.04967
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 18 responders 2837 physical subset 23385
+ opt 52560928 0 450 70 -0.07414
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 24 responders 2743 physical subset 23053
+ opt 52560928 0 450 42 -0.04183
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 18 responders 2860 physical subset 23614
+ opt 52560928 0 450 45 -0.06522
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 24 responders 2639 physical subset 22550
+ opt 52560928 0 450 28 -0.02966
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 19 responders 2878 physical subset 23615
+ opt 52560928 0 450 132 -0.05197
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2648 physical subset 22551
+ opt 52560928 0 450 86 -0.02587
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 19 responders 2305 physical subset 22041
+ opt 52560928 0 450 62 -0.0142
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 25 responders 2585 physical subset 22360
+ opt 52560928 0 450 93 -0.03502
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 24 responders 3126 physical subset 23849
+ opt 52560928 0 450 122 -0.09476
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 24 responders 3112 physical subset 23845
+ opt 52560928 0 450 75 -0.06139
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 25 responders 3130 physical subset 23846
+ opt 52560928 0 450 112 -0.05863
+PASS global complete fold plus original integer feasibility certificate 52560928 3 5
+52560928 3 positive needs 24 responders 3088 physical subset 23796
+ opt 52560928 0 450 67 -0.141
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 3081 physical subset 23795
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 3097 physical subset 23797
+ opt 52560928 0 450 62 -0.10338
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 23 responders 2876 physical subset 23187
+ opt 52560928 0 450 103 -0.04836
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 23 responders 2882 physical subset 23189
+ opt 52560928 0 450 130 -0.04732
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2895 physical subset 23191
+ opt 52560928 0 450 94 -0.04418
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2886 physical subset 22698
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 24 responders 2982 physical subset 23508
+ opt 52560928 0 450 56 -0.10968
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+52560928 3 positive needs 24 responders 2981 physical subset 23517
+ opt 52560928 0 450 35 -0.10106
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 25 responders 2997 physical subset 23519
+ opt 52560928 0 450 52 -0.0781
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2806 physical subset 22424
+ opt 52560928 0 450 58 -0.0522
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2712 physical subset 22787
+ opt 52560928 0 450 67 -0.00674
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 24 responders 2711 physical subset 22800
+ opt 52560928 0 450 44 -0.01
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2723 physical subset 22801
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 24 responders 2767 physical subset 22373
+ opt 52560928 0 450 87 -0.0402
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 24 responders 2573 physical subset 22233
+ opt 52560928 0 450 66 -0.00977
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 24 responders 2845 physical subset 22981
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 24 responders 2823 physical subset 22895
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 24 responders 2521 physical subset 21725
+ opt 52560928 0 450 74 -0.02057
+PASS global complete fold plus original integer feasibility certificate 52560928 3 4
+52560928 3 positive needs 24 responders 2726 physical subset 22161
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 25 responders 2540 physical subset 21727
+ opt 52560928 0 450 59 -0.03136
+PASS global complete fold plus original integer feasibility certificate 52560928 3 3
+52560928 3 positive needs 25 responders 2745 physical subset 22163
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 24 responders 2857 physical subset 22638
+PASS global complete fold plus original integer feasibility certificate 52560928 3 reused price
+52560928 3 positive needs 24 responders 2985 physical subset 23479
+ opt 52560928 0 450 86 -0.08362
+PASS global complete fold plus original integer feasibility certificate 52560928 3 1
+52560928 3 positive needs 23 responders 2479 physical subset 22333
+OPEN 52560928 3 fractional gross
+52560928 3 positive needs 24 responders 2781 physical subset 23106
+ opt 52560928 0 450 90 -0.09945
+PASS global complete fold plus original integer feasibility certificate 52560928 3 2
+six/five/four level 52560928 3 81 {'price': 71, 'raw next': 77} next 54
+52560928 4 positive needs 23 responders 2556 physical subset 21563
+ opt 52560928 0 450 15 -0.11973
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 22 responders 2528 physical subset 21558
+ opt 52560928 0 450 16 -0.11055
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2546 physical subset 22018
+ opt 52560928 0 450 24 -0.05743
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 23 responders 2645 physical subset 21644
+ opt 52560928 0 450 54 -0.11222
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2528 physical subset 21993
+ opt 52560928 0 450 59 -0.05447
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 22 responders 2617 physical subset 21639
+ opt 52560928 0 451 25 -0.10894
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 24 responders 2633 physical subset 22085
+ opt 52560928 0 450 27 -0.08645
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 19 responders 2333 physical subset 21358
+ opt 52560928 0 450 6 -0.1116
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 19 responders 2448 physical subset 21449
+ opt 52560928 0 450 15 -0.10041
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2630 physical subset 21574
+ opt 52560928 0 450 18 -0.1095
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2698 physical subset 21630
+PASS global complete fold plus original integer feasibility certificate 52560928 4 reused price
+52560928 4 positive needs 24 responders 2647 physical subset 21596
+ opt 52560928 0 450 16 -0.08478
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2742 physical subset 21694
+ opt 52560928 0 450 8 -0.12371
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2698 physical subset 21630
+ opt 52560928 0 450 21 -0.081
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 17 responders 2318 physical subset 22055
+ opt 52560928 0 450 37 -0.09417
+PASS global complete fold plus original integer feasibility certificate 52560928 4 5
+52560928 4 positive needs 19 responders 2289 physical subset 21764
+ opt 52560928 0 450 30 -0.04
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 22 responders 2480 physical subset 21099
+ opt 52560928 0 450 40 -0.09253
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 22 responders 2578 physical subset 21201
+ opt 52560928 0 450 23 -0.09884
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2552 physical subset 21959
+ opt 52560928 0 450 41 -0.03036
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2524 physical subset 21106
+PASS global complete fold plus original integer feasibility certificate 52560928 4 reused price
+52560928 4 positive needs 23 responders 2464 physical subset 21436
+ opt 52560928 0 450 12 -0.09112
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2560 physical subset 21977
+ opt 52560928 0 450 11 -0.03659
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2560 physical subset 21977
+ opt 52560928 0 450 51 -0.02933
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2617 physical subset 21207
+ opt 52560928 0 450 8 -0.10411
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2552 physical subset 21959
+ opt 52560928 0 450 28 -0.02767
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 23 responders 2587 physical subset 21551
+ opt 52560928 0 450 26 -0.08008
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2613 physical subset 21555
+PASS global complete fold plus original integer feasibility certificate 52560928 4 reused price
+52560928 4 positive needs 20 responders 1987 physical subset 13919
+ opt 52560928 0 450 28 -0.09553
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 22 responders 2524 physical subset 22146
+ opt 52560928 0 450 89 -0.01441
+OPEN 52560928 4 fractional gross
+52560928 4 positive needs 23 responders 2528 physical subset 19129
+ opt 52560928 0 450 7 -0.11733
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2673 physical subset 21626
+ opt 52560928 0 450 9 -0.09082
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2650 physical subset 22043
+ opt 52560928 0 450 59 -0.02596
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 21 responders 2010 physical subset 13707
+PASS global complete fold plus original integer feasibility certificate 52560928 4 reused price
+52560928 4 positive needs 22 responders 2524 physical subset 22146
+ opt 52560928 0 450 86 -0.00319
+OPEN 52560928 4 fractional gross
+52560928 4 positive needs 17 responders 2340 physical subset 22075
+ opt 52560928 0 450 21 -0.08288
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 17 responders 2413 physical subset 22156
+ opt 52560928 0 450 29 -0.08187
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 18 responders 2307 physical subset 21353
+ opt 52560928 0 450 17 -0.07913
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 19 responders 2336 physical subset 21834
+ opt 52560928 0 450 12 -0.06053
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 18 responders 2422 physical subset 21444
+ opt 52560928 0 450 13 -0.06347
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 19 responders 2395 physical subset 21856
+ opt 52560928 0 450 24 -0.04623
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2623 physical subset 21592
+ opt 52560928 0 450 20 -0.09678
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2725 physical subset 21692
+ opt 52560928 0 450 21 -0.08397
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2460 physical subset 21007
+ opt 52560928 0 450 26 -0.12938
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2578 physical subset 21997
+ opt 52560928 0 450 6 -0.0488
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 24 responders 2578 physical subset 21997
+ opt 52560928 0 450 70 -0.02121
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 23 responders 2480 physical subset 19122
+ opt 52560928 0 450 13 -0.09206
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 22 responders 2543 physical subset 21213
+ opt 52560928 0 450 2 -0.06758
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 23 responders 2673 physical subset 21626
+ opt 52560928 0 450 16 -0.07274
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2562 physical subset 19135
+ opt 52560928 0 450 10 -0.13978
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2650 physical subset 22043
+ opt 52560928 0 450 17 -0.0562
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 23 responders 2483 physical subset 19359
+ opt 52560928 0 450 26 -0.0754
+PASS global complete fold plus original integer feasibility certificate 52560928 4 1
+52560928 4 positive needs 24 responders 2508 physical subset 19363
+ opt 52560928 0 450 83 -0.07691
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+52560928 4 positive needs 22 responders 2036 physical subset 13611
+ opt 52560928 0 450 6 -0.15627
+PASS global complete fold plus original integer feasibility certificate 52560928 4 3
+52560928 4 positive needs 22 responders 2524 physical subset 22146
+ opt 52560928 0 450 72 -0.03837
+PASS global complete fold plus original integer feasibility certificate 52560928 4 2
+six/five/four level 52560928 4 54 {'price': 52, 'raw next': 36} next 34
+52560928 5 positive needs 18 responders 2243 physical subset 20012
+ opt 52560928 0 450 11 -0.03291
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2292 physical subset 20746
+ opt 52560928 0 450 3 -0.05535
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2243 physical subset 20012
+ opt 52560928 0 450 29 -0.03962
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2292 physical subset 20746
+ opt 52560928 0 450 6 -0.05016
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2299 physical subset 20747
+ opt 52560928 0 450 36 -0.03449
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2243 physical subset 20012
+ opt 52560928 0 450 48 -0.02367
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 2299 physical subset 20747
+PASS global complete fold plus original integer feasibility certificate 52560928 5 reused price
+52560928 5 positive needs 17 responders 2259 physical subset 19657
+ opt 52560928 0 450 11 -0.06147
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 17 responders 2291 physical subset 20241
+ opt 52560928 0 450 9 -0.05584
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 17 responders 2000 physical subset 13479
+PASS global complete fold plus original integer feasibility certificate 52560928 5 reused price
+52560928 5 positive needs 17 responders 2291 physical subset 20241
+ opt 52560928 0 450 39 -0.03808
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 17 responders 2327 physical subset 21089
+ opt 52560928 0 450 40 -0.03217
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 17 responders 2259 physical subset 19657
+ opt 52560928 0 450 4 -0.05967
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 17 responders 2327 physical subset 21089
+ opt 52560928 0 450 28 -0.0387
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 17 responders 1475 physical subset 13845
+ opt 52560928 0 450 11 -0.09958
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 18 responders 1601 physical subset 13881
+PASS global complete fold plus original integer feasibility certificate 52560928 5 reused price
+52560928 5 positive needs 18 responders 1469 physical subset 13841
+ opt 52560928 0 450 14 -0.07758
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 19 responders 2045 physical subset 20250
+ opt 52560928 0 450 8 -0.07187
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2140 physical subset 21149
+ opt 52560928 0 450 28 -0.09535
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 20 responders 1963 physical subset 19594
+PASS global complete fold plus original integer feasibility certificate 52560928 5 reused price
+52560928 5 positive needs 19 responders 2040 physical subset 20253
+ opt 52560928 0 450 11 -0.12887
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2028 physical subset 20803
+ opt 52560928 0 450 13 -0.09361
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2049 physical subset 20820
+ opt 52560928 0 450 23 -0.08646
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2042 physical subset 20817
+ opt 52560928 0 450 49 -0.20675
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 20 responders 2010 physical subset 20079
+ opt 52560928 0 450 37 -0.13596
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 19 responders 1596 physical subset 13877
+ opt 52560928 0 450 25 -0.13638
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2140 physical subset 21149
+ opt 52560928 0 450 9 -0.10433
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 20 responders 1963 physical subset 19594
+ opt 52560928 0 450 15 -0.20856
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 19 responders 2045 physical subset 20250
+ opt 52560928 0 450 11 -0.08596
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 19 responders 1534 physical subset 14378
+PASS global complete fold plus original integer feasibility certificate 52560928 5 0
+52560928 5 positive needs 20 responders 2049 physical subset 20820
+ opt 52560928 0 450 19 -0.09979
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 20 responders 2028 physical subset 20803
+ opt 52560928 0 450 25 -0.06979
+PASS global complete fold plus original integer feasibility certificate 52560928 5 2
+52560928 5 positive needs 20 responders 2042 physical subset 20817
+ opt 52560928 0 451 45 -0.11862
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+52560928 5 positive needs 20 responders 2010 physical subset 20079
+ opt 52560928 0 450 24 -0.11322
+PASS global complete fold plus original integer feasibility certificate 52560928 5 1
+six/five/four level 52560928 5 34 {'price': 34} next 0
+six/five/four full 52560928 real original traces {'price': 166, 'raw next': 209} 0 UNDECIDED

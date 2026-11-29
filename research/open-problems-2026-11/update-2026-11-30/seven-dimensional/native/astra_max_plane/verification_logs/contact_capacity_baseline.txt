@@ -1,0 +1,32 @@
+graph contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 2 0 10 3 3
+graph contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 3 0 14 4 4
+graph contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 4 0 18 5 4
+graph contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 5 0 22 5 4
+totally-real contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 2 0 10 3 3
+totally-real contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 3 0 14 4 4
+totally-real contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 4 0 18 5 4
+totally-real contacts (2, 2) a,b,m,k,D,dim,line-only 4 5 5 0 22 5 4
+graph contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 2 0 13 3 3
+graph contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 3 0 18 5 5
+graph contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 4 0 23 6 6
+graph contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 5 0 28 6 6
+totally-real contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 2 0 13 3 3
+totally-real contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 3 0 18 5 5
+totally-real contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 4 0 23 6 6
+totally-real contacts (2, 3) a,b,m,k,D,dim,line-only 5 6 5 0 28 6 6
+graph contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 2 0 16 3 3
+graph contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 3 0 22 6 6
+graph contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 4 0 28 8 8
+graph contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 5 0 34 9 9
+graph contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 6 0 40 10 9
+totally-real contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 2 0 16 3 3
+totally-real contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 3 0 22 6 6
+totally-real contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 4 0 28 8 8
+totally-real contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 5 0 34 9 9
+totally-real contacts (3, 3) a,b,m,k,D,dim,line-only 6 7 6 0 40 10 9
+graph contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 2 0 19 3 3
+graph contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 3 0 26 4 4
+graph contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 4 0 33 4 4
+totally-real contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 2 0 19 3 3
+totally-real contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 3 0 26 4 4
+totally-real contacts (2, 2, 3) a,b,m,k,D,dim,line-only 7 9 4 0 33 4 4

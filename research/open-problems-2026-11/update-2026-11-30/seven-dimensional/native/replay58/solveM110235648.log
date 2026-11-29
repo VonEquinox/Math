@@ -1,0 +1,112 @@
+independent split grid 110235648 67 possible true responders, 32 initial candidate groups, 14 orbit representatives
+PROMO start 110235648 20 14 multi
+110235648 2 positive needs 23 responders 1294 physical subset 22318
+ opt 110235648 0 450 89 -0.19194
+PASS global complete fold plus original integer feasibility certificate 110235648 2 3
+110235648 2 positive needs 22 responders 1276 physical subset 22776
+ opt 110235648 0 450 50 -0.22976
+PASS global complete fold plus original integer feasibility certificate 110235648 2 1
+110235648 2 positive needs 22 responders 1429 physical subset 23293
+ opt 110235648 0 450 21 -0.17334
+PASS global complete fold plus original integer feasibility certificate 110235648 2 2
+110235648 2 positive needs 23 responders 1364 physical subset 22569
+ opt 110235648 0 450 59 -0.06976
+PASS global complete fold plus original integer feasibility certificate 110235648 2 3
+110235648 2 positive needs 22 responders 1355 physical subset 23031
+ opt 110235648 0 450 50 -0.09499
+PASS global complete fold plus original integer feasibility certificate 110235648 2 4
+110235648 2 positive needs 22 responders 1429 physical subset 23293
+ opt 110235648 0 450 44 -0.079
+PASS global complete fold plus original integer feasibility certificate 110235648 2 3
+110235648 2 positive needs 24 responders 1409 physical subset 21692
+ opt 110235648 0 450 193 -0.06201
+PASS global complete fold plus original integer feasibility certificate 110235648 2 5
+110235648 2 positive needs 23 responders 1403 physical subset 22085
+ opt 110235648 0 450 133 -0.11223
+PASS global complete fold plus original integer feasibility certificate 110235648 2 3
+110235648 2 positive needs 23 responders 1364 physical subset 22569
+ opt 110235648 0 450 64 -0.01946
+OPEN 110235648 2 fractional gross
+110235648 2 positive needs 24 responders 1211 physical subset 21562
+OPEN 110235648 2 fractional gross
+110235648 2 positive needs 22 responders 1410 physical subset 23361
+ opt 110235648 0 450 15 -0.18117
+PASS global complete fold plus original integer feasibility certificate 110235648 2 1
+110235648 2 positive needs 22 responders 1355 physical subset 23031
+ opt 110235648 0 450 36 -0.08068
+PASS global complete fold plus original integer feasibility certificate 110235648 2 2
+110235648 2 positive needs 23 responders 1187 physical subset 22001
+ opt 110235648 0 450 86 -0.02233
+OPEN 110235648 2 fractional gross
+110235648 2 positive needs 22 responders 1429 physical subset 23293
+ opt 110235648 0 450 89 -0.07957
+PASS global complete fold plus original integer feasibility certificate 110235648 2 4
+PROMO solve 110235648 2 14 [0, 11, 0, 16, 11]
+110235648 3 positive needs 23 responders 1358 physical subset 21807
+ opt 110235648 0 450 13 -0.11073
+PASS global complete fold plus original integer feasibility certificate 110235648 3 2
+110235648 3 positive needs 23 responders 1332 physical subset 22229
+ opt 110235648 0 450 12 -0.09458
+PASS global complete fold plus original integer feasibility certificate 110235648 3 3
+110235648 3 positive needs 22 responders 1204 physical subset 21196
+ opt 110235648 0 450 15 -0.12923
+PASS global complete fold plus original integer feasibility certificate 110235648 3 2
+110235648 3 positive needs 22 responders 1203 physical subset 20606
+ opt 110235648 0 450 43 -0.12371
+PASS global complete fold plus original integer feasibility certificate 110235648 3 3
+110235648 3 positive needs 20 responders 1038 physical subset 20462
+ opt 110235648 0 450 60 -0.05834
+PASS global complete fold plus original integer feasibility certificate 110235648 3 4
+110235648 3 positive needs 23 responders 1274 physical subset 20471
+ opt 110235648 0 450 157 -0.0518
+PASS global complete fold plus original integer feasibility certificate 110235648 3 4
+110235648 3 positive needs 23 responders 1252 physical subset 20822
+ opt 110235648 0 450 51 -0.05842
+PASS global complete fold plus original integer feasibility certificate 110235648 3 2
+110235648 3 positive needs 20 responders 1055 physical subset 20089
+OPEN 110235648 3 fractional gross
+110235648 3 positive needs 21 responders 1261 physical subset 21765
+ opt 110235648 0 450 61 -0.03655
+PASS global complete fold plus original integer feasibility certificate 110235648 3 2
+110235648 3 positive needs 21 responders 1239 physical subset 22192
+ opt 110235648 0 450 36 -0.03218
+PASS global complete fold plus original integer feasibility certificate 110235648 3 2
+110235648 3 positive needs 22 responders 1205 physical subset 21770
+ opt 110235648 0 450 22 -0.12773
+PASS global complete fold plus original integer feasibility certificate 110235648 3 1
+PROMO solve 110235648 3 11 [0, 10, 0, 11, 11]
+110235648 4 positive needs 16 responders 798 physical subset 19191
+ opt 110235648 0 450 22 -0.01215
+PASS global complete fold plus original integer feasibility certificate 110235648 4 2
+110235648 4 positive needs 16 responders 874 physical subset 19221
+ opt 110235648 0 450 65 -0.03795
+PASS global complete fold plus original integer feasibility certificate 110235648 4 3
+110235648 4 positive needs 16 responders 888 physical subset 19237
+ opt 110235648 0 450 42 -0.04314
+PASS global complete fold plus original integer feasibility certificate 110235648 4 3
+110235648 4 positive needs 17 responders 982 physical subset 19553
+ opt 110235648 0 450 22 -0.08765
+PASS global complete fold plus original integer feasibility certificate 110235648 4 1
+110235648 4 positive needs 17 responders 996 physical subset 19827
+ opt 110235648 0 450 22 -0.07823
+PASS global complete fold plus original integer feasibility certificate 110235648 4 2
+110235648 4 positive needs 17 responders 899 physical subset 19399
+ opt 110235648 0 450 8 -0.10309
+PASS global complete fold plus original integer feasibility certificate 110235648 4 2
+110235648 4 positive needs 16 responders 909 physical subset 19003
+ opt 110235648 0 450 47 -0.08272
+PASS global complete fold plus original integer feasibility certificate 110235648 4 3
+110235648 4 positive needs 17 responders 906 physical subset 19402
+ opt 110235648 0 450 56 -0.09019
+PASS global complete fold plus original integer feasibility certificate 110235648 4 3
+110235648 4 positive needs 16 responders 870 physical subset 19108
+ opt 110235648 0 450 26 -0.13378
+PASS global complete fold plus original integer feasibility certificate 110235648 4 4
+110235648 4 positive needs 16 responders 904 physical subset 19535
+ opt 110235648 0 450 20 -0.0697
+PASS global complete fold plus original integer feasibility certificate 110235648 4 1
+110235648 4 positive needs 16 responders 921 physical subset 19809
+ opt 110235648 0 450 32 -0.05105
+PASS global complete fold plus original integer feasibility certificate 110235648 4 3
+PROMO solve 110235648 4 11 [0, 11, 0, 0, 0]
+PROMO FULL REAL GRAPH 110235648 strict 32 undecided 0

@@ -1,0 +1,7 @@
+PASS degree 2 xor graphs 2 (bipartite 2), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 3 xor graphs 8 (bipartite 7), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 4 xor graphs 64 (bipartite 41), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 5 xor graphs 1024 (bipartite 376), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 6 xor graphs 32768 (bipartite 5177), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 7 xor graphs 2097152 (bipartite 103237), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 8 xor graphs 250000 (bipartite 126386), all degree/per-vertex score entries identical to exhaustive signage

@@ -1,0 +1,28 @@
+exact recursion versus original grouped cube subsets: 910
+uniform 30 0.5 finite 1.6841523 limit 1.6487213
+uniform 100 0.5 finite 1.6594844 limit 1.6487213
+uniform 320 0.5 finite 1.6520969 limit 1.6487213
+uniform 30 1.0 finite 2.7511761 limit 2.7182818
+uniform 100 1.0 finite 2.7283782 limit 2.7182818
+uniform 320 1.0 finite 2.7214578 limit 2.7182818
+uniform 30 1.5 finite 3.678283 limit 3.6573284
+uniform 100 1.5 finite 3.663936 limit 3.6573284
+uniform 320 1.5 finite 3.6594228 limit 3.6573284
+uniform 30 2.0 finite 4.6799438 limit 4.6707743
+uniform 100 2.0 finite 4.6739774 limit 4.6707743
+uniform 320 2.0 finite 4.6718171 limit 4.6707743
+uniform 30 2.5 finite 5.6579308 limit 5.6660505
+uniform 100 2.5 finite 5.664236 limit 5.6660505
+uniform 320 2.5 finite 5.6655412 limit 5.6660505
+two scales 30 0.5 finite 1.3461418 limit 1.2840254
+two scales 100 0.5 finite 1.3026804 limit 1.2840254
+two scales 320 0.5 finite 1.289856 limit 1.2840254
+two scales 30 1.0 finite 1.7276816 limit 1.6487213
+two scales 100 1.0 finite 1.6724232 limit 1.6487213
+two scales 320 1.0 finite 1.6561279 limit 1.6487213
+two scales 30 1.5 finite 2.2197122 limit 2.117
+two scales 100 1.5 finite 2.1477854 limit 2.117
+two scales 320 1.5 finite 2.1266158 limit 2.117
+two scales 30 2.0 finite 2.8374087 limit 2.7182818
+two scales 100 2.0 finite 2.7540559 limit 2.7182818
+two scales 320 2.0 finite 2.7294616 limit 2.7182818

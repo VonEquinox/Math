@@ -1,0 +1,13 @@
+native 10x9 3565 fanwindow FAN-WINDOW 0/0
+native 10x9 3565 exterior EXTERNAL-BUDGET 0/0/0/0
+FULL 10x9 3565 [11722, 11722] 0 0 removed separately verified 0
+native 10x9 3854 fanwindow FAN-WINDOW 0/0
+native 10x9 3854 exterior EXTERNAL-BUDGET 9/0/0/0
+FULL 10x9 3854 [19586, 19586] 0 0 removed separately verified 0
+native 9x9 40 fanwindow FAN-WINDOW 0/0
+native 9x9 40 exterior EXTERNAL-BUDGET 78900/11981/2458/0
+FULL 9x9 40 [81653, 81653] 62 62 removed separately verified 0
+native 9x9 723 fanwindow FAN-WINDOW 93802/41275
+native 9x9 723 exterior EXTERNAL-BUDGET 204687/9782/3315/0
+FULL 9x9 723 [211722, 211722] 0 0 removed separately verified 0
+PASS complete four original mask trees with immediate predecessor

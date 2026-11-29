@@ -1,0 +1,10 @@
+C integer primitive from P V^2+(y-x^2)*A / 10^6, A= 3*x**3 - x**2*y - x**2 - 3*x*y**2 - x - 3*y**2 + 2*y - 1000 p-smooth 1009
+epsilon=10^- 8 resultant degree 35 residual 30 sign changes 5
+epsilon=10^- 12 resultant degree 35 residual 30 sign changes 6
+epsilon=10^- 16 resultant degree 35 residual 30 sign changes 6
+epsilon=10^- 20 resultant degree 35 residual 30 sign changes 6
+epsilon=10^- 24 resultant degree 35 residual 30 sign changes 10
+epsilon=10^- 30 resultant degree 35 residual 30 sign changes 30
+signs -+-+-+-+-+-+-+-+-+-+-+-+-+-+-+- max integer resultant coefficient digits 253
+all 35 affine points real and transverse by degree, 5 real white and 30 real red; direct residue over Q exactly zero
+quantities: 5 7 v= 576040924*t**4 - 8064392998*t**3 + 40897312104*t**2 - 88705768286*t + 69120784160

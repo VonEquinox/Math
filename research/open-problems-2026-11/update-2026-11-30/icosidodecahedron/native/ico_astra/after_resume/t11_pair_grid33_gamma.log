@@ -1,0 +1,10 @@
+In file included from REPLAY_ROOT/ico_astra/after_resume/t11_pair_grid33_gamma.cpp:2:
+REPLAY_ROOT/ico_astra/after_resume/t11_pair_grid24.cpp: In function ‘int unused_pair_grid24(int, char**)’:
+REPLAY_ROOT/ico_astra/after_resume/t11_pair_grid24.cpp:101:1: warning: control reaches end of non-void function [-Wreturn-type]
+  101 | }
+      | ^
+gamma 3 n=9962 e=645086 pre=9149450 all=401548273 target: 9:12599
+gamma 448 n=9295 e=811414 pre=10991033 all=282635856 target: 8:41460 9:3496
+gamma 577 n=13930 e=479243 pre=3968797 all=138554784 target: 8:30449 9:3062
+gamma 578 n=9209 e=402591 pre=4085752 all=175232650 target: 8:63302 9:7073
+gamma 4624 n=10714 e=401969 pre=3844267 all=138125155 target: 8:38724 9:4503

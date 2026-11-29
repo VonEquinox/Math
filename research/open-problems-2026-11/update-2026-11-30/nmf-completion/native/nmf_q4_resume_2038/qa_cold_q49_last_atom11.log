@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "REPLAY_ROOT/nmf_q4_resume_2038/rect49_fresh_case_split.py", line 44, in <module>
+    cut,fresh,s=sys.argv[1:4];i,j,mode,sec,depth,seed=map(int,sys.argv[4:]);job(cut,fresh,i,j,s,mode,sec,depth,seed)
+                              ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 6, got 5)

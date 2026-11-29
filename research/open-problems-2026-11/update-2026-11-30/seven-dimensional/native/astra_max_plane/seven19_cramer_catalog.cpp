@@ -1,0 +1,6 @@
+// Independent complete real seven-cube orbit catalog. Eight sorted signed Cramer numerators ≤14; denominator≤32. No numerical rank.
+#include<bits/stdc++.h>
+using namespace std;using V=array<int,9>;set<V>C;int a[8],hits[128],sums[128];long long tested=0;
+bool full(int n){if(n<7)return false;array<array<int,7>,7>B{};int piv=0;for(int k=0;k<n;k++){array<int,7>v{};for(int j=0;j<7;j++)v[j]=(hits[k]>>j)&1;for(int j=0;j<7;j++)if(v[j]){if(!(piv>>j&1)){B[j]=v;piv|=1<<j;break;}int q=v[j],p=B[j][j];for(int h=j+1;h<7;h++)v[h]=(v[h]*p-q*B[j][h]+127*127)%127;v[j]=0;}if(piv==127)return true;}return false;}
+void rec(int i,int lo,int sum){if(i==8){if(sum<2||sum>64||sum%2)return;int d=sum/2,g=d;for(auto x:a)g=gcd(g,abs(x));if(g!=1)return;int n=0;tested++;for(int s=1;s<128;s++){sums[s]=sums[s&(s-1)]+a[__builtin_ctz((unsigned)s)];if(sums[s]==d)hits[n++]=s;}if(!full(n))return;V v{d};copy(a,a+8,v.begin()+1);C.insert(v);return;}for(int x=lo;x<=14;x++){if(sum+x*(8-i)>64)break;if(sum+x+14*(7-i)<2)continue;a[i]=x;rec(i+1,x,sum+x);}}
+int main(int ac,char**av){rec(0,-14,0);ifstream f(av[1]);string l;getline(f,l);set<V>W;while(getline(f,l)){istringstream s(l);V v;for(int&x:v)s>>x;W.insert(v);}cout<<"complete Cramer tuples "<<tested<<" maximal true orbits "<<C.size()<<" catalog "<<W.size()<<"\n";assert(C==W&&C.size()==5235);}

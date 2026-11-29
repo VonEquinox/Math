@@ -1,0 +1,11 @@
+graph rank, remaining true singleton count: {(5, 0): 5785, (5, 1): 25335, (5, 2): 43800, (5, 3): 31500, (5, 4): 13500, (5, 5): 480, (6, 0): 5630, (6, 1): 23120, (6, 2): 28310, (6, 3): 14300, (6, 4): 800}
+graph 5 assuming >= 2 killed by singleton 0
+graph 5 assuming >= 3 killed by singleton 480
+graph 5 assuming >= 4 killed by singleton 13980
+graph 5 assuming >= 5 killed by singleton 45480
+graph 5 assuming >= 6 killed by singleton 45480
+graph 6 assuming >= 2 killed by singleton 0
+graph 6 assuming >= 3 killed by singleton 0
+graph 6 assuming >= 4 killed by singleton 800
+graph 6 assuming >= 5 killed by singleton 15100
+graph 6 assuming >= 6 killed by singleton 15100

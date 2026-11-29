@@ -1,0 +1,25 @@
+n=2 determinant_bound=1 total=3 coord_orbits=2 unit=3 bound_equality=0 fractional=0 max_fractional_weight=0/2
+  weight histogram, units 1/2: 2:3
+n=3 determinant_bound=2 total=11 coord_orbits=5 unit=10 bound_equality=1 fractional=1 max_fractional_weight=3/6
+  equality b=2 a= 1 1 1
+  weight histogram, units 1/6: 3:1 6:10
+n=4 determinant_bound=3 total=95 coord_orbits=17 unit=35 bound_equality=30 fractional=30 max_fractional_weight=12/24
+  equality b=1 a= -1 -1 1 1
+  equality b=1 a= -1 -1 1 2
+  equality b=1 a= -1 1 1 2
+  weight histogram, units 1/24: 8:5 12:25 16:30 24:35
+n=5 determinant_bound=6 total=2629 coord_orbits=95 unit=126 bound_equality=120 fractional=1483 max_fractional_weight=70/120
+  equality b=1 a= -2 -1 1 1 1
+  equality b=1 a= -2 -1 1 1 2
+  equality b=1 a= -2 1 1 1 2
+  equality b=1 a= -1 1 1 1 2
+  weight histogram, units 1/120: 24:60 26:180 30:81 40:121 44:540 46:480 60:291 64:180 66:120 70:90 80:180 84:60 90:120 120:126
+n=6 determinant_bound=14 total=223559 coord_orbits=1052 unit=462 bound_equality=315 fractional=165977 max_fractional_weight=468/720
+  equality b=1 a= -3 -1 1 1 1 1
+  equality b=1 a= -3 -1 1 1 1 2
+  equality b=1 a= -3 1 1 1 1 2
+  equality b=1 a= -2 -2 1 1 1 1
+  equality b=1 a= -2 -2 1 1 1 2
+  equality b=1 a= -2 1 1 1 1 2
+  equality b=1 a= -1 1 1 1 1 2
+  weight histogram, units 1/720: 84:6090 96:11970 108:20020 120:11480 132:7980 144:4844 156:5040 168:2310 180:7266 192:23625 204:20895 216:24570 228:11410 240:10381 252:2940 264:5250 276:5460 288:1925 300:4620 312:6720 324:5040 336:6195 348:1890 360:2961 372:1260 384:1575 396:1400 408:630 420:1470 432:980 444:1260 456:420 468:560 480:630 504:420 528:105 540:980 552:210 576:315 720:462

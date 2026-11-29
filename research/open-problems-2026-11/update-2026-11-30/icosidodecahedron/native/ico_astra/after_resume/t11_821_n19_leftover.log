@@ -1,0 +1,7 @@
+n 30 parallel support subspace 7 local relation rank 25
+In file included from REPLAY_ROOT/ico_astra/after_resume/t11_821_n19_leftover.cpp:2:
+REPLAY_ROOT/ico_astra/after_resume/t11_q16_anchors19.cpp: In function ‘int unused_anchors19()’:
+REPLAY_ROOT/ico_astra/after_resume/t11_q16_anchors19.cpp:44:1: warning: control reaches end of non-void function [-Wreturn-type]
+   44 | }
+      | ^
+true q16 known short eight + three anchors, necessary coflow 379023 smaller exact 270120 nonzero mode states 157412 long cover requires <=8 left states 0 DFS 1577957

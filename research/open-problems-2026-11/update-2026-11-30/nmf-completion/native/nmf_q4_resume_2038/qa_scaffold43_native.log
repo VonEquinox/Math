@@ -1,0 +1,1 @@
+PASS: independent row-set full predicate vs native bit-coded prefixes; no viable full geometry rejected at any prefix. 6524 {'actual entirely non-training': 1458, 'random normalized': 2183, 'random normalized transposed': 2183, 'independent physical reorder': 700} {'possible': 4266, 'detected before full': 2212, 'full theorem excludes': 2258}

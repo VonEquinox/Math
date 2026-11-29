@@ -1,0 +1,12 @@
+rank-six orbit, one-per-source true marks 20 24
+rank-six orbit, one-per-source true marks 60 17
+rank-six orbit, one-per-source true marks 12 20
+rank-six orbit, one-per-source true marks 30 16
+PASS vanishing-functional rigid rank-six price ≥16
+PASS 116 oriented rank-two signed charts {((3, 3), 15): 6, ((4, 2), 14): 44, ((4, 2), 15): 16, ((4, 2), 16): 24, ((4, 1, 1), 15): 24, ((2, 2, 2), 15): 2}
+class 0: 9:180 10:1711 
+class 1: 8:120 9:570 10:1201 
+class 2: 8:180 9:1171 10:540 
+class 3: 7:60 8:930 9:901 
+PASS all 1,891 actual pairs, at most ten genuine failed columns
+PASS t=9 residual rank two excluded

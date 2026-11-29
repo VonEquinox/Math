@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical 8-edge cycle assignment shapes [(2, 14), (3, 14)]
+large octagon 6598704 (4, 12, 22, 15, 5, 21, 13, 18) orbit 30
+necessary proper pure coplanar unique carriers {('pairs', 3): 22, ('physical assignments', 2, 3): 308, ('physical assignments', 3, 3): 308, ('pairs', 4): 40, ('physical assignments', 2, 4): 560, ('raw actual coverage', 2, 4): 26, ('physical assignments', 3, 4): 560, ('raw actual coverage', 3, 4): 26} live 52

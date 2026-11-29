@@ -1,0 +1,11 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W22 H3 orbit 6 b reps [1, 4] size 20
+scope patterns 22 25 raw-short templates by T {(2, 4, 4): 2, (4, 2, 4): 3, (4, 4, 2): 6}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W22 N25 root 0 group 0/3 F 6460 signed 12920 liveRaw 12920 all3 1140 joins 19223 49040 left 50
+LOCAL W22 N25 root 0 group 1/3 F 12920 signed 32300 liveRaw 32300 all3 2850 joins 48237 123607 left 110
+LOCAL W22 N25 root 0 group 2/3 F 19380 signed 71060 liveRaw 71060 all3 6270 joins 106276 262902 left 280
+LOCAL W22 N25 root 1 group 0/3 F 19380 signed 71060 liveRaw 71060 all3 6270 joins 106276 262902 left 280
+LOCAL W22 N25 root 1 group 1/3 F 19380 signed 71060 liveRaw 71060 all3 6270 joins 106276 262902 left 280
+LOCAL W22 N25 root 1 group 2/3 F 19380 signed 71060 liveRaw 71060 all3 6270 joins 106276 262902 left 280
+FINISH W22 N25 F 19380 signed 71060 liveRaw 71060 all3 6270 joins 106276 262902 survivors 280

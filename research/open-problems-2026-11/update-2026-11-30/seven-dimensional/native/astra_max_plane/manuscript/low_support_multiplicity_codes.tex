@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.90in,vmargin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Low-support multiplicity codes on complete intersections}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\kk}{\Bbbk}\newcommand{\PP}{\mathbb P}\newcommand{\blk}{\mathrm{blk}}
+\title{\vspace{-.8em}Low-support multiplicity codes on complete intersections}
+\author{Research note}\date{}
+\begin{document}\maketitle\vspace{-1.4em}
+\begin{abstract}
+On a reduced zero-dimensional complete intersection, we determine when a polynomial of bounded degree can have its entire jet support in a prescribed small set of points. The first admissible degree is exactly the ordinary separator degree shifted by the least defining degree times the multiplicity minus one. The spread of the defining degrees gives a sharp uniform cardinality threshold. We determine all shortened-code dimensions in an initial band and obtain exact small block distances and generalized block weights.
+\end{abstract}
+\section{The sharp shift}
+Let $X=V(F_1,\ldots,F_n)\subset\PP^n$ be a reduced zero-dimensional complete intersection, with $\deg F_i=a_i$ nondecreasing. Work in an affine chart containing $X$. Put $\sigma=\sum_i(a_i-1)$ and $g=a_n-a_1$. For a nonempty subset $T\subseteq X$, let $\rho(T)$ be the smallest degree at which polynomials interpolate all scalar values on $T$. Write $H_T$ for its Hilbert function, extended by zero at negative indices. For each $m\ge1$ let $C_m(d)$ denote the image of polynomials of degree at most $d$ in the product of the local jets of orders $<m$. All derivatives at a point constitute \emph{one block}. Let $V_m(T,d)$ denote the subcode supported in $T$, and $d_m(T)$ the first degree where it is nonzero. No nonvanishing is required at a specified member of $T$.
+\begin{theorem}\label{t:shift}
+If $\rho(T)+1\le g$, then
+\[
+ d_m(T)=d_*:=(m-1)a_1+\sigma-\rho(T).
+\]
+In particular this holds for every $1\le |T|\le g$. If $d<d_*+g-\rho(T)-1$, then
+\[
+ \dim V_m(T,d)=\sum_{|\gamma|=m-1}
+       \dim V_1\left(T,d-\sum_i a_i\gamma_i\right).
+\]
+When $\rho(T)+1<g$, the first dimension is $\binom{m+r-2}{r-1}(|T|-H_T(\rho(T)-1))$, where $r=\#\{i:a_i=a_1\}$.
+\end{theorem}
+
+\noindent\textbf{Ordinary duality.}
+Scalar evaluations on $X$ in degree $\sigma-1$ have codimension one by the complete-intersection Hilbert series. The coefficients of the unique relation $\lambda=(\lambda_P)$ are all nonzero: the separator at any single point has degree at least $\sigma$ by the socle lemma below. The symmetry of $\prod_i(1+z+\dots+z^{a_i-1})$ and closure under products give
+$C_1(d)^\perp=\mathrm{diag}(\lambda) C_1(\sigma-1-d)$.
+Thus
+\begin{equation}\label{e:ordinary}
+           \dim V_1(T,d)=|T|-H_T(\sigma-1-d).
+\end{equation}
+In particular $d_1(T)=\sigma-\rho(T)$. Multiplication by $F_1^{m-1}$ gives the asserted upper bound, as each $F_i$ is a regular parameter at every point.
+
+\clearpage
+\section{Isolating a single leading jet}
+\begin{lemma}\label{l:socle}
+For a projective complete intersection $K=(K_1,\ldots,K_n)$ of dimension zero, a form whose class is a nonzero local socle element at one support point $P$ and zero at all others has degree at least $\sum_i(\deg K_i-1)$.
+\end{lemma}
+\begin{proof}
+Choose a linear form $z$ nonvanishing on the support. It is a nonzerodivisor on the homogeneous coordinate ring $A$. The class of the form is annihilated by the linear forms through $P$, as can be checked after inverting $z$. Divide out the largest power of $z$ possible in $A$; regularity preserves annihilation. The resulting nonzero class modulo $z$ is killed by all degree-one elements of $A/(z)$ and hence is in its socle. The Koszul resolution of the Artinian complete intersection $A/(z)$ shows its socle is concentrated in degree $\sum_i(\deg K_i-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:shift}]
+Choose a representative $f$ of a nonzero word and choose $P\in T$ with smallest vanishing order $e<m$. Select an interpolant $U$ of degree at most $\rho=\rho(T)$ which is $1$ at $P$ and $0$ elsewhere in $T$. In the local coordinates $s_i=F_i$, choose a linear form $L$ vanishing at $P$ with initial form $s_n$. Set $H=UL$ and $c=\rho+1$. Then $H$ vanishes on $T$ and has initial form $s_n$ at $P$. Choose a nonzero monomial $s^\gamma$ in the initial form of $f$, let $j=m-1-e$ and set $\beta=\gamma+j\mathbf e_n$. The product $fH^j U$ vanishes to order at least $m$ at every member of $X\setminus\{P\}$. At $P$, modulo $(F_i^{\beta_i+1})_{i=1}^n$, its only possible surviving term of degree $m-1$ is $s^\beta$, with nonzero coefficient. All higher terms vanish. Thus it gives the local socle of that complete intersection of powers. Lemma~\ref{l:socle} yields
+\[
+ \deg f\ \ge\ d_*+(g-c)j+\sum_i(a_i-a_1)\gamma_i.
+\]
+This proves the lower bound, and $\rho(T)\le |T|-1$ by products of linear separators.
+
+Inside the strict degree band of the theorem this bound forces $j=0$. Thus $f$ is in the $(m-1)$st ordinary power of $I(X)$: all powers of the homogeneous complete-intersection ideal are saturated and agree with the local fat-point conditions. Indeed their graded pieces $I^i/I^{i+1}$ are free sums of shifts over the one-dimensional Cohen--Macaulay ring $R/I$, so $R/I^{m-1}$ has depth one for $m>1$. Write $f=\sum_{|\gamma|=m-1}F^\gamma B_\gamma$ with the indicated degree bounds. The surviving jet at a point has the independent leading monomials $s^\gamma$ with coefficients $B_\gamma(P')$. Hence the $B_\gamma$ give precisely the ordinary shortened codes in the formula. In first degree only monomials in the $r$ least-degree generators contribute. Equation~\eqref{e:ordinary} gives the claimed dimension.
+\end{proof}
+
+\clearpage
+\section{Sharpness and generalized distances}
+The uniform cardinality bound cannot be increased by one. For any $g\ge1$, put $b=g+2$. Take two rows of a $2\times b$ transverse plane grid, omitting $b-1$ points on one row. The red points left are a single $R$ and $b$ points $Q_i$ on the opposite line $C$. The deleted set $T$ has $\rho(T)=b-2$ and $d_1(T)=2$, yet
+\[
+                         d_m(T)=2m-\lfloor m/b\rfloor .
+\]
+Indeed, stripping $t$ copies of $C$ leaves degree at least $m$ at $R$ and at least $b(m-t)$ on $C$. The minimum of $t+\max(m,b(m-t))$ is the displayed quantity. Conversely, with $u=\lfloor m/b\rfloor$, use $C^{m-u}\prod_i L_{RQ_i}^u$ times $m\bmod b$ further lines through $R$ avoiding the deleted points. This product does not even vanish at the deleted points.
+
+\begin{corollary}
+Suppose $X$ contains $h$ collinear points. Fix $1\le s\le\min(g,h)$ and $D=(m-1)a_1+\sigma-s+1$. Then the minimum block distance of $C_m(D)$ is $s$. Its minimum supports are exactly the collinear $s$-subsets. For $q\le h$, $2q<g+s$, put
+\[
+  \Phi(q)=\sum_{|\gamma|=m-1}
+        \max\left(0,q-s+1-\sum_i(a_i-a_1)\gamma_i\right).
+\]
+The largest dimension on a support with at most $q$ points is $\Phi(q)$. Hence the $j$th generalized block weight is the smallest $q$ with $\Phi(q)\ge j$ whenever that $q$ is in the stated range.
+\end{corollary}
+\begin{proof}
+A set of at most $s$ points supports a word iff its interpolation degree is at least $s-1$, by the theorem. For $s$ collinear points it is $s-1$. If they are not collinear, for each target point two other points span a line avoiding it; one hyperplane through those two plus $s-3$ further hyperplanes separates the target. This proves the minimum-support assertion. For $q\ge s$ the condition $2q<g+s$ ensures Theorem~\ref{t:shift}'s strict band for \emph{every} $q$-subset. By \eqref{e:ordinary} each summand is $q-H_T(s-2+\sum_i(a_i-a_1)\gamma_i)$. Since $H_T(t)\ge\min(q,t+1)$ for $t\ge-1$, this is at most the specified positive part. A collinear $q$-subset attains all these bounds simultaneously. The case $q<s$ follows from the distance bound.
+\end{proof}
+These results apply over any field when the points and equations are rational and a common affine chart is given: the ranks of all evaluation matrices are unchanged by scalar extension. Here generalized weights count support in whole point blocks, so successive weights need not be different. The result for a singleton specializes to the first Hilbert discrepancy proposed for unequal plane degrees in Remark~2.3 of \href{https://ms.mcmaster.ca/~vantuyl/papers/ciminuspt.pdf#page=5}{Guardo and Van Tuyl (2005)}.
+\end{document}

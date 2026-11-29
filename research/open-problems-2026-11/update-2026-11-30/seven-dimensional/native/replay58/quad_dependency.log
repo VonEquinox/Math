@@ -1,0 +1,13 @@
+all terminal 7D original traces PASS; 2276 sorted types, 810 types via true layer price, 20906172 full-labelled native rows explicitly evaluated, 0 overprice real rows each excluded by certified contraction; target 1028568
+native positive twofold grid 1 11930 914288 1028568
+PASS true 3D price, no bounded overprice witness found for comparison 19233787c67c178815ed0ada.json
+all terminal 7D original traces PASS; 3155 sorted types, 3003 types via true layer price, 507010 full-labelled native rows explicitly evaluated, 1 overprice real rows each excluded by certified contraction; target 863986
+native positive twofold grid 8 6342 844380 863986
+PASS 3D credit strictly needed for this price vector 3de3c5e76682e314db64052e.json L 10 q 8 old removed target 796202 actual row 6734496976944233475746630555050 row price 81938 negative margin 23178
+all terminal 7D original traces PASS; 3155 sorted types, 2985 types via true layer price, 637714 full-labelled native rows explicitly evaluated, 5 overprice real rows each excluded by certified contraction; target 848467
+native positive twofold grid 8 6342 828750 848467
+PASS 3D credit strictly needed for this price vector 687e853ec1845f2553d63e4a.json L 10 q 8 old removed target 751611 actual row 4040698188048107980966352597964 row price 76591 negative margin 14299
+all terminal 7D original traces PASS; 3022 sorted types, 2854 types via true layer price, 638106 full-labelled native rows explicitly evaluated, 9 overprice real rows each excluded by certified contraction; target 844050
+native positive twofold grid 7 5971 810080 844050
+PASS 3D credit strictly needed for this price vector 8434d0fb07d0da7e1aa1d1de.json L 10 q 8 old removed target 754738 actual row 305424566563602305178211305124080 row price 79810 negative margin 43362
+number of explicit exact ablations 3

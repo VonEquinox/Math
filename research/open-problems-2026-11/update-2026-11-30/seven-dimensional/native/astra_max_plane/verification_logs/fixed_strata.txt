@@ -1,0 +1,18 @@
+11 0 1 derived= 1/110 actual= 1/110 guaranteed= True
+11 1 1 derived= 1/10 actual= 1/10 guaranteed= True
+17 2 1 derived= 1/8 actual= 1/8 guaranteed= True
+24 3 1 derived= 3/23 actual= 3/23 guaranteed= True
+24 4 1 derived= 4/23 actual= 4/23 guaranteed= True
+11 0 2 derived= 1/55 actual= 1/55 guaranteed= True
+11 1 2 derived= 1/9 actual= 1/9 guaranteed= True
+17 2 2 derived= 2/15 actual= 2/15 guaranteed= True
+24 3 2 derived= 3/22 actual= 3/22 guaranteed= True
+6 0 3 derived= 2/15 actual= 2/15 guaranteed= False
+8 0 3 derived= 1/14 actual= 1/14 guaranteed= True
+9 0 3 derived= 1/18 actual= 1/18 guaranteed= True
+11 0 3 derived= 2/55 actual= 2/55 guaranteed= True
+8 1 3 derived= 1/5 actual= 1/5 guaranteed= False
+10 1 3 derived= 13/90 actual= 13/90 guaranteed= False
+11 1 3 derived= 7/55 actual= 7/55 guaranteed= True
+12 1 3 derived= 5/44 actual= 5/44 guaranteed= True
+131 exact strata: 76 above sufficient bound, all agree; 55 outside guarantee, 0 disagreements.

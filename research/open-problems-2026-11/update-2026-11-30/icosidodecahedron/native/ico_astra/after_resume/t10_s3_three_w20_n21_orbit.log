@@ -1,0 +1,18 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W20 H3 orbit 10 b reps [1, 4, 5] size 12
+scope patterns 20 21 raw-short templates by T {(2, 4, 4): 58, (2, 4, 5): 1, (3, 3, 4): 53, (3, 4, 4): 14}
+n 30 parallel support subspace 7 local relation rank 25
+exact A-row signed physical orbit stabilizers 12 [2, 2, 6]
+LOCAL W20 N21 root 0 group 0/4 F 660 signed 38280 liveRaw 38280 all3 1835 joins 33972 116680 left 0
+LOCAL W20 N21 root 0 group 1/4 F 9166 signed 46786 liveRaw 46786 all3 2756 joins 54164 135540 left 0
+LOCAL W20 N21 root 0 group 2/4 F 11756 signed 184056 liveRaw 184056 all3 37579 joins 925796 553456 left 0
+LOCAL W20 N21 root 0 group 3/4 F 305498 signed 4296444 liveRaw 4296444 all3 155055 joins 5676772 3070944 left 0
+LOCAL W20 N21 root 1 group 0/4 F 305498 signed 4296444 liveRaw 4296444 all3 155055 joins 5676772 3070944 left 0
+LOCAL W20 N21 root 1 group 1/4 F 313258 signed 4304204 liveRaw 4304204 all3 155951 joins 5694868 3071184 left 0
+LOCAL W20 N21 root 1 group 2/4 F 313258 signed 4304204 liveRaw 4304204 all3 155951 joins 5694868 3071184 left 0
+LOCAL W20 N21 root 1 group 3/4 F 596362 signed 8267660 liveRaw 8267660 all3 256991 joins 9569820 3105408 left 0
+LOCAL W20 N21 root 2 group 0/4 F 596362 signed 8267660 liveRaw 8267660 all3 256991 joins 9569820 3105408 left 0
+LOCAL W20 N21 root 2 group 1/4 F 599002 signed 8270300 liveRaw 8270300 all3 257307 joins 9576500 3105488 left 0
+LOCAL W20 N21 root 2 group 2/4 F 599002 signed 8270300 liveRaw 8270300 all3 257307 joins 9576500 3105488 left 0
+LOCAL W20 N21 root 2 group 3/4 F 693946 signed 9599516 liveRaw 9599516 all3 291847 joins 11028980 3161088 left 0
+FINISH W20 N21 F 693946 signed 9599516 liveRaw 9599516 all3 291847 joins 11028980 3161088 survivors 0 beforeFull 740 fullCover 48/740 global support geos 48 remainders 48 independent 0 joined 0

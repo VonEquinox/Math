@@ -1,0 +1,27 @@
+rect physical 0 0 / 2 mode 0 unsat 1249921 10.5
+rect physical 0 1 / 2 mode 0 unknown 1252327 30.0
+rect physical full degree 0 {'unsat': 1, 'unknown': 1}
+rect physical 3 0 / 2 mode 0 unknown 1394412 29.5
+rect physical 3 1 / 2 mode 0 unsat 1392006 24.1
+rect physical full degree 3 {'unknown': 1, 'unsat': 1}
+rect physical 12 0 / 2 mode 0 unknown 1642300 30.0
+rect physical 12 1 / 2 mode 0 unknown 1644708 30.3
+rect physical full degree 12 {'unknown': 2}
+rect physical 9 0 / 2 mode 0 unsat 1433491 9.4
+rect physical 9 1 / 2 mode 0 unsat 1435899 28.4
+rect physical full degree 9 {'unsat': 2}
+rect physical 6 0 / 4 mode 0 unknown 1446115 30.1
+rect physical 6 1 / 4 mode 0 unknown 1443849 29.9
+rect physical 6 2 / 4 mode 0 unknown 1404879 29.7
+rect physical 6 3 / 4 mode 0 unknown 1404879 29.7
+rect physical full degree 6 {'unknown': 4}
+rect physical 22 0 / 4 mode 0 unknown 1976271 31.0
+rect physical 22 1 / 4 mode 0 unknown 1967068 31.0
+rect physical 22 2 / 4 mode 0 unknown 1969476 30.7
+rect physical 22 3 / 4 mode 0 unknown 1978681 31.1
+rect physical full degree 22 {'unknown': 4}
+rect physical 33 0 / 4 mode 0 unsat 1856084 8.2
+rect physical 33 1 / 4 mode 0 unsat 1851072 13.0
+rect physical 33 2 / 4 mode 0 unsat 1848645 12.5
+rect physical 33 3 / 4 mode 0 unsat 1845361 9.1
+rect physical full degree 33 {'unsat': 4}

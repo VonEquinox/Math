@@ -1,0 +1,55 @@
+rank-six orbit, one-per-source true marks 20 24
+rank-six orbit, one-per-source true marks 60 17
+rank-six orbit, one-per-source true marks 12 20
+rank-six orbit, one-per-source true marks 30 16
+PASS vanishing-functional rigid rank-six price ≥16
+PASS 116 oriented rank-two signed charts {((3, 3), 15): 6, ((4, 2), 14): 44, ((4, 2), 15): 16, ((4, 2), 16): 24, ((4, 1, 1), 15): 24, ((2, 2, 2), 15): 2}
+class 0: 9:180 10:1711 
+class 1: 8:120 9:570 10:1201 
+class 2: 8:180 9:1171 10:540 
+class 3: 7:60 8:930 9:901 
+PASS all 1,891 actual pairs, at most ten genuine failed columns
+PASS t=9 residual rank two excluded
+n 30 parallel support subspace 7 local relation rank 25
+PASS independent original H3 physical full real rank-five balanced chart 0 orbit 1 interior vertices 53 all genuine supporting lines 23 evaluated 728 hist 0:20:3 0:22:2 0:26:16 0:28:14 0:30:18 1:26:23 1:28:29 1:30:100 2:30:304 3:20:4 3:22:2 3:26:8 3:28:16 3:30:81 4:26:5 4:28:13 4:30:90
+PASS independent original H3 physical full real rank-five balanced chart 1 orbit 1 interior vertices 4 all genuine supporting lines 11 evaluated 251 hist 0:20:1 0:26:3 1:26:7 1:28:6 1:30:7 2:30:40 3:20:4 3:22:2 3:26:7 3:28:15 3:30:67 4:26:5 4:28:13 4:30:74
+PASS independent original H3 physical full real rank-five balanced chart 2 orbit 1 interior vertices 1 all genuine supporting lines 3 evaluated 107 hist 0:26:1 1:26:2 1:28:1 1:30:2 2:30:10 3:20:3 3:26:6 3:28:7 3:30:31 4:26:5 4:28:5 4:30:34
+PASS independent original H3 physical full real rank-five balanced chart 3 orbit 1 interior vertices 32 all genuine supporting lines 21 evaluated 574 hist 0:20:1 0:22:2 0:26:10 0:28:7 0:30:12 1:26:14 1:28:18 1:30:73 2:30:210 3:20:5 3:26:7 3:28:10 3:30:93 4:26:5 4:28:5 4:30:102
+exact distinct all-real endpoint graphs 103 raw zeros variants 201
+PASS all-real balanced arrangement
+20-native-slope ((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(-1, 1)), (Fraction(-1, 1), Fraction(-1, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {2: 78, 1: 90}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(-2, 1), Fraction(1, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {2: 78, 1: 90}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(0, 1)), (Fraction(-1, 2), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {2: 78, 1: 90}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 5), Fraction(-1, 5)), (Fraction(0, 1), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(-1, 1)), (Fraction(0, 1), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 2), Fraction(0, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {1: 90, 2: 78}
+20-native-slope ((Fraction(1, 1), Fraction(0, 1)), (Fraction(3, 1), Fraction(-1, 1)), (Fraction(2, 1), Fraction(-1, 1))) metrics [0, 0, 1, 2, 4, 5, 7, 9, 11] 6 {2: 78, 1: 90}
+PASS ten slopes, 60 saturated endpoint subsets, 1,680 terminal markings; no rank three
+PASS exact rank-six weight thresholds [24, 20, 20, 16]
+physical possible with grouped covers ≥11 279 [(((4, 4, 1), 17), 3), (((6, 1, 1), 18), 16), (((6, 1, 1), 19), 16), (((6, 1, 1), 20), 16), (((6, 2), 16), 44), (((6, 2), 18), 16), (((6, 2), 20), 108), (((6, 2, 1), 16), 12), (((6, 2, 1), 17), 12), (((6, 3), 15), 12), (((6, 3), 18), 12), (((6, 4), 16), 12)]
+if rank U=7, true balanced span rank5 gives N>=19; [(((6, 1, 1), 19), 16), (((6, 1, 1), 20), 16), (((6, 2), 20), 108)]
+per profile smaller-axis occupancies Counter({((6, 5), (2, 3)): 168, ((6, 5), (1, 2), (1, 2)): 48, ((6, 5), (3, 4)): 24, ((6, 5), (2, 3), (1, 2)): 24, ((6, 5), (4, 4)): 12, ((4, 4), (4, 4), (1, 2)): 3})
+n 30 parallel support subspace 7 local relation rank 25
+literal real planes ≥5 Counter({6: 30, 5: 24, 10: 6})
+terminal (4,4,1) graph counts {'disjoint exact 5+5 col masks': 132, 'K6 localized 5+5+1 co-spectrum': 792} remain 792
+physical true rectangular zero necessity (4,4,1) {'total raw variants': 792, 'passing physical marks': 360} trace records 360
+n 30 parallel support subspace 7 local relation rank 25
+true 2×2 positive scale and one-off native line test {(True, True): 360} remain 360
+n 30 parallel support subspace 7 local relation rank 25
+physical 2×2 true-residual charts {('false zero required at failed row', 18, 1): 240, ('passes affine residual', 18, 15): 480} remaining pair cases 120
+n 30 parallel support subspace 7 local relation rank 25
+actual all-column coverage through true grid backgrounds: {'unfilled actual exterior primitive': 1200, 'passes at least one oriented parity': 1200} open marked states 1200
+n 30 parallel support subspace 7 local relation rank 25
+actual 600 sign-normalized terminal markings; exact templates 600 600
+independent physical exact template orbits [(120, 120), (120, 120), (120, 120), (120, 120), (60, 60), (60, 60)]
+Q(phi) exact integer gap 565c0ce9af covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap 72465c0dbe covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap afedca44b4 covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap c8a08b2e34 covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap a126c1875d covers 60 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap e0f6cbc292 covers 60 71428570.0 support-only cost 28571428
+all actual original columns jointly priced, covered 600 of 600 open orbits 0
+PASS no t=10,s=2 pair profile (4,4,1)

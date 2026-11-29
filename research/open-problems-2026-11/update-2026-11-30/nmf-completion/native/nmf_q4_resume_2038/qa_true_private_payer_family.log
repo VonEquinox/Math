@@ -1,0 +1,12 @@
+9x9, 43 observations, margins (7, 7, 5, 4, 4, 4, 4, 4, 4) (7, 6, 5, 5, 5, 4, 4, 4, 3) max<=7: True in 17:57 canonical OPEN count? False directions new private test accepts 2 all old sign tests reject elimination
+characters: . missing, 0 known zero, + arbitrary known positive
+++..00000
++0+.0....
+0++.0....
+000+000..
+....+000.
+..0..+000
+..0...+00
+..00...+0
+..000...+
+PASS all r 4..15 symbolic support, every row/col pair incompatible, no old candidate, r-pair conflict set, explicit Q rational full matrix

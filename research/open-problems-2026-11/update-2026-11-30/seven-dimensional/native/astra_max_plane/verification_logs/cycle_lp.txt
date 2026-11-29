@@ -1,0 +1,2 @@
+PASS primal/dual LP exact pairs 372 hit cycles 1024 class-functional cycles checked 2581 age stricter than baseline 260 LP stricter than age 273
+Strict example (gap, numerators, denominator, n*w, LP, best age bound, feasible primal): (Fraction(3, 1), (16, -12, 7, 8, 1, 17, 13, 20), 7, Fraction(1, 1), Fraction(1, 1), Fraction(4, 1), [Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)])

@@ -1,0 +1,5 @@
+independent whole signed source cylinder 3 [352, 108, 87, 107, 397, 398, 496] old 128 shared 12
+independent whole signed source cylinder 225 [56, 78, 167, 217, 361, 398, 496] old 72 shared 1
+independent whole signed source cylinder 283 [88, 60, 151, 171, 299, 460, 496] old 72 shared 2
+independent whole signed source cylinder 384 [193, 275, 103, 333, 406, 488, 496] old 96 shared 7
+PASS independent physical ordered-label roots and exact reconstructions {'numeric cells': 1408, 'strict positives': 1149, 'shared plans': 22, 'new true ground prefixes': 4, 'old physical mask incidences': 16}

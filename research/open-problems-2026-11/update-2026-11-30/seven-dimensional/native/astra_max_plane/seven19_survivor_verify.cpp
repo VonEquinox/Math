@@ -1,0 +1,17 @@
+// Independent checker on the generated labelled atlas. Recomputes every single/double true-cut from the *incidence* cardinality on that actual subcube, NOT from integer coefficients. Recomputes the 4D incidence mask, then all role-specific nonnegative integer maximum payoffs. Packed chart records are only temporary.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <vector>
+#include <set>
+#include <numeric>
+#include <climits>
+using namespace std;using U=uint64_t;using E=array<int,2>;struct __attribute__((packed)) D{U lo,hi;uint16_t base,flags;};struct B{U lo,hi;};struct Price{int t=0;int lut[16][256]{},fees[32768]{};vector<int>max;};bool eq(int s,E e){return ((s>>e[0]^s>>e[1])&1)==0;}
+int main(int ac,char**av){assert(ac>=6);bool p=string(av[1])=="P";vector<E>G={{0,1},{2,3},{4,5},{0,2},{p?3:2,4}};ifstream tf(av[2],ios::binary),yf(av[3]),in(av[4],ios::binary);int nt=atoi(av[5]);char dummy;vector<array<uint16_t,14>>L(nt);tf.read((char*)L.data(),28*nt);assert(tf&&!tf.read(&dummy,1));array<int,65536>ids;ids.fill(-1);int nr=0,K;for(auto&t:L)for(auto&i:t){int h=i;if(ids[h]<0)ids[h]=nr++;i=ids[h];}yf>>K;vector<Price>W(K);vector<vector<int>> need(nr);vector<vector<char>> have(K,vector<char>(nr));bool scoped=ac>6;ifstream sc;if(scoped)sc.open(av[6]);for(int j=0;j<K;j++){int a=nr;if(scoped)sc>>a;for(int u=0;u<a;u++){int z=u;if(scoped){sc>>z;z=ids[z];}assert(z>=0&&z<nr&&!have[j][z]);have[j][z]=1;need[z].push_back(j);}}array<int,142>req{};for(int s=1;s<128;s++){req[s-1]=7;for(auto e:G)req[s-1]-=!eq(s,e);}for(int i=127;i<142;i++)req[i]=(i<132?3:4);
+ for(auto&w:W){array<int,142>y{};for(int&i:y){yf>>i;assert(i>=0&&i<4000000);}w.t=inner_product(y.begin(),y.end(),req.begin(),0);w.max.assign(nr,-100000000);for(int j=0;j<16;j++)for(int b=1;b<256;b++){int s=8*j+__builtin_ctz(b);w.lut[j][b]=w.lut[j][b&(b-1)]+(s?y[s-1]:0);}for(int t=1;t<32768;t++)w.fees[t]=w.fees[t&(t-1)]+y[127+__builtin_ctz(t)];}
+ array<B,15>fold{};for(int s=1;s<128;s++){bool e[5];for(int j=0;j<5;j++)e[j]=eq(s,G[j]);auto set=[&](int j){if(s<64)fold[j].lo|=1ULL<<s;else fold[j].hi|=1ULL<<(s-64);};for(int j=0;j<5;j++)if(e[j])set(j);int k=5;for(int i=0;i<5;i++)for(int j=i+1;j<5;j++,k++)if(e[i]&&e[j])set(k);}
+ array<int,16>lift{};for(int s=0;s<16;s++){int t=(s&8)?64:0;for(int j=0;j<3;j++)if(s>>j&1)t|=3<<(2*j);lift[s]=t;}D d{};long long N=0;constexpr int size=4096;array<D,size>buf{};for(;;){in.read((char*)buf.data(),size*sizeof(D));int cnt=in.gcount()/sizeof(D);if(!cnt)break;for(int j=0;j<cnt;j++){d=buf[j];uint16_t h=0,f=0;for(int s=1;s<16;s++){int r=lift[s];if((r<64?d.lo>>r:d.hi>>(r-64))&1)h|=1<<s;}assert(h==d.base&&h);int k=ids[h];N++;if(k<0)continue;for(int t=0;t<15;t++){int n=__builtin_popcountll(d.lo&fold[t].lo)+__builtin_popcountll(d.hi&fold[t].hi);int mx=t<5?32:16;assert(n<=mx);if(n==mx)f|=1<<t;}assert(f==d.flags);unsigned char m[16];for(int i=0;i<8;i++){m[i]=(d.lo>>(8*i))&255;m[i+8]=(d.hi>>(8*i))&255;}for(int wi:need[k]){auto&w=W[wi];int a=w.fees[f];for(int u=0;u<16;u++)a+=w.lut[u][m[u]];w.max[k]=max(w.max[k],a);}}}
+ assert(N==(p?7855354:7875982));int least=INT_MAX;for(auto&t:L){int g=INT_MIN;for(int wi:need[t[0]]){auto&w=W[wi];long long a=w.t;bool ok=true;for(auto i:t){if(!have[wi][i]){ok=false;break;}a-=w.max[i];}if(ok)g=max(g,int(min<long long>(INT_MAX,a)));}least=min(g,least);}cout<<"native "<<(p?"P6":"Y221")<<" 4D matched survivor atlas "<<N<<" role ids "<<nr<<" templates "<<nt<<" prices "<<K<<" minimum strict integer gap "<<least<<endl;assert(least>0);}

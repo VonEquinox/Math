@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.86in,vmargin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={The sharp puncture budget for smooth plane complete intersections}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}{Proposition}
+\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}\newcommand{\kk}{\Bbbk}
+\title{\vspace{-.7em}The sharp puncture budget for smooth plane complete intersections}
+\author{Research note}\date{}
+\begin{document}\maketitle\vspace{-1.3em}
+\begin{abstract}
+Let a smooth plane curve of degree $a$ meet a curve of degree $b>a$ transversely. How many entire fat points may be omitted before the first Hilbert discrepancy can depart from its ordinary separator degree plus $(m-1)a$? Uniformly in the curve, punctures and multiplicity, the exact answer is the larger of $b-a$ and $a(b-a)-(a-1)(a-2)/2$. The next point can already break the shift at multiplicity two. The middle range is realized by a contact divisor; ordinary Cayley--Bacharach duality reduces the remaining lifting problem to linear equations on the chosen points.
+\end{abstract}
+\section{The uniform bound}
+Let $X=C\cap V(G)\subset\PP^2$ be a transverse intersection, with $C=V(F)$ smooth of degree $a\ge2$ and $\deg G=b>a$. For every nonempty $T\subseteq X$, write $R=X\setminus T$. Let $d_m(T)$ be the least degree of a form with vanishing order at least $m$ at every point of $R$ but less than $m$ at some point of $T$. This is nonzero \emph{jet} support, not a prescribed nonzero value. Put $g=b-a$, $h=(a-1)(a-2)/2$, and denote by $\rho(T)$ the least degree of arbitrary scalar interpolation on $T$.
+\begin{theorem}\label{t:main}
+The largest $s$ such that every such configuration with $1\le |T|\le s$ satisfies $d_m(T)=(m-1)a+d_1(T)$ for all $m\ge1$ is
+\[
+                          s_*(a,b)=\max\{g,ag-h\}.
+\]
+The guarantee holds in arbitrary characteristic. Sharpness is over an algebraically closed field of characteristic zero: for every $(a,b)$, a transverse example at $s_*+1$ has $d_1=2a-2$ and $d_2=3a-3$ instead of $3a-2$.
+\end{theorem}
+Ordinary complete-intersection duality gives $d_1(T)=a+b-2-\rho(T)$. We first record the small-support bound: if $\rho<g$, the asserted shift always holds. To see this, use local parameters $s_1=F,s_2=G$ at every common point. In a nonzero allowed jet select a point $P$ of minimum vanishing order $e$ and a nonzero lowest monomial $s^\gamma$. Let $U$ interpolate $1$ at $P$, $0$ elsewhere in $T$, of degree $\le\rho$. An affine linear form $L$ can have the initial form $s_2$ at $P$. Put $j=m-1-e$, $\beta=\gamma+je_2$. Modulo $(F^{\beta_1+1},G^{\beta_2+1})$, $f(UL)^j U$ is zero at every point except $P$, where it is a nonzero top socle element. A homogeneous socle separator for a plane complete intersection of degrees $c,d$ has degree at least $c+d-2$: divide its class by powers of a regular linear form avoiding the support and reduce modulo that form; the nonzero image lies in the Artinian complete-intersection socle of degree $c+d-2$. Consequently
+\[
+ \deg f\ge (m-1)a+d_1(T)+(g-\rho-1)j+g\gamma_2.
+\]
+The reverse bound uses $F^{m-1}$ times an ordinary nonzero shortened word. In particular every $|T|\le g$ is safe.
+\clearpage
+\section{The genus contribution, and sharpness at the ends}
+Suppose now $c=|R|\ge a^2+h$. If $\rho<g$, use the preceding argument; otherwise $d_1\le 2a-2$. Divide a candidate form by its exact power $F^p$; nonzero white jet forces $p<m$. If $p=m-1$, the residual is an ordinary separator. Otherwise $e=m-p\ge2$, and B\'ezout implies
+\[
+ \deg f\ge pa+\lceil ec/a\rceil
+ \ge (m-2)a+\lceil2c/a\rceil \ge (m-2)a+3a-2.
+\]
+Indeed $c\ge a^2$ makes $\lceil ec/a\rceil-ea$ nondecreasing, and $2(a^2+h)/a=3a-3+2/a$. This proves the complete lower bound. We next construct the first exception in three ranges.
+\paragraph{Narrow range: $a\ge2g+2$.}
+Choose general homogeneous forms $L,H,U,A,K$ of degrees $1,g+1,a-2g-2,a-1,a+g-2$; set $U=1$ if its degree is zero. Define
+\[
+ F=H^2U+LA,\qquad G=HA+L^2K .
+\]
+The $g+1$ distinct points $T=V(L,H)$ are transverse since there $dF=A\,dL$, $dG=A\,dH$, with $A\ne0$. Take $U|_L$ with simple roots distinct from those of $H,A$. Smoothness of $C$ there follows from $dU$ along $L$; away from $L$, Bertini applied to $A$ gives smoothness and then applied to $K$ on $C$ gives reduced intersections. There are no remaining intersection points on $L$. Because $\rho(T)=g$, we have $d_1=2a-2$. Put
+\[
+ W=-A^3+H^3U^2K+3LHUAK+L^3UK^2 .
+\]
+The identities $LW=UG^2+F(-A^2+LHUK)$ and $HUG-AF=L(-A^2+LHUK)$ show that $W$ vanishes twice on $R$; on $T$ it equals $-A^3\ne0$. Its degree is $3a-3$. The small-support inequality above with $\rho=g,m=2$ permits at most one unit of saving, proving equality.
+\paragraph{Wide range: $g\ge a-2$.}
+Take a smooth degree-$a$ plane curve $C$ with an ineffective theta characteristic $M$: $2M=K_C=(a-3)H$, $h^0(M)=h^1(M)=0$, with $H$ the line class. Such a curve exists in each degree. Take a general symmetric $a\times a$ matrix of linear forms; the determinant is smooth (the corank-two locus has codimension three), and its cokernel in $0\to\OO(-2)^a\to\OO(-1)^a\to i_*M\to0$ has no sections and is self-dual up to $K_C$. See \href{https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf}{Beauville, \emph{Determinantal hypersurfaces}, Prop.\ 4.2}.
+The bundle $M+H$ is very ample: a line contains any given length-two subscheme $Z$ of $C$, hence $H^1(M+H-Z)=H^0(M-H+Z)^*=0$. Choose disjoint reduced divisors
+\[
+ R\in|M+aH|,\qquad T\in|M+(b-2a+3)H|;
+\]
+their sum is cut by a degree-$b$ form. Thus $c=a^2+h-1$, $|T|=ag-h+1$. For $k=2a-3$, $kH-R=M$ has no sections but $(k+1)H-R=M+H$ is basepoint free, so $d_1=2a-2$. Moreover $H^1(I_R(k))=0$ by restricting to $C$ and $h^1(M)=0$. The exact residual sequence
+\[
+ 0\to I_R(k)\xrightarrow{F} I_{2R}(k+a)\to\OO_C((k+a)H-2R)\simeq\OO_C\to0
+\]
+therefore lifts $1$ to a double form of degree $3a-3$, nonzero on $T$. A lower-degree form divisible by $F$ cannot work by $d_1$, and otherwise B\'ezout gives $\lceil2c/a\rceil=3a-3$.
+\clearpage
+\section{The intermediate range: a contact divisor and linear residues}
+Suppose $(a-2)/2<g<a-2$. Set $u=2g+3-a\ge2$ and $q=a-3-g\ge0$, so $u+q=g$ and $u+2q=a-3$. Take a smooth degree-$u$ curve $K$ with an ineffective theta characteristic $\theta$. Let $s$ be a section of $\theta+(q+3)H$ with simple divisor $T$. As above $\theta+H$ is very ample. We have $2T\sim aH$ on $K$ and $|T|=au/2=ag-h+1$. Lift $s^2$ to a plane degree-$a$ form $F$. Varying it by $K$ times a general degree-$(a-u)$ form gives a smooth $C=V(F)$: impose a nonzero normal derivative at the finitely many $T$ and use Bertini off $K$. The only contacts with $K$ are the points of $T$, each of order two.
+
+Every degree-$g$ form vanishing on $T$ is $Kf$ with $\deg f=q$, since on $K$ one would otherwise obtain a nonzero section of $gH-T=\theta$. The sequence $0\to\OO(j-u)\to I_T(j)\to\OO_K(jH-T)\to0$ in degrees $g$ and $g-1$ gives $\rho(T)=g$: $H^1(\theta)=0$, while $H^1(\theta-H)=H^0(\theta+H)^*\ne0$ and $H^2(\OO(q-1))=0$. Thus $d_1=2a-2$.
+
+Write $G|_K=sv$ in degree $b$. The values of $v\in H^0(K,bH-T)$ on $T$ can be assigned arbitrarily, since $H^1(K,bH-2T)=H^1(K,gH)=0$. For any assignment with no zero, $G$ cuts $C$ transversely at $T$; after lifting to the plane vary $G$ by $K$ times a general degree-$(b-u)$ form to obtain reduced $R$ off $K$. Fix an affine chart containing these intersections; it may be fixed in advance generically, requiring the finitely many points of $C$ at infinity to be avoided. We choose the assignment as follows.
+
+Let $k=2a-3$ and choose a degree-$(2b-a)$ form $A_0$ restricting on $K$ to $-v^2$. Seek $A=A_0+KB$ with $A|_R=0$, $\deg B=k$. By ordinary complete-intersection duality, the dual to degree-$k$ evaluation on $R$ is obtained by extending by zero on $T$ and testing the forms of degree $a+b-3-k=g$ through $T$, with multipliers $\lambda_P=1/J(F,G)(P)$. These forms are precisely $Kf$ as above. Therefore $B$ exists exactly when $\sum_{P\in R}\lambda_P f(P)A_0(P)=0$ for $\deg f\le q$. Because $\deg(fA_0)\le a+b-3$, the same sum over all $X$ is zero; hence it suffices to test $T$ alone.
+
+At $P\in T$, after fixed fiber trivializations, $A_0(P)$ is a fixed nonzero multiple of $-v(P)^2$, while $J(F,G)(P)$ is a fixed nonzero multiple of $v(P)$. Indeed $F|_K=s^2$ has no tangential first derivative, its normal first derivative is nonzero, and the tangential first derivative of $G|_K=sv$ is $s'(P)v(P)$. Thus the conditions above are precisely $\sum_{P\in T}\mu_P f(P)v(P)=0$ with $\mu_P\ne0$ independent of $G$. Since $|T|-uq=u(u+3)/2\ge2$, no degree-$q$ form has evaluation supported on a single member of $T$: use B\'ezout on $K$, or divide by $K$ if it is a component. The solution space for the prescribed values is therefore contained in no coordinate hyperplane. Choose all $v(P)\ne0$ simultaneously.
+
+Finally $W=(G^2+FA)/K$ is a polynomial of degree $3a-3$ since its numerator vanishes on $K$. At a red point $K\ne0$ and both numerator summands vanish twice. At a white point, differentiating the identity yields $W(P)dK=A(P)dF\ne0$; one never substitutes into $0/0$. B\'ezout as in the wide range shows the bound is attained exactly. The three ranges prove Theorem~\ref{t:main}.
+\clearpage
+\section{What happens to a fixed configuration?}
+The budget is uniform; taking one more point need not lower the degree. At its genus boundary one can say more.
+\begin{proposition}
+Assume $a\ge4$ and $|R|=a^2+h-1$. Either the shift holds for every $m$, or $d_1=2a-2$ and $d_m=ma+a-3$ for \emph{all} $m\ge2$. In the second case the shortened code in its first degree has dimension one, and each nonzero word has order precisely $m-2$ at every allowed point. If moreover $b\ge2a-2$, this exception occurs if and only if $\OO_C(R-aH)$ is an ineffective theta characteristic.
+\end{proposition}
+\begin{proof}
+If $\rho<g$ there is no exception; otherwise $d_1\le2a-2$. After peeling $p$ copies of $C$, a putative exception with $e=m-p\ge3$ would require degree at least
+\[
+ ma+\lceil 3(h-1)/a\rceil=ma+\lceil3(a-3)/2\rceil\ge ma+a-2.
+\]
+The case $e=1$ is the ordinary shift. Consequently any exception has $e=2$, degree $ma+a-3$, and gives a form $W$ of degree $3a-3$ cutting exactly $2R$ on $C$. In particular $W$ has nonzero value at every allowed point. Its products with $F^{m-2}$ realize all degrees asserted. Any two $W$ are proportional on $C$; their difference after rescaling is $FB$ with $\deg B=2a-3<d_1$ and $B|_R=0$. Hence $B$ also vanishes on $T$ and the jets from the two forms are proportional.
+
+Now suppose $b\ge2a-2$. The condition $(3a-3)H\sim2R$ makes $M=R-aH$ a theta characteristic. If $M$ had a section, then $(2a-3)H-R\sim M$ would have a section not vanishing on all of $T$, since $(2a-3-b)H$ has negative degree. This contradicts $d_1=2a-2$. Conversely, if $M$ is ineffective, the residual-sequence argument in the wide construction works for this very $C,R,T$ without a generality hypothesis. The exclusion of $a=3$ is meaningful: on a smooth cubic, when nine red points remain, a degree-zero divisor class can have arbitrary torsion order and the first discrepancy can be delayed.
+\end{proof}
+\paragraph{An explicit intermediate example.} For $(a,b)=(5,7)$ the threshold is four. Take the five allowed points $(i,i^2)$, $1\le i\le5$, on the conic $y=x^2$. A rational smooth quintic tangent there and a product of seven rational lines realize the exception. The final line was chosen by the linear residue equation itself over $\mathbb Q$, not merely modulo a prime. Good reduction at $1009$ gives 35 distinct intersection points; direct red/white Hasse matrices give first degrees $(8,12,17,22)$ at $m=1,2,3,4$. The same degrees follow over characteristic zero from the theorem and the fixed-configuration proposition. A homogeneous input with rational coefficients need not have every red point rational.
+\paragraph{Scope.} The result concerns the smallest degree of a jet with support in a specified subset. It does not assert constancy of the full Hilbert function for arbitrary configurations of fat points, nor novelty of the classical tools concerning residues, theta characteristics and liaison. The algebraic point-deletion question of \href{https://ms.mcmaster.ca/~vantuyl/papers/ciminuspt.pdf}{Guardo and Van Tuyl} concerns related Hilbert discrepancies; arbitrary many-point thresholds are a distinct statement.
+\end{document}

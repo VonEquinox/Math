@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+native 2x4 direct exhaustive layouts 11115 receiver sets 10755
+native 3x3 direct 8-of-9 exhaustive layouts 6090 receiver sets 6090
+physical whole W direct grids shape/pure/rank hist {(2, False, 4): 2760, (2, True, 4): 8175, (2, False, 3): 120, (2, True, 3): 60, (3, False, 4): 3300, (3, True, 4): 2670, (3, False, 3): 120}

@@ -1,0 +1,4 @@
+triple all fresh [404, 501, 502, 507, 508] new independent targets []
+external all fresh [376, 452, 456, 491] new independent targets [376]
+376 [(False, {'full_seven_type': 7381})]
+PASS fresh changed three-arm and exact external occupancy certificates 1857

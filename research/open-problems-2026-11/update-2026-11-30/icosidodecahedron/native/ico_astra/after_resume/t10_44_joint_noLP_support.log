@@ -1,0 +1,11 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual 600 sign-normalized terminal markings; exact templates 600 600
+independent physical exact template orbits [(120, 120), (120, 120), (120, 120), (120, 120), (60, 60), (60, 60)]
+Q(phi) exact integer gap 565c0ce9af covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap 72465c0dbe covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap afedca44b4 covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap c8a08b2e34 covers 120 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap a126c1875d covers 60 75000000.0 support-only cost 25000000
+Q(phi) exact integer gap e0f6cbc292 covers 60 71428570.0 support-only cost 28571428
+all actual original columns jointly priced, covered 600 of 600 open orbits 0
+PASS no t=10,s=2 pair profile (4,4,1)

@@ -1,0 +1,13 @@
+{
+  "codec": "gzip-jsonl",
+  "archive_sha256": "3e8a548150434d8b7536c69dd289b94eebf5a387c7bcfe8ab037c529e3932a1c",
+  "record_count": 1,
+  "uncompressed_native_bytes": 2012668,
+  "parts": [
+    "local-audits.000.gz-part",
+    "local-audits.001.gz-part",
+    "local-audits.002.gz-part",
+    "local-audits.003.gz-part",
+    "local-audits.004.gz-part"
+  ]
+}

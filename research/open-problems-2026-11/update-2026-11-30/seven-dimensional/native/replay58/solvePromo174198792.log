@@ -1,0 +1,47 @@
+independent split grid 174198792 45 possible true responders, 6 initial candidate groups, 2 orbit representatives
+PROMO start 174198792 28 2 wedge
+174198792 1 positive needs 28 responders 933 physical subset 19217
+ opt 174198792 0 450 65 -0.02196
+OPEN 174198792 1 fractional gross
+174198792 1 positive needs 28 responders 952 physical subset 19042
+OPEN 174198792 1 fractional gross
+PROMO solve 174198792 1 2 [0, 0, 0, 10, 6]
+174198792 2 positive needs 24 responders 817 physical subset 17746
+ opt 174198792 0 450 58 -0.02052
+PASS global complete twofold plus original integer feasibility certificate 174198792 2 2
+174198792 2 positive needs 24 responders 828 physical subset 18402
+ opt 174198792 0 450 62 -0.0142
+OPEN 174198792 2 fractional gross
+174198792 2 positive needs 21 responders 719 physical subset 18625
+ opt 174198792 0 450 39 -0.03075
+PASS global complete twofold plus original integer feasibility certificate 174198792 2 3
+174198792 2 positive needs 27 responders 894 physical subset 18803
+ opt 174198792 0 450 38 -0.05178
+PASS global complete twofold plus original integer feasibility certificate 174198792 2 2
+174198792 2 positive needs 26 responders 876 physical subset 18580
+ opt 174198792 0 450 56 -0.04025
+PASS global complete twofold plus original integer feasibility certificate 174198792 2 4
+174198792 2 positive needs 26 responders 858 physical subset 17906
+ opt 174198792 0 450 34 -0.029
+PASS global complete twofold plus original integer feasibility certificate 174198792 2 1
+PROMO solve 174198792 2 6 [0, 5, 0, 6, 6]
+174198792 3 positive needs 19 responders 750 physical subset 17703
+ opt 174198792 0 450 24 -0.07492
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 2
+174198792 3 positive needs 18 responders 695 physical subset 17685
+ opt 174198792 0 450 34 -0.05207
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 3
+174198792 3 positive needs 18 responders 722 physical subset 17683
+ opt 174198792 0 450 12 -0.09135
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 1
+174198792 3 positive needs 18 responders 697 physical subset 17671
+ opt 174198792 0 450 29 -0.13959
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 1
+174198792 3 positive needs 19 responders 745 physical subset 18108
+ opt 174198792 0 450 20 -0.03712
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 1
+174198792 3 positive needs 18 responders 697 physical subset 18094
+ opt 174198792 0 450 64 -0.02832
+PASS global complete twofold plus original integer feasibility certificate 174198792 3 2
+PROMO solve 174198792 3 6 [0, 6, 0, 0, 0]
+PROMO FULL REAL GRAPH 174198792 strict 11 undecided 0

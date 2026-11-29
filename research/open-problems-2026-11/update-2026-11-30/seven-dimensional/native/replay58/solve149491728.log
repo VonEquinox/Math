@@ -1,0 +1,32 @@
+ADAPTIVE solve 149491728 level 0 nodes 1 geometry, price, unresolved, labelled next, orbit next [0, 0, 0, 14, 12]
+149491728 1 positive needs 25 responders 870 physical subset 16182
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 14 responders 487 physical subset 15708
+ opt 149491728 0 450 19 -0.03699
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 20 responders 675 physical subset 15875
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 15 responders 509 physical subset 15422
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 25 responders 864 physical subset 16182
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 20 responders 666 physical subset 15875
+OPEN 149491728 1 fractional gross
+ADAPTIVE solve 149491728 level 1 nodes 12 geometry, price, unresolved, labelled next, orbit next [0, 6, 0, 85, 72]
+149491728 2 positive needs 23 responders 837 physical subset 16171
+ opt 149491728 0 450 4 -0.13229
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 22 responders 817 physical subset 16165
+ opt 149491728 0 450 3 -0.05728
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 18 responders 640 physical subset 15865
+ opt 149491728 0 450 1 -0.13641
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 19 responders 664 physical subset 15874
+ opt 149491728 0 450 4 -0.10262
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 13 responders 464 physical subset 15571
+ opt 149491728 0 450 9 -0.06891
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+ADAPTIVE solve 149491728 level 2 nodes 72 geometry, price, unresolved, labelled next, orbit next [0, 72, 0, 0, 0]
+ADAPTIVE total 149491728 0 unsettled, 78 original seven-dimensional terminal prices; has complete proof? True

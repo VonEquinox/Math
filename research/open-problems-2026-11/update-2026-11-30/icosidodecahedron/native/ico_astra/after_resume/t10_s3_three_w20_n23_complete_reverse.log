@@ -1,0 +1,20 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W20 H3 orbit 10 b reps [1, 4, 5] size 12
+scope patterns 20 23 raw-short templates by T {(2, 4, 5): 4, (4, 2, 4): 11, (4, 2, 5): 4, (4, 3, 3): 5, (4, 4, 2): 29}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W20 N23 root 0 group 0/5 F 16800 signed 67200 liveRaw 67200 all3 7136 joins 1303200 45120 left 0
+LOCAL W20 N23 root 0 group 1/5 F 19360 signed 95360 liveRaw 95360 all3 8346 joins 1417696 63968 left 0
+LOCAL W20 N23 root 0 group 2/5 F 36160 signed 162560 liveRaw 162560 all3 15482 joins 2720896 109088 left 0
+LOCAL W20 N23 root 0 group 3/5 F 46320 signed 213360 liveRaw 213360 all3 23652 joins 3285856 252432 left 0
+LOCAL W20 N23 root 0 group 4/5 F 48880 signed 287600 liveRaw 287600 all3 26842 joins 3589024 303664 left 0
+LOCAL W20 N23 root 1 group 0/5 F 64240 signed 349040 liveRaw 349040 all3 33802 joins 4494304 306128 left 0
+LOCAL W20 N23 root 1 group 1/5 F 64240 signed 349040 liveRaw 349040 all3 33802 joins 4494304 306128 left 0
+LOCAL W20 N23 root 1 group 2/5 F 79600 signed 410480 liveRaw 410480 all3 40762 joins 5399584 308592 left 0
+LOCAL W20 N23 root 1 group 3/5 F 79600 signed 410480 liveRaw 410480 all3 40762 joins 5399584 308592 left 0
+LOCAL W20 N23 root 1 group 4/5 F 79600 signed 410480 liveRaw 410480 all3 40762 joins 5399584 308592 left 0
+LOCAL W20 N23 root 2 group 0/5 F 94960 signed 471920 liveRaw 471920 all3 47722 joins 6373504 313008 left 0
+LOCAL W20 N23 root 2 group 1/5 F 94960 signed 471920 liveRaw 471920 all3 47722 joins 6373504 313008 left 0
+LOCAL W20 N23 root 2 group 2/5 F 110320 signed 533360 liveRaw 533360 all3 54682 joins 7347424 317424 left 0
+LOCAL W20 N23 root 2 group 3/5 F 110320 signed 533360 liveRaw 533360 all3 54682 joins 7347424 317424 left 0
+LOCAL W20 N23 root 2 group 4/5 F 110320 signed 533360 liveRaw 533360 all3 54682 joins 7347424 317424 left 0
+FINISH W20 N23 F 110320 signed 533360 liveRaw 533360 all3 54682 joins 7347424 317424 survivors 0 beforeFull 7176 fullCover 480/7176 global support geos 1248 remainders 1248 independent 0 joined 0

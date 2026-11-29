@@ -1,0 +1,35 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W20 H3 orbit 10 b reps [1, 4, 5] size 12
+scope patterns 20 21 raw-short templates by T {(2, 4, 4): 3, (2, 4, 5): 1, (3, 3, 4): 58, (3, 4, 3): 10, (4, 2, 4): 21, (4, 2, 5): 1, (4, 3, 3): 4, (4, 3, 4): 7, (4, 4, 2): 36, (4, 4, 3): 7}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W20 N21 root 0 group 0/10 F 2560 signed 7680 liveRaw 7680 all3 513 joins 25016 4848 left 0
+LOCAL W20 N21 root 0 group 1/10 F 19360 signed 24480 liveRaw 24480 all3 2299 joins 106096 12352 left 0
+LOCAL W20 N21 root 0 group 2/10 F 29520 signed 613760 liveRaw 613760 all3 152123 joins 8771520 3858048 left 0
+LOCAL W20 N21 root 0 group 3/10 F 39680 signed 715360 liveRaw 715360 all3 178723 joins 10181328 4344896 left 0
+LOCAL W20 N21 root 0 group 4/10 F 42240 signed 769120 liveRaw 769120 all3 181216 joins 10303496 4366256 left 0
+LOCAL W20 N21 root 0 group 5/10 F 59040 signed 785920 liveRaw 785920 all3 183002 joins 10384576 4373760 left 0
+LOCAL W20 N21 root 0 group 6/10 F 69200 signed 826560 liveRaw 826560 all3 191596 joins 10883872 4562176 left 0
+LOCAL W20 N21 root 0 group 7/10 F 1240080 signed 9022720 liveRaw 9022720 all3 423448 joins 33317632 8375040 left 0
+LOCAL W20 N21 root 0 group 8/10 F 1242640 signed 9114880 liveRaw 9114880 all3 427408 joins 33512960 8409088 left 0
+LOCAL W20 N21 root 0 group 9/10 F 2413520 signed 17311040 liveRaw 17311040 all3 659260 joins 56223296 12221952 left 0
+LOCAL W20 N21 root 1 group 0/10 F 2413520 signed 17311040 liveRaw 17311040 all3 659260 joins 56223296 12221952 left 0
+LOCAL W20 N21 root 1 group 1/10 F 2428880 signed 17326400 liveRaw 17326400 all3 661000 joins 56280976 12221952 left 0
+LOCAL W20 N21 root 1 group 2/10 F 2428880 signed 17326400 liveRaw 17326400 all3 661000 joins 56280976 12221952 left 0
+LOCAL W20 N21 root 1 group 3/10 F 2428880 signed 17326400 liveRaw 17326400 all3 661000 joins 56280976 12221952 left 0
+LOCAL W20 N21 root 1 group 4/10 F 2428880 signed 17326400 liveRaw 17326400 all3 661000 joins 56280976 12221952 left 0
+LOCAL W20 N21 root 1 group 5/10 F 2444240 signed 17341760 liveRaw 17341760 all3 662740 joins 56338656 12221952 left 0
+LOCAL W20 N21 root 1 group 6/10 F 2444240 signed 17341760 liveRaw 17341760 all3 662740 joins 56338656 12221952 left 0
+LOCAL W20 N21 root 1 group 7/10 F 3573200 signed 25244480 liveRaw 25244480 all3 862240 joins 65932744 12254976 left 0
+LOCAL W20 N21 root 1 group 8/10 F 3573200 signed 25244480 liveRaw 25244480 all3 862240 joins 65932744 12254976 left 0
+LOCAL W20 N21 root 1 group 9/10 F 4702160 signed 33147200 liveRaw 33147200 all3 1061740 joins 75582560 12288000 left 0
+LOCAL W20 N21 root 2 group 0/10 F 4702160 signed 33147200 liveRaw 33147200 all3 1061740 joins 75582560 12288000 left 0
+LOCAL W20 N21 root 2 group 1/10 F 4717520 signed 33162560 liveRaw 33162560 all3 1063480 joins 75638720 12288000 left 0
+LOCAL W20 N21 root 2 group 2/10 F 4717520 signed 33162560 liveRaw 33162560 all3 1063480 joins 75638720 12288000 left 0
+LOCAL W20 N21 root 2 group 3/10 F 4717520 signed 33162560 liveRaw 33162560 all3 1063480 joins 75638720 12288000 left 0
+LOCAL W20 N21 root 2 group 4/10 F 4717520 signed 33162560 liveRaw 33162560 all3 1063480 joins 75638720 12288000 left 0
+LOCAL W20 N21 root 2 group 5/10 F 4732880 signed 33177920 liveRaw 33177920 all3 1065220 joins 75694880 12288000 left 0
+LOCAL W20 N21 root 2 group 6/10 F 4732880 signed 33177920 liveRaw 33177920 all3 1065220 joins 75694880 12288000 left 0
+LOCAL W20 N21 root 2 group 7/10 F 5861840 signed 41080640 liveRaw 41080640 all3 1264720 joins 85290008 12311424 left 0
+LOCAL W20 N21 root 2 group 8/10 F 5861840 signed 41080640 liveRaw 41080640 all3 1264720 joins 85290008 12311424 left 0
+LOCAL W20 N21 root 2 group 9/10 F 6990800 signed 48983360 liveRaw 48983360 all3 1464220 joins 94921064 12334848 left 0
+FINISH W20 N21 F 6990800 signed 48983360 liveRaw 48983360 all3 1464220 joins 94921064 12334848 survivors 0 beforeFull 3024 fullCover 192/3024 global support geos 192 remainders 192 independent 0 joined 0

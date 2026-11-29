@@ -1,0 +1,21 @@
+d=2,n=2,k=6,ell=0,D=8 native ranks 45,45 feasible=0
+d=2,n=2,k=6,ell=0,D=9 native ranks 54,55 feasible=1
+d=2,n=2,k=10,ell=4,D=16 native ranks 153,153 feasible=0
+d=2,n=2,k=10,ell=4,D=17 native ranks 166,171 feasible=1
+d=2,n=2,k=11,ell=5,D=18 native ranks 190,190 feasible=0
+d=2,n=2,k=11,ell=5,D=19 native ranks 204,210 feasible=1
+d=2,n=2,k=12,ell=4,D=19 native ranks 210,210 feasible=0
+d=2,n=2,k=12,ell=4,D=20 native ranks 226,231 feasible=1
+d=2,n=2,k=14,ell=8,D=24 native ranks 325,325 feasible=0
+d=2,n=2,k=14,ell=8,D=25 native ranks 342,351 feasible=1
+d=3,n=2,k=6,ell=1,D=10 native ranks 286,286 feasible=0
+d=3,n=2,k=6,ell=1,D=11 native ranks 361,364 feasible=1
+d=3,n=2,k=7,ell=0,D=12 native ranks 455,455 feasible=0
+d=3,n=2,k=7,ell=0,D=13 native ranks 550,551 feasible=1
+d=3,n=2,k=8,ell=0,D=14 native ranks 680,680 feasible=0
+d=3,n=2,k=8,ell=0,D=15 native ranks 796,797 feasible=1
+d=3,n=2,k=8,ell=1,D=14 native ranks 680,680 feasible=0
+d=3,n=2,k=8,ell=1,D=15 native ranks 797,800 feasible=1
+d=3,n=2,k=9,ell=1,D=16 native ranks 969,969 feasible=0
+d=3,n=2,k=9,ell=1,D=17 native ranks 1106,1109 feasible=1
+PASS native Boolean exact plateau and planar stable cases.

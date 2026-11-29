@@ -1,0 +1,6 @@
+ordered mask original signatures 6 200 200 Counter({3: 108, 4: 86, 5: 6})
+ordered mask original signatures 6 400 400 Counter({3: 217, 4: 168, 5: 13, 2: 2})
+ordered mask original signatures 6 600 600 Counter({3: 331, 4: 249, 5: 17, 2: 3})
+ordered mask original signatures 6 800 798 Counter({3: 442, 4: 333, 5: 20, 2: 3})
+ordered mask original signatures 6 1000 998 Counter({3: 555, 4: 418, 5: 22, 2: 3})
+PASS physical positive-cell coverage in all recorded templates old signed roots 1000 998 {3: 555, 4: 418, 5: 22, 2: 3}

@@ -1,0 +1,237 @@
+ADAPTIVE solve 149491728 level 0 nodes 1 geometry, price, unresolved, labelled next, orbit next [0, 0, 0, 14, 12]
+149491728 1 positive needs 25 responders 879 physical subset 16183
+ opt 149491728 0 450 8 -0.07459
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 4
+149491728 1 positive needs 26 responders 896 physical subset 16191
+ opt 149491728 0 450 9 -0.01107
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 4
+149491728 1 positive needs 25 responders 870 physical subset 16182
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 14 responders 487 physical subset 15708
+ opt 149491728 0 450 19 -0.03699
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 21 responders 709 physical subset 15766
+ opt 149491728 0 450 24 -0.03623
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 3
+149491728 1 positive needs 26 responders 896 physical subset 16191
+ opt 149491728 0 450 23 -0.0406
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 2
+149491728 1 positive needs 20 responders 675 physical subset 15875
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 15 responders 509 physical subset 15422
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 25 responders 864 physical subset 16182
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 20 responders 666 physical subset 15875
+OPEN 149491728 1 fractional gross
+149491728 1 positive needs 26 responders 882 physical subset 16188
+ opt 149491728 0 450 14 -0.03967
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 4
+149491728 1 positive needs 27 responders 906 physical subset 16197
+ opt 149491728 0 450 3 -0.0481
+PASS global complete twofold plus original integer feasibility certificate 149491728 1 4
+ADAPTIVE solve 149491728 level 1 nodes 12 geometry, price, unresolved, labelled next, orbit next [0, 6, 0, 85, 72]
+149491728 2 positive needs 23 responders 847 physical subset 16172
+ opt 149491728 0 450 2 -0.15512
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 13 responders 481 physical subset 15706
+ opt 149491728 0 450 5 -0.13839
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 18 responders 653 physical subset 15868
+ opt 149491728 0 450 5 -0.12097
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 22 responders 829 physical subset 16166
+ opt 149491728 0 450 1 -0.17189
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 17 responders 635 physical subset 15862
+ opt 149491728 0 450 7 -0.12599
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 24 responders 866 physical subset 16180
+ opt 149491728 0 450 7 -0.13732
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 13 responders 481 physical subset 15706
+ opt 149491728 0 450 6 -0.09834
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 18 responders 653 physical subset 15868
+ opt 149491728 0 450 6 -0.06977
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 23 responders 848 physical subset 16174
+ opt 149491728 0 450 12 -0.14403
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 18 responders 653 physical subset 15870
+ opt 149491728 0 450 9 -0.06715
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 6 -0.09094
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 6 -0.09273
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 20 responders 685 physical subset 15759
+ opt 149491728 0 450 7 -0.15914
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 23 responders 847 physical subset 16172
+ opt 149491728 0 450 11 -0.10435
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 15 responders 496 physical subset 14569
+ opt 149491728 0 450 8 -0.17558
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 12 responders 455 physical subset 15697
+ opt 149491728 0 450 5 -0.05901
+ opt 149491728 5 470 1 -0.04901
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 6
+149491728 2 positive needs 17 responders 628 physical subset 15859
+ opt 149491728 0 450 6 -0.08356
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 18 responders 646 physical subset 15865
+ opt 149491728 0 450 10 -0.05066
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 24 responders 866 physical subset 16180
+ opt 149491728 0 450 5 -0.20836
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 20 responders 666 physical subset 15139
+ opt 149491728 0 450 6 -0.20682
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 22 responders 821 physical subset 16163
+ opt 149491728 0 450 9 -0.06524
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 23 responders 842 physical subset 16171
+ opt 149491728 0 450 15 -0.14236
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 22 responders 824 physical subset 16165
+ opt 149491728 0 450 3 -0.04751
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 485 physical subset 15415
+ opt 149491728 0 450 29 -0.05295
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 3 -0.19129
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 477 physical subset 15060
+ opt 149491728 0 450 5 -0.07163
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 10 responders 331 physical subset 15324
+ opt 149491728 0 450 3 -0.12062
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 13 responders 481 physical subset 15706
+ opt 149491728 0 450 5 -0.10349
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 10 responders 329 physical subset 15030
+ opt 149491728 0 450 4 -0.07066
+ opt 149491728 5 462 1 -0.05914
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 6
+149491728 2 positive needs 6 responders 242 physical subset 14603
+ opt 149491728 0 450 4 -0.10229
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 8 responders 320 physical subset 15409
+ opt 149491728 0 450 13 -0.08661
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 9 responders 338 physical subset 15415
+ opt 149491728 0 450 4 -0.07426
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 13 responders 481 physical subset 15706
+ opt 149491728 0 450 4 -0.13612
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 10 responders 333 physical subset 15316
+ opt 149491728 0 450 1 -0.08387
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 12 responders 455 physical subset 15697
+ opt 149491728 0 450 3 -0.13043
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 11 responders 437 physical subset 15691
+ opt 149491728 0 450 4 -0.08646
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 6 responders 189 physical subset 14994
+ opt 149491728 0 450 7 -0.0687
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 10 -0.16208
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 15 responders 513 physical subset 15087
+ opt 149491728 0 450 5 -0.17388
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 19 responders 667 physical subset 15753
+ opt 149491728 0 450 6 -0.18261
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 489 physical subset 15475
+ opt 149491728 0 450 5 -0.12736
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 15 responders 507 physical subset 15481
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 495 physical subset 15081
+ opt 149491728 0 450 9 -0.15639
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 19 responders 652 physical subset 15133
+ opt 149491728 0 450 16 -0.15551
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 19 responders 672 physical subset 15874
+ opt 149491728 0 450 4 -0.17329
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 23 responders 850 physical subset 16174
+ opt 149491728 0 450 13 -0.09679
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 18 responders 654 physical subset 15868
+ opt 149491728 0 450 15 -0.13679
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 10 responders 326 physical subset 15175
+ opt 149491728 0 450 7 -0.0465
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 13 responders 474 physical subset 15573
+ opt 149491728 0 450 7 -0.04787
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 13 responders 474 physical subset 15573
+ opt 149491728 0 450 12 -0.05403
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 19 responders 672 physical subset 15874
+ opt 149491728 0 450 1 -0.08401
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 18 responders 646 physical subset 15865
+ opt 149491728 0 450 7 -0.10617
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 1
+149491728 2 positive needs 17 responders 628 physical subset 15859
+ opt 149491728 0 450 11 -0.10721
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 4
+149491728 2 positive needs 10 responders 352 physical subset 14781
+ opt 149491728 0 450 9 -0.09833
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 5
+149491728 2 positive needs 10 responders 387 physical subset 15199
+ opt 149491728 0 450 2 -0.07795
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 10 responders 387 physical subset 15199
+ opt 149491728 0 450 5 -0.05427
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 10 responders 377 physical subset 15087
+ opt 149491728 0 450 32 -0.09582
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 6 responders 242 physical subset 14970
+ opt 149491728 0 450 18 -0.03966
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 5
+149491728 2 positive needs 14 responders 482 physical subset 14563
+ opt 149491728 0 450 20 -0.17786
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 9 responders 334 physical subset 14775
+ opt 149491728 0 450 28 -0.14129
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 13 responders 479 physical subset 15412
+ opt 149491728 0 450 12 -0.06299
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 9 responders 308 physical subset 15169
+ opt 149491728 0 450 5 -0.05614
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 13 responders 467 physical subset 15409
+ opt 149491728 0 450 13 -0.07352
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 3
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 3 -0.10731
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 14 responders 498 physical subset 15418
+ opt 149491728 0 450 9 -0.05917
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 17 responders 620 physical subset 15859
+ opt 149491728 0 450 5 -0.15985
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 24 responders 861 physical subset 16180
+ opt 149491728 0 450 3 -0.16698
+PASS global complete twofold plus original integer feasibility certificate 149491728 2 2
+149491728 2 positive needs 23 responders 837 physical subset 16171
+ opt 149491728 0 450 4 -0.13229

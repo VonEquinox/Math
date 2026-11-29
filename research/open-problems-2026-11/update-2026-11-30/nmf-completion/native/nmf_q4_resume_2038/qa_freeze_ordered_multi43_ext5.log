@@ -1,0 +1,14 @@
+PASS independently regenerated full signed source formulas {4: 4, 6: 97, 5: 81} strict using ordered row directions 182 rational known entries 268944
+multi-deletion orbit layer 4 sources 4 enumerated 260 distinct keys 66 degree words 7
+multi-deletion orbit layer 5 sources 81 enumerated 10948 distinct keys 6500 degree words 11
+multi-deletion orbit layer 6 sources 129 enumerated 63216 distinct keys 46321 degree words 11
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+true universal template bank 4 252 66 7
+true universal template bank 5 10944 6500 11
+true universal template bank 6 63156 46321 11
+true universal template bank 7 0 0 0
+multi-deletion orbit layer 4 sources 4 enumerated 31960 distinct keys 1521 degree words 31
+multi-deletion orbit layer 5 sources 81 enumerated 863236 distinct keys 164133 degree words 35
+multi-deletion orbit layer 6 sources 129 enumerated 644976 distinct keys 408740 degree words 23
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+PASS 1-deletion equality against Python; cumulative higher deletion bank SHA f43b1103d4bcbad1f68c02ef677f5db4db467dcc6efa70d231878cb734be8f25 length 4595928

@@ -1,0 +1,84 @@
+edge_mask	true_cuts	status	complete_evidence	last_assertion
+44171265	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+57671680	5	pre-closed	SEVEN19_FINAL_FIVE_ZH.md	chapter class complete
+86050816	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+144737280	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+178388992	5	pre-closed	SEVEN19_FINAL_FIVE_ZH.md	chapter class complete
+184549508	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+184844288	5	pre-closed	SEVEN19_P6_NINE_BACKBONE_ZH.md	chapter class complete
+186679296	5	pre-closed	SEVEN19_ARM311_COMPLETE_ZH.md	chapter class complete
+206569600	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+218103940	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+218693632	5	pre-closed	SEVEN19_Y221_NINE_BACKBONE_ZH.md	chapter class complete
+219152512	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+220201088	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+220266496	5	pre-closed	SEVEN19_FOUR_ARM_COMPLETE_ZH.md	chapter class complete
+220332032	5	pre-closed	SEVEN19_FIVE_FIRST_TWO_ZH.md	chapter class complete
+15400960	6	closed	replay58/satExCold15400960.log	six/five/four full 15400960 real original traces {'raw next': 1779, 'price': 1335, 'price has real third-fold bonus': 750} 0 UNDECIDED
+43126848	6	closed	replay58/coldPromo43126848.log	PROMO FULL REAL GRAPH 43126848 strict 28 undecided 0
+50628672	6	closed	replay58/satExAcCold50628672.log	six/five/four full 50628672 real original traces {'raw next': 2095, 'price': 1643, 'price has real third-fold bonus': 731} 0 UNDECIDED
+52560928	6	closed	replay58/with5cold52560928.log	six/five/four full 52560928 real original traces {'price': 166, 'raw next': 209} 0 UNDECIDED
+57671808	6	closed	replay58/coldJ57671808.log	PROMO FULL REAL GRAPH 57671808 strict 502 undecided 0
+86116384	6	closed	replay58/coldPromo86116384.log	PROMO FULL REAL GRAPH 86116384 strict 3 undecided 0
+110235648	6	closed	replay58/coldM110235648.log	PROMO FULL REAL GRAPH 110235648 strict 32 undecided 0
+153158672	6	closed	replay58/satExAcCold153158672.log	six/five/four full 153158672 real original traces {'price': 415, 'raw next': 575, 'price has real third-fold bonus': 194} 0 UNDECIDED
+174195200	6	closed	replay58/signedCold174195200.log	six/five/four full 174195200 real original traces {'price': 448, 'raw next': 479, 'price has real third-fold bonus': 173} 0 UNDECIDED
+178388993	6	closed	replay58/coldPromo178388993.log	PROMO FULL REAL GRAPH 178388993 strict 182 undecided 0
+184844289	6	closed	replay58/coldPromo184844289.log	PROMO FULL REAL GRAPH 184844289 strict 1181 undecided 0
+186679297	6	closed	replay58/tricold186679297.log	six/five/four full 186679297 real original traces {'raw next': 803, 'price': 626} 0 UNDECIDED
+186778624	6	closed	replay58/coldM186778624.log	PROMO FULL REAL GRAPH 186778624 strict 39 undecided 0
+201916936	6	closed	replay58/signedDynCold201916936.log	six/five/four full 201916936 real original traces {'raw next': 1575, 'price': 1231, 'price has real loss penalty': 277, 'price has real third-fold bonus': 509} 0 UNDECIDED
+206578176	6	closed	replay58/satExAcCold206578176.log	six/five/four full 206578176 real original traces {'price': 1989, 'raw next': 2107, 'price has real third-fold bonus': 786} 0 UNDECIDED
+206962688	6	closed	replay58/satExAcCold206962688.log	six/five/four full 206962688 real original traces {'raw next': 2412, 'price': 1897, 'price has real third-fold bonus': 1130} 0 UNDECIDED
+211845632	6	closed	replay58/No8Cold211845632.log	six/five/four full 211845632 real original traces {'price': 1825, 'price has real third-fold bonus': 945, 'raw next': 2142, 'price has real loss penalty': 363} 0 UNDECIDED
+218400768	6	closed	replay58/QuadCold218400768.log	six/five/four full 218400768 real original traces {'raw next': 696, 'price': 530, 'price has real third-fold bonus': 247, 'price has real loss penalty': 99, 'price has real fourth-fold bonus': 54, 'exact 3D quotient': 4} 0 UNDECIDED
+218693633	6	closed	replay58/with5cold218693633.log	six/five/four full 218693633 real original traces {'raw next': 1414, 'price': 1192} 0 UNDECIDED
+219218944	6	closed	replay58/coldHPv2219218944.log	PROMO FULL REAL GRAPH 219218944 strict 891 undecided 0
+220235776	6	closed	replay58/coldM220235776.log	PROMO FULL REAL GRAPH 220235776 strict 939 undecided 0
+220266497	6	closed	replay58/cold220266497.log	ORIGINAL all-contraction first-source tree 220266497 OPEN 0 complete? True
+220268544	6	closed	replay58/coldPromo220268544.log	PROMO FULL REAL GRAPH 220268544 strict 75 undecided 0
+220332033	6	closed	astra_max_plane/verification_logs/frozen_six-graph-first-cold.log	PASS first complete six-cut graph, two full integer enumerations, K=6..12
+220334080	6	closed	astra_max_plane/verification_logs/frozen_six-broom-full-cold.log	PASS full broom 220334080 with every physical surviving core checked and bound to its independent terminal
+220336128	6	closed	astra_max_plane/verification_logs/frozen_six-star-cold.log	PASS complete native original 6-star
+5675008	7	closed	replay58/coldPromo5675008.log	PROMO FULL REAL GRAPH 5675008 strict 26 undecided 0
+15400961	7	closed	replay58/coldM15400961.log	PROMO FULL REAL GRAPH 15400961 strict 1724 undecided 0
+55644224	7	closed	astra_max_plane/verification_logs/frozen_adp7_replay_55644224.log	ORIGINAL all-contraction first-source tree 55644224 OPEN 0 complete? True
+57671810	7	closed	replay58/coldPromo57671810.log	PROMO FULL REAL GRAPH 57671810 strict 534 undecided 0
+111480832	7	closed	replay58/satExAcCold111480832.log	six/five/four full 111480832 real original traces {'raw next': 725, 'price': 608, 'price has real third-fold bonus': 408} 0 UNDECIDED
+119605256	7	closed	replay58/coldP119605256.log	PROMO FULL REAL GRAPH 119605256 strict 206 undecided 0
+119670816	7	closed	SEVEN19_SOURCELESS_TREES_ZH.md	exact analytic true-cut incompatibility
+172363780	7	closed	replay58/tricold172363780.log	six/five/four full 172363780 real original traces {'raw next': 622, 'price': 541} 0 UNDECIDED
+174198792	7	closed	replay58/coldPromo174198792.log	PROMO FULL REAL GRAPH 174198792 strict 11 undecided 0
+184844420	7	closed	replay58/satExAcCold184844420.log	six/five/four full 184844420 real original traces {'raw next': 3413, 'price': 3017, 'price has real third-fold bonus': 1548} 0 UNDECIDED
+185205252	7	closed	replay58/satExAcCold185205252.log	six/five/four full 185205252 real original traces {'raw next': 1179, 'price': 1066, 'price has real third-fold bonus': 616} 0 UNDECIDED
+185405440	7	closed	replay58/isolatedCold185405440.log	PROMO FULL REAL GRAPH 185405440 strict 829 undecided 0
+185729552	7	closed	replay58/coldP185729552.log	PROMO FULL REAL GRAPH 185729552 strict 781 undecided 0
+186779664	7	closed	astra_max_plane/verification_logs/frozen_adp7_replay_186779664.log	ORIGINAL all-contraction first-source tree 186779664 OPEN 0 complete? True
+186781712	7	closed	SEVEN19_SOURCELESS_TREES_ZH.md	exact analytic true-cut incompatibility
+206598144	7	closed	replay58/satExAcCold206598144.log	six/five/four full 206598144 real original traces {'raw next': 1647, 'price': 1371, 'price has real third-fold bonus': 822} 0 UNDECIDED
+206700808	7	closed	replay58/satExAcCold206700808.log	six/five/four full 206700808 real original traces {'raw next': 1430, 'price': 1178, 'price has real third-fold bonus': 646} 0 UNDECIDED
+206962689	7	closed	replay58/coldPromo206962689.log	PROMO FULL REAL GRAPH 206962689 strict 1503 undecided 0
+206962816	7	closed	replay58/satExAcCold206962816.log	six/five/four full 206962816 real original traces {'raw next': 869, 'price': 758, 'price has real third-fold bonus': 455} 0 UNDECIDED
+206966784	7	closed	replay58/coldPromo206966784.log	PROMO FULL REAL GRAPH 206966784 strict 315 undecided 0
+207685640	7	closed	replay58/coldM207685640.log	PROMO FULL REAL GRAPH 207685640 strict 497 undecided 0
+211944456	7	closed	replay58/coldPromo211944456.log	PROMO FULL REAL GRAPH 211944456 strict 204 undecided 0
+218662944	7	closed	replay58/cold218662944.log	ORIGINAL all-contraction first-source tree 218662944 OPEN 0 complete? True
+219169796	7	closed	replay58/coldHPv2219169796.log	PROMO FULL REAL GRAPH 219169796 strict 1424 undecided 0
+219218448	7	closed	replay58/coldPromo219218448.log	PROMO FULL REAL GRAPH 219218448 strict 483 undecided 0
+220218400	7	closed	replay58/coldPromo220218400.log	PROMO FULL REAL GRAPH 220218400 strict 275 undecided 0
+220268560	7	closed	replay58/coldPromo220268560.log	PROMO FULL REAL GRAPH 220268560 strict 139 undecided 0
+220333088	7	closed	astra_max_plane/verification_logs/frozen_seven-degree-full-cold.log	PASS full fork 220333088 with every physical surviving core checked and bound to its independent terminal
+873568	8	closed	replay58/mass8cold873568.log	ADAPTIVE total 873568 0 unsettled, 674 original seven-dimensional terminal prices; has complete proof? True
+44468288	8	closed	replay58/hull8cold44468288.log	ADAPTIVE total 44468288 0 unsettled, 606 original seven-dimensional terminal prices; has complete proof? True
+110244352	8	closed	replay58/hull8cold110244352.log	ADAPTIVE total 110244352 0 unsettled, 1015 original seven-dimensional terminal prices; has complete proof? True
+111175744	8	closed	replay58/mass8cold111175744.log	ADAPTIVE total 111175744 0 unsettled, 1105 original seven-dimensional terminal prices; has complete proof? True
+118884354	8	closed	replay58/tricold118884354.log	six/five/four full 118884354 real original traces {'raw next': 905, 'price': 849, 'price has real third-fold bonus': 26, 'geometric': 6} 0 UNDECIDED
+149491728	8	closed	replay58/cold149491728.log	ADAPTIVE total 149491728 0 unsettled, 78 original seven-dimensional terminal prices; has complete proof? True
+184854592	8	closed	replay58/mass8cold184854592.log	ADAPTIVE total 184854592 0 unsettled, 1966 original seven-dimensional terminal prices; has complete proof? True
+206598145	8	closed	replay58/c6e2cold206598145.log;replay58/satexC6_ge8cold206598145.log	0+0 unknown spanning exactly seven and at least eight in specified marked five-dimensional fold
+206598208	8	closed	astra_max_plane/verification_logs/frozen_adp8_replay_206598208.log	ADAPTIVE total 206598208 0 unsettled, 182 original seven-dimensional terminal prices; has complete proof? True
+206963744	8	closed	astra_max_plane/verification_logs/frozen_real-eight-cold-206963744.log	All original source branches settled 206963744 33 complete integer 7D+5D prices, 1 direct genuine local violations, no branch absent.
+206966786	8	closed	replay58/mass8cold206966786.log	ADAPTIVE total 206966786 0 unsettled, 502 original seven-dimensional terminal prices; has complete proof? True
+210634754	8	closed	replay58/mass8cold210634754.log	ADAPTIVE total 210634754 0 unsettled, 1558 original seven-dimensional terminal prices; has complete proof? True
+210636832	8	closed	astra_max_plane/verification_logs/frozen_real-eight-cold-210636832.log	All original source branches settled 210636832 24 complete integer 7D+5D prices, 0 direct genuine local violations, no branch absent.
+218702337	8	closed	replay58/mass8cold218702337.log	ADAPTIVE total 218702337 0 unsettled, 524 original seven-dimensional terminal prices; has complete proof? True

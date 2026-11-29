@@ -1,0 +1,45 @@
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:6:9: error: ‘uint32_t’ does not name a type
+    6 | using B=uint32_t;using L=long long;L A[30][10];
+      |         ^~~~~~~~
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:5:1: note: ‘uint32_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+    4 | #include <cassert>
+  +++ |+#include <cstdint>
+    5 | using namespace std;
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:7:11: error: ‘B’ was not declared in this scope
+    7 | bool test(B mask){
+      |           ^
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp: In function ‘int main(int, char**)’:
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:28:39: error: ‘B’ was not declared in this scope
+   28 |   long long n=0,c=0;assert(k>0&&k<30);B all=1u<<30;
+      |                                       ^
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:29:8: error: expected ‘;’ before ‘q’
+   29 |   for(B q=(1u<<k)-1;q<all;){
+      |        ^~
+      |        ;
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:29:21: error: ‘q’ was not declared in this scope
+   29 |   for(B q=(1u<<k)-1;q<all;){
+      |                     ^
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:29:23: error: ‘all’ was not declared in this scope; did you mean ‘atoll’?
+   29 |   for(B q=(1u<<k)-1;q<all;){
+      |                       ^~~
+      |                       atoll
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:30:15: error: ‘test’ cannot be used as a function
+   30 |    ++n;if(test(q)){if(c<8)cout<<"feasible affine support upper mask "<<q<<"\n";++c;}
+      |           ~~~~^~~
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:31:5: error: expected ‘;’ before ‘v’
+   31 |    B v=q&(-q),z=q+v;q=z|(((z^q)>>2)/v);
+      |     ^~
+      |     ;
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:31:23: error: ‘z’ was not declared in this scope
+   31 |    B v=q&(-q),z=q+v;q=z|(((z^q)>>2)/v);
+      |                       ^
+REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp:31:37: error: ‘v’ was not declared in this scope
+   31 |    B v=q&(-q),z=q+v;q=z|(((z^q)>>2)/v);
+      |                                     ^
+Traceback (most recent call last):
+  File "REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.py", line 11, in <module>
+    ex=Path(d)/'go';subprocess.run(['g++','-O3','-march=native',P/'verify_grid33_pure_gauge_hamming.cpp','-o',ex],check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-march=native', PosixPath('REPLAY_ROOT/ico_astra/after_resume/verify_grid33_pure_gauge_hamming.cpp'), '-o', PosixPath('/tmp/ico_qgrid_gauge_hamming_cy3lh59j/go')]' returned non-zero exit status 1.

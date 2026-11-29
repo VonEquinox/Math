@@ -1,0 +1,96 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=.82in,vmargin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Sharp multiplicity thresholds on punctured rectangular grids}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\coeff}[2]{[#1]#2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp multiplicity thresholds on punctured rectangular grids}\\[5pt]
+{\small Research manuscript $\cdot$ November 2026 $\cdot$ Not peer reviewed}
+\end{center}
+\begin{abstract}
+For arbitrary finite sets of nonnegative real numbers of cardinalities $n\ge m\ge2$, we determine exactly when a polynomial $k$-cover of their grid, missing the origin, attains the Ball--Serra lower bound: precisely when $n-m\ge k-2$. We construct optimal covers for every grid in this range, disprove a conjectured strengthening prescribing repeated vertical factors, and give its exact repair. Beyond the threshold we prove the upper bound proposed by Verlinde. For fourfold covers of a square grid the answer is determined by a single scale-invariant quantity on each axis. No assumption that the polynomial splits into lines is made.
+\end{abstract}
+\section{The questions and a universal construction}
+Let $S_1,S_2$ be finite subsets of a field, containing zero, and write $n=|S_1|$, $m=|S_2|$, $N=n-1$, $M=m-1$, $\Delta=N-M\ge0$. Let $p_k$ be the least degree of a polynomial $F$ nonzero at the origin and vanishing to order $k$ or more at all other grid points. Put
+\[
+ X(x)=\prod_{s\in S_1\setminus\{0\}}(1-x/s),\quad Y(y)=\prod_{t\in S_2\setminus\{0\}}(1-y/t),\quad P=xX,\quad T=yY .
+\]
+Order means membership in a power of the point ideal, so positive characteristic presents no ambiguity.
+\begin{theorem}\label{th:upper}
+For every $k\ge1$ and every field,
+\[
+ kN+M\le p_k\le kN+M+\max(0,k-2-\Delta).
+\]
+For subsets of $\R_{\ge0}$, the first inequality is an equality exactly when $\Delta\ge k-2$.
+\end{theorem}
+The equality criterion is proved in Section~\ref{sec:strict}. The upper bound answers the degree assertions of Conjectures 1--3 in the 2024 TU Delft thesis of \href{https://repository.tudelft.nl/file/File_84835409-4d57-41ea-853e-318cdce06d8b#page=67}{L.~Verlinde, pp.~49, 52, 57}. The compulsory repeated factors in Conjecture 2 need a correction (Section~\ref{sec:factors}). Our assertions concern polynomial covers, not the line covers studied by \href{https://arxiv.org/abs/2305.00825}{Bishnoi, Boyadzhiyska, Das and den Bakker}.
+\paragraph{Lower bound.}
+The punctured Nullstellensatz of \href{https://web.mat.upc.edu/simeon.michael.ball/puncturednullstellensatz.pdf}{Ball and Serra} has the following elementary planar proof. Put $J=\sum_{t\in S_2}F(x,t)/T'(t)$. The Lagrange coefficient identity kills all $y$ powers below $M$, so $\deg J\le\deg F-M$. Yet $J(0)\ne0$ and $X^k\mid J$. Hence $\deg F\ge kN+M$.
+\paragraph{Upper bound.}
+By repeated Euclidean division write $X^k=\sum_{i<k}P^i A_i$, $\deg A_i\le N$; indeed $kN<k\deg P$. Let $c(u)\in u\F[[u]]$ be the unique formal inverse of $T$ at zero. Its divided difference is a polynomial in $y$:
+\[
+ L_y(y,u)=\frac{T(y)-T(c(u))}{y-c(u)}=\sum_{j\ge0}u^jB_j(y).
+\]
+Here $B_0=Y$, and $\deg B_j\le M-1$ for $j\ge1$ since the leading coefficient in $y$ is independent of $u$. Set $F=\sum_{i+j<k}P^iT^j A_iB_j$. In every completed grid-point local ring this agrees with $X^k L_y(y,T(y))$ modulo the $k$th maximal-ideal power. If the second coordinate is nonzero, $y-c(T(y))$ is a unit there, so the divided difference vanishes. If the second coordinate is zero and the first nonzero, $X^k$ supplies order $k$. At white the value is 1. The $j=0$ terms sum to $X^kY$; for $j\ge1$, $in+jm\le(k-2)n+m$, giving the claimed upper bound.
+\section{The prescribed vertical factors}\label{sec:factors}
+\begin{theorem}\label{th:factor}
+Suppose $m\le n-k+2$, $k\le n$. A degree-$kN+M$ cover with $X^{k-2}Y$ as a factor exists if and only if $(k-1)M\le2N$. For $k=1$ take the vertical requirement as empty.
+\end{theorem}
+For $k=3,m<n$ the condition always holds, proving Verlinde's Conjecture 1 including its designated factors. For $n=8,m=6,k=4$ we have degree $33$: after removing the seven squared vertical factors only degree $19$ remains, but its restriction to the vertical axis is nonzero and has five quadruple roots. Thus the strengthening in Conjecture 2 fails even on consecutive integers; Theorem~\ref{th:upper} still produces a degree-$33$ cover.
+\begin{proof}
+Restriction of $F/X^{k-2}$ to $x=0$ proves necessity. The cases $k=1,2$ use $XY$ and $YX(X+Y-1)$. Put $h=k-1\ge2$, $u_i=[x^i]X$, $S=\sum_{i<h}u_ix^i$, $c_i=[x^i]XS$, and $\gamma=(h-1)Y'(0)$. Define $B=\sum_{i=0}^N x^iB_i$ by
+\[
+\begin{aligned}
+ B_0&=Y^{h-1}-1,\\
+ B_i&=c_i(Y^r-1)+(\gamma u_i-c_i rY'(0))yY^r
+              &&(1\le i<h-1,\ r=h-1-i),\\
+ B_i&=\gamma u_i y &&(h-1\le i\le N).
+\end{aligned}
+\]
+Then $B(x,0)=0$, $B_y(x,0)=\gamma X$, and $XS+B$ has order at least $h-1$ at every $(0,t)$ with $t\ne0$: its coefficient of $x^i$, $i<h-1$, is divisible by $Y^{h-1-i}$. Set
+\[
+ G=X[X+(Y-1)S]+YB=X(X-S)+Y(XS+B),\qquad F=X^{k-2}YG.
+\]
+The polynomial $G$ vanishes on all interior grid points, to order $h$ at $(0,t)$ with $t\ne0$, and to order two at each $(s,0)$ with $s\ne0$, since $G(x,0)=X^2$ and $X\mid G_y(x,0)$. The origin is protected. The first summand defining $G$ has degree at most $\max(2N,N+M+h-1)=2N$. The term $YB_0$ has degree at most $hM$. For $1\le i<h-1$, $x^iYB_i$ has degree at most $hM+1-i(M-1)$, at most $hM$ for $M\ge2$; if $M=1$ use $h+1\le2N$. For $i\ge h-1$ use $N+M+1\le2N$. The lower bound in Theorem~\ref{th:upper} gives equality.
+\end{proof}
+\section{The white response and sharpness over the positive reals}\label{sec:strict}
+Let $b(s)$ be the formal inverse of $P$ at zero and denote its divided difference by $L_x(x,s)$. Every polynomial has a unique expansion in $P^iT^jx^ay^b$, with $0\le a\le N$, $0\le b\le M$: the leading monomials $(in+a,jm+b)$ are all distinct. The ideal of order-$k$ vanishing on the whole grid is $(P,T)^k$, since the point ideals are comaximal. Thus the normal form of a protected polynomial is, uniquely,
+\[
+  \left[W(s,t)L_x(x,s)L_y(y,t)\right]_{i+j<k,\ s=P,\ t=T},\qquad W(0,0)\ne0.              \tag{1}
+\]
+Indeed at white $L_x(x,P(x))=P'(x)$ and $L_y(y,T(y))=T'(y)$ are units; dividing the desired white jet by these fixes $W$. At all other grid points the jet is zero. In the divided difference, the coefficient of $x^{N-d}$ is a polynomial of degree exactly $d$ in $b(s)$. This triangular basis change, and its analogue for $y$, translate a degree cap $D$ into the conditions
+\[
+ [s^it^j]W(s,t)b(s)^d c(t)^l=0\quad\text{if }in+jm+N+M-d-l>D,                 \tag{2}
+\]
+for every $i+j<k$, $0\le d\le N$, $0\le l\le M$.
+\paragraph{Necessity in Theorem~\ref{th:upper}.}
+Write $h=k-1$ and $D=kN+M+e$. The difference polynomial $J$ equals $X^kR$ with $R(0)\ne0$, $\deg R\le e$. At $x=0$ the nonwhite terms of $J$ vanish to order $k$, hence $W(P(x),0)P'(x)\equiv X^kR\pmod{x^k}$. Formal change of variables $s=xX(x)$ yields
+\[
+ [s^{h-1}]W(s,0)b(s)^d=[x^{h-1-d}]X(x)R(x).                                \tag{3}
+\]
+For $d+1<h-\Delta-e$, (2) on $(i,j)=(h-1,1)$, $l=1$, makes this coefficient zero. If $e=0$, $k\le n+1$ and $\Delta<k-2$, taking $d=0$ contradicts $[x^{k-2}]X\ne0$: all reciprocal coordinates are positive. When $k>n$ and $e=0$, $D<kn$ first forces every nonzero horizontal line, and the quotient has degree $kN<n(k-1)$, forcing them all again. But $F/Y^2$ on $y=0$ has $N$ roots of order $k$ and degree at most $kN-M$, impossible. This proves Theorem~\ref{th:upper} in all cases.
+\paragraph{A quantitative gap.}
+If $k\le n+1$, the coefficients of $XR$ from $e+\Delta+1$ through $h-1$ must vanish by (3). Descartes' rule gives at least $N+1$ nonzero terms in $XR$, a polynomial of degree at most $N+e$ with $N$ distinct positive roots. Thus $e\ge\lceil(k-2-\Delta)/2\rceil$.
+\section{Threefold and fourfold square grids}
+\begin{corollary}
+For positive nonzero coordinates on both axes of a square grid, $p_3=4N+1$. For arbitrary axes in characteristic zero, $p_3=4N$ precisely if $X'(0)=Y'(0)=0$.
+\end{corollary}
+This answers Verlinde's Question 3 in the negative over the stated positive half-axis. For $h=2,e=0,\Delta=0$ the only conditions from (2) are vanishing of the degree-two coefficients of $W,Wb,Wc$. Normalizing $W(0,0)=1$, the mixed coefficients force both linear coefficients of $W$ to vanish. The pure coefficients then give $[s^2]b=[t^2]c=0$, precisely the asserted criterion; conversely $W=1$ works.
+\begin{corollary}
+On a positive square grid let $\rho_X=[x^2]X/([x]X)^2$ and similarly for $Y$. Then
+\[
+           p_4=\begin{cases}5N+1,&\rho_X=\rho_Y,\\5N+2,&\rho_X\ne\rho_Y.\end{cases}
+\]
+\end{corollary}
+For $h=3,e=1$, again only the degree-$h$ coefficients of $W,Wb,Wc$ must vanish. Write $b=s+As^2+Bs^3+\cdots$, $c=t+Ct^2+Dt^3+\cdots$, with $A,C\ne0$. Writing $w_{ij}=[s^it^j]W$, the degree-three conditions on $Wb,Wc$ read
+\[
+\begin{array}{lll}
+ w_{20}+Aw_{10}+B=0,&w_{11}+Aw_{01}=0,&w_{02}=0,\\
+ w_{02}+Cw_{01}+D=0,&w_{11}+Cw_{10}=0,&w_{20}=0 .
+\end{array}
+\]
+They are soluble exactly when $A^2D=C^2B$. Since $A=-[x]X$ and $B=2([x]X)^2-[x^2]X$, this is the stated shape invariant. Theorem~\ref{th:upper} brackets the answer between these two integers. For example with nonzero coordinates $\{1,2\}$ on both axes the degree is 11, but replacing one axis by $\{1,3\}$ increases it to 12. An independent exact rational computation of the original Hasse evaluation matrices also gives these two values; no computation is needed in the proofs.
+\end{document}

@@ -1,0 +1,31 @@
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 2 1 15 1
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 2 2 14 0
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 3 1 21 2
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 3 2 20 0
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 4 1 27 3
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 4 2 26 0
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 5 1 33 3
+graph contacts (2, 4) a,b,m,k,D,dim 6 7 5 2 32 0
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 2 1 15 1
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 2 2 14 0
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 3 1 21 3
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 3 2 20 1
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 4 1 27 4
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 4 2 26 1
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 5 1 33 4
+graph contacts (3, 3) a,b,m,k,D,dim 6 7 5 2 32 1
+graph contacts (1, 5) a,b,m,k,D,dim 6 7 2 1 15 0
+graph contacts (1, 5) a,b,m,k,D,dim 6 7 3 1 21 0
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 2 1 18 1
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 2 2 17 0
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 3 1 25 1
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 3 2 24 0
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 4 1 32 1
+graph contacts (2, 2, 3) a,b,m,k,D,dim 7 9 4 2 31 0
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 2 1 21 1
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 2 2 20 0
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 3 1 29 2
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 3 2 28 0
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 4 1 37 2
+graph contacts (2, 3, 3) a,b,m,k,D,dim 8 10 4 2 36 0
+PASS 30 complete original red/white comparisons

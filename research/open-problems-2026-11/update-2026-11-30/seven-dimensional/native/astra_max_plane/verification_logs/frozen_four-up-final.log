@@ -1,0 +1,6 @@
+positive seeds [(3, 7, 6), (4, 9, 8), (5, 11, 9), (6, 13, 11), (7, 15, 11), (8, 17, 14), (9, 19, 14), (9, 20, 17), (10, 21, 17), (11, 23, 16), (11, 24, 20), (13, 28, 23), (19, 40, 32), (23, 48, 37), (33, 69, 55)]
+NO 11 23 cuts 17 all labelled low excess patterns 15400
+NO 9 19 cuts 15 all labelled low excess patterns 4405
+NO 21 44 cuts 35 all labelled low excess patterns 4405
+NO 7 15 cuts 12 all labelled low excess patterns 40315
+PASS all thresholds/NOs, two periods, all-cut 3-base

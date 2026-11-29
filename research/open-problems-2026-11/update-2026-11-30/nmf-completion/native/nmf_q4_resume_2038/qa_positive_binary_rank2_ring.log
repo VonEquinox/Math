@@ -1,0 +1,20 @@
+observed alphabet 2 1 degree 2 observations 14 full matrix 20 corner polynomial w**2 - 3*w + 3/2
+observed alphabet 2 1 degree 3 observations 18 full matrix 30 corner polynomial w**3 - 10*w**2/3 + 3*w - 5/6
+observed alphabet 2 1 degree 4 observations 22 full matrix 42 corner polynomial exact
+observed alphabet 2 1 degree 5 observations 26 full matrix 56 corner polynomial exact
+observed alphabet 2 1 degree 6 observations 30 full matrix 72 corner polynomial exact
+observed alphabet 2 1 degree 7 observations 34 full matrix 90 corner polynomial exact
+observed alphabet 2 1 degree 8 observations 38 full matrix 110 corner polynomial exact
+observed alphabet 2 1 degree 9 observations 42 full matrix 132 corner polynomial exact
+observed alphabet 2 1 degree 10 observations 46 full matrix 156 corner polynomial exact
+observed alphabet 2 1 degree 11 observations 50 full matrix 182 corner polynomial exact
+observed alphabet 2 1 degree 12 observations 54 full matrix 210 corner polynomial exact
+observed alphabet 2 1 degree 13 observations 58 full matrix 240 corner polynomial exact
+observed alphabet 2 1 degree 14 observations 62 full matrix 272 corner polynomial exact
+observed alphabet 2 1 degree 15 observations 66 full matrix 306 corner polynomial exact
+observed alphabet 2 1 degree 16 observations 70 full matrix 342 corner polynomial exact
+observed alphabet 11/10 1 degree 3 observations 18 full matrix 30 corner polynomial w**3 - 631*w**2/210 + 3*w - 230/231
+observed alphabet 11/10 1 degree 5 observations 26 full matrix 56 corner polynomial exact
+observed alphabet 11/10 1 degree 7 observations 34 full matrix 90 corner polynomial exact
+observed alphabet 11/10 1 degree 9 observations 42 full matrix 132 corner polynomial exact
+PASS complete exact quotient fields; original two-letter observations 750 full-cell rank-two identities 2568 independent corner minimal polynomials and guard equalities

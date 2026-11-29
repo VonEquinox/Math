@@ -1,0 +1,11 @@
+d=2,n=3,k=6,ell=0,D=16 native ranks 153,153 feasible=0
+d=2,n=3,k=6,ell=0,D=17 native ranks 165,166 feasible=1
+d=2,n=3,k=7,ell=1,D=19 native ranks 210,210 feasible=0
+d=2,n=3,k=7,ell=1,D=20 native ranks 222,224 feasible=1
+d=2,n=4,k=6,ell=0,D=23 native ranks 300,300 feasible=0
+d=2,n=4,k=6,ell=0,D=24 native ranks 312,313 feasible=1
+d=2,n=4,k=7,ell=1,D=27 native ranks 406,406 feasible=0
+d=2,n=4,k=7,ell=1,D=28 native ranks 418,420 feasible=1
+d=3,n=3,k=8,ell=0,D=24 native ranks 2880,2880 feasible=0
+d=3,n=3,k=8,ell=0,D=25 native ranks 3076,3077 feasible=1
+PASS raw original-grid extension beyond the 2d bound.

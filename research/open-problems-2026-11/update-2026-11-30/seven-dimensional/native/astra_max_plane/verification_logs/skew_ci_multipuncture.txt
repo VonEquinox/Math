@@ -1,0 +1,6 @@
+PASS nonparallel CI (2, 5) char 13 cumulative 57
+PASS nonparallel CI (2, 6) char 17 cumulative 147
+PASS nonparallel CI (3, 6) char 23 cumulative 204
+PASS nonparallel CI (2, 2, 5) char 29 cumulative 261
+PASS nonparallel CI (2, 3, 6) char 47 cumulative 323
+PASS 323 non-Cartesian joint Hasse tests

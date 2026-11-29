@@ -1,0 +1,4 @@
+native top-three n=4 all allowable nonempty traces=143 all dominated; tight=15 (all found) PASS
+native top-three n=5 all allowable nonempty traces=593 all dominated; tight=21 (all found) PASS
+native top-three n=6 all allowable nonempty traces=2971 all dominated; tight=28 (all found) PASS
+native top-three n=7 all allowable nonempty traces=18056 all dominated; tight=36 (all found) PASS

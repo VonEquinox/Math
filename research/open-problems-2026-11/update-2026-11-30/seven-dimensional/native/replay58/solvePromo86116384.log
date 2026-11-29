@@ -1,0 +1,13 @@
+independent split grid 86116384 69 possible true responders, 24 initial candidate groups, 3 orbit representatives
+PROMO start 86116384 28 3 wedge
+86116384 2 positive needs 22 responders 1109 physical subset 23461
+ opt 86116384 0 450 47 -0.33885
+PASS global complete twofold plus original integer feasibility certificate 86116384 2 1
+86116384 2 positive needs 23 responders 1126 physical subset 23208
+ opt 86116384 0 450 69 -0.10152
+PASS global complete twofold plus original integer feasibility certificate 86116384 2 4
+86116384 2 positive needs 23 responders 1136 physical subset 23007
+ opt 86116384 0 450 65 -0.07571
+PASS global complete twofold plus original integer feasibility certificate 86116384 2 4
+PROMO solve 86116384 2 3 [0, 3, 0, 0, 0]
+PROMO FULL REAL GRAPH 86116384 strict 3 undecided 0

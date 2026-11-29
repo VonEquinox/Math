@@ -1,0 +1,8 @@
+n 30 parallel support subspace 7 local relation rank 25
+literal 16 marked exact support portfolios 16
+In file included from REPLAY_ROOT/ico_astra/after_resume/t11_84_n16.cpp:2:
+REPLAY_ROOT/ico_astra/after_resume/t11_66_n16.cpp: In function ‘int unused_original_66()’:
+REPLAY_ROOT/ico_astra/after_resume/t11_66_n16.cpp:82:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   82 | }
+      | ^
+portfolios 16 2x4 layout 232 portfolios containing 16 aligned squares 3840 literal survivors 0

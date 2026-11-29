@@ -1,0 +1,24 @@
+n 30 parallel support subspace 7 local relation rank 25
+literal 18 shape exact support portfolios 152260
+In file included from REPLAY_ROOT/ico_astra/after_resume/t11_66_n18.cpp:2:
+REPLAY_ROOT/ico_astra/after_resume/t11_66_n16.cpp: In function ‘int unused_q16_n16()’:
+REPLAY_ROOT/ico_astra/after_resume/t11_66_n16.cpp:82:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   82 | }
+      | ^
+q16 18 budgets 1 g6=3724 five=0 splits=0 literal=0 true=0
+q16 18 budgets 10001 g6=2055304 five=6708 splits=0 literal=0 true=0
+q16 18 budgets 20001 g6=2293363 five=7064 splits=0 literal=0 true=0
+q16 18 budgets 30001 g6=2562083 five=7890 splits=0 literal=0 true=0
+q16 18 budgets 40001 g6=2847792 five=8662 splits=0 literal=0 true=0
+q16 18 budgets 50001 g6=3213222 five=8807 splits=0 literal=0 true=0
+q16 18 budgets 60001 g6=3562731 five=9086 splits=0 literal=0 true=0
+q16 18 budgets 70001 g6=3819093 five=9623 splits=0 literal=0 true=0
+q16 18 budgets 80001 g6=4107943 five=9836 splits=0 literal=0 true=0
+q16 18 budgets 90001 g6=4324225 five=10561 splits=0 literal=0 true=0
+q16 18 budgets 100001 g6=4613135 five=10814 splits=0 literal=0 true=0
+q16 18 budgets 110001 g6=4867133 five=11168 splits=0 literal=0 true=0
+q16 18 budgets 120001 g6=5099449 five=12516 splits=0 literal=0 true=0
+q16 18 budgets 130001 g6=5369694 five=13239 splits=0 literal=0 true=0
+q16 18 budgets 140001 g6=5553728 five=15738 splits=0 literal=0 true=0
+q16 18 budgets 150001 g6=5705605 five=17539 splits=0 literal=0 true=0
+q16 18 DONE 152260 g6=5733460 five=18326 splits=0 align=0 literal=0 true=0

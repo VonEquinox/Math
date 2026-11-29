@@ -1,0 +1,14 @@
+// Verify one explicitly recorded obstructed 15-point quotient for EVERY 9-sheet backbone not handed to the genuine 7D terminal; a different 2+3 split, not the original adaptive 5-to-1 branching. Last two sheets are decided by a submask closure lookup; all middle triples are exact integer signatures, canonicalized before use. Also checks that every local-3 survivor is accounted for exactly once.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <set>
+#include <unordered_map>
+#include <vector>
+using namespace std;using T=array<signed char,127>;using S=array<unsigned char,15>;using W=array<int,5>;using K=uint64_t;template<typename A>void rd(ifstream&f,A*a,int n){f.read((char*)a,n*sizeof(A));assert(f);}int pc(int m){return __builtin_popcount((unsigned)m);}vector<int>by[32768];vector<array<int,15>>perm;unordered_map<K,char>m2,m3,m5;bool two(int a,int b){if(!a)return true;K k=((K)a<<15)|b;auto it=m2.find(k);if(it!=m2.end())return it->second;bool yes=0;int bit=__builtin_ctz(b?b:a);for(int x:by[b|1<<bit])if(!by[b|(a&~x)].empty()){yes=1;break;}if(m2.size()>1200000)m2.clear();return m2[k]=yes;}int mark(int x,int must){int b=0,n=INT32_MAX;while(x){int k=x&-x;x-=k;int t=by[must|k].size();if(t<n)n=t,b=k;}return b;}bool three(int a,int b,int c){if(!a)return true;K k=((K)a<<30)|((K)b<<15)|c;auto it=m3.find(k);if(it!=m3.end())return it->second;bool yes=0;int bt=mark(c?c:b?b:a,c);for(int x:by[c|bt])if(two((a&~x)|(b&x),(b&~x)|(c&x))){yes=true;break;}if(m3.size()>800000)m3.clear();return m3[k]=yes;}
+
+using D6=array<int,6>;vector<array<int,3>>tt;bool six(D6 d){if(!d[0])return true;for(auto [a,b,c]:tt){if((d[3]&~a)||(d[4]&~b)||(d[5]&~c))continue;int r[3];for(int j=0;j<3;j++)r[j]=(d[j]&~a)|(d[j+1]&a&~b)|(d[j+2]&b&~c)|(d[j+3]&c);if(three(r[0],r[1],r[2]))return true;}return false;}
+int main(int ac,char**av){string dir=av[1];ifstream f(dir+"/local4.dat",ios::binary);int n;rd(f,&n,1);vector<uint16_t>h(n);rd(f,h.data(),n);for(int m:h)for(int s=m;;s=(s-1)&m){by[s].push_back(m);if(!s)break;}array<S,1050>sl;rd(f,sl.data(),1050);for(int i=0;i<n;i++)for(int j=i;j<n;j++)for(int k=j;k<n;k++){int a=h[i],b=h[j],c=h[k];tt.push_back({a|b|c,(a&b)|(a&c)|(b&c),a&b&c});}for(int z=2;z<ac;z++){string g=av[z];ifstream rows(dir+"/"+g+".need",ios::binary),no(dir+"/"+g+".reject",ios::binary),yes(dir+"/"+g+".keep",ios::binary);assert(rows&&no&&yes);vector<T>d;T v;while(rows.read((char*)&v,127))d.push_back(v);set<int>all;for(int i=0;i<d.size();i++)all.insert(i);int y=0,nn=0;for(int i;yes.read((char*)&i,4);){assert(all.erase(i));y++;}for(int i;no.read((char*)&i,4);){int s;rd(no,&s,1);assert(all.erase(i)&&s>=0&&s<1050);D6 b{};for(int j=0;j<15;j++){int at=d[i][sl[s][j]];assert(at<=6&&at>=0);for(int q=0;q<at;q++)b[q]|=1<<j;}assert(!six(b));nn++;}assert(all.empty());cout<<"independent actual 3+3 split graph "<<g<<" local contradictions "<<nn<<" passed onwards "<<y<<endl;}}

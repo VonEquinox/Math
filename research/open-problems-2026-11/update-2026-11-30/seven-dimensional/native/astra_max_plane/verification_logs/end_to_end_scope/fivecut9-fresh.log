@@ -1,0 +1,67 @@
+complete Cramer tuples 7178779 maximal true orbits 5235 catalog 5235
+29032 223559 6688 classes by charge 32 28998 2
+total 1130
+5 visits 144343093 signature profiles 29677 after eight/six 15485 pure fours 7589 paired fours 6414
+220201088 auto 48 native orbit count 29 coord 42 summed options 245372 B 22
+PASS 220201088 6414 profiles 6438 verified integer nodes 6407 pooled leaves, independently applied 114 price families
+218103940 auto 48 native orbit count 23 coord 39 summed options 208645 B 15
+218103940 auto 1 native orbit count 127 coord 488 summed options 464 B 212
+PASS 218103940 6413 profiles 6455 verified integer nodes 6376 pooled leaves, independently applied 41 price families
+PASS 218103940 1 profiles 55 verified integer nodes 0 pooled leaves, independently applied 0 price families
+220332032 auto 240 native orbit count 17 coord 24 summed options 57479 B 10
+220332032 auto 240 native orbit count 17 coord 38 summed options 1623 B 10
+220332032 auto 48 native orbit count 29 coord 79 summed options 503 B 24
+220332032 auto 12 native orbit count 47 coord 150 summed options 301 B 50
+PASS 220332032 6180 profiles 10258 verified integer nodes 5802 pooled leaves, independently applied 347 price families
+PASS 220332032 209 profiles 3149 verified integer nodes 72 pooled leaves, independently applied 72 price families
+PASS 220332032 18 profiles 1670 verified integer nodes 0 pooled leaves, independently applied 0 price families
+PASS 220332032 7 profiles 2699 verified integer nodes 0 pooled leaves, independently applied 0 price families
+PASS all 6414 labelled spectral strata for the entire seven-dimensional star-five graph; not a symmetry conjecture
+184549508 auto 16 native orbit count 31 coord 56 summed options 553411 B 24
+PASS 184549508 6414 profiles 6516 verified integer nodes 6407 pooled leaves, independently applied 15 price families
+44171265 auto 16 native orbit count 32 coord 48 summed options 606784 B 28
+PASS 44171265 6414 profiles 6622 verified integer nodes 6396 pooled leaves, independently applied 66 price families
+86050816 auto 12 native orbit count 47 coord 63 summed options 876628 B 48
+86050816 auto 12 native orbit count 47 coord 661 summed options 8739 B 48
+PASS 86050816 6158 profiles 6208 verified integer nodes 6148 pooled leaves, independently applied 91 price families
+PASS 86050816 256 profiles 2306 verified integer nodes 169 pooled leaves, independently applied 134 price families
+PASS 86050816 6414 ORIGINAL spectra; complete verified integer disjunction
+exact projected price native geometry 1490 3550343 2384170 29
+raw integer prices 206569600 29 valid 5781 of 6414
+PASS first integral option envelope: 633 discarded, 5781 retained
+206569600 auto 4 native orbit count 59 coord 87 summed options 305751 B 72
+PASS 206569600 5759 profiles 5901 verified integer nodes 5724 pooled leaves, independently applied 114 price families
+206569600 auto 4 native orbit count 59 coord 220 summed options 3118 B 72
+PASS 206569600 18 profiles 302 verified integer nodes 0 pooled leaves, independently applied 0 price families
+206569600 auto 2 native orbit count 95 coord 392 summed options 712 B 130
+PASS 206569600 4 profiles 206 verified integer nodes 0 pooled leaves, independently applied 0 price families
+PASS 206569600 all 6414 original spectra via independent marginal pricing and exact labelled integer trees
+exact projected price native geometry 1490 3746416 2477098 30
+raw integer prices 219152512 30 valid 5866 of 6414
+PASS first integral option envelope: 548 discarded, 5866 retained
+219152512 auto 4 native orbit count 71 coord 105 summed options 251675 B 83
+PASS 219152512 5777 profiles 5825 verified integer nodes 5745 pooled leaves, independently applied 135 price families
+219152512 auto 4 native orbit count 71 coord 269 summed options 9073 B 83
+PASS 219152512 87 profiles 411 verified integer nodes 36 pooled leaves, independently applied 43 price families
+219152512 auto 2 native orbit count 95 coord 392 summed options 765 B 126
+PASS 219152512 2 profiles 52 verified integer nodes 0 pooled leaves, independently applied 0 price families
+PASS 219152512 all 6414 original spectra via independent marginal pricing and exact labelled integer trees
+exact projected price native geometry 1490 3550343 2351140 29
+raw integer prices 144737280 29 valid 4048 of 6414
+PASS first integral option envelope: 2366 discarded, 4048 retained
+144737280 auto 4 native orbit count 59 coord 84 summed options 34013 B 74
+PASS 144737280 3941 profiles 3995 verified integer nodes 3905 pooled leaves, independently applied 141 price families
+144737280 auto 4 native orbit count 59 coord 205 summed options 7841 B 74
+PASS 144737280 95 profiles 2159 verified integer nodes 32 pooled leaves, independently applied 32 price families
+144737280 auto 2 native orbit count 95 coord 333 summed options 2883 B 135
+PASS 144737280 8 profiles 218 verified integer nodes 0 pooled leaves, independently applied 0 price families
+144737280 auto 1 native orbit count 127 coord 488 summed options 1208 B 203
+packed chain 2 25137640 648 420 stage zero shapes [(1124, 1, 420), (1126, 1, 28), (1128, 12, 280)]
+PASS eight-label native integer completion, original spectrum 2 144737280 NO rows 648 groups 3 native 812 partial 175761 levels 1/1 18/18 609/202 115/47 69/63 0/0 0/0 0/0
+packed chain 25 25137640 956 425 stage zero shapes [(1122, 1, 336), (1124, 2, 420), (1128, 11, 280)]
+PASS eight-label native integer completion, original spectrum 25 144737280 NO rows 956 groups 3 native 6326 partial 1110425 levels 1/1 65/65 5194/1413 974/148 92/56 0/0 0/0 0/0
+packed chain 34 25137640 539 420 stage zero shapes [(1122, 2, 336), (1128, 12, 280)]
+PASS eight-label native integer completion, original spectrum 34 144737280 NO rows 539 groups 2 native 1632 partial 401356 levels 1/1 28/28 1261/547 285/86 57/55 0/0 0/0 0/0
+packed chain 431 25137640 1180 420 stage zero shapes [(1107, 1, 280), (1122, 1, 336), (1124, 1, 420), (1128, 11, 280)]
+PASS eight-label native integer completion, original spectrum 431 144737280 NO rows 1180 groups 4 native 7796 partial 1867689 levels 1/1 96/96 6697/2714 956/265 46/46 0/0 0/0 0/0
+PASS 144737280 all 6414 original spectra via independent marginal pricing and exact labelled integer trees

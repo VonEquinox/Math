@@ -1,0 +1,5 @@
+triple all fresh [411, 459, 514, 515, 520, 521] new independent targets [459]
+459 [(False, {'full_seven_type': 5347})]
+external all fresh [463, 467, 504] new independent targets [463]
+463 [(False, {'full_seven_type': 16682})]
+PASS fresh changed three-arm and exact external occupancy certificates 1327

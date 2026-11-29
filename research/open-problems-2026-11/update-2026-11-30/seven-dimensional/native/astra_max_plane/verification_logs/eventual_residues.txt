@@ -1,0 +1,22 @@
+1..598, all possibly harmonic denominations becoming central-sized: [(1, 1, 1, True), (2, 1, 1, True), (3, 1, 1, True), (4, 1, 1, True), (6, 3, 1, True), (7, 3, 3, True), (8, 3, 3, True), (22, 45, 30, False)]
+250 middle-third LCM identities and 8 two-adic sharp sequences checked
+1 d 1 least 1 eventual excess classes 0 max j 0
+2 d 2 least 1 eventual excess classes 0 max j 0
+3 d 6 least 1 eventual excess classes 0 max j 0
+4 d 12 least 1 eventual excess classes 0 max j 0
+5 d 60 least 2 eventual excess classes 1 max j 1
+6 d 20 least 1 eventual excess classes 0 max j 0
+7 d 140 least 3 eventual excess classes 0 max j 0
+8 d 280 least 3 eventual excess classes 0 max j 0
+9 d 2520 least 4 eventual excess classes 6 max j 11
+10 d 2520 least 2 eventual excess classes 1 max j 1
+11 d 27720 least 10 eventual excess classes 30 max j 59
+12 d 27720 least 5 eventual excess classes 12 max j 23
+13 d 360360 least 30 eventual excess classes 185 max j 369
+14 d 360360 least 15 eventual excess classes 85 max j 169
+15 d 360360 least 7 eventual excess classes 13 max j 25
+16 d 720720 least 7 eventual excess classes 15 max j 26
+17 d 12252240 least 56 eventual excess classes 361 max j 667
+18 d 4084080 least 28 eventual excess classes 68 max j 124
+Every closest-prime predicate and all prime-exposed individual layers exact for all qualifying 40..800.
+Worst raw LP error: only dimensions 5 and 7 can reach 1+1/60 by the finite exact mixed-radix bound; 7 always has zero ceiling-gap.

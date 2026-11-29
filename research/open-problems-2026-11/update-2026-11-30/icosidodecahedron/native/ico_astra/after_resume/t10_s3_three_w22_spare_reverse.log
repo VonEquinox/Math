@@ -1,0 +1,23 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W22 H3 orbit 6 b reps [1, 4] size 20
+n2 exact source incidence templates per short count: [48, 65, 15, 1, 1, 4, 2, 2, 18]
+n 30 parallel support subspace 7 local relation rank 25
+W22 ONE SPARE root=0 group=0/9 F tuples 35560 all physical options 260 exact tried 4680 visits 470096 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=1/9 F tuples 43500 all physical options 2700 exact tried 41280 visits 5011194 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=2/9 F tuples 58990 all physical options 12980 exact tried 51560 visits 7281624 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=3/9 F tuples 94550 all physical options 21790 exact tried 86800 visits 13040184 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=4/9 F tuples 102490 all physical options 24230 exact tried 203920 visits 26090322 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=5/9 F tuples 117980 all physical options 34510 exact tried 214200 visits 28360752 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=6/9 F tuples 1104660 all physical options 118260 exact tried 381700 visits 69698768 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=7/9 F tuples 1112600 all physical options 120700 exact tried 540300 visits 86996612 remaining 0 cuts 0
+W22 ONE SPARE root=0 group=8/9 F tuples 2099280 all physical options 204450 exact tried 707800 visits 128334628 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=0/9 F tuples 2099280 all physical options 204450 exact tried 707800 visits 128334628 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=1/9 F tuples 2099280 all physical options 204450 exact tried 707800 visits 128334628 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=2/9 F tuples 2110020 all physical options 206725 exact tried 710075 visits 128698991 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=3/9 F tuples 2110020 all physical options 206725 exact tried 710075 visits 128698991 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=4/9 F tuples 2110020 all physical options 206725 exact tried 710075 visits 128698991 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=5/9 F tuples 2120760 all physical options 209000 exact tried 712350 visits 129063354 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=6/9 F tuples 2978960 all physical options 215254 exact tried 724858 visits 130866690 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=7/9 F tuples 2978960 all physical options 215254 exact tried 724858 visits 130866690 remaining 0 cuts 0
+W22 ONE SPARE root=1 group=8/9 F tuples 3837160 all physical options 221508 exact tried 737366 visits 132670026 remaining 0 cuts 0
+W22 N=22 roots 2 / 9 sign-scope partitions 3837160 F tuples 221508 options 737366 exact 132670026 nodes 0 leaves CUT 0

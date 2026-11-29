@@ -1,0 +1,53 @@
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/enumerate_maximal.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small8proof/catalog.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/graph6all.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/six_exact_lp.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/four_optimal.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/four_transfer.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/flat4_capacity.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/sheets7.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/sheet_elimination.cpp -o
+run c++ -O3 -std=c++17 REPLAY_ROOT/astra_cube6/small/mixed_search.cpp -o
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/catalog
+six-dimensional real maximal supports 223559, non-cut supports 223538
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/graph6all 7 18 17 REPLAY_ROOT/astra_cube6/triangle7proof/freshA
+all 7-label simple graph S7 orbits 1044, retained 579, root empty 2
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python six_lp_first.py 7 0
+578 budget 4 before 0 left 0 diagnostics [] sec 0.0
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python six_lp_first.py 7 1
+578 budget 4 before 0 left 0 diagnostics [] sec 0.0
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/six_exact_lp 7 18 400 1
+TOTAL 272 closed 272 nodes 9610
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python REPLAY_ROOT/astra_cube6/small/replay_four_7.py
+PASS 15,060 geometric affine-rank-4 witnesses; tight-point cardinalities [(4, 4920), (5, 5280), (6, 4480), (7, 120), (8, 260)]
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/four_optimal local4-7-15.dat
+S5 orbits 14, orbit sizes 20:1 24:1 30:2 60:5 120:5
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/four_transfer six7 root.in tri.in 2
+TOTAL 204 -> 199 profile domains; candidate cells 683449 -> 86200; true 4D pattern tests 648 distinct transports 153 cached 495 immediate literal nonoptimal four-traces removed 595880
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python marked_four_split.py tri.in
+whole cut graphs with a triangle 199 full labeled materializations after fixed local cuts/empty bins 69812 mixed domains after integer prices 59813
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/four_transfer six7 all-tri7-split.in t4.in 2
+TOTAL 59813 -> 57152 profile domains; candidate cells 7730228 -> 7532755; true 4D pattern tests 82082 distinct transports 37112 cached 44970 immediate literal nonoptimal four-traces removed 0
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/flat4_capacity six7 t4.in tf.in 2
+TOTAL 57152 -> 50824 profile domains; cells 7532755 -> 5417580; independent four-flat near-tight inequalities tested 54493827
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python mark_orbits7.py tf.in canon.in
+complete labeled retained families 50824 conditional graph/marked-triangle/template representatives remaining 29712 labeled strata further killed by absent exact equivalent 30
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheets7 ctrl ctrl.in ctrl1.in ctrl.marks
+TOTAL 1 -> 1 after per-sheet integer marginal tests; DFS nodes 10 optional interrupted (retained) 0 forced bin probes 4 excluded cells 4
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheet_elimination ctrl ctrl1.in ctrl2.in ctrl.marks
+WITNESS graph 0 opt 0 noncuts 216 222
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheets7 six7 canon.in s1.in all-tri7-split.log
+TOTAL 29712 -> 24923 after per-sheet integer marginal tests; DFS nodes 3871147 optional interrupted (retained) 19955 forced bin probes 0 excluded cells 0
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheet_elimination six7 s1.in s2.in all-tri7-split.log
+TOTAL 24923 -> 15595 unresolved by lossless three-sheet joins; exact eliminated 9328 integer marginal nodes 112189336 coupled states 146706
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python shard_group.py s2.in m50 mixed_search
+exhaustive keys 15595 exact negative 13486 open 2109
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheets7 six7 m50/open.in s3.in all-tri7-split.log
+TOTAL 2109 -> 1307 after per-sheet integer marginal tests; DFS nodes 36503150 optional interrupted (retained) 11534 forced bin probes 227246 excluded cells 148353
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheet_elimination six7 s3.in s4.in all-tri7-split.log
+TOTAL 1307 -> 172 unresolved by lossless three-sheet joins; exact eliminated 1135 integer marginal nodes 17555083 coupled states 23975
+run /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python shard_group.py s4.in m500 mixed_search
+exhaustive keys 172 exact negative 166 open 6
+run REPLAY_ROOT/astra_cube6/triangle7proof/freshA/sheet_elimination six7 m500/open.in s5.in all-tri7-split.log
+TOTAL 6 -> 0 unresolved by lossless three-sheet joins; exact eliminated 6 integer marginal nodes 1003143 coupled states 298
+PASS fresh triangle class (all 474/579 graph roots). No 18/7 six-cube cover can have a 3-cycle in its true simple cut graph.

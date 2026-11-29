@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.95in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Sharp half mass for a hyperplane missing the singletons}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Prob}{\mathbb P}\newcommand{\Ex}{\mathbb E}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Sharp half mass for a hyperplane\par missing the singletons}\par\medskip
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+A real affine hyperplane avoiding the origin has Clifton--Huang point mass at most one. We show that omission of all standard basis points improves the bound to one half and classify all equality cases. Negative or irrational coefficients and non-maximal traces are included. A finite, labelled ascending/descending ladder identity gives the proof. A consequence is a sharp exponential bound and exact equality classification for simultaneous cyclic unit-sum blocks.
+\end{abstract}
+Write $c(S)=\sum_{i\in S}c_i$ and
+\[
+                  w_h(c)=\sum_{S:\,c(S)=h}\frac1{|S|\binom n{|S|}},\qquad h>0.
+\]
+This is the nonzero-cube weight used in hyperplane covering problems~\cite{DDLY}.
+\begin{thm}\label{main}
+If $c_i\ne h$ for every $i$, then $w_h(c)\le1/2$. Divide every coefficient by $h$ and delete zeros. Equality holds exactly when the resulting list belongs to the union of:
+\begin{enumerate}
+\item two entries with sum one;
+\item positive entries all $1/2$, negative entries integral multiples of $1/2$, and total at least one;
+\item entries in $\{-1,2\}$ with total exactly one.
+\end{enumerate}
+\end{thm}
+Deleting zeros does not affect $w$: its value is $\int_0^1\Prob(\sum_i c_i X_i(t)=h)\,dt/t$ with independent Bernoulli$(t)$ selectors. The two-entry case includes, for instance, $\sqrt2,1-\sqrt2$.
+
+\section{A finite two-ended identity}
+We give the algebra explicitly to avoid any independence assumption on the two ends of a random permutation. A word in distinct labels has weight $z_S[u]$, where $S$ is its label set and $u$ its sum. The variables commute, $z_i^2=0$, and $[a][b]=[a+b]$. Let $\mu$ be the sum of single-letter weights. Write $L_+$ for the sum of words which first pass strictly above zero at their final step, and $L_-$ for those which first reach a height at most zero at their final step. Then
+\[
+ (1-\mu)^{-1}=(1-L_+)^{-1}(1-L_-)^{-1},\qquad
+ \mu=L_++L_--L_+L_- .                                               \tag{1}
+\]
+To see this, cut any word at the first time it attains its overall maximum, including time $0$. Its first part decomposes uniquely at successive strict maxima; the reverse of its second part decomposes uniquely at successive weak minima. Conversely the prescribed sequences determine the cut word. Reversal preserves the commuting weights and label repetitions vanish.
+
+Apply $\Phi(z_S[u])=(n-|S|)!/n!$, the probability of a specified prefix on these labels. For a uniform full permutation, let $U$ denote its first strictly positive height, $V$ the first strictly negative height read backwards, and $K$ the order of the strict record at $h$, or $\infty$ if no such record occurs. Taking the height-$h$ term in the formal logarithm of the first identity in (1) yields
+\[
+ w_h(c)=\Phi\left(\sum_{j\ge1}(L_+^j)_h/j\right)=\Ex[1/K].         \tag{2}
+\]
+Indeed, a hit subset of size $j$ contributes $j!\Phi(z_S[h])/j$ in $\mu^j/j$; $L_-^j$ has no positive term. All series terminate since labels are nilpotent.
+
+For $v<0$, the series $K_{-,v}=(1-L_{-,0})^{-1}L_{-,v}$ describes the first strict negative crossing, after zero or more weak crossings of height zero. Taking the height-$h$ part of (1), using $\mu_h=0$, and absorbing the $L_{-,0}$ term gives
+\[
+ (L_+)_h=\sum_{u>h}(L_+)_u K_{-,h-u}.
+\]
+The strict crossings at opposite ends, when they both exist, cannot overlap. For if the reverse prefix starts at $j$ and the forward prefix ends at $i\ge j$, then for the partial sums $S$, $S_{j-1}\le0$ and $S_n<S_{j-1}$, whereas the proper reverse prefix after $i$ has nonnegative sum, giving $S_n\ge S_i>0$. Since a specified pair of disjoint end words of total length $b$ has probability $(n-b)!/n!$, applying $\Phi$ therefore gives the exact identity
+\[
+              \Prob(U=h)=\Prob(U>h,\ V=h-U)\le\Prob(U>h).             \tag{3}
+\]
+Here and below undefined crossings satisfy none of the displayed value events.
+
+\section{The bound and rigidity}
+By (2), a first crossing at $h$ is paid one; if $0<U<h$ it is paid at most one half; other permutations receive zero. By (3),
+\[
+                   w_h\le\Prob(U=h)+\tfrac12\Prob(0<U<h)\le\tfrac12 .
+\]
+Equality requires, on every permutation, that $U$ exists, that $0<U<h$ implies the second strict record equals $h$, and that $U>h$ implies $V=h-U$. These are also sufficient. Normalize $h=1$. Putting all negatives first shows that the total $T$ is positive. A small positive $x<1$ cannot coexist with a large positive $A>1$: the order $x,A,\ldots$ misses the second record.
+
+If all positives are small, $U<1$ always. Putting the negatives first gives $T\ge1$. Any two positives $x,y$ can appear first and hence have $x+y=1$. With only two positives this forces no negatives. With three or more, all positives equal $1/2$. Every record increment is at most $1/2$, so $U=1/2$ in every word. Start with a negative $-b$ and follow with positives until the first upcrossing; there are enough since $T\ge1$. The crossing is $1/2$ only if $2b$ is an integer.
+
+If all positives are large, at least one negative is needed. Put any positive $A$ first and any negative $-b$ last. By (3)'s equality, $A-b=1$, so the possible steps are just $A,-b$. Let their multiplicities be $p,q$. When $p=1$ the only hits are the $q$ pairs and their weight is $1/(q+1)$; equality gives $q=1$. Suppose $p\ge2$. With $A$ first, read from the opposite end first the other $p-1$ positives and then all negatives. The strict negative overshoot must be exactly $-b$, so $qb\ge(p-1)A+b$. In particular $0<T\le1$ and $qb>A$. Keep the initial $A$ and instead start the backwards reading with just one $A$ and all negatives. Its first negative height being $-b$ forces $t=A/b$ to be an integer at least two. If $t\ge3$, start forwards with $t-1$ negatives and two positives: the first record is $b<1=(t-1)b$ and the next is $(t+1)b>1$, impossible. Thus $b=1$, $A=2$, and $T=1$.
+
+Conversely the complementary pair is immediate. In case 2 the lattice and the upward jump bound force the first two strict records to be $1/2,1$. In case 3 one has $U\in\{1,2\}$; after $U=2$ the remaining total is $-1$, and the backwards reading has first negative crossing $-1$. By (3) the two possible $U$ values each have probability $1/2$. This proves Theorem~\ref{main}.
+
+\section{Several equal-sum blocks}
+For $N$ labels of total $m\ge2$ normalize the weighted count of partitions into $m$ unit-sum blocks by
+\[
+ W_m=\frac{(m-1)!}{(N-1)!}\sum_{\pi}\prod_{D\in\pi}(|D|-1)! .
+\]
+Fix a distinguished label $z$ and arrange the other labels uniformly. Peel each successive prefix ending at its first positive integer; a failed prefix, or a first positive integer other than one, pays zero. Otherwise pay $1/J$ where $J$ is the number of residue classes modulo one visited by the prefix before its last step. The expected product over $m-1$ peels equals $W_m$. In fact each cycle with sum one has precisely one good rotation for each visited residue: start at the first occurrence of the largest lifted height in that residue in one period. Each earlier same-residue height is lower by at least one, so the first positive integer of the rotation is the terminal one. Conversely an admissible cut must be that first maximum. Thus each cyclic block pays a total of one over its rotations. Ordering the $m-1$ blocks not containing $z$, and using the remaining ordinary word for the block of $z$, proves the formula by double counting.
+
+If at most one label equals one, distinguish it (or any label if there is none). On any tail the expected next payment is exactly its $w_1$ by the one-block version of the same circle argument. Theorem~\ref{main} bounds this by $1/2$, uniformly in earlier revealed labels. Backward induction gives $W_m\le2^{1-m}$.
+
+For $m\ge3$ equality holds exactly when all coefficients are half-integers and, apart from the possible one, all positive entries equal $1/2$. Indeed, positive $W_m$ requires $N\ge m$; hence choose $a_z\le1$, choosing the one if it exists. The visible sum is at least $m-1\ge2$. The bound is $W_m\le w_1(a_{\ne z})2^{2-m}$, and only case 2 of Theorem~\ref{main} allows this total and equality in the first step. The omitted coefficient is a half-integer by the prescribed total. Conversely, more generally fix an integer $L\ge1$. If, on omitting one label of value at most one, all visible coefficients are in $L^{-1}\mathbb Z$ and at most $1/L$, then $W_m=L^{1-m}$. Every peel has remaining total at least one; it reaches one without skipping any of $0,1/L,\ldots,(L-1)/L$, so all $J=L$.
+\begin{thebibliography}{9}
+\bibitem{DDLY} S. Das, V. Djaljapayan, Y.-C.~R. Lin and W.-H. Yu, Stability for hyperplane covers, \emph{Electron. J. Combin.} 33(4) (2026), P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}

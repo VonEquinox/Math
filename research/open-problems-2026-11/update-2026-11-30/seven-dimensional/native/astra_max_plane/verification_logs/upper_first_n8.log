@@ -1,0 +1,36 @@
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 Sall (8, 33) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 P7,1 (14, 83) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 P6,2 (19, 122) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 P5,3 (22, 143) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 P4,4 (23, 149) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 fix6 (25, 191) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 dihe8 (29, 276) status 1 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 cycle8 (35, 465) status 1 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 dihe7 (34, 335) status 1 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 cycle7 (38, 531) status 1 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 fix5 (44, 405) status 2 candidate False
+astra_max_plane/upper_first_period_search.py:29: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  res=milp(np.zeros(len(group)),integrality=np.ones(len(group)),constraints=LinearConstraint(C,rhs[ids],rhs[ids]),bounds=Bounds(0,m//r),options=dict(time_limit=lim,threads=1,presolve=True,mip_rel_gap=0.0))
+8 2 140 481 none (248, 3675) status 1 candidate False

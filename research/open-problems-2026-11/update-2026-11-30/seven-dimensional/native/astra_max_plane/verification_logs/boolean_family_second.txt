@@ -1,0 +1,5 @@
+n=2 unit rows=3 distinct traces=8 exact attainable (trace,q) pairs=7; first and second at all q PASS
+n=3 unit rows=10 distinct traces=40 exact attainable (trace,q) pairs=71; first and second at all q PASS
+n=4 unit rows=35 distinct traces=352 exact attainable (trace,q) pairs=968; first and second at all q PASS
+n=5 unit rows=126 distinct traces=5414 exact attainable (trace,q) pairs=20184; first and second at all q PASS
+n=6 unit rows=462 distinct traces=175030 exact attainable (trace,q) pairs=739359; first and second at all q PASS

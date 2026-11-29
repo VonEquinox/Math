@@ -1,0 +1,13 @@
+physical ground 803 3 sat ratio guard essential False
+physical ground 1273 3 sat ratio guard essential False
+physical ground 1923 2 sat ratio guard essential False
+physical ground 2909 2 sat ratio guard essential False
+physical ground 2956 2 sat ratio guard essential False
+physical ground 3039 2 sat ratio guard essential False
+physical ground 5104 1 sat ratio guard essential False
+physical ground 5462 1 unsat ratio guard essential False
+physical ground 5617 1 sat ratio guard essential False
+physical ground 7115 1 sat ratio guard essential False
+physical ground 7758 1 unsat ratio guard essential False
+physical ground 7866 1 sat ratio guard essential False
+PASS actual full physical signed-atlas census Counter({'sat': 10, 'unsat': 2})

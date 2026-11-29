@@ -1,0 +1,18 @@
+Fresh output: .research-runs-q15/repro-stable/out/q15-replay-AbKhJLzB
+.research-runs-q15/repro-stable/upper-15-plus1.json (15, 38, {15: 35, 16: 18, 17: 3, 18: 2, 21: 4, 24: 1})
+All 462 Walsh columns checked: {(5,): 7, (4, 1): 42, (3, 2): 42, (3, 1, 1): 105, (2, 2, 1): 105, (2, 1, 1, 1): 140, (1, 1, 1, 1, 1): 21}
+k15 quartic atoms: 42 directed 41, 105 centered 221; 200 whole multigraph orientation and F2+F4 identities PASS.
+instances=9 recursion_nodes=20 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+instances=9 recursion_nodes=20 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=1 pair=0 d=0 pair_orbits=1 orbit_reps_after_mod5=0 raw_degree_constrained_profiles=0 instances=0 recursion_nodes=0 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=1 pair=1 d=1 pair_orbits=2 orbit_reps_after_mod5=0 raw_degree_constrained_profiles=0 instances=0 recursion_nodes=0 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=1 pair=2 d=2 pair_orbits=7 orbit_reps_after_mod5=2 raw_degree_constrained_profiles=2 instances=0 recursion_nodes=0 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=7 d=7 pair_orbits=471 orbit_reps_after_mod5=1 raw_degree_constrained_profiles=1 instances=0 recursion_nodes=0 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=6 d=6 pair_orbits=173 orbit_reps_after_mod5=203 raw_degree_constrained_profiles=496 instances=57 recursion_nodes=267 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=5 d=5 pair_orbits=60 orbit_reps_after_mod5=1007 raw_degree_constrained_profiles=2408 instances=2744 recursion_nodes=4394 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=4 d=4 pair_orbits=22 orbit_reps_after_mod5=101999 raw_degree_constrained_profiles=384117 instances=10624 recursion_nodes=18631 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=3 d=3 pair_orbits=8 orbit_reps_after_mod5=103598 raw_degree_constrained_profiles=875134 instances=93020 recursion_nodes=132134 complete_fourth_Walsh_allocations=1 pass_second_Walsh_mod2=1 pass_second_Walsh_mod4=0
+singleton=0 pair=2 d=2 pair_orbits=3 orbit_reps_after_mod5=888112 raw_degree_constrained_profiles=6225499 instances=572643 recursion_nodes=887391 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=1 d=1 pair_orbits=1 orbit_reps_after_mod5=373579 raw_degree_constrained_profiles=6843108 instances=144950 recursion_nodes=217086 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+singleton=0 pair=0 d=0 pair_orbits=1 orbit_reps_after_mod5=880772 raw_degree_constrained_profiles=93389177 instances=1734956 recursion_nodes=2984300 complete_fourth_Walsh_allocations=0 pass_second_Walsh_mod2=0 pass_second_Walsh_mod4=0
+All cases independently regenerated in a fresh directory; no 37-plane candidate survives; direct 38-plane upper verified.

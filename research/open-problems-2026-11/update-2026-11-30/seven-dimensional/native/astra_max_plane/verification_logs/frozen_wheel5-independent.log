@@ -1,0 +1,15 @@
+206966848 depth 0 states 1 direct none 0 raw next 6 true frontier 2 fully supplied 0 domains range 6 6
+206966848 depth 1 states 2 direct none 0 raw next 10 true frontier 5 fully supplied 0 domains range 4 6
+206966848 depth 0 states 1 direct none 0 raw next 6 true frontier 2 fully supplied 0 domains range 6 6
+206966848 depth 1 states 2 direct none 0 raw next 10 true frontier 5 fully supplied 0 domains range 4 6
+all terminal 7D original traces PASS; 5235 sorted types, 4791 types via true layer price, 2125214 full-labelled native rows explicitly evaluated, 192 overprice real rows each excluded by certified contraction; target 613378
+native positive twofold grid 4 57 587340 613378
+all terminal 7D original traces PASS; 5235 sorted types, 4264 types via true layer price, 6673814 full-labelled native rows explicitly evaluated, 106 overprice real rows each excluded by certified contraction; target 657886
+native positive twofold grid 5 78 606681 657886
+all terminal 7D original traces PASS; 5235 sorted types, 4421 types via true layer price, 5193230 full-labelled native rows explicitly evaluated, 116 overprice real rows each excluded by certified contraction; target 634230
+native positive twofold grid 5 76 607401 634230
+all terminal 7D original traces PASS; 5235 sorted types, 4522 types via true layer price, 4457110 full-labelled native rows explicitly evaluated, 90 overprice real rows each excluded by certified contraction; target 747802
+native positive twofold grid 3 33 699660 747802
+all terminal 7D original traces PASS; 5235 sorted types, 3726 types via true layer price, 13108802 full-labelled native rows explicitly evaluated, 110 overprice real rows each excluded by certified contraction; target 703792
+native positive twofold grid 6 93 620622 703792
+All original source branches settled 206966848 5 complete integer 7D+5D prices, 0 direct genuine local violations, no branch absent.

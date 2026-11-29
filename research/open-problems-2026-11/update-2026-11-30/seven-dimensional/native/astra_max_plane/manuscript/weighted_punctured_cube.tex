@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks,pdftitle={Weighted separators of the punctured three-cube}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\cP}{T_{\rm P}}\newcommand{\cH}{T_{\rm H}}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\ceil}[1]{\lceil#1\rceil}\newcommand{\one}{\mathbf1}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Weighted separators of the punctured three-cube}\\[5pt]
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+Prescribe multiplicity $a$ at the four odd vertices and multiplicity $b$ at the three nonzero even vertices of the Boolean three-cube. We determine the minimum degree of a real form, with or without the requirement that it be nonzero at the origin, and the minimum number of affine hyperplanes avoiding the origin. Two piecewise-linear costs govern the polynomial and completely split problems. Both protected optima have the same isolated arithmetic obstruction on the ray $(3h+1,4h+1)$. For equal multiplicities the polynomial slope is $9/5$ and the hyperplane slope is $11/6$. A four-nodal Cayley cubic, multiplied by six planes, is the unique extremizer at every multiple of the fivefold polynomial period.
+\end{abstract}
+Let $O=\{e_1,e_2,e_3,(1,1,1)\}$ and $E=\{e_1+e_2,e_1+e_3,e_2+e_3\}$. For $a,b\in\Z_{\ge0}$ write $\alpha(a,b)$ for the initial degree of nonzero real forms of orders at least $a$ on $O$ and $b$ on $E$, using the projective completion of affine three-space. Write $p(a,b)$ for the minimum with the additional condition $F(0)\ne0$, and $f(a,b)$ when $F$ is furthermore a product of linear factors. Then $f$ counts actual hyperplanes, with multiplicity.
+\begin{thm}\label{main}
+Put
+\[
+\cP=\max\left\{\frac{4a+b}{3},\frac{6a+3b}{5},\frac{2a+3b}{3}\right\},
+\qquad
+\cH=\max\left\{\frac{4a}{3}+\frac b2,\frac{2a}{3}+b\right\},
+\]
+and let $\eta=1$ if $(a,b)=(3h+1,4h+1)$ for some $h\ge0$, and $\eta=0$ otherwise. Then
+\[
+ \alpha(a,b)=\ceil{\cP},\qquad p(a,b)=\ceil{\cP}+\eta,\qquad
+ f(a,b)=\ceil{\cH}+\eta .
+\]
+In particular, for the ideal $I$ of all seven points, $\alpha(I^{(k)})=\ceil{9k/5}$ and its Waldschmidt constant is $9/5$. Requiring the origin to be nonzero changes the uniform answer only at $k=1$, where degree three is necessary instead of two.
+\end{thm}
+\section{Four forms and two lower bounds}
+Use barycentric coordinates with the four odd vertices as coordinate points:
+\[
+ z_4=(x_1+x_2+x_3-1)/2,\qquad z_i=x_i-z_4\quad (1\le i\le3).
+\]
+The remaining vertices are projective sign vectors with exactly one minus sign. The three points of $E$ have the minus among the first three positions; the origin has the final minus sign. Define
+\[
+ B=\prod_{i=1}^4z_i,\qquad L=z_1+z_2+z_3-z_4,\qquad Q=B\,L(1/z),\qquad
+ H=\prod_{i=1}^3(x_i-1)\prod_{i<j}(x_i+x_j-1).
+\]
+Affine factors are homogenized when appropriate. In particular $Q=z_4(z_1z_2+z_1z_3+z_2z_3)-z_1z_2z_3$ is irreducible: inversion preserves primality in the Laurent ring, and the displayed form has no coordinate divisor. Its lowest nonzero part at each coordinate point is quadratic; on the coordinate torus it is a unit times the transform of the smooth plane $L$. The four forms are nonzero at the origin, and their exact orders are as follows:
+\[
+\begin{array}{c|rrr}
+ & \deg & O&E\\ \hline
+ B&4&3&0\\ Q&3&2&1\\ H&6&3&4\\ L&1&0&1 .
+\end{array}
+\]
+\begin{lem}\label{lower}
+Every admissible nonzero form of degree $D$ satisfies $3D-4a\ge b$. If $D<a+b$, then $H\mid F$. If $2(3D-4a)<3b$, then $Q\mid F$.
+\end{lem}
+\begin{proof}
+Order $a$ at each coordinate point means each monomial exponent in $F$ is at most $D-a$. Thus
+\[
+                  F^\sharp=(\prod z_i)^{D-a}F(1/z)
+\]
+is a nonzero form of degree $3D-4a$. Inversion fixes each projective sign vector, so this form still has order at least $b$ at the three points of $E$. At least one such point gives the first assertion. If $F^\sharp$ does not vanish identically on their plane $L$, its restriction has $2(3D-4a)\ge3b$: at three noncollinear points, take them as coordinate vertices and sum the three monomial exponent bounds. Otherwise $L\mid F^\sharp$. Invert again and clear the coordinate units to deduce $Q\mid F$.
+
+Each of the six factors of $H$ contains two odd and two even vertices, no three collinear. In a plane, a nonzero form through four such points with orders $a,a,b,b$ has degree at least $a+b$. Otherwise its restriction to each of the four cross-lines, joining an $a$-point to a $b$-point, is identically zero. Divide by these four lines. The new degree falls by four and the sum of the two required nonnegative orders falls by at most four, contradicting induction on degree. If one order is zero the bound is already local. Therefore all six planes divide $F$ when $D<a+b$.
+\end{proof}
+For $b\le a/2$ Lemma~\ref{lower} gives $D\ge\cP$. Otherwise an active linear piece $\ell$ of $\cP$ is $(6a+3b)/5$ for $b\le4a/3$ and $2a/3+b$ for $b\ge4a/3$. In the appropriate chamber $\ell\le a+b$ and $\ell(3,4)=6$. If $D<\ell(a,b)$ then $H$ divides $F$, and the residual degree $D-6$ is smaller than the new $\cP$ after subtracting $(3,4)$ and truncating the orders at zero. Induction gives the lower bound everywhere. For $(a,b)=(5q,5q)$ and $D=9q$ both $H$ and $Q$ are forced by the strict thresholds of Lemma~\ref{lower}. Iteration proves that the entire lowest-degree space is spanned by $(HQ)^q$.
+
+\section{Polynomial constructions and the exceptional ray}
+If $b\le a/2$, take $Q^b$ and multiply by a balanced monomial in the $z_i$ of degree $\ceil{4(a-2b)/3}$, with all exponents at most that degree minus $a-2b$. This is possible because the four upper bounds sum to at least the required degree. It gives the stated ceiling and avoids the origin.
+
+If $b\ge4a/3$, take $H^{\lfloor a/3\rfloor}$. For residual odd demand one take the three planes $x_i=1$, giving orders at least $(1,2)$. For residual odd demand two take any five factors of $H$, giving $(2,3)$. Supply any excess even demand with $L$. This costs exactly $b+\ceil{2a/3}$ and is completely split.
+
+In the middle chamber write $h=\lfloor(2b-a)/5\rfloor$, $j=\lfloor(4a-3b)/5\rfloor$. The two numerators have the same residue $r\in\{0,1,2,3,4\}$ modulo five, so
+\[
+ (a,b)=(3h+2j+r,4h+j+r),\qquad \cP=6h+3j+9r/5 .
+\]
+Use $H^h Q^j$ and a uniform core of order $r$. For $r=0$ use $1$; for $r=1$ a quadric through the full cube suffices without protection; and for $r=2,3,4$ use $4,6,8$ genuine planes avoiding the origin. For $r=2$ use $x_i=1$ for all three $i$ and one copy of $u=1$, where $u=\sum_i x_i$. For $r=3$ use the same three coordinate planes, two copies of $u=1$ and one $u=2$. For $r=4$ double the order-two construction.
+
+When $r=1$ and $j\ge1$, replace one $Q$ and the unprotected quadric by five genuine planes attaining $(3,2)$: the three $x_i=1$ and two copies of $u=1$. When $r=1,j=0$, degree $6h+2$ would force $H$ as long as $h>0$; stripping it repeatedly leaves a quadric vanishing at every nonzero cube vertex, nonzero at zero. This is impossible since the unique multilinear representative of a function isolating zero is a nonzero multiple of $\prod_i(1-x_i)$. A cubic serves instead. This completes both general-polynomial formulas.
+
+\section{The exact hyperplane cost}
+The four planes $B_i=\{z_i=0\}$ each cover three odd points and no even point. Index the six planes of $H$ by the edges $e$ of $K_4$ on their odd endpoints. Each covers two even points; the even point missed depends only on the perfect matching containing $e$. The plane $L$ covers just the three even points. Every permissible trace is dominated by one of these eleven traces. Indeed three odd points span some $B_i$ and three even points span $L$. A plane through two coordinate points and any even point has an equation using just the other two coordinates in ratio $\pm1$; one choice contains the protected origin, the other is the corresponding edge plane. A plane through a single odd point and two even points is covered by one of the two opposite edge planes with that even pair; the rest is immediate. The stated edge and matching incidences can also be read directly from the six affine equations.
+
+Giving the odd and even vertices respective weights $(1/3,1/6)$ or $(1/6,1/3)$ yields two feasible duals, so $f\ge\cH$. The high-$b$ construction was already split. For $b\le4a/3$ remove $\lfloor b/4\rfloor$ complete $H$ products and $\lfloor(4a-3b)/12\rfloor$ complete $B$ products. The remaining $(a',b')$ satisfies $0\le b'<4$, $3b'\le4a'<3b'+12$. Explicit small covers are shown below. Labels $0,1,2,3$ denote the four coordinate planes; $4,\ldots,9$ denote the edges in lexicographic order; $*$ denotes $L$.
+\[
+\begin{array}{cc|l@{\qquad}cc|l}
+a'&b'&\hbox{planes}&a'&b'&\hbox{planes}\\\hline
+0&0&\varnothing&1&0&01\\
+2&0&012&1&1&01*\\
+2&1&0045&3&1&00145\\
+2&2&0456&3&2&00456\\
+4&2&0001456&3&3&00456*\\
+4&3&0145678&5&3&000044556
+\end{array}
+\]
+Only $(1,1)$ misses the ceiling. If one complete $B$ was removed, replace it together with that core by a $(4,1)$-cover of size six: take two incident edge planes, then four coordinate planes whose omitted labels have multiplicities equal to the degrees $(2,1,1,0)$ of these two edges. Otherwise $(a,b)=(3h+1,4h+1)$. A cover of size $6h+2$ would have just $1/6$ surplus for the first dual. Thus $L$ cannot occur after domination, and the only excess is one extra cover of a single even point. Counting odd and even incidences forces exactly $6h+2$ edge planes and no coordinate planes. The four odd degrees in this multigraph are equal, so opposite edge multiplicities agree. Every perfect matching has even total. But the respective missing matching totals must be $2h+1,2h+1,2h$, a contradiction. This proves Theorem~\ref{main}.
+
+\section{Two consequences and a dimension caution}
+For $U_{n,d}=\{S\subseteq[n]:|S|\ge d\}$, let $P_{n,d}(k)$ be the minimum polynomial degree for order $k$ on $U_{n,d}$ and no zeros below it. Let $p_w(k)$ be the analogous problem protecting only the origin on the $w$-cube. Then
+\[
+                  P_{n,d}(k)=p_{n-d+1}(k).
+\]
+Restricting $d-1$ coordinates to one gives the lower bound. For the reverse, normalize a $w$-cube separator $A(0)=1$ and sum $A(x|_T)$ over the $w$-subsets. On a low vertex this sum is $\binom{n-|x|}{w}>0$; on a high vertex every summand vanishes to order at least $k$. This argument is already present in Proposition~1.39 of Ghosh et al.~\cite{G}. Its stated range in the cited preprint, however, uses the ambient dimension instead of $w$ in applying Sauermann--Wigderson~\cite{SW}. With their original lower-tail notation choose $n=3,w=1,t=3$: only the origin must vanish, and $(x_1+x_2+x_3)^3$ has the exact minimum three, not the displayed four. The single-puncture formula $w+2t-3$ may safely be invoked for $w\ge2t-3$, not merely $n\ge2t-3$. This observation does not affect their main $(t,t-1)$ results.
+
+There is also a standard signal-processing interpretation. Under the affine substitution $z_i=1-2x_i$ (here $z_i$ now denote mask variables), the seven prescribed zeros become the trivariate dyadic sum-rule zero conditions~\cite{CCJZ}. Total degree bounds the containing frequency simplex. The optimal signed order-$k$ mask thus has simplex degree $\ceil{9k/5}$ for $k\ge2$. If all coefficients are nonnegative, the stronger lower bound $\ceil{11k/6}$ holds: below this threshold the Cayley cubic is forced, yet it vanishes at the strictly positive mask argument $(5,1,1)$ (the original $x=(-2,0,0)$), impossible for a nonzero nonnegative mask. A total-degree bound is not a claim of convergence, orthogonality, or perfect reconstruction.
+
+\begin{thebibliography}{9}\small
+\bibitem{CCJZ} M.\ Charina, C.\ Conti, K.\ Jetter and G.\ Zimmermann, Scalar multivariate subdivision schemes and box splines, \emph{Comput. Aided Geom. Design} 28 (2011), 285--306. \href{https://doi.org/10.1016/j.cagd.2011.03.006}{DOI}.
+\bibitem{CH} A.\ Clifton and H.\ Huang, On almost $k$-covers of hypercubes. \href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+\bibitem{G} A.\ Ghosh, C.\ Kayal, S.\ Nandi and S.\ Venkitesh, On higher multiplicity hyperplane and polynomial covers for symmetry preserving subsets of the hypercube. \href{https://arxiv.org/abs/2307.16881}{arXiv:2307.16881v1}.
+\bibitem{SW} L.\ Sauermann and Y.\ Wigderson, Polynomials that vanish to high order on most of the hypercube, \emph{J. Lond. Math. Soc.} 106 (2022), 2379--2402. \href{https://doi.org/10.1112/jlms.12637}{DOI}.
+\end{thebibliography}
+\end{document}

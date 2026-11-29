@@ -1,0 +1,3 @@
+PASS independent 3x3 proper additive height slices {0: 2, 1: 2, 2: 4, 3: 4, 4: 20, 5: 19, 6: 48, 7: 12, 8: 8}
+n 30 parallel support subspace 7 local relation rank 25
+PASS pure native 9 columns always span W4: all 6 equatorial ten-point planes, all 60 deletions have a true K6 bridge

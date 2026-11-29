@@ -1,0 +1,5 @@
+160 raw 1..4-row inputs, direct partitions vs fixed-m and sparse-port engines; padding at +0,+1,+2,+3 PASS
+3-partition: [2, 2, 2, 2, 2, 2] B 6 # unordered labelled triples 10 degree test 6 exact leading coefficient 288000
+3-partition: [4, 4, 4, 4, 4, 6] B 13 # unordered labelled triples 0 degree test 20 exact leading coefficient 0
+3-partition: [13, 14, 21, 15, 16, 17] B 48 # unordered labelled triples 1 degree test 90 exact leading coefficient 21538916352
+3-partition: [3, 3, 3, 3, 3, 3, 3, 3, 3] B 9 # unordered labelled triples 280 degree test 18 exact leading coefficient 215080427520

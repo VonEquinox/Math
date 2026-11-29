@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+GRID masks orbits {('actual', 3): 20040, ('orbit', 3): 212, ('actual', 4): 4845, ('orbit', 4): 67} 279
+edge labels dict_keys(['simplex', 'edge'])
+exact affine supports and row signs {('actual', 3): 20040, ('orbit', 3): 212, ('actual', 4): 4845, ('orbit', 4): 67, ('orbit exact affine', 3): 212, ('orbit signs', 3): 170, ('total roles', 3): 1269, ('orbit exact affine', 4): 60, ('orbit signs', 4): 50, ('total roles', 4): 639}

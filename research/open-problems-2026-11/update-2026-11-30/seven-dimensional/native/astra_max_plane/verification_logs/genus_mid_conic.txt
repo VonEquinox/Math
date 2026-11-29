@@ -1,0 +1,13 @@
+smooth quintic C0+(y-x^2)*A, integer coefficients A= [((3, 0), 226), ((2, 1), 158), ((2, 0), 342), ((1, 2), 333), ((1, 1), 195), ((1, 0), 328), ((0, 3), -147), ((0, 2), 491), ((0, 1), -3), ((0, 0), -370)]
+7 actual affine rational factors G [[1, 156, 852], [1, 650, 425], [1, 38, 664], [1, 730, 424], [1, 925, 77], [1, 591, 228], [1, 940, 258]] smooth points in chart 1015 selected pencil vertex [860, 750, 252]
+red [(140, 152), (145, 589), (184, 421), (191, 763), (231, 3), (243, 487), (261, 672), (314, 402), (379, 582), (394, 397), (398, 68), (437, 873), (462, 108), (467, 791), (534, 621), (558, 626), (589, 206), (611, 936), (653, 642), (710, 248), (723, 490), (728, 590), (734, 263), (740, 286), (771, 95), (786, 494), (808, 479), (860, 487), (863, 265), (890, 200)] white [(1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]
+jacobian reciprocal equation 0
+m,D,raw shortening= 1 7 0
+m,D,raw shortening= 1 8 2
+m,D,raw shortening= 2 11 0
+m,D,raw shortening= 2 12 1
+m,D,raw shortening= 3 16 0
+m,D,raw shortening= 3 17 1
+m,D,raw shortening= 4 21 0
+m,D,raw shortening= 4 22 1
+PASS, including nonzero value possible on each white, 5 tests

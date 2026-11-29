@@ -1,0 +1,30 @@
+smooth a= 4 F1009 unit affine Groebner, simple infinity divisor; L= [[15, 14, 37], [13, 4, 39], [31, 45, 20], [44, 38, 11]] spokes= [[42, 16, 4], [12, 21, 12], [38, 24, 33]]
+degree b= 6 minors box: red e0, white vector [245, 280, 993, 1] extrared lines [[1, 561, 495], [1, 929, 932], [1, 88, 825]] #curvePts 1009 reduced 18 6 tries 8
+red= [(9, 884), (133, 700), (166, 783), (240, 112), (298, 646), (427, 116), (503, 81), (517, 750), (547, 122), (572, 906), (576, 179), (589, 410), (677, 512), (752, 177), (762, 684), (764, 841), (792, 191), (901, 926)]
+white= [(64, 552), (347, 154), (358, 763), (415, 644), (436, 583), (714, 623)]
+sharp witness a,b,m,D,difference 4 6 1 5 0
+sharp witness a,b,m,D,difference 4 6 1 6 3
+sharp witness a,b,m,D,difference 4 6 2 8 0
+sharp witness a,b,m,D,difference 4 6 2 9 1
+one-point transition 4 6 2 actual d1 6 exact shifted 10
+sharp witness a,b,m,D,difference 4 6 3 12 0
+sharp witness a,b,m,D,difference 4 6 3 13 1
+one-point transition 4 6 3 actual d1 6 exact shifted 14
+sharp witness a,b,m,D,difference 4 6 4 16 0
+sharp witness a,b,m,D,difference 4 6 4 17 1
+PASS good reduction and all original-coordinate ranks a= 4
+smooth a= 5 F1009 unit affine Groebner, simple infinity divisor; L= [[46, 48, 43], [10, 43, 45], [10, 16, 2], [24, 45, 35], [25, 29, 11]] spokes= [[6, 12, 28], [21, 42, 29], [18, 4, 19], [7, 38, 21]]
+degree b= 8 minors box: red e0, white vector [790, 37, 71, 875, 1] extrared lines [[1, 753, 936], [1, 346, 740], [1, 980, 758], [1, 981, 947]] #curvePts 999 reduced 30 10 tries 227
+red= [(76, 808), (88, 73), (109, 184), (128, 796), (160, 26), (202, 609), (265, 641), (273, 939), (320, 907), (353, 623), (391, 260), (414, 360), (419, 402), (460, 305), (471, 501), (485, 958), (495, 78), (502, 518), (507, 585), (521, 977), (535, 125), (538, 17), (587, 489), (717, 982), (767, 854), (772, 305), (879, 424), (898, 579), (946, 31), (993, 965)]
+white= [(145, 145), (189, 1001), (390, 562), (405, 213), (500, 338), (585, 696), (644, 356), (834, 996), (892, 999), (953, 1000)]
+sharp witness a,b,m,D,difference 5 8 1 7 0
+sharp witness a,b,m,D,difference 5 8 1 8 4
+sharp witness a,b,m,D,difference 5 8 2 11 0
+sharp witness a,b,m,D,difference 5 8 2 12 1
+one-point transition 5 8 2 actual d1 8 exact shifted 13
+sharp witness a,b,m,D,difference 5 8 3 16 0
+sharp witness a,b,m,D,difference 5 8 3 17 1
+one-point transition 5 8 3 actual d1 8 exact shifted 18
+sharp witness a,b,m,D,difference 5 8 4 21 0
+sharp witness a,b,m,D,difference 5 8 4 22 1
+PASS good reduction and all original-coordinate ranks a= 5

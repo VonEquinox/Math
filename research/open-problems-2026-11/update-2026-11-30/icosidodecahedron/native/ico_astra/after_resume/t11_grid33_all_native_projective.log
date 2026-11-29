@@ -1,0 +1,13 @@
+n 30 parallel support subspace 7 local relation rank 25
+exact native planes >=4 {4: 405, 5: 24, 6: 30, 10: 6} quadruples 2235
+modular sieve split prime 1009 bad projection pairs retained 0
+catalogued bases 1 receiver masks 0 pair-cache CacheInfo(hits=0, misses=1, maxsize=None, currsize=1)
+catalogued bases 251 receiver masks 81 pair-cache CacheInfo(hits=838, misses=211, maxsize=None, currsize=211)
+catalogued bases 501 receiver masks 126 pair-cache CacheInfo(hits=1741, misses=413, maxsize=None, currsize=413)
+catalogued bases 751 receiver masks 174 pair-cache CacheInfo(hits=2513, misses=629, maxsize=None, currsize=629)
+catalogued bases 1001 receiver masks 204 pair-cache CacheInfo(hits=3229, misses=852, maxsize=None, currsize=852)
+catalogued bases 1251 receiver masks 220 pair-cache CacheInfo(hits=3821, misses=1087, maxsize=None, currsize=1087)
+catalogued bases 1501 receiver masks 240 pair-cache CacheInfo(hits=4431, misses=1293, maxsize=None, currsize=1293)
+catalogued bases 1751 receiver masks 258 pair-cache CacheInfo(hits=5031, misses=1495, maxsize=None, currsize=1495)
+catalogued bases 2001 receiver masks 267 pair-cache CacheInfo(hits=5387, misses=1689, maxsize=None, currsize=1689)
+COMPLETE directly native 3x3 positive-projective grids 2235 base sets 270 9-set masks {'arrangement': 1080, 1: 240, 0: 30}

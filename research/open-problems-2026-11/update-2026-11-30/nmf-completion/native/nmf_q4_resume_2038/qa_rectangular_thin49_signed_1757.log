@@ -1,0 +1,87 @@
+rect physical 0 0 / 2 mode 1 unknown 1708005 12.9
+rect physical 0 1 / 2 mode 1 unknown 1710833 12.7
+rect physical full degree 0 {'unknown': 2}
+rect physical 3 0 / 2 mode 1 unknown 1855026 13.2
+rect physical 3 1 / 2 mode 1 unknown 1852198 12.6
+rect physical full degree 3 {'unknown': 2}
+rect physical 9 0 / 2 mode 1 unknown 1895040 13.2
+rect physical 9 1 / 2 mode 1 unknown 1897870 13.2
+rect physical full degree 9 {'unknown': 2}
+rect physical 12 0 / 2 mode 1 unknown 2106691 13.2
+rect physical 12 1 / 2 mode 1 unknown 2109521 12.8
+rect physical full degree 12 {'unknown': 2}
+rect physical 18 0 / 3 mode 1 unknown 2213434 13.5
+rect physical 18 1 / 3 mode 1 unknown 2213436 12.9
+rect physical 18 2 / 3 mode 1 unknown 2212577 13.0
+rect physical full degree 18 {'unknown': 3}
+rect physical 6 0 / 4 mode 1 unknown 1905919 12.7
+rect physical 6 1 / 4 mode 1 unknown 1903195 13.1
+rect physical 6 2 / 4 mode 1 unknown 1870702 13.0
+rect physical 6 3 / 4 mode 1 unknown 1870702 12.9
+rect physical full degree 6 {'unknown': 4}
+rect physical 19 0 / 4 mode 1 unsat 2091504 11.8
+rect physical 19 1 / 4 mode 1 unsat 2094699 11.5
+rect physical 19 2 / 4 mode 1 unsat 2098753 10.4
+rect physical 19 3 / 4 mode 1 unknown 2048783 13.2
+rect physical full degree 19 {'unsat': 3, 'unknown': 1}
+rect physical 22 0 / 4 mode 1 unknown 2445688 13.5
+rect physical 22 1 / 4 mode 1 unknown 2436416 13.0
+rect physical 22 2 / 4 mode 1 unknown 2439246 13.8
+rect physical 22 3 / 4 mode 1 unknown 2448520 14.0
+rect physical full degree 22 {'unknown': 4}
+rect physical 24 0 / 4 mode 1 unknown 2425302 13.1
+rect physical 24 1 / 4 mode 1 unknown 2425300 13.6
+rect physical 24 2 / 4 mode 1 unknown 2428132 13.5
+rect physical 24 3 / 4 mode 1 unknown 2428130 13.2
+rect physical full degree 24 {'unknown': 4}
+rect physical 33 0 / 4 mode 1 unsat 2322526 11.0
+rect physical 33 1 / 4 mode 1 unknown 2317537 13.3
+rect physical 33 2 / 4 mode 1 unsat 2315123 10.7
+rect physical 33 3 / 4 mode 1 unsat 2311852 11.4
+rect physical full degree 33 {'unsat': 3, 'unknown': 1}
+rect physical 37 0 / 4 mode 1 unknown 2757549 14.0
+rect physical 37 1 / 4 mode 1 unknown 2755527 13.9
+rect physical 37 2 / 4 mode 1 unknown 2755201 14.3
+rect physical 37 3 / 4 mode 1 unknown 2729413 14.0
+rect physical full degree 37 {'unknown': 4}
+rect physical 8 0 / 6 mode 1 unknown 1954030 13.3
+rect physical 8 1 / 6 mode 1 unknown 1953934 12.5
+rect physical 8 2 / 6 mode 1 unknown 1951266 13.3
+rect physical 8 3 / 6 mode 1 unknown 1956462 13.2
+rect physical 8 4 / 6 mode 1 unknown 1919771 12.9
+rect physical 8 5 / 6 mode 1 unknown 1919743 12.6
+rect physical full degree 8 {'unknown': 6}
+rect physical 4 0 / 20 mode 1 unknown 1851337 12.6
+rect physical 4 1 / 20 mode 1 unknown 1852196 12.8
+rect physical 4 2 / 20 mode 1 unknown 1875496 12.6
+rect physical 4 3 / 20 mode 1 unknown 1875490 13.2
+rect physical 4 4 / 20 mode 1 unknown 1864328 13.0
+rect physical 4 5 / 20 mode 1 unknown 1864330 12.5
+rect physical 4 6 / 20 mode 1 unknown 1861642 12.7
+rect physical 4 7 / 20 mode 1 unknown 1861632 13.0
+rect physical 4 8 / 20 mode 1 unknown 1878178 13.3
+rect physical 4 9 / 20 mode 1 unknown 1878180 13.5
+rect physical 4 10 / 20 mode 1 unknown 1849504 13.2
+rect physical 4 11 / 20 mode 1 unknown 1848631 12.9
+rect physical 4 12 / 20 mode 1 unknown 1820167 12.9
+rect physical 4 13 / 20 mode 1 unknown 1820167 12.6
+rect physical 4 14 / 20 mode 1 unknown 1819308 12.6
+rect physical 4 15 / 20 mode 1 unknown 1819310 13.0
+rect physical 4 16 / 20 mode 1 unknown 1819308 13.3
+rect physical 4 17 / 20 mode 1 unknown 1819310 12.2
+rect physical 4 18 / 20 mode 1 unknown 1827130 12.3
+rect physical 4 19 / 20 mode 1 unknown 1827132 12.7
+rect physical full degree 4 {'unknown': 20}
+rect physical 2 0 / 12 mode 1 unknown 1810366 13.1
+rect physical 2 1 / 12 mode 1 unknown 1811225 12.3
+rect physical 2 2 / 12 mode 1 unknown 1847327 12.0
+rect physical 2 3 / 12 mode 1 unknown 1847329 13.1
+rect physical 2 4 / 12 mode 1 unknown 1829832 12.6
+rect physical 2 5 / 12 mode 1 unknown 1829834 13.1
+rect physical 2 6 / 12 mode 1 unknown 1827002 12.9
+rect physical 2 7 / 12 mode 1 unknown 1827004 12.8
+rect physical 2 8 / 12 mode 1 unknown 1850157 12.9
+rect physical 2 9 / 12 mode 1 unknown 1850159 12.3
+rect physical 2 10 / 12 mode 1 unknown 1808393 12.6
+rect physical 2 11 / 12 mode 1 unknown 1807536 13.5
+rect physical full degree 2 {'unknown': 12}

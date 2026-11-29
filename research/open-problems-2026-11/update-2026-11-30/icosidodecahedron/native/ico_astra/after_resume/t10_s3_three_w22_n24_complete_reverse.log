@@ -1,0 +1,13 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W22 H3 orbit 6 b reps [1, 4] size 20
+scope patterns 22 24 raw-short templates by T {(2, 4, 4): 11, (4, 2, 4): 43, (4, 3, 3): 2, (4, 4, 2): 57}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W22 N24 root 0 group 0/4 F 6460 signed 71060 liveRaw 71060 all3 6270 joins 651840 85280 left 0
+LOCAL W22 N24 root 0 group 1/4 F 12920 signed 348840 liveRaw 348840 all3 30780 joins 3214720 367520 left 0
+LOCAL W22 N24 root 0 group 2/4 F 38320 signed 399640 liveRaw 399640 all3 47060 joins 4953520 1034240 left 0
+LOCAL W22 N24 root 0 group 3/4 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 left 0
+LOCAL W22 N24 root 1 group 0/4 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 left 0
+LOCAL W22 N24 root 1 group 1/4 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 left 0
+LOCAL W22 N24 root 1 group 2/4 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 left 0
+LOCAL W22 N24 root 1 group 3/4 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 left 0
+FINISH W22 N24 F 44780 signed 767860 liveRaw 767860 all3 79550 joins 8367920 1388960 survivors 0 beforeFull 73480 fullCover 14160/73480 global support geos 83120 remainders 83120 independent 0 joined 0

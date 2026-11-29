@@ -1,0 +1,929 @@
+independent split grid 220218400 51 possible true responders, 6 initial candidate groups, 4 orbit representatives
+PROMO start 220218400 25 4 wedge
+220218400 1 positive needs 28 responders 1024 physical subset 19401
+OPEN 220218400 1 fractional gross
+220218400 1 positive needs 28 responders 1113 physical subset 19685
+OPEN 220218400 1 fractional gross
+220218400 1 positive needs 28 responders 1022 physical subset 19451
+OPEN 220218400 1 fractional gross
+220218400 1 positive needs 28 responders 1022 physical subset 19451
+OPEN 220218400 1 fractional gross
+PROMO solve 220218400 1 4 [0, 0, 0, 22, 14]
+220218400 2 positive needs 18 responders 791 physical subset 18846
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 19 responders 830 physical subset 18226
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 22 responders 1015 physical subset 18925
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 23 responders 916 physical subset 18675
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 25 responders 939 physical subset 18683
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 19 responders 792 physical subset 18462
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 19 responders 801 physical subset 19106
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 24 responders 1036 physical subset 18992
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 24 responders 986 physical subset 18938
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 25 responders 1005 physical subset 18948
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 26 responders 1075 physical subset 19013
+ opt 220218400 0 450 106 -0.00364
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 24 responders 934 physical subset 18929
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 26 responders 964 physical subset 18943
+OPEN 220218400 2 fractional gross
+220218400 2 positive needs 27 responders 975 physical subset 18947
+ opt 220218400 0 450 82 -0.02274
+PASS global complete twofold plus original integer feasibility certificate 220218400 2 3
+PROMO solve 220218400 2 14 [0, 1, 0, 86, 61]
+220218400 3 positive needs 16 responders 745 physical subset 17725
+ opt 220218400 0 450 58 -0.01776
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 13 responders 634 physical subset 17702
+ opt 220218400 0 450 53 -0.02067
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 16 responders 716 physical subset 17947
+ opt 220218400 0 450 13 -0.03964
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 16 responders 769 physical subset 18630
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 16 responders 708 physical subset 18206
+ opt 220218400 0 450 13 -0.02202
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 15 responders 669 physical subset 17940
+ opt 220218400 0 450 64 -0.01829
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 15 responders 720 physical subset 18623
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 14 responders 606 physical subset 18192
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 12 responders 564 physical subset 17716
+ opt 220218400 0 450 124 -0.01846
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 13 responders 599 physical subset 17935
+ opt 220218400 0 450 26 -0.03502
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 16 responders 740 physical subset 17531
+ opt 220218400 0 450 51 -0.03563
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 17 responders 761 physical subset 17537
+ opt 220218400 0 450 54 -0.00346
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 12 responders 544 physical subset 17709
+ opt 220218400 0 450 138 -0.01344
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 12 responders 545 physical subset 18347
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 16 responders 747 physical subset 18192
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 16 responders 747 physical subset 18192
+ opt 220218400 0 450 111 -0.01854
+ opt 220218400 5 534 8 -3e-05
+ opt 220218400 10 574 8 -3e-05
+ opt 220218400 15 614 8 -3e-05
+ opt 220218400 20 654 8 -3e-05
+ opt 220218400 25 694 8 -3e-05
+ opt 220218400 30 734 8 -3e-05
+ opt 220218400 35 774 8 -3e-05
+ opt 220218400 40 814 8 -3e-05
+ opt 220218400 45 854 8 -3e-05
+ opt 220218400 50 894 8 -3e-05
+ opt 220218400 55 934 8 -3e-05
+ opt 220218400 60 974 8 -3e-05
+ opt 220218400 65 1014 8 -3e-05
+ opt 220218400 70 1054 8 -3e-05
+ opt 220218400 75 1094 8 -3e-05
+ opt 220218400 80 1134 8 -3e-05
+ opt 220218400 85 1174 8 -3e-05
+ opt 220218400 90 1214 8 -3e-05
+ opt 220218400 95 1254 8 -3e-05
+ opt 220218400 100 1294 8 -3e-05
+ opt 220218400 105 1334 8 -3e-05
+ opt 220218400 110 1374 8 -3e-05
+ opt 220218400 115 1414 8 -3e-05
+ opt 220218400 120 1454 8 -3e-05
+ opt 220218400 125 1494 8 -3e-05
+ opt 220218400 130 1534 8 -3e-05
+ opt 220218400 135 1574 8 -3e-05
+ opt 220218400 140 1614 8 -3e-05
+ opt 220218400 145 1654 8 -3e-05
+ opt 220218400 150 1694 8 -3e-05
+ opt 220218400 155 1734 8 -3e-05
+ opt 220218400 160 1774 8 -3e-05
+discovery unfinished 220218400
+220218400 3 positive needs 18 responders 868 physical subset 18002
+ opt 220218400 0 450 61 -0.05986
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 4
+220218400 3 positive needs 18 responders 908 physical subset 18691
+ opt 220218400 0 450 80 -0.01138
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 18 responders 852 physical subset 17687
+ opt 220218400 0 450 84 -0.01425
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 18 responders 886 physical subset 17907
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 18 responders 855 physical subset 18276
+ opt 220218400 0 450 66 -0.03397
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 16 responders 810 physical subset 17991
+ opt 220218400 0 450 55 -0.05273
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 17 responders 865 physical subset 18682
+ opt 220218400 0 450 101 -0.00298
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 18 responders 852 physical subset 17687
+ opt 220218400 0 450 21 -0.00915
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 18 responders 886 physical subset 17907
+ opt 220218400 0 450 63 -0.00791
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 17 responders 814 physical subset 18268
+ opt 220218400 0 450 69 -0.02363
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 21 responders 834 physical subset 17779
+ opt 220218400 0 450 11 -0.04769
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 4
+220218400 3 positive needs 22 responders 843 physical subset 17782
+ opt 220218400 0 450 3 -0.06643
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 21 responders 888 physical subset 18458
+ opt 220218400 0 450 27 -0.03215
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 22 responders 900 physical subset 18462
+ opt 220218400 0 450 15 -0.02559
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 20 responders 775 physical subset 17444
+ opt 220218400 0 450 17 -0.04901
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 20 responders 843 physical subset 18453
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 20 responders 780 physical subset 18027
+ opt 220218400 0 450 37 -0.01369
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 19 responders 796 physical subset 17772
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 19 responders 838 physical subset 18448
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 21 responders 819 physical subset 17449
+ opt 220218400 0 450 5 -0.07368
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 20 responders 876 physical subset 18455
+ opt 220218400 0 450 44 -0.00493
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 20 responders 792 physical subset 18026
+ opt 220218400 0 450 8 -0.03273
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 20 responders 740 physical subset 17440
+ opt 220218400 0 450 30 -0.02811
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 21 responders 856 physical subset 18457
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 21 responders 792 physical subset 18031
+ opt 220218400 0 450 23 -0.00164
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 20 responders 806 physical subset 17775
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 0
+220218400 3 positive needs 20 responders 850 physical subset 18452
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 21 responders 787 physical subset 17445
+ opt 220218400 0 450 9 -0.03874
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 21 responders 888 physical subset 18459
+ opt 220218400 0 450 55 -0.03452
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 4
+220218400 3 positive needs 21 responders 804 physical subset 18030
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 16 responders 775 physical subset 18233
+ opt 220218400 0 450 74 -0.04566
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 3
+220218400 3 positive needs 15 responders 671 physical subset 17755
+ opt 220218400 0 450 74 -0.0583
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 17 responders 730 physical subset 17777
+ opt 220218400 0 450 31 -0.03798
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 15 responders 718 physical subset 18631
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 15 responders 705 physical subset 18421
+ opt 220218400 0 450 111 -0.02643
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 16 responders 735 physical subset 18432
+ opt 220218400 0 450 40 -0.03759
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 16 responders 769 physical subset 18679
+ opt 220218400 0 450 73 -0.04458
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 16 responders 769 physical subset 18679
+ opt 220218400 0 450 16 -0.10494
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 20 responders 929 physical subset 18472
+ opt 220218400 0 450 27 -0.03777
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 21 responders 952 physical subset 18479
+ opt 220218400 0 450 35 -0.01284
+OPEN 220218400 3 fractional gross
+220218400 3 positive needs 20 responders 929 physical subset 18472
+ opt 220218400 0 450 20 -0.05751
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 22 responders 970 physical subset 18488
+ opt 220218400 0 450 20 -0.05558
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 22 responders 905 physical subset 18646
+ opt 220218400 0 450 88 -0.06701
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+220218400 3 positive needs 22 responders 905 physical subset 18646
+ opt 220218400 0 450 77 -0.05592
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 2
+220218400 3 positive needs 23 responders 918 physical subset 18650
+ opt 220218400 0 450 92 -0.08708
+PASS global complete twofold plus original integer feasibility certificate 220218400 3 1
+PROMO solve 220218400 3 61 [0, 36, 0, 250, 238]
+220218400 4 positive needs 13 responders 609 physical subset 16871
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 667 physical subset 17095
+ opt 220218400 0 450 4 -0.18357
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 627 physical subset 16835
+ opt 220218400 0 450 4 -0.15467
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 683 physical subset 17500
+ opt 220218400 0 450 11 -0.04899
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 5
+220218400 4 positive needs 13 responders 616 physical subset 17082
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 11 responders 517 physical subset 16856
+ opt 220218400 0 450 11 -0.08693
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 11 responders 560 physical subset 17072
+ opt 220218400 0 450 7 -0.1092
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 580 physical subset 16828
+ opt 220218400 0 450 4 -0.09536
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 634 physical subset 17493
+ opt 220218400 0 450 21 -0.06355
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 465 physical subset 17060
+ opt 220218400 0 450 2 -0.08391
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 636 physical subset 17725
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 723 physical subset 17546
+ opt 220218400 0 450 7 -0.07846
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 693 physical subset 17733
+ opt 220218400 0 450 49 -0.20408
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 698 physical subset 17540
+ opt 220218400 0 450 5 -0.05469
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 14 responders 708 physical subset 18195
+ opt 220218400 0 450 31 -0.02245
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 668 physical subset 18402
+ opt 220218400 0 450 32 -0.0318
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 638 physical subset 17989
+ opt 220218400 0 450 19 -0.03688
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 14 responders 708 physical subset 18195
+ opt 220218400 0 450 14 -0.04669
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 644 physical subset 18396
+ opt 220218400 0 450 25 -0.0295
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 638 physical subset 17989
+ opt 220218400 0 450 10 -0.02899
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 539 physical subset 17711
+ opt 220218400 0 450 10 -0.05419
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 10 responders 435 physical subset 17295
+ opt 220218400 0 450 4 -0.06792
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 674 physical subset 17539
+ opt 220218400 0 450 6 -0.06294
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 527 physical subset 17976
+ opt 220218400 0 450 13 -0.03314
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 599 physical subset 17719
+ opt 220218400 0 450 17 -0.06969
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 11 responders 486 physical subset 17300
+ opt 220218400 0 450 7 -0.11818
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 12 responders 649 physical subset 17533
+ opt 220218400 0 450 13 -0.04163
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 552 physical subset 17975
+ opt 220218400 0 450 18 -0.01696
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 658 physical subset 18188
+ opt 220218400 0 450 18 -0.02536
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 538 physical subset 17755
+ opt 220218400 0 450 2 -0.04197
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 682 physical subset 18404
+ opt 220218400 0 450 12 -0.05716
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 578 physical subset 17976
+ opt 220218400 0 450 5 -0.07633
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 638 physical subset 17987
+ opt 220218400 0 450 13 -0.05863
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 11 responders 475 physical subset 17552
+ opt 220218400 0 450 7 -0.08752
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 658 physical subset 18188
+ opt 220218400 0 450 13 -0.03868
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 538 physical subset 17755
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 12 responders 658 physical subset 18398
+ opt 220218400 0 450 9 -0.03302
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 552 physical subset 17970
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 13 responders 638 physical subset 17987
+ opt 220218400 0 450 5 -0.04844
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 522 physical subset 17557
+ opt 220218400 0 450 4 -0.15776
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 492 physical subset 16870
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 520 physical subset 17089
+ opt 220218400 0 450 2 -0.14637
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 10 responders 486 physical subset 16519
+ opt 220218400 0 450 8 -0.06125
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 513 physical subset 16728
+ opt 220218400 0 450 5 -0.03332
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 488 physical subset 17094
+ opt 220218400 0 450 2 -0.15595
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 9 responders 440 physical subset 16861
+ opt 220218400 0 450 13 -0.07977
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 9 responders 469 physical subset 17079
+ opt 220218400 0 450 2 -0.09368
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 486 physical subset 16519
+ opt 220218400 0 450 2 -0.0827
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 513 physical subset 16728
+ opt 220218400 0 450 1 -0.08827
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 9 responders 435 physical subset 17085
+ opt 220218400 0 450 3 -0.09336
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 620 physical subset 16684
+ opt 220218400 0 450 3 -0.16652
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 14 responders 681 physical subset 16911
+ opt 220218400 0 450 1 -0.20838
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 534 physical subset 16314
+ opt 220218400 0 450 2 -0.09182
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 650 physical subset 17306
+ opt 220218400 0 450 2 -0.07193
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 582 physical subset 16886
+ opt 220218400 0 450 5 -0.17119
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 12 responders 526 physical subset 16669
+ opt 220218400 0 450 13 -0.06801
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 572 physical subset 16888
+ opt 220218400 0 450 2 -0.11133
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 5
+220218400 4 positive needs 13 responders 582 physical subset 16319
+ opt 220218400 0 450 3 -0.11105
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 698 physical subset 17312
+ opt 220218400 0 450 2 -0.1018
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 529 physical subset 16876
+ opt 220218400 0 450 7 -0.06625
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 478 physical subset 16829
+ opt 220218400 0 450 15 -0.08328
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 509 physical subset 17493
+ opt 220218400 0 450 28 -0.05206
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 460 physical subset 16597
+ opt 220218400 0 450 6 -0.07759
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 488 physical subset 16568
+ opt 220218400 0 450 3 -0.16079
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 468 physical subset 17090
+ opt 220218400 0 450 7 -0.06836
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 9 responders 426 physical subset 16822
+ opt 220218400 0 450 26 -0.07103
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 9 responders 455 physical subset 17486
+ opt 220218400 0 450 24 -0.0345
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 460 physical subset 16597
+ opt 220218400 0 450 12 -0.0467
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 488 physical subset 16568
+ opt 220218400 0 450 4 -0.16931
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 9 responders 414 physical subset 17083
+ opt 220218400 0 450 10 -0.05069
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 483 physical subset 17470
+ opt 220218400 0 450 8 -0.07111
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 9 responders 442 physical subset 18118
+ opt 220218400 0 450 30 -0.04535
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 467 physical subset 17109
+ opt 220218400 0 450 2 -0.15771
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 9 responders 450 physical subset 17672
+ opt 220218400 0 450 21 -0.08915
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 479 physical subset 17715
+ opt 220218400 0 450 2 -0.13499
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 9 responders 431 physical subset 17463
+ opt 220218400 0 450 34 -0.03176
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 9 responders 458 physical subset 18121
+ opt 220218400 0 450 19 -0.03867
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 10 responders 467 physical subset 17109
+ opt 220218400 0 450 3 -0.1486
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 10 responders 515 physical subset 17681
+ opt 220218400 0 450 9 -0.06546
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 9 responders 425 physical subset 17708
+ opt 220218400 0 450 8 -0.09791
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 628 physical subset 17303
+ opt 220218400 0 450 1 -0.08467
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 628 physical subset 17303
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 13 responders 684 physical subset 17964
+ opt 220218400 0 450 2 -0.08798
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 684 physical subset 17964
+ opt 220218400 0 450 5 -0.10082
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 566 physical subset 16974
+ opt 220218400 0 450 1 -0.10223
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 634 physical subset 17521
+ opt 220218400 0 450 1 -0.08725
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 571 physical subset 17534
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 12 responders 585 physical subset 17297
+ opt 220218400 0 450 12 -0.03601
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 639 physical subset 17958
+ opt 220218400 0 450 13 -0.05013
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 553 physical subset 16970
+ opt 220218400 0 450 2 -0.11416
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 606 physical subset 17510
+ opt 220218400 0 450 21 -0.08507
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 506 physical subset 17524
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 11 responders 517 physical subset 16966
+ opt 220218400 0 450 1 -0.08101
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 12 responders 634 physical subset 17521
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 12 responders 571 physical subset 17534
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 12 responders 585 physical subset 17297
+ opt 220218400 0 450 8 -0.07458
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 639 physical subset 17958
+ opt 220218400 0 450 14 -0.04811
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 11 responders 507 physical subset 16962
+ opt 220218400 0 450 1 -0.08304
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 12 responders 606 physical subset 17510
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 11 responders 506 physical subset 17524
+ opt 220218400 0 450 3 -0.0642
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 747 physical subset 17776
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 13 responders 715 physical subset 17577
+ opt 220218400 0 450 2 -0.09538
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 691 physical subset 17765
+ opt 220218400 0 450 28 -0.11929
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 723 physical subset 17579
+ opt 220218400 0 450 8 -0.0807
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 698 physical subset 18219
+ opt 220218400 0 450 4 -0.05601
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 655 physical subset 18426
+ opt 220218400 0 450 10 -0.03032
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 694 physical subset 18031
+ opt 220218400 0 450 9 -0.07201
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 751 physical subset 18232
+ opt 220218400 0 450 3 -0.06918
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 702 physical subset 18435
+ opt 220218400 0 450 3 -0.05295
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 654 physical subset 18023
+ opt 220218400 0 450 27 -0.04995
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 14 responders 694 physical subset 16778
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 14 responders 726 physical subset 16990
+ opt 220218400 0 450 3 -0.08117
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 659 physical subset 17759
+ opt 220218400 0 450 18 -0.05791
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 14 responders 726 physical subset 16990
+ opt 220218400 0 450 1 -0.13579
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 687 physical subset 17442
+ opt 220218400 0 450 3 -0.07168
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 651 physical subset 17645
+ opt 220218400 0 450 56 -0.04351
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 12 responders 673 physical subset 17568
+ opt 220218400 0 450 8 -0.07232
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 651 physical subset 17645
+ opt 220218400 0 450 2 -0.06207
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 636 physical subset 16767
+ opt 220218400 0 450 9 -0.06738
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 13 responders 689 physical subset 17443
+ opt 220218400 0 450 6 -0.07714
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 11 responders 553 physical subset 17203
+ opt 220218400 0 450 13 -0.05884
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 688 physical subset 17438
+ opt 220218400 0 450 24 -0.0365
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 14 responders 688 physical subset 17036
+ opt 220218400 0 450 4 -0.09238
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 642 physical subset 17223
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 731 physical subset 17446
+ opt 220218400 0 450 4 -0.07018
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 647 physical subset 17028
+ opt 220218400 0 450 1 -0.08037
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 668 physical subset 16979
+ opt 220218400 0 450 13 -0.03549
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 708 physical subset 17655
+ opt 220218400 0 450 16 -0.15152
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 675 physical subset 17433
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 11 responders 565 physical subset 17629
+ opt 220218400 0 450 9 -0.06194
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 720 physical subset 17250
+ opt 220218400 0 450 3 -0.10622
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 723 physical subset 17445
+ opt 220218400 0 450 6 -0.05325
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 675 physical subset 17652
+ opt 220218400 0 450 1 -0.13129
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 679 physical subset 17242
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 10 responders 589 physical subset 17747
+ opt 220218400 0 450 37 -0.04133
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 12 responders 668 physical subset 16979
+ opt 220218400 0 450 8 -0.05632
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 669 physical subset 17569
+ opt 220218400 0 450 5 -0.08854
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 708 physical subset 17655
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 12 responders 655 physical subset 18210
+ opt 220218400 0 450 3 -0.045
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 675 physical subset 17433
+ opt 220218400 0 450 2 -0.05588
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 687 physical subset 18427
+ opt 220218400 0 450 29 -0.01796
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 652 physical subset 17645
+ opt 220218400 0 450 3 -0.09158
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 701 physical subset 18027
+ opt 220218400 0 450 7 -0.06838
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 720 physical subset 17250
+ opt 220218400 0 450 2 -0.11589
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 708 physical subset 18223
+ opt 220218400 0 450 4 -0.05348
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 733 physical subset 18436
+ opt 220218400 0 450 4 -0.03997
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 12 responders 649 physical subset 18018
+ opt 220218400 0 450 20 -0.04883
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 723 physical subset 17445
+ opt 220218400 0 450 4 -0.08926
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 758 physical subset 17668
+ opt 220218400 0 450 2 -0.18278
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 679 physical subset 17242
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 639 physical subset 16924
+ opt 220218400 0 450 3 -0.15064
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 15 responders 682 physical subset 17543
+ opt 220218400 0 450 1 -0.09093
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 17 responders 726 physical subset 17552
+ opt 220218400 0 450 5 -0.07544
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 17 responders 765 physical subset 17555
+ opt 220218400 0 450 3 -0.15169
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 682 physical subset 17543
+ opt 220218400 0 450 2 -0.1034
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 17 responders 726 physical subset 17552
+ opt 220218400 0 450 1 -0.10047
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 617 physical subset 17136
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 587 physical subset 17126
+ opt 220218400 0 450 5 -0.12958
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 737 physical subset 17552
+ opt 220218400 0 450 3 -0.14776
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 760 physical subset 17355
+ opt 220218400 0 450 7 -0.09025
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 695 physical subset 18214
+ opt 220218400 0 450 13 -0.06205
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 741 physical subset 18218
+ opt 220218400 0 450 2 -0.10043
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 760 physical subset 17355
+ opt 220218400 0 450 9 -0.07296
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 695 physical subset 18214
+ opt 220218400 0 450 11 -0.07506
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 663 physical subset 17801
+ opt 220218400 0 450 3 -0.07515
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 689 physical subset 17802
+ opt 220218400 0 450 4 -0.06353
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 627 physical subset 16556
+ opt 220218400 0 450 2 -0.10557
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 661 physical subset 17212
+ opt 220218400 0 450 5 -0.09873
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 17 responders 712 physical subset 17221
+ opt 220218400 0 450 2 -0.07909
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 697 physical subset 17217
+ opt 220218400 0 450 1 -0.1105
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 688 physical subset 17545
+ opt 220218400 0 450 30 -0.02284
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 15 responders 709 physical subset 18213
+ opt 220218400 0 450 32 -0.02461
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 626 physical subset 18196
+ opt 220218400 0 450 74 -0.0724
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 17 responders 721 physical subset 17803
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 17 responders 712 physical subset 17221
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 685 physical subset 18207
+ opt 220218400 0 450 12 -0.10195
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 688 physical subset 17797
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 628 physical subset 17134
+ opt 220218400 0 450 2 -0.18706
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 663 physical subset 17796
+ opt 220218400 0 450 5 -0.05243
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 706 physical subset 17799
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 13 responders 546 physical subset 16909
+ opt 220218400 0 450 66 -0.08199
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 629 physical subset 17535
+ opt 220218400 0 450 14 -0.02648
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 16 responders 674 physical subset 16561
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 723 physical subset 17547
+ opt 220218400 0 450 16 -0.03794
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 14 responders 586 physical subset 17124
+ opt 220218400 0 450 2 -0.1183
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 14 responders 700 physical subset 17345
+ opt 220218400 0 450 17 -0.06413
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 715 physical subset 17219
+ opt 220218400 0 450 2 -0.12574
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 15 responders 753 physical subset 18217
+ opt 220218400 0 450 6 -0.04661
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 675 physical subset 17797
+ opt 220218400 0 450 7 -0.06442
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 744 physical subset 17223
+ opt 220218400 0 450 9 -0.16647
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 16 responders 792 physical subset 18225
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 16 responders 721 physical subset 17799
+ opt 220218400 0 450 2 -0.17681
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 14 responders 607 physical subset 17204
+ opt 220218400 0 450 5 -0.07951
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 16 responders 659 physical subset 17213
+ opt 220218400 0 450 7 -0.08106
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 604 physical subset 16801
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 574 physical subset 16795
+ opt 220218400 0 450 2 -0.10554
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 688 physical subset 17545
+ opt 220218400 0 450 5 -0.06221
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 709 physical subset 18213
+ opt 220218400 0 450 18 -0.05375
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 626 physical subset 18196
+ opt 220218400 0 450 15 -0.12533
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 721 physical subset 17803
+ opt 220218400 0 450 3 -0.07834
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 659 physical subset 17213
+ opt 220218400 0 450 2 -0.09483
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 685 physical subset 18207
+ opt 220218400 0 450 5 -0.15896
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 688 physical subset 17797
+ opt 220218400 0 450 6 -0.07516
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 628 physical subset 17134
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 663 physical subset 17796
+ opt 220218400 0 450 5 -0.04024
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 562 physical subset 17372
+ opt 220218400 0 450 7 -0.10835
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 604 physical subset 16801
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 16 responders 706 physical subset 17799
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 15 responders 579 physical subset 17371
+ opt 220218400 0 450 4 -0.09467
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 629 physical subset 17535
+ opt 220218400 0 450 3 -0.05654
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 4
+220218400 4 positive needs 14 responders 586 physical subset 17124
+ opt 220218400 0 450 6 -0.10268
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 14 responders 700 physical subset 17345
+ opt 220218400 0 450 5 -0.04109
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 665 physical subset 17211
+ opt 220218400 0 450 5 -0.08036
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 15 responders 753 physical subset 18217
+ opt 220218400 0 450 2 -0.07983
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 15 responders 675 physical subset 17797
+ opt 220218400 0 450 1 -0.02643
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 622 physical subset 16800
+ opt 220218400 0 450 1 -0.13934
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 721 physical subset 17799
+ opt 220218400 0 450 6 -0.11981
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 16 responders 626 physical subset 17375
+ opt 220218400 0 450 2 -0.159
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 627 physical subset 17388
+ opt 220218400 0 450 1 -0.13715
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 601 physical subset 17943
+ opt 220218400 0 450 4 -0.09559
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 640 physical subset 17450
+ opt 220218400 0 450 22 -0.06032
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 12 responders 588 physical subset 17646
+ opt 220218400 0 450 6 -0.04583
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 642 physical subset 17999
+ opt 220218400 0 450 1 -0.1348
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 3
+220218400 4 positive needs 13 responders 627 physical subset 17388
+ opt 220218400 0 450 1 -0.1355
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 640 physical subset 17450
+ opt 220218400 0 450 14 -0.07853
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 659 physical subset 17952
+ opt 220218400 0 450 16 -0.09317
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 13 responders 651 physical subset 17656
+ opt 220218400 0 450 5 -0.08679
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 13 responders 642 physical subset 17999
+ opt 220218400 0 450 8 -0.10094
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 743 physical subset 17227
+ opt 220218400 0 450 1 -0.10912
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 818 physical subset 17797
+ opt 220218400 0 450 6 -0.13452
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 698 physical subset 17222
+ opt 220218400 0 450 2 -0.08145
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 824 physical subset 18237
+ opt 220218400 0 450 5 -0.12431
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 706 physical subset 17786
+ opt 220218400 0 450 14 -0.06499
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 734 physical subset 17222
+ opt 220218400 0 450 2 -0.12225
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 16 responders 761 physical subset 17775
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 0
+220218400 4 positive needs 17 responders 741 physical subset 17227
+ opt 220218400 0 450 3 -0.08333
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 2
+220218400 4 positive needs 17 responders 844 physical subset 18235
+ opt 220218400 0 450 3 -0.11633
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+220218400 4 positive needs 17 responders 740 physical subset 17786
+ opt 220218400 0 450 7 -0.07869
+PASS global complete twofold plus original integer feasibility certificate 220218400 4 1
+PROMO solve 220218400 4 238 [0, 238, 0, 0, 0]
+PROMO FULL REAL GRAPH 220218400 strict 275 undecided 0

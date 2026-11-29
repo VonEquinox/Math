@@ -1,0 +1,13 @@
+native 10x9 3565 twothree THIN-PRESSURE 0/0/0/0
+native 10x9 3565 fanwindow FAN-WINDOW 0/0
+FULL 10x9 3565 [11722, 11722] 0 0 removed separately verified 0
+native 10x9 3854 twothree THIN-PRESSURE 0/0/10/1
+native 10x9 3854 fanwindow FAN-WINDOW 0/0
+FULL 10x9 3854 [19586, 19586] 0 0 removed separately verified 0
+native 9x9 40 twothree THIN-PRESSURE 72648/531/5326/319
+native 9x9 40 fanwindow FAN-WINDOW 0/0
+FULL 9x9 40 [81653, 81653] 62 62 removed separately verified 0
+native 9x9 723 twothree THIN-PRESSURE 203586/1054/0/0
+native 9x9 723 fanwindow FAN-WINDOW 93802/41275
+FULL 9x9 723 [212782, 211722] 0 0 removed separately verified 0
+PASS complete four original mask trees with immediate predecessor

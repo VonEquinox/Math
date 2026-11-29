@@ -1,0 +1,4 @@
+all terminal 7D original traces PASS; 1201 sorted types, 835 types via true layer price, 2085454 full-labelled native rows explicitly evaluated, 45 overprice real rows each excluded by certified contraction; target 642947
+native positive twofold grid 0 0 0 642947
+explicit nonzero signed loss native price PASS
+invalid loss-capacity field correctly refused

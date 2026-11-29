@@ -1,0 +1,3 @@
+verified exact all integer corridor; if a pair is needed, unique (N,M,L,P5,T5)= (29, 10, 1, 2, 9)
+verified graph and short label census 36 {('no pair', 10, 2): 360, ('one pair', 10, 3): 3240, ('one pair', 10, 2): 360, ('no pair', 11, 1): 1440, ('one pair', 11, 2): 10656, ('one pair', 11, 3): 2592, ('one pair', 11, 1): 2592, ('no pair', 11, 2): 144}
+PASS width-30 real rank-five balanced slope is impossible for t=10,s=3

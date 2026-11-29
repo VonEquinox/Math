@@ -1,0 +1,8 @@
+n=1 positive-target comparisons=63 negative-knapsack bounds=0 full-permutation tail tests=0 PASS
+n=2 positive-target comparisons=378 negative-knapsack bounds=6 full-permutation tail tests=6 PASS
+n=3 positive-target comparisons=1533 negative-knapsack bounds=53 full-permutation tail tests=53 PASS
+n=4 positive-target comparisons=4998 negative-knapsack bounds=240 full-permutation tail tests=240 PASS
+n=5 positive-target comparisons=14007 negative-knapsack bounds=785 full-permutation tail tests=785 PASS
+n=6 positive-target comparisons=35028 negative-knapsack bounds=2107 full-permutation tail tests=2107 PASS
+n=7 positive-target comparisons=80073 negative-knapsack bounds=4945 full-permutation tail tests=2107 PASS
+n=8 positive-target comparisons=170163 negative-knapsack bounds=10522 full-permutation tail tests=2107 PASS

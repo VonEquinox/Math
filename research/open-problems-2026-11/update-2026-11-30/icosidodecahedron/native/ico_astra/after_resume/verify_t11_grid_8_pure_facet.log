@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+last pointwise cone survivor 2509632 60 one real slot necessarily zero failures (2, [2, 3])
+independent 8-factor proper pure hull {('pair orbits', 4): 563, ('mandatory touch remains', 4): 69, ('exact coefficient-cone exclusion', 4): 68, ('pair orbits', 3): 629, ('mandatory touch remains', 3): 228, ('exact coefficient-cone exclusion', 3): 228, ('mandatory active exact rank exclusion', 4): 1} 0 []
+PASS all 3/4-small pure noncoplanar 8-target proper grid cases, regardless of K6 node count

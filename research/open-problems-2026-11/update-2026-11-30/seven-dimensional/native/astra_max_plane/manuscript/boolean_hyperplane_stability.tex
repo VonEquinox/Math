@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Ladder records and sharp stability for Boolean hyperplane weights}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\bbP}{\mathbb P}\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\fracpart}{frac}
+\title{Ladder records and sharp stability for Boolean hyperplane weights}
+\author{Research working note}\date{28 November 2026 \quad $\cdot$ \quad Unpublished draft}
+\begin{document}\maketitle
+\begin{abstract}
+For the Boolean hyperplane weight of Clifton and Huang, we give three elementary results. First, the number of nonintegral coefficients of a normalized real hyperplane is at most $4n(1-w)$. This establishes the linear order of growth suggested after Theorem 8 of Das, Djaljapayan, Lin and Yu. Next, the weight of an inclusion-maximal trace is either $1$ or at most $1-1/(n-1)$, answering their Question 12. We classify the equality cases for $n\ge4$. In the course of the proof we determine the exact greatest weight of a maximal trace with nonintegral coefficients in every dimension. The arguments use a two-ended ladder-word decomposition and a dimension-lowering contraction on $n+1$ labels. They do not require a numerical solver, a classification of hyperplanes, or a complete description of all near-unit traces.
+\end{abstract}
+\section{Weights and record heights}
+Fix real steps $c_1,\ldots,c_n$, and a positive target $h$. Write
+\[
+ w_h(c)=\sum_{\substack{\varnothing\ne S\subseteq[n]\\\sum_{i\in S}c_i=h}}
+       \frac{1}{|S|\binom n{|S|}}.
+\]
+Write $w=w_1(c)$. In a uniform permutation of the labelled steps, let $R_1<R_2<\cdots$ be the successive strict record heights above the initial height zero. Undefined records are omitted.
+\begin{lem}[Record representation]\label{lem:records}
+For every $h>0$,
+\[
+                  w_h(c)=\sum_{k\ge1}\frac{\bbP(R_k=h)}{k}.
+\]
+\end{lem}
+\begin{proof}
+Use the commutative algebra of the real additive group, with basis symbols $[a]$ and product $[a][b]=[a+b]$, and adjoining commuting variables $z_i$ satisfying $z_i^2=0$. The weight of a word of distinct labels is its label monomial times its total-height symbol. Put $\mu=\sum_i z_i[c_i]$. Let $L_+$ be the sum of weights of nonempty words whose total is positive and all nonempty proper prefix totals are nonpositive. Let $L_-$ instead have nonpositive total and strictly positive nonempty proper prefix totals. In this algebra
+\begin{equation}
+ (1-\mu)^{-1}=(1-L_+)^{-1}(1-L_-)^{-1},\qquad
+ \mu=L_++L_--L_+L_-.                                  \label{eq:WH}
+\end{equation}
+Indeed, split each word at its first global maximum, counting the initial zero. Its prefix is a concatenation of strict ascending ladder words, cut at the successive strict records. The suffix has all running totals nonpositive; its reversal ends at a weak minimum and is a concatenation of weak descending ladder words, cut at successive weak records. Conversely, concatenating the first string with the reversal of the second recovers a word with its first global maximum at the join. This is a bijection including empty strings. Reversal preserves monomials and intersecting label sets multiply to zero. This proves the first identity, and inversion gives the second. This is the finite, labelled counterpart of classical fluctuation factorizations; compare \cite{SA}.
+
+Let $\Phi(z_S[a])=(n-|S|)!/n!$ and extend linearly. This is the probability that a fixed ordered word on $S$ is a prefix of the uniform permutation. Taking formal logarithms of the first identity in \eqref{eq:WH} and retaining only height $h>0$ eliminates every term in $L_-^k$. On the left, each $k$-element hit contributes $k!/k$ words, scaled by $(n-k)!/n!$ under $\Phi$. On the right, a prefix that decomposes into $k$ strict ascending ladder words of total $h$ is exactly a prefix ending at $R_k=h$. All the algebraic sums are finite.
+\end{proof}
+\section{Linear stability in all dimensions}
+\begin{thm}\label{t:linear}
+If $t=|\{i:c_i\notin\Z\}|$, then $t\le4n(1-w)$. In particular, for an integer $r\ge1$, $w>1-r/n$ implies $t\le4r-1$.
+\end{thm}
+\begin{proof}
+Let $U$ be the first strictly positive height reading from the beginning, and let $V$ be the first weakly nonpositive height reading from the end. Either may be undefined. Set $A=\bbP(U=1)$. The record events in Lemma~\ref{lem:records} are disjoint, so $w\le A+(1-A)/2$.
+
+If the front and back ladder words both exist, their positions do not overlap. In fact, write $S_i$ for the partial sums, let $a$ be the length of the front word and $b$ that of the back word. If $a>n-b$, the first passage properties imply $S_{n-b}\le0$, $S_n\le S_{n-b}$ and $S_a\le S_n$: the suffix after $a$ is a proper suffix of the back word, strictly positive when nonempty. These inequalities contradict $S_a>0$.
+
+Use superscripts $\mathrm{frac}$ and $=1$ to retain only nonintegral heights and height one. Taking nonintegral heights in the second equation of \eqref{eq:WH}, coefficientwise,
+\[
+ \mu^{\mathrm{frac}}\le L_+^{\mathrm{frac}}+L_-^{\mathrm{frac}}
+                          -L_+^{=1}L_-^{\mathrm{frac}}.
+\]
+This holds because $1+y$ is nonintegral for nonintegral $y$, and the other subtracted terms are nonnegative. Write $F$ for the event that $V$ is defined and nonintegral. Disjointness of the two ends gives
+\[
+ \Phi(L_+^{=1}L_-^{\mathrm{frac}})=\bbP(U=1,F).
+\]
+Indeed, any one specified ordered prefix and reverse suffix on disjoint label sets, of lengths $a,b$, occurs with probability $(n-a-b)!/n!$, and the two stopping rules determine them uniquely. No independence or multiplicativity of $\Phi$ is used. Applying $\Phi$ to the preceding inequality gives
+\[
+ t/n\le\bbP(U\text{ is defined and nonintegral})+\bbP(F,U\ne1)
+        \le2(1-A)\le4(1-w).\qedhere
+\]
+\end{proof}
+Theorem~\ref{t:linear} addresses the linear-order suggestion following \cite[Theorem 8]{DDLY}, not their full Question 13. The constant is not claimed optimal: when all $c_i=1/2$ and $n\ge2$, one has $w=1/2$, so a universal constant cannot be smaller than two.
+
+A second consequence explains why it is useful to retain the full record distribution.
+\begin{cor}[Joint capacity for parallel levels]
+If $0<h_1<\cdots<h_m$, then $\sum_jw_{h_j}(c)\le H_{\min(m,n)}$, where $H_s=\sum_{k=1}^s1/k$. For $n\ge m$, equality with $H_m$ holds exactly when $h_j=jh_1$, all $c_i/h_1$ are integers at most one, and $\sum_i c_i/h_1\ge m$. If $G$ is the additive subgroup generated by the $h_j$ and $\Delta=H_m-\sum_j w_{h_j}(c)$, then
+\[
+             |\{i:c_i\notin G\}|\le2n(1+1/m)\Delta.
+\]
+\end{cor}
+\begin{proof}
+At most $m$ distinct record indices can hit the levels, proving the bound by Lemma~\ref{lem:records}. If the first positive record misses the target set, the score is at most $H_{m+1}-1$, a loss of $m/(m+1)$ from $H_m$. In the preceding two-ended proof replace nonintegral heights by heights outside $G$ and first height $1$ by first height in the target set. This gives the displayed stability bound.
+
+In an equality case the first $m$ strict records are the target levels in order, for every permutation. In particular $U=h_1$ always; applying the two-ended argument with $G=h_1\Z$ forces all steps into this lattice. Putting each positive step first shows it equals $h_1$. Thus all positive records are consecutive multiples of $h_1$. Ordering nonpositive steps first shows the total must reach $mh_1$; conversely this condition suffices.
+\end{proof}
+\section{Augmentation and the heaviest nonintegral trace}
+Set $d_i=c_i$ for $i\le n$ and $d_{n+1}=2-\sum c_i$. A Boolean point is equivalently an unordered bipartition of these $n+1$ labels, represented by the side not containing $n+1$. A bipartition is a hit precisely when each side has sum one. Its weight, for a side of size $q$, is $L_n(q)=(q-1)!(n-q)!/n!$, unchanged on taking the complement. Thus relabelling any of the $n+1$ coordinates is a single bijection on all attainable traces, preserving weights and containment. The trivial bipartition is never a hit.
+
+Merging $i,j$ into their sum gives a lower-dimensional trace $H_{ij}$, which can be empty or nonmaximal. For every fixed $j$,
+\begin{equation}
+              nw(H)=\ind_{d_j=1}+\sum_{i\ne j}w(H_{ij}).        \label{eq:merge}
+\end{equation}
+For a hit with $q\ge2$ labels on the side containing $j$, precisely $q-1$ contractions preserve it, of total weight $(q-1)L_{n-1}(q-1)=nL_n(q)$. The singleton $j$ is the unique possible missing term.
+
+A trace is inclusion-maximal if and only if its Boolean hit vectors span $\R^n$. If rank is deficient, extend the normalized functional by requiring value one on a standard basis vector outside that span; this adds a genuinely new hit. Conversely, a full-rank trace determines its coefficients uniquely. If an augmented nonintegral trace is maximal, it has at least four nonintegral labels: one is impossible since the total is integral; with two or three, omit one of them, and every hit has either a zero in the only remaining fractional position or equal entries in the two remaining positions.
+
+\begin{thm}\label{t:fraction}
+For $n\ge3$ put $p=n-3$ and
+\[
+ M_p=3\lfloor(p+2)^2/4\rfloor-\ind_{p\equiv2\pmod4},\qquad
+ W_p=\frac p{p+3}+\frac{M_p}{(p+1)(p+2)(p+3)}.
+\]
+Every augmented trace with at least four nonintegral labels has weight at most $W_p$, and a maximal nonintegral trace attains it in every dimension. For $n\ge5$, equality requires exactly four half-integral labels and $p$ labels equal to one.
+\end{thm}
+\begin{proof}
+Induct on dimension. A nonunit integer label can be merged with any other without changing the number of nonintegral labels. With six or more nonintegral labels, merge any one of them: at least four remain. In both situations \eqref{eq:merge} is an average of lower-dimensional weights. It remains to analyze $t=4$ or $5$ fractional labels and $u$ unit labels, so $n=u+t-1$. The unit singletons contribute $u/n$. A proper split of the fractional labels with side size $j$ requires a unique number $\ell$ of unit labels on that side. Its weight is zero unless $0\le\ell\le u$ is integral, and otherwise is $\binom u\ell L_n(j+\ell)$.
+
+For $t=5$ only $2:3$ splits can count. Two disjoint integral-sum pairs would leave an integer fifth label, so there are at most four pairs. For each, $n$ times its weight is at most $1/3$: it equals $\tfrac13\binom{\ell+1}{1}\binom{u-\ell+2}{2}/\binom{u+3}{3}$. Thus $n(1-w)\ge8/3$.
+
+For $t=4$ each of three possible pairs contributes $n$ times its weight equal to $(\ell+1)(u+1-\ell)/[(u+1)(u+2)]$. All three splits can have integral sums only when all four labels have fractional part $1/2$. Write them $z_i+1/2$; then $\sum z_i=-u$. The three choices $\ell_j=-z_1-z_j$ for $j=2,3,4$ satisfy just $\sum\ell_j\equiv u\pmod2$, as $z_1=(u-\sum\ell_j)/2$. Each individual numerator is largest at the nearest integers to $u/2$. For odd $u$, resolve the ties to meet parity; for $u\equiv0\pmod4$ take all three central values; for $u\equiv2\pmod4$ exactly one central value must move by one. This gives the optimal numerator $M_u$, strictly greater than the best sum from only two pairs. The extremizers have full rank: omitting a fractional label, the three pair hits project to $110,101,011$, while the unit singletons give all remaining directions.
+
+Finally, $M_p>3(p+1)(p+2)/4$, so $n(1-W_p)<9/4<8/3$. The sequence $W_p$ is nondecreasing, strictly except for $W_0=W_1$. Indeed, for $p=4v+r$, multiplying $W_{p+1}-W_p$ by $(p+1)(p+2)(p+3)(p+4)$ gives respectively
+\[
+18v(2v+1),\quad2(2v+1)(9v+5),\quad2(18v^2+29v+12),\quad6(v+1)(6v+7).
+\]
+This closes the induction, whose base $n=3$ is the four-label case, and proves the strict alternatives for $n\ge5$.
+\end{proof}
+The extremizers also disprove the informal suggestion in \cite[after Theorem 8]{DDLY} that fewer than $r$ nonintegral coefficients might suffice for all sufficiently large $n$ relative to $r$. Take $r=3$ and omit a unit label: four visible coefficients are nonintegral, with $n(1-w)<9/4<3$, in arbitrarily large dimension.
+\section{The maximal-trace gap}
+\begin{thm}[Question 12 of \cite{DDLY}]
+For an inclusion-maximal trace in dimension $n\ge2$, either $w=1$ or $w\le1-1/(n-1)$. For $n\ge4$ all second-weight traces, in augmented labels up to permutation, are
+\[
+  (2,1^{\,n-2},-a,-b),\qquad a,b\ge1,\quad a+b=n-2.
+\]
+\end{thm}
+\begin{proof}
+The nonintegral case follows from Theorem~\ref{t:fraction}: $M_p\le3(p+2)^2/4$ gives $n(1-W_p)\ge3/2$, enough for $n\ge3$ and strict compared with $1/(n-1)$ when $n\ge4$. No maximal nonintegral case exists for $n=2$.
+
+Suppose all augmented labels are integers. If they are all at most one, omit any label. The remaining steps have total at least one and can ascend only by unit increments, so their first strictly positive record is always one and $w=1$. If two augmented labels are at least two, omit a different one. A permutation starting with either large label skips one forever in its sequence of strict records, so $w\le1-2/n$.
+
+It remains to omit the unique integer $B\ge2$. The remaining integers are at most one with total $2-B\le0$; let $s$ be the number of units. The deficit $1-w$ is now the probability all partial sums are nonpositive. Raise negative steps towards zero until the total becomes zero, without altering $s$; this cannot increase the event. In the resulting bridge, this probability is exactly $1/(s+1)$. To see it, append a marked unit step. Every cyclic order on the new labels has exactly one rotation of total one whose proper prefix sums are nonpositive: cut after the first global maximum of the proper prefix sums. A maximal prefix before the cut is at least every subsequent proper prefix; terms after wrapping are smaller by at least one before adding the total one. Uniqueness follows by reversing these two inequalities. The last step in this rotation is a unit. All $s+1$ unit labels are symmetric; deleting the marked label when last gives exactly the nonpositive-prefix permutations of the original bridge.
+
+By maximality $s\le n-2$: if $s=n-1$, the remaining step is at most $-s$ and cannot occur in a hit. This gives $1-w\ge1/(s+1)\ge1/(n-1)$. For $n\ge4$ equality requires $s=n-2$. Put $s=n-2$; the two remaining steps must be negatives $-a,-b$ with $1\le a,b\le s-1$ and $a+b\ge s$. Otherwise one coordinate cannot appear in a hit. The two negatives cannot occur in the same hit. Counting the unit singletons and the hits containing one negative gives
+\[
+ w=\frac{s}{n}+\frac{s-a}{n(n-1)}+\frac{s-b}{n(n-1)}
+   =1-\frac1{n-1}-\frac{a+b-s}{n(n-1)}.
+\]
+The indicated hits span every coordinate, so these necessary conditions are sufficient for maximality. Equality requires $a+b=s$, hence the omitted label is $2$. These types exist for every $n\ge4$. For $n=2$ the three maximal traces all have unit weight; for $n=3$ the all-halves example attains $1/2$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{DDLY} S.~Das, V.~Djaljapayan, Y.-C.~R.~Lin and W.-H.~Yu, \emph{Stability for hyperplane covers}, Electron. J. Combin. 33 (2026), no.~4, P4.37. \href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\bibitem{SA} E.~Sparre Andersen, \emph{On the fluctuations of sums of random variables II}, Math. Scand. 2 (1954), 194--222. \href{https://doi.org/10.7146/math.scand.a-10407}{doi:10.7146/math.scand.a-10407}.
+\end{thebibliography}
+\end{document}

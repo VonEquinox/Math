@@ -1,0 +1,207 @@
+#include "t11_active_exact.hpp"
+#include <array>
+#include <vector>
+#include <unordered_map>
+#include <algorithm>
+#include <numeric>
+#include <cstdio>
+#include <tuple>
+#include <climits>
+#include <string>
+#include <unordered_set>
+using namespace std; using U=uint64_t;using State=array<B,10>;
+B PP[30],NN[30],d[10],F[3],H0[16],Map[30],SR[30];
+struct W{array<B,10>f;vector<B> c[3];vector<B> all;};
+unordered_map<U,B>C;
+#ifdef EULER_REVERSE
+bool ranktest(B r,B d){
+ int u[32],n=0;for(B w=r;w;w&=w-1)u[n++]=__builtin_ctz(w);
+ array<long long,32>L[32]={};int p[32],k=0;
+ auto reduce=[&](array<long long,32>&a){
+  for(int j=0;j<k;j++){
+   int h=p[j];long long q=a[h];if(!q)continue;
+   auto ss=L[j][h];std::array<__int128_t,32>t{};
+   __int128_t gg=0;
+   auto gcd128=[](__int128_t a,__int128_t b){if(a<0)a=-a;if(b<0)b=-b;while(b){auto c=a%b;a=b;b=c;}return a;};
+   for(int i=0;i<n;i++){t[i]=(__int128_t)ss*a[i]-(__int128_t)q*L[j][i];gg=gcd128(gg,t[i]);}
+   if(!gg){a.fill(0);return -1;}
+   assert(gg<=LLONG_MAX);
+   for(int i=0;i<n;i++)a[i]=val(t[i],(long long)gg);
+  }
+  for(int i=0;i<n;i++)if(a[i])return i;
+  return -1;
+ };
+ for(int j=0;j<30;j++)if(!(d>>j&1)){
+  array<long long,32>a{};
+  for(int i=0;i<n;i++)a[i]=AA[j][u[i]];
+  int q=reduce(a);
+  if(q>=0){p[k]=q;L[k++]=a;}
+ }
+ for(int j=0;j<30;j++)if(d>>j&1){
+  array<long long,32>a{};
+  for(int i=0;i<n;i++)a[i]=AA[j][u[i]];
+  if(reduce(a)<0)return false;
+ }
+ return true;
+}
+B dom(B b,B q){
+ U v=(U(b)<<32)|q; auto it=C.find(v); if(it!=C.end())return it->second;
+ B t=0;while(t!=b){t=b;B z=0;for(int j=29;j>=0;--j)if(!(q>>j&1)){if(!(b&PP[j]))z|=NN[j];if(!(b&NN[j]))z|=PP[j];}b&=~z;}
+ if(b&&!ranktest(b,q))b=0;
+ if(C.size()>2000000)C.clear();return C[v]=b;
+}
+#else
+B dom(B b,B q){
+ U v=(U(b)<<32)|q;auto it=C.find(v);if(it!=C.end())return it->second;
+ B t=0;while(t!=b){t=b;for(B z=ALL30^q;z;z&=z-1){int j=__builtin_ctz(z);if(!(b&PP[j]))b&=~NN[j];if(!(b&NN[j]))b&=~PP[j];}}
+ if(!b||!active(b,q))b=0;
+ if(C.size()>2000000)C.clear();return C[v]=b;
+}
+#endif
+struct Mark{ B hi,lo;int label; }; 
+struct Pattern{vector<Mark> g;};
+struct CF{B f,nd;int s;vector<Pattern> v[6];int ix;};
+struct X{int T[3];vector<W> v;};vector<X>T;
+struct AA0{array<int,16> lab;array<B,16> low;State r;B use;};
+struct Finish{B P,D;int m;};
+int n0,N,nsh,b0;B single;
+long long fcount=0,tried=0,cur=0,pc=0,full=0,st0=0,fbad=0,can=0;
+vector<B>outside;unordered_map<U,int> finishcache;
+int finish_need(B P,B D){
+ U u=(U(P)<<32)|D;auto it=finishcache.find(u);if(it!=finishcache.end())return it->second;
+ int ret=30;
+ for(B v=(single^P);;v=(v-1)&(single^P)){
+  int use=__builtin_popcount(v); if(use<ret)ret=min(ret,use+__builtin_popcount(outside[v|P]&~D));
+  if(!v)break;
+ }
+ if(finishcache.size()>600000)finishcache.clear();return finishcache[u]=ret;
+}
+B high(int f){return f<nsh?H0[f]:SR[f-nsh];}
+long long candstats[3]={};
+void permute_0(const W&w,const vector<B>&shorts,int i,const vector<Mark>&g,B used,const AA0&O,vector<AA0>&out){
+ if(i==(int)g.size()){out.push_back(O);return;}
+ auto &z=g[i];
+ for(int p=0;p<(int)shorts.size();p++)if(!(used>>p&1)){
+  B a=shorts[p];auto it=find(w.all.begin(),w.all.end(),a);assert(it!=w.all.end());int k=it-w.all.begin();
+  AA0 q=O;B rr=0; bool ok=true;
+  for(B v=a;v;v&=v-1){int j=__builtin_ctz(v);q.r[j]=dom(q.r[j]&z.hi,d[j]);if(!q.r[j]){ok=false;break;}rr|=q.r[j];}
+  if(!ok||(rr&z.lo)!=z.lo)continue;
+  bool go=true;
+  for(B t=q.use;t;t&=t-1){int v=__builtin_ctz(t); B b=0;for(B a=w.all[v];a;a&=a-1)b|=q.r[__builtin_ctz(a)];if((b&q.low[v])!=q.low[v]){go=false;break;}}
+  if(!go)continue;
+  q.lab[k]=z.label;q.low[k]=z.lo;q.use|=1u<<k;
+  permute_0(w,shorts,i+1,g,used|(1u<<p),q,out);
+ }
+}
+bool add(const W&w,const AA0&A,const AA0&B0,AA0&C0){
+ for(B v=A.use&B0.use;v;v&=v-1){int i=__builtin_ctz(v);if(A.lab[i]!=B0.lab[i])return false;}
+ C0=A;
+ for(int i=0;i<10;i++)if(!(C0.r[i]=dom(A.r[i]&B0.r[i],d[i])))return false;
+ C0.use|=B0.use;
+ for(B v=B0.use;v;v&=v-1){int i=__builtin_ctz(v);C0.lab[i]=B0.lab[i];C0.low[i]|=B0.low[i];}
+ for(B v=C0.use;v;v&=v-1){int i=__builtin_ctz(v);B r=0;for(B z=w.all[i];z;z&=z-1)r|=C0.r[__builtin_ctz(z)];if((r&C0.low[i])!=C0.low[i])return false;}
+ return true;
+}
+bool canfinish(const AA0&q){
+ int m=__builtin_popcount(q.use);B P=1u<<b0,D=0;
+ for(B v=q.use;v;v&=v-1){int j=q.lab[__builtin_ctz(v)];if(j<nsh)P|=1u<<j;else D|=1u<<(j-nsh);}
+ return finish_need(P,D)<=N-m;
+}
+bool solve(const W&w,const AA0&base,vector<AA0>D[3]){
+ int ix[3]={0,1,2};sort(ix,ix+3,[&](int a,int b){return D[a].size()<D[b].size();});
+ #ifdef EULER_REVERSE
+ swap(ix[0],ix[2]);
+ #endif
+ for(auto&a:D[ix[0]])if(canfinish(a))for(auto&b:D[ix[1]]){
+  AA0 c,e;++pc;if(!add(w,a,b,c)||!canfinish(c))continue;
+  for(auto&u:D[ix[2]]){++full;if(add(w,c,u,e)&&canfinish(e)){++can;return true;}}
+ }
+ return false;
+}
+void catalog(CF&F,B rb){
+ for(int T=0;T<6;T++)F.v[T].clear();
+ B avail=0;for(B f=F.f;f;f&=f-1)avail|=Map[__builtin_ctz(f)];
+ avail&=~rb;
+ for(B p=avail;;p=(p-1)&avail){
+  B no=(outside[p|rb]&F.f);int nseen=__builtin_popcount(p)+__builtin_popcount(no);
+  for(int T=nseen;T<6;T++){
+   if(F.s>T&&!(F.s==5&&T==4))continue;
+   if(F.s==5&&T==4){int bc=0;for(B v=F.f;v;v&=v-1)bc+=!!(Map[__builtin_ctz(v)]&rb);if(bc<3)continue;}
+   for(B relax=no;;relax=(relax-1)&no){
+    if(__builtin_popcount(relax)<=T-nseen){
+     Pattern Q;
+     for(B q=p;q;q&=q-1){int j=__builtin_ctz(q);Q.g.push_back({H0[j],H0[j],j});}
+     for(B q=no;q;q&=q-1){int j=__builtin_ctz(q);B lo=SR[j];for(B v=(p|rb)&Map[j];v;v&=v-1)lo&=~H0[__builtin_ctz(v)];
+      if(relax>>j&1)lo=0;Q.g.push_back({SR[j],lo,nsh+j});
+     }
+     #ifdef EULER_REVERSE
+     reverse(Q.g.begin(),Q.g.end());
+     #endif
+     F.v[T].emplace_back(move(Q));
+    }
+    if(!relax)break;
+   }
+  }
+  if(!p)break;
+ }
+}
+int main(int argc,char**argv){
+ setup();for(int j=0;j<30;j++)for(int k=0;k<32;k++)if(AA[j][k])(AA[j][k]>0?PP[j]:NN[j])|=1u<<k;
+ int nr,nf;cin>>n0>>N>>nsh>>nr;vector<int>roots(nr);for(int&x:roots)cin>>x;cin>>nf;single=(1u<<nsh)-1;
+ vector<CF>phys(nf);
+ for(int i=0;i<nf;i++){
+  B p,nd=0;cin>>p;
+  for(B q=p;q;q&=q-1){auto[a,b]=K6[__builtin_ctz(q)];nd|=1u<<a|1u<<b;}phys[i]={p,nd,__builtin_popcount(p),{},i};
+ }
+ for(int j=0;j<nsh;j++)cin>>H0[j];for(B&u:Map)cin>>u;for(B&u:SR)cin>>u;
+ outside.resize(1u<<nsh);
+ for(B z=0;z<=single;z++){
+  B pref=0;for(int j=0;j<30;j++)if(__builtin_popcount(Map[j])!=2||(Map[j]&z)!=Map[j])pref|=1u<<j;outside[z]=pref;
+ }
+ int nx;cin>>nx;T.resize(nx);
+ for(auto&g:T){
+  for(int&t:g.T)cin>>t;int s;cin>>s;g.v.resize(s);
+  for(auto&w:g.v){
+   for(B&f:w.f)cin>>f;int m;cin>>m;
+   w.all.resize(m);for(B&s:w.all){cin>>s;B q=0;for(B v=s;v;v&=v-1)q|=w.f[__builtin_ctz(v)];
+    for(int j=0;j<3;j++)if(!(q>>j&1))w.c[j].push_back(s);
+   }
+   assert(m<16);for(int i=0;i<3;i++)assert((int)w.c[i].size()==g.T[i]);
+  }
+ }
+ assert(cin);int rootlim=argc>1?stoi(argv[1]):nr;
+ for(int rr=0;rr<rootlim;rr++){
+  b0=roots[rr];finishcache.clear();B rb=1u<<b0;
+  for(auto&g:phys)catalog(g,rb);
+  for(int k=0;k<nx;k++){
+   auto&q=T[k];vector<int>G[3];
+   for(int z=0;z<3;z++)for(int i=0;i<nf;i++)if(!phys[i].v[q.T[z]].empty())G[z].push_back(i);
+   for(int a:G[0])for(int b:G[1])if(!(phys[a].f&phys[b].f))for(int c:G[2]){
+    int X0[3]={a,b,c};const CF &u=phys[a],&v=phys[b],&z=phys[c];
+    if((u.f|v.f)&z.f||(u.nd|v.nd|z.nd)!=63||u.s+v.s+z.s<11)continue;
+    ++fcount;F[0]=u.f;F[1]=v.f;F[2]=z.f;
+    for(int p=0;p<(int)q.v.size();p++){
+     auto&w=q.v[p];++tried;AA0 start{};bool ok=true;
+     for(int j=0;j<10;j++){
+      d[j]=0;for(int i=0;i<3;i++)if(w.f[j]>>i&1)d[j]|=F[i];
+      if(!(start.r[j]=dom(~B(0),d[j]))){ok=false;break;}
+     }
+     if(!ok)continue;
+     ++st0;
+     vector<AA0>Y[3];
+     // Test the first largest-k group early. It generally constrains domains strongest.
+     int ord[3]={0,1,2};sort(ord,ord+3,[&](int i,int j){return phys[X0[i]].s>phys[X0[j]].s;});
+     for(int i:ord){
+      ++candstats[i];
+      for(auto&L:phys[X0[i]].v[q.T[i]])permute_0(w,w.c[i],0,L.g,0,start,Y[i]);
+      if(Y[i].empty()){ok=false;break;}
+     }
+     if(!ok)continue;++cur;
+     if(solve(w,start,Y))cout<<rr<<" "<<k<<" "<<F[0]<<" "<<F[1]<<" "<<F[2]<<" "<<p<<"\n";
+    }
+   }
+   cerr<<"LOCAL W"<<n0<<" N"<<N<<" root "<<rr<<" group "<<k<<"/"<<nx<<" F "<<fcount<<" signed "<<tried<<" liveRaw "<<st0<<" all3 "<<cur<<" joins "<<pc<<" "<<full<<" left "<<can<<"\n";
+  }
+ }
+ cerr<<"FINISH W"<<n0<<" N"<<N<<" F "<<fcount<<" signed "<<tried<<" liveRaw "<<st0<<" all3 "<<cur<<" joins "<<pc<<" "<<full<<" survivors "<<can<<"\n";
+}

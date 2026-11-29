@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+PASS independent 2030 pure six sets, 2090 direct layouts and all 24 pure five sets
+independent direct six joint FM + necessary five facets {'pairs': 225, 'locally mandatory': 152, 'affine': 142, 'box': 18} survivors []
+PASS all (6,6) completions impossible, via independently enumerated layouts and exact positivity boxes

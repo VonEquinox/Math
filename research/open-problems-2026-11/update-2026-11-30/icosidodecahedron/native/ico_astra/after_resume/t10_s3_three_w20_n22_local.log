@@ -1,0 +1,29 @@
+n 30 parallel support subspace 7 local relation rank 25
+actual W20 H3 orbit 10 b reps [1, 4, 5] size 12
+scope patterns 20 22 raw-short templates by T {(2, 4, 4): 7, (2, 4, 5): 1, (3, 3, 4): 4, (4, 2, 4): 14, (4, 2, 5): 1, (4, 3, 4): 2, (4, 4, 2): 24, (4, 4, 3): 2}
+n 30 parallel support subspace 7 local relation rank 25
+LOCAL W20 N22 root 0 group 0/8 F 2560 signed 17920 liveRaw 17920 all3 770 joins 14627 37699 left 2
+LOCAL W20 N22 root 0 group 1/8 F 19360 signed 34720 liveRaw 34720 all3 2554 joins 53705 58051 left 6
+LOCAL W20 N22 root 0 group 2/8 F 29520 signed 75360 liveRaw 75360 all3 11940 joins 388905 228011 left 6
+LOCAL W20 N22 root 0 group 3/8 F 32080 signed 111200 liveRaw 111200 all3 13480 joins 417880 306678 left 16
+LOCAL W20 N22 root 0 group 4/8 F 48880 signed 128000 liveRaw 128000 all3 15264 joins 456958 327012 left 20
+LOCAL W20 N22 root 0 group 5/8 F 1219760 signed 2469760 liveRaw 2469760 all3 82496 joins 4330897 2006949 left 124
+LOCAL W20 N22 root 0 group 6/8 F 1222320 signed 2531200 liveRaw 2531200 all3 85136 joins 4380155 2143493 left 152
+LOCAL W20 N22 root 0 group 7/8 F 2393200 signed 4872960 liveRaw 4872960 all3 152368 joins 8238594 3821722 left 256
+LOCAL W20 N22 root 1 group 0/8 F 2393200 signed 4872960 liveRaw 4872960 all3 152368 joins 8238594 3821722 left 256
+LOCAL W20 N22 root 1 group 1/8 F 2408560 signed 4888320 liveRaw 4888320 all3 154108 joins 8273482 3823802 left 256
+LOCAL W20 N22 root 1 group 2/8 F 2408560 signed 4888320 liveRaw 4888320 all3 154108 joins 8273482 3823802 left 256
+LOCAL W20 N22 root 1 group 3/8 F 2408560 signed 4888320 liveRaw 4888320 all3 154108 joins 8273482 3823802 left 256
+LOCAL W20 N22 root 1 group 4/8 F 2423920 signed 4903680 liveRaw 4903680 all3 155848 joins 8308370 3825882 left 256
+LOCAL W20 N22 root 1 group 5/8 F 3552880 signed 7161600 liveRaw 7161600 all3 213868 joins 11493658 3880026 left 256
+LOCAL W20 N22 root 1 group 6/8 F 3552880 signed 7161600 liveRaw 7161600 all3 213868 joins 11493658 3880026 left 256
+LOCAL W20 N22 root 1 group 7/8 F 4681840 signed 9419520 liveRaw 9419520 all3 271888 joins 14665842 3933114 left 256
+LOCAL W20 N22 root 2 group 0/8 F 4681840 signed 9419520 liveRaw 9419520 all3 271888 joins 14665842 3933114 left 256
+LOCAL W20 N22 root 2 group 1/8 F 4697200 signed 9434880 liveRaw 9434880 all3 273628 joins 14702034 3935514 left 256
+LOCAL W20 N22 root 2 group 2/8 F 4697200 signed 9434880 liveRaw 9434880 all3 273628 joins 14702034 3935514 left 256
+LOCAL W20 N22 root 2 group 3/8 F 4697200 signed 9434880 liveRaw 9434880 all3 273628 joins 14702034 3935514 left 256
+LOCAL W20 N22 root 2 group 4/8 F 4712560 signed 9450240 liveRaw 9450240 all3 275368 joins 14738226 3937914 left 256
+LOCAL W20 N22 root 2 group 5/8 F 5841520 signed 11708160 liveRaw 11708160 all3 333388 joins 18139146 4060554 left 256
+LOCAL W20 N22 root 2 group 6/8 F 5841520 signed 11708160 liveRaw 11708160 all3 333388 joins 18139146 4060554 left 256
+LOCAL W20 N22 root 2 group 7/8 F 6970480 signed 13966080 liveRaw 13966080 all3 391408 joins 21520842 4181466 left 256
+FINISH W20 N22 F 6970480 signed 13966080 liveRaw 13966080 all3 391408 joins 21520842 4181466 survivors 256

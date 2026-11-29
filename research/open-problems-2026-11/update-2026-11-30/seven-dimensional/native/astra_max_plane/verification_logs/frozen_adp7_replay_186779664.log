@@ -1,0 +1,85 @@
+independent split grid 186779664 46 possible true responders, 1 initial candidate groups, 1 orbit representatives
+ADAPTIVE replay 186779664 1 N 1 direct,price,open,raw_next,orbit_next [0, 0, 0, 3, 1]
+ADAPTIVE replay 186779664 2 N 1 direct,price,open,raw_next,orbit_next [0, 0, 0, 6, 4]
+all terminal 7D original traces PASS; 5235 sorted types, 5067 types via true layer price, 541982 full-labelled native rows explicitly evaluated, 48 overprice real rows each excluded by certified contraction; target 783670
+native positive twofold grid 2 17 775620 783670
+all terminal 7D original traces PASS; 5235 sorted types, 5026 types via true layer price, 779142 full-labelled native rows explicitly evaluated, 52 overprice real rows each excluded by certified contraction; target 788458
+native positive twofold grid 2 17 783333 788458
+ADAPTIVE replay 186779664 3 N 4 direct,price,open,raw_next,orbit_next [0, 2, 0, 20, 20]
+all terminal 7D original traces PASS; 5235 sorted types, 5141 types via true layer price, 237902 full-labelled native rows explicitly evaluated, 45 overprice real rows each excluded by certified contraction; target 659608
+native positive twofold grid 2 80 659568 659608
+all terminal 7D original traces PASS; 5235 sorted types, 5157 types via true layer price, 147574 full-labelled native rows explicitly evaluated, 42 overprice real rows each excluded by certified contraction; target 673431
+native positive twofold grid 2 81 666616 673431
+all terminal 7D original traces PASS; 5235 sorted types, 3927 types via true layer price, 12307960 full-labelled native rows explicitly evaluated, 9 overprice real rows each excluded by certified contraction; target 783075
+native positive twofold grid 1 10 764704 783075
+all terminal 7D original traces PASS; 5235 sorted types, 5160 types via true layer price, 145054 full-labelled native rows explicitly evaluated, 44 overprice real rows each excluded by certified contraction; target 685937
+native positive twofold grid 0 0 0 685937
+all terminal 7D original traces PASS; 5235 sorted types, 3900 types via true layer price, 12678764 full-labelled native rows explicitly evaluated, 15 overprice real rows each excluded by certified contraction; target 784928
+native positive twofold grid 2 77 765624 784928
+all terminal 7D original traces PASS; 5235 sorted types, 5162 types via true layer price, 140014 full-labelled native rows explicitly evaluated, 59 overprice real rows each excluded by certified contraction; target 680463
+native positive twofold grid 0 0 0 680463
+all terminal 7D original traces PASS; 5235 sorted types, 4982 types via true layer price, 1148266 full-labelled native rows explicitly evaluated, 43 overprice real rows each excluded by certified contraction; target 676125
+native positive twofold grid 1 8 674008 676125
+all terminal 7D original traces PASS; 5235 sorted types, 5172 types via true layer price, 96894 full-labelled native rows explicitly evaluated, 76 overprice real rows each excluded by certified contraction; target 667455
+native positive twofold grid 2 77 666760 667455
+all terminal 7D original traces PASS; 5235 sorted types, 5142 types via true layer price, 207550 full-labelled native rows explicitly evaluated, 33 overprice real rows each excluded by certified contraction; target 679479
+native positive twofold grid 2 73 672696 679479
+all terminal 7D original traces PASS; 5235 sorted types, 5142 types via true layer price, 211022 full-labelled native rows explicitly evaluated, 55 overprice real rows each excluded by certified contraction; target 680578
+native positive twofold grid 0 0 0 680578
+all terminal 7D original traces PASS; 5235 sorted types, 5068 types via true layer price, 522018 full-labelled native rows explicitly evaluated, 45 overprice real rows each excluded by certified contraction; target 679617
+native positive twofold grid 2 77 670552 679617
+all terminal 7D original traces PASS; 5235 sorted types, 4742 types via true layer price, 3021522 full-labelled native rows explicitly evaluated, 37 overprice real rows each excluded by certified contraction; target 726232
+native positive twofold grid 2 17 694416 726232
+all terminal 7D original traces PASS; 5235 sorted types, 5104 types via true layer price, 364742 full-labelled native rows explicitly evaluated, 34 overprice real rows each excluded by certified contraction; target 706919
+native positive twofold grid 1 77 702632 706919
+all terminal 7D original traces PASS; 5235 sorted types, 5132 types via true layer price, 258566 full-labelled native rows explicitly evaluated, 17 overprice real rows each excluded by certified contraction; target 685176
+native positive twofold grid 1 7 676376 685176
+all terminal 7D original traces PASS; 5235 sorted types, 4919 types via true layer price, 1467494 full-labelled native rows explicitly evaluated, 22 overprice real rows each excluded by certified contraction; target 718346
+native positive twofold grid 1 7 701128 718346
+all terminal 7D original traces PASS; 5235 sorted types, 4996 types via true layer price, 937202 full-labelled native rows explicitly evaluated, 35 overprice real rows each excluded by certified contraction; target 714030
+native positive twofold grid 3 83 693848 714030
+all terminal 7D original traces PASS; 5235 sorted types, 5068 types via true layer price, 545622 full-labelled native rows explicitly evaluated, 40 overprice real rows each excluded by certified contraction; target 682974
+native positive twofold grid 2 57 668440 682974
+all terminal 7D original traces PASS; 5235 sorted types, 4732 types via true layer price, 3126144 full-labelled native rows explicitly evaluated, 4 overprice real rows each excluded by certified contraction; target 761211
+native positive twofold grid 2 57 731376 761211
+ADAPTIVE replay 186779664 4 N 20 direct,price,open,raw_next,orbit_next [0, 18, 0, 20, 19]
+all terminal 7D original traces PASS; 5235 sorted types, 5009 types via true layer price, 866054 full-labelled native rows explicitly evaluated, 33 overprice real rows each excluded by certified contraction; target 651243
+native positive twofold grid 1 70 616826 651243
+all terminal 7D original traces PASS; 5235 sorted types, 5027 types via true layer price, 731122 full-labelled native rows explicitly evaluated, 15 overprice real rows each excluded by certified contraction; target 666656
+native positive twofold grid 1 65 658910 666656
+all terminal 7D original traces PASS; 5235 sorted types, 5101 types via true layer price, 384958 full-labelled native rows explicitly evaluated, 42 overprice real rows each excluded by certified contraction; target 618600
+native positive twofold grid 0 0 0 618600
+all terminal 7D original traces PASS; 5235 sorted types, 5071 types via true layer price, 514626 full-labelled native rows explicitly evaluated, 39 overprice real rows each excluded by certified contraction; target 618189
+native positive twofold grid 1 71 607201 618189
+all terminal 7D original traces PASS; 5235 sorted types, 4384 types via true layer price, 6642020 full-labelled native rows explicitly evaluated, 24 overprice real rows each excluded by certified contraction; target 679248
+native positive twofold grid 0 0 0 679248
+all terminal 7D original traces PASS; 5235 sorted types, 4437 types via true layer price, 5697748 full-labelled native rows explicitly evaluated, 0 overprice real rows each excluded by certified contraction; target 680000
+native positive twofold grid 0 0 0 680000
+all terminal 7D original traces PASS; 5235 sorted types, 5164 types via true layer price, 140154 full-labelled native rows explicitly evaluated, 51 overprice real rows each excluded by certified contraction; target 593184
+native positive twofold grid 1 70 585571 593184
+all terminal 7D original traces PASS; 5235 sorted types, 5168 types via true layer price, 124558 full-labelled native rows explicitly evaluated, 31 overprice real rows each excluded by certified contraction; target 604952
+native positive twofold grid 1 69 594867 604952
+all terminal 7D original traces PASS; 5235 sorted types, 5120 types via true layer price, 316862 full-labelled native rows explicitly evaluated, 30 overprice real rows each excluded by certified contraction; target 611822
+native positive twofold grid 1 69 601888 611822
+all terminal 7D original traces PASS; 5235 sorted types, 5169 types via true layer price, 121702 full-labelled native rows explicitly evaluated, 31 overprice real rows each excluded by certified contraction; target 605807
+native positive twofold grid 0 0 0 605807
+all terminal 7D original traces PASS; 5235 sorted types, 5150 types via true layer price, 200942 full-labelled native rows explicitly evaluated, 19 overprice real rows each excluded by certified contraction; target 608247
+native positive twofold grid 0 0 0 608247
+all terminal 7D original traces PASS; 5235 sorted types, 5012 types via true layer price, 764974 full-labelled native rows explicitly evaluated, 33 overprice real rows each excluded by certified contraction; target 626547
+native positive twofold grid 2 137 605192 626547
+all terminal 7D original traces PASS; 5235 sorted types, 4882 types via true layer price, 1706446 full-labelled native rows explicitly evaluated, 33 overprice real rows each excluded by certified contraction; target 642142
+native positive twofold grid 1 70 618177 642142
+all terminal 7D original traces PASS; 5235 sorted types, 5067 types via true layer price, 564018 full-labelled native rows explicitly evaluated, 15 overprice real rows each excluded by certified contraction; target 661193
+native positive twofold grid 1 70 640892 661193
+all terminal 7D original traces PASS; 5235 sorted types, 4863 types via true layer price, 1927954 full-labelled native rows explicitly evaluated, 13 overprice real rows each excluded by certified contraction; target 677579
+native positive twofold grid 0 0 0 677579
+all terminal 7D original traces PASS; 5235 sorted types, 4611 types via true layer price, 4207924 full-labelled native rows explicitly evaluated, 10 overprice real rows each excluded by certified contraction; target 691673
+native positive twofold grid 1 70 663866 691673
+all terminal 7D original traces PASS; 5235 sorted types, 4938 types via true layer price, 1327214 full-labelled native rows explicitly evaluated, 25 overprice real rows each excluded by certified contraction; target 638905
+native positive twofold grid 1 70 627368 638905
+all terminal 7D original traces PASS; 5235 sorted types, 4949 types via true layer price, 1304310 full-labelled native rows explicitly evaluated, 17 overprice real rows each excluded by certified contraction; target 637157
+native positive twofold grid 1 70 611674 637157
+all terminal 7D original traces PASS; 5235 sorted types, 5011 types via true layer price, 859922 full-labelled native rows explicitly evaluated, 9 overprice real rows each excluded by certified contraction; target 640816
+native positive twofold grid 1 70 619227 640816
+ADAPTIVE replay 186779664 5 N 19 direct,price,open,raw_next,orbit_next [0, 19, 0, 0, 0]
+ORIGINAL all-contraction first-source tree 186779664 OPEN 0 complete? True

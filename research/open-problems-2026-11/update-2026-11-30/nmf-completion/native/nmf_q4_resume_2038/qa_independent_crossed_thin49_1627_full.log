@@ -1,0 +1,7 @@
+actual opposite-axis pattern 0 0 arm orbits 0 0 stages {} left 0
+actual opposite-axis pattern 0 1 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 0 2 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 1 1 arm orbits 4 4 stages {} left 0
+actual opposite-axis pattern 1 2 arm orbits 4 4 stages {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0
+actual opposite-axis pattern 2 2 arm orbits 4 4 stages {} left 0
+DONE independent physical front 1 {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0

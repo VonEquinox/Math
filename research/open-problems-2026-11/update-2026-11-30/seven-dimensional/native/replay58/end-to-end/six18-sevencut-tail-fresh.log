@@ -1,0 +1,23 @@
+six-dimensional real maximal supports 223559, non-cut supports 223538
+p 6 cost budget 73 signature types 130 result Counter({'layer': 1540, 'six': 958, 'four': 521})
+Traceback (most recent call last):
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_wedge6_native.py", line 28, in <module>
+    if __name__=='__main__':make(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_wedge6_native.py", line 14, in make
+    out=Path(out);out.mkdir(exist_ok=True,parents=True);init=np.fromfile(orig/'nonedge.bin',dtype='<u8');si={int(h):j for j,h in enumerate(init)};wd=C[-1];d,_,*aa=wd;h=Y@aa==d;s0=sum(1<<j for j in np.flatnonzero(h).tolist());assert s0 not in si and not any(F4@(ds@aa==d)) and not any(F6@(ds@aa==d));si[s0]=len(init);np.r_[init,np.uint64(s0)].tofile(out/'nonedge.bin')
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'REPLAY_ROOT/max_plane_recovery/astra_cube6/small/nonedge.bin'
+Traceback (most recent call last):
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_sevencut_replay.py", line 35, in <module>
+    if __name__=='__main__':main(sys.argv[1],'--reuse-established-six'in sys.argv[2:])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_sevencut_replay.py", line 29, in main
+    ww=w/'wedge';run([sys.executable,P/'six18_wedge6_native.py',ww]);assert len((ww/'all.in').read_text().splitlines())==18
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_sevencut_replay.py", line 8, in run
+    return subprocess.run(list(map(str,cmd)),cwd=cwd or w,env=env,stdout=fd,check=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'REPLAY_ROOT/max_plane_recovery/astra_max_plane/six18_wedge6_native.py', 'REPLAY_ROOT/max_plane_recovery/replay58/end-to-end/six-lowproof/wedge']' returned non-zero exit status 1.

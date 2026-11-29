@@ -1,0 +1,12 @@
+six-dimensional real maximal supports 223559, non-cut supports 223538
+p 6 cost budget 73 signature types 130 result Counter({'layer': 1540, 'six': 958, 'four': 521})
+0 (0, 2, 17) {'generated': 11025, 'passes': 36} spectra 18
+1 (0, 3, 15) {'generated': 42} spectra 0
+2 (0, 6, 9) {'generated': 11025} spectra 0
+3 (1, 2, 7) {'generated': 4410} spectra 0
+4 (0, 7, 7) {'generated': 42} spectra 0
+5 (0, 0, 9) {'generated': 42} spectra 0
+6 (0, 8, 5) {'generated': 42} spectra 0
+Counter({'codeg': 54})
+PASS independent direct pair-star reconstruction and codegree/triangle enumeration
+PASS actual six-cube 18/7 has at least seven genuine cuts. Geometric lower bound, not a statement of sharpness.

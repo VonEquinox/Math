@@ -1,0 +1,4 @@
+direct Cayley factors: x**2 - 2*x*y - 2*x*z - 4*y**2 - 2*y*z + z**2 -4*x**2 - 2*x*y - 2*x*z + y**2 - 2*y*z + z**2
+Q1 under inverse = -1/(2*A*B*C) times L; other-sheet zeros: -(p**2 - p - 1)/(2*(2*p + 1)) 5*(p - 1)*(p + 1)/(4*(2*p + 1)) ; even coordinates: [2*(p + 1)/p, 2*(p + 1)/p, -4, 0]
+100 independent cone/external exponents retained after taking the first nonzero jet.
+complete integer binary-jet support checks 17575

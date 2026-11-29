@@ -1,0 +1,29 @@
+n 30 parallel support subspace 7 local relation rank 25
+small grid native fixed rectangle (0, 1, 12, 21) variable columns [16, 16, 16, 16, 16, 16, 16, 16] unique 8
+small grid native fixed rectangle (0, 1, 15, 18) variable columns [16, 16, 16, 16, 16, 16, 16, 16] unique 8
+small grid native fixed rectangle (12, 15, 18, 21) variable columns [16, 16, 16, 16, 16, 16, 16, 16] unique 8
+actual 2x2 0 21 12 1 feasible small-axis signs 979/12444
+actual 2x2 1 12 21 0 feasible small-axis signs 979/12444
+actual 2x2 12 1 0 21 feasible small-axis signs 979/12444
+actual 2x2 21 0 1 12 feasible small-axis signs 979/12444
+actual 2x2 0 12 21 1 feasible small-axis signs 979/12444
+actual 2x2 1 21 12 0 feasible small-axis signs 979/12444
+actual 2x2 12 0 1 21 feasible small-axis signs 979/12444
+actual 2x2 21 1 0 12 feasible small-axis signs 979/12444
+actual 2x2 0 15 18 1 feasible small-axis signs 979/12444
+actual 2x2 1 18 15 0 feasible small-axis signs 979/12444
+actual 2x2 15 0 1 18 feasible small-axis signs 979/12444
+actual 2x2 18 1 0 15 feasible small-axis signs 979/12444
+actual 2x2 0 18 15 1 feasible small-axis signs 979/12444
+actual 2x2 1 15 18 0 feasible small-axis signs 979/12444
+actual 2x2 15 1 0 18 feasible small-axis signs 979/12444
+actual 2x2 18 0 1 15 feasible small-axis signs 979/12444
+actual 2x2 12 15 18 21 feasible small-axis signs 979/12444
+actual 2x2 15 12 21 18 feasible small-axis signs 979/12444
+actual 2x2 18 21 12 15 feasible small-axis signs 979/12444
+actual 2x2 21 18 15 12 feasible small-axis signs 979/12444
+actual 2x2 12 18 15 21 feasible small-axis signs 979/12444
+actual 2x2 15 21 12 18 feasible small-axis signs 979/12444
+actual 2x2 18 12 21 15 feasible small-axis signs 979/12444
+actual 2x2 21 15 18 12 feasible small-axis signs 979/12444
+exact affine raw calibration constraints 298656 allowed 23496

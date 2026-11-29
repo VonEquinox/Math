@@ -1,0 +1,27 @@
+reject 1 273 {'arm': 18, 'arm_pass': 2}
+reject 1 400 {'arm': 39, 'arm_pass': 3}
+reject 1 402 {'arm': 39, 'arm_pass': 3}
+reject 1 403 {'arm': 39, 'arm_pass': 4}
+reject 1 428 {'arm': 18, 'arm_pass': 8}
+reject 1 433 {'arm': 27, 'arm_pass': 11}
+reject 1 479 {'arm': 34, 'arm_pass': 6}
+reject 1 484 {'arm': 18, 'arm_pass': 2}
+reject 1 500 {'arm': 34, 'arm_pass': 6}
+reject 1 505 {'arm': 49, 'arm_pass': 11}
+reject 1 506 {'arm': 39, 'arm_pass': 4}
+reject 1 509 {'arm': 34, 'arm_pass': 12}
+reject 1 511 {'arm': 24, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 512 {'arm': 24, 'arm_pass': 6, 'flow_pass': 6}
+reject 1 513 {'arm': 24, 'arm_pass': 5, 'flow_pass': 5}
+reject 1 519 {'arm': 56, 'arm_pass': 6, 'flow_pass': 2}
+reject 1 521 {'arm': 56, 'arm_pass': 5}
+reject 1 522 {'arm': 56, 'arm_pass': 2}
+reject 1 523 {'arm': 56, 'arm_pass': 8}
+reject 1 528 {'arm': 56, 'arm_pass': 11}
+reject 1 545 {'arm': 27, 'arm_pass': 1}
+reject 1 553 {'arm': 25, 'arm_pass': 3}
+reject 1 556 {'arm': 25, 'arm_pass': 6}
+reject 1 557 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 558 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 559 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+RESULT 1 tested 110 dedup 26 by size [((10, 10), 19), ((10, 11), 7)] ids [273, 400, 402, 403, 428, 433, 479, 484, 500, 505, 506, 509, 511, 512, 513, 519, 521, 522, 523, 528, 545, 553, 556, 557, 558, 559]

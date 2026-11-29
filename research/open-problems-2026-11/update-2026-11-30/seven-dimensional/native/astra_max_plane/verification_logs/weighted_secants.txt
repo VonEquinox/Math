@@ -1,0 +1,4 @@
+inverse secant point, both weighted tangents, macro axes and conductor passed
+N log(g) = (12*h**2 + 9*h - 8)/(2*(h + 6)) ; N h = -h*(h + 1)*(6*h + 1)/(2*(h + 6)) ; required log derivative / r = 66/(6*h + 1) - 1/(h + 1) - 8/h
+all 200 dual weighted monomial cones verified; finite uniform equality impossible
+additional mixed parity coefficient: 3*h*(h + 1)/(2*(h + 6)) ; at critical place: 0

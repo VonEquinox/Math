@@ -1,0 +1,9 @@
+systematic n<=1: 6 lists, 5 exact marked-label coefficients, 5 positive hit-skeleton terms PASS
+systematic n<=2: 27 lists, 76 exact marked-label coefficients, 58 positive hit-skeleton terms PASS
+systematic n<=3: 83 lists, 654 exact marked-label coefficients, 402 positive hit-skeleton terms PASS
+systematic n<=4: 209 lists, 4180 exact marked-label coefficients, 2197 positive hit-skeleton terms PASS
+systematic n<=5: 461 lists, 22070 exact marked-label coefficients, 10530 positive hit-skeleton terms PASS
+plus random to n=6: 546 lists, 37732 exact marked-label coefficients, 16862 positive hit-skeleton terms PASS
+plus random to n=7: 596 lists, 59320 exact marked-label coefficients, 25448 positive hit-skeleton terms PASS
+plus random to n=8: 621 lists, 83995 exact marked-label coefficients, 35755 positive hit-skeleton terms PASS
+plus random to n=9: 626 lists, 95142 exact marked-label coefficients, 40772 positive hit-skeleton terms PASS

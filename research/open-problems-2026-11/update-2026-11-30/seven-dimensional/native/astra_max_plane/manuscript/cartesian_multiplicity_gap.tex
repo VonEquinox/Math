@@ -1,0 +1,61 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=1.03in,vmargin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={A strict gap for multiplicity on Cartesian grids}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathbf P}\newcommand{\CC}{\mathbf C}
+\newcommand{\ord}{\operatorname{mult}}\newcommand{\gon}{\operatorname{gon}}\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\begin{center}{\LARGE\bfseries A strict gap for multiplicity on Cartesian grids}\\[6pt]
+{\small Research manuscript $\cdot$ 28 November 2026 $\cdot$ Not peer reviewed}\end{center}
+\begin{abstract}
+If the mean multiplicity of a polynomial of degree $D$ on the Boolean $n$-cube is not $D/2$, then it is at most $D/2-1/8$, uniformly and sharply for $n\ge3$. On a Cartesian product of $n$ arbitrary complex alphabets of common size $q$, the mean, if not $D/q$, is at most $D/q-(q-1)/q^3$. The latter universal constant is sharp also for $q=3$. The argument interprets the multiplicity deficit as the degree of a closed divisor on a generic curve. Forgetting a coordinate either sweeps a pencil on the old curve or forces the degree to be divisible by $q$.
+\end{abstract}
+\begin{theorem}\label{main}
+Let $F$ be a nonzero complex polynomial of total degree $D$, $n\ge3$, and
+$X=S_1\times\cdots\times S_n$ with $|S_i|=q\ge2$. Then
+\[
+ \frac1{|X|}\sum_{x\in X}\ord_x F=\frac Dq
+ \quad\text{or}\quad
+ \frac1{|X|}\sum_{x\in X}\ord_x F\le\frac Dq-\frac{q-1}{q^3}.
+\]
+For $q=2$, every grid has examples attaining the strict endpoint, in every degree $D\ge1$. For $q=3$, the constant is best possible as a statement uniform over all grids; individual alphabets need not have been extremized.
+\end{theorem}
+The underlying weak inequality is the multiplicity Schwartz--Zippel lemma of Dvir, Kopparty, Saraf and Sudan~\cite{DKSS}. We use classical gonality estimates for complete intersections~\cite{Lazarsfeld}. Our assertion is a stability statement for untruncated multiplicities, not a second Hamming weight of a multiplicity code.
+
+\section*{The covering curve and its deficit}
+Homogenize with respect to $z$ and put $g_i(X)=\prod_{s\in S_i}(X-s)$, with homogenization $g_i^h(X,z)$. Write $a_1=1$ and $K_m=\CC(a_2,\ldots,a_m)$, with algebraically independent parameters. In $\PP^m_{K_m}$ let
+\[
+ C_m:\quad g_i^h(x_i,z)=a_i g_1^h(x_1,z)\qquad(2\le i\le m).
+\]
+The projection to $[x_1:z]$ is finite and surjective (successively adjoin solutions of monic equations). Thus this is a complete intersection of degree $q^{m-1}$. On its affine chart write $t=g_1(x_1)$; then $g_i(x_i)=a_it$. All finite critical values of each $g_i$ are nonzero, since its roots are simple. The independently rescaled finite critical-value sets are disjoint, so at most one derivative $g_i'(x_i)$ can vanish at a given point. The equations have full tangent rank. At infinity $x_i^q=a_ix_1^q$, with all $x_i\ne0$, again giving full tangent rank. The curve is smooth and geometrically connected: a positive-dimensional projective complete intersection is connected, also after extension to an algebraic closure. In particular it is geometrically integral.
+
+The fiber $t=0$ consists of the $q^m$ grid points. At $s\in X$ the tangent has components $a_i/g_i'(s_i)$. As the parameters vary, this is a general projective direction at each point. The first nonzero local form of $F$ is therefore nonzero on this tangent, simultaneously at the finite grid. On the generic $C_n$, $F$ has local intersection multiplicity precisely $\ord_sF$. Subtracting these known points from its divisor leaves a $K_n$-rational effective divisor supported off the grid, of degree
+\[
+                    \delta=q^{n-1}D-\sum_{s\in X}\ord_sF.
+\]
+If there is a deficit, this divisor is nonempty.
+\section*{Descent of small effective divisors}
+For $m\ge2$, let $e_m$ be the minimum degree of a nonempty $K_m$-rational effective divisor on $C_m$ avoiding its grid fiber. This does not require that each point in the divisor be rational. Write $\gon(C)$ for geometric gonality.
+\begin{lemma}\label{desc}
+For $m\ge3$, $e_m\ge\min\{\gon(C_{m-1}),q e_{m-1}\}$.
+\end{lemma}
+\begin{proof}
+Write $K=K_{m-1}$ and $T=a_m$. Suppose $Z$ has degree $d<\gon(C_{m-1})$, and push it forward by forgetting $x_m$. Over $\overline K$ the resulting degree-$d$ divisor is a rational map from $\PP^1_T$ to $\Sym^d C_{m-1}$. Such a map is constant: its composition with Abel--Jacobi maps to a translate of an abelian variety, hence is constant; two distinct linearly equivalent effective divisors of degree $d$ would give a nonconstant function of degree at most $d$. Evaluating at a $K$-rational parameter where defined shows that the constant divisor itself descends to $K$.
+
+A point $P$ in its support cannot be in the old grid, since its lifts would all be in the new grid. Let $L$ be its residue field. If $P$ is finite, then $t_0=g_1(x_1(P))\ne0$. A lift requires $g_m(X)=Tt_0$, an irreducible polynomial of degree $q$ over $L(T)$ because $X\mapsto g_m(X)/t_0$ has degree $q$. At infinity the equation $ (x_m/x_1)^q=T$ is likewise irreducible. The coefficient at $P$ in the pushforward is consequently divisible by $q$. Dividing all coefficients gives a nonempty effective divisor of degree $d/q$ on the old curve, defined over $K$ and avoiding the grid.
+\end{proof}
+The complete-intersection gonality theorem of Lazarsfeld \cite[Exercise~4.12]{Lazarsfeld} gives $\gon(C_m)\ge(q-1)q^{m-2}$. Equality here follows by forgetting down to the smooth plane curve $C_2$ and projecting from one of its points. Since $e_2\ge1$, Lemma~\ref{desc} gives $e_3\ge q-1$ and
+$e_n\ge(q-1)q^{n-3}$ for every $n\ge3$. Applying this to the residual divisor and dividing by $q^n$ proves the asserted bound.
+
+\section*{Sharp examples and an elementary Boolean specialization}
+On $\{\pm1\}^3$, $x+y+z=1$ hits three of the eight vertices; at higher dimensions ignore the remaining coordinates. Multiply by any saturated coordinate factors to obtain every desired positive degree. An independent affine change in each coordinate treats every two-letter grid. On $\{-1,0,1\}^3$, $x+y+z=0$ hits seven points, giving $1/3-7/27=2/27$. For $q\ge4$ we do not assert optimality: on $\{1,\ldots,q\}^n$ the plane $x-y=1$ has gap $1/q^2$. The best uniform gap lies between $(q-1)/q^3$ and $1/q^2$.
+
+For the Boolean theorem neither the general gonality theorem nor characteristic zero is needed. Over any algebraically closed field of characteristic different from two, set $g_i(X)=X^2-1$. The generic $C_m$ is a $(\mathbb Z/2)^m$-cover of $\PP^1$ branched simply in $m+1$ labeled values (distinct valuations establish independence of the square classes). Riemann--Hurwitz gives $g_m=1+(m-3)2^{m-2}$. For any function of degree $d$ not factoring through the double cover $C_m\to C_{m-1}$, the joint map is birational onto a curve in $C_{m-1}\times\PP^1$ of arithmetic genus $2g_{m-1}+d-1$. Thus $d\ge g_m-2g_{m-1}+1=2^{m-2}$. A function factoring through the double cover has at least the same degree by induction, with $C_2$ a conic. This recovers exactly the required gonality; the descent proof works with residue fields even when a parameter field is imperfect. Extension to an algebraic closure preserves the original local multiplicities.
+\begin{thebibliography}{9}
+\bibitem{DKSS} Z.~Dvir, S.~Kopparty, S.~Saraf and M.~Sudan,
+\href{https://doi.org/10.1137/100783704}{Extensions to the method of multiplicities, with applications to Kakeya sets and mergers}, SIAM J. Comput. 42 (2013), 2305--2328.
+\bibitem{Lazarsfeld} R.~Lazarsfeld,
+\href{https://arxiv.org/abs/alg-geom/9408011}{Lectures on linear series}, Exercise 4.12.
+\end{thebibliography}
+\end{document}

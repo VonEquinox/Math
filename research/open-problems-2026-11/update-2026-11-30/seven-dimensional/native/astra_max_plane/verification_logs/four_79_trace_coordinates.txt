@@ -1,0 +1,9 @@
+native jets 40
+native jets 80
+native jets 120
+native jets 160
+native jets 200
+native jets 240
+J monomials,shape,rank/extra 192 (260, 192) all observed trace-kernel projdim 42
+common gcd of first four trace columns on e1=1, degree= 3 dict {(0, 1): 1, (0, 2): 50, (1, 1): 82, (2, 0): 43, (3, 0): 1}
+least e1/e2/e3 degrees [0 0 0] nonzero support count 190

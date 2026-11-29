@@ -1,0 +1,12 @@
+{
+  "codec": "gzip-jsonl",
+  "archive_sha256": "1dfdb4cd215ace55ff6603762c02febb19f49b5fd5b708e569e4f4a0afcdc43a",
+  "record_count": 10,
+  "uncompressed_native_bytes": 3384314,
+  "parts": [
+    "low-dimensional-inputs.000.gz-part",
+    "low-dimensional-inputs.001.gz-part",
+    "low-dimensional-inputs.002.gz-part",
+    "low-dimensional-inputs.003.gz-part"
+  ]
+}

@@ -1,0 +1,4 @@
+n=3: all 6 residues, 7 real native rows, tight(1,2), L-period, same optimum: PASS, k >= 2
+n=4: all 12 residues, 15 real native rows, tight(1,2), L-period, same optimum: PASS, k >= 32
+n=5: all 60 residues, 31 real native rows, tight(1,2), L-period, same optimum: PASS, k >= 186
+n=6: all 60 residues, 63 real native rows, tight(1,2), L-period, same optimum: PASS, k >= 2127

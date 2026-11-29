@@ -1,0 +1,4 @@
+ordinary-coordinate homogeneous chain rule: 8000 independent modular monomial/point evaluations PASS
+dimensions: (17633, 42) (819, 42) shell minor labels [(0, 0, 3, 13), (0, 0, 8, 9), (0, 0, 13, 5), (0, 0, 18, 1), (0, 1, 1, 14), (0, 1, 6, 10), (0, 1, 11, 6), (0, 1, 16, 2), (0, 2, 4, 11), (0, 2, 9, 7), (0, 2, 14, 3), (0, 3, 2, 12), (0, 3, 7, 8), (0, 3, 12, 4), (0, 3, 17, 0), (0, 4, 0, 13), (0, 4, 5, 9), (0, 4, 10, 5), (0, 4, 15, 1), (0, 5, 3, 10), (0, 5, 8, 6), (0, 5, 13, 2), (0, 6, 1, 11), (0, 6, 6, 7), (0, 6, 11, 3), (0, 7, 4, 8), (0, 7, 9, 4), (0, 7, 14, 0), (0, 8, 2, 9), (0, 8, 7, 5), (0, 8, 12, 1), (0, 9, 0, 10), (0, 9, 5, 6), (0, 9, 10, 2), (0, 10, 3, 7), (0, 10, 8, 3), (0, 11, 1, 8), (0, 11, 6, 4), (0, 11, 11, 0), (0, 12, 4, 5), (0, 12, 9, 1), (0, 13, 2, 6)]
+ordered 42x42 shell minor determinant mod 173 = 71 (nonzero)
+SymPy exact field determinant cross-check PASS; real 78/152 ruled out with the recorded large-rank replay.

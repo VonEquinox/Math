@@ -1,0 +1,13 @@
+Q white (27, 0) A orders [2, 2, 2, 2, 2, 2] B orders [1, 1]
+H white (27, 0) A orders [2, 2, 2, 2, 2, 2] B orders [3, 3]
+V white (243, 0) A orders [3, 3, 3, 3, 3, 3] B orders [2, 2]
+K white (81, 0) A orders [1, 1, 1, 1, 1, 1] B orders [2, 2]
+R white (-3, -6) A orders [1, 1, 1, 1, 1, 1] B orders [0, 3]
+L white (3, 0) A orders [0, 0, 0, 0, 0, 0] B orders [1, 1]
+conic white (3, 3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+conic white (3, 3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+conic white (3, 3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+conic white (0, -3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+conic white (0, -3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+conic white (0, -3) A orders [0, 1, 1, 1, 1, 1] B orders [0, 0]
+Frobenius irreducibility, diagonal octic jets and full integer-envelope DP 0..50: 2601 PASS

@@ -1,0 +1,1 @@
+PASS all n=2..40 exact positive observation reconstruction 85280 including general nonnegative r=2, row-scaled binary ceil(log2(n+1)), all acyclic arbitrary-left-support ceil((n+1)/2)

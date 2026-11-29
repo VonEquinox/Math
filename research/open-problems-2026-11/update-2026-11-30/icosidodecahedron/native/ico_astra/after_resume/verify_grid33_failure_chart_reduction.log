@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+exact medium arm target 3 two direct columns [8, 26] raw rows 24 zero-space rank 18 mandatory row forced zero [0]
+exact medium arm target 26 two direct columns [3, 8] raw rows 24 zero-space rank 18 mandatory row forced zero [20]
+PASS all true 9-big cases with 2 or 3 small rows, and dual-target pure 9 earlier. Scoped normalized charts 198 -> 90 removed {(9, 2): 84, (9, 1, 1): 24} max remaining N 23

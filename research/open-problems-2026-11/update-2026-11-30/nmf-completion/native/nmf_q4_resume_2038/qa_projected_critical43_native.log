@@ -1,0 +1,15 @@
+native 10x9 3565 227 0 0 exterior seconds 0.206 visited 11722 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3565 227 0 0 projectedcrit seconds 0.192 visited 11722 emit 0 new calls/rej/leaf/stages/giveups 0/0/0/0/0
+PASS complete fragment 10x9 3565 0 0 newly pruned leaves 0 all independently verified universally completable
+native 10x9 3854 227 0 0 exterior seconds 0.391 visited 19586 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3854 227 0 0 projectedcrit seconds 0.369 visited 19071 emit 0 new calls/rej/leaf/stages/giveups 168/86/0/336/0
+PASS complete fragment 10x9 3854 0 0 newly pruned leaves 0 all independently verified universally completable
+native 9x9 718 537 64 3 exterior seconds 4.288 visited 39482 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 718 537 64 3 projectedcrit seconds 4.099 visited 39482 emit 0 new calls/rej/leaf/stages/giveups 6484/0/0/6484/0
+PASS complete fragment 9x9 718 64 3 newly pruned leaves 0 all independently verified universally completable
+native 9x9 335 228 128 3 exterior seconds 6.78 visited 71057 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 335 228 128 3 projectedcrit seconds 8.999 visited 71057 emit 0 new calls/rej/leaf/stages/giveups 10262/0/0/20845/1
+PASS complete fragment 9x9 335 128 3 newly pruned leaves 0 all independently verified universally completable
+native 9x9 477 1738 64 2 exterior seconds 10.852 visited 106426 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 477 1738 64 2 projectedcrit seconds 12.544 visited 106416 emit 0 new calls/rej/leaf/stages/giveups 11108/1/0/22402/0
+PASS complete fragment 9x9 477 64 2 newly pruned leaves 0 all independently verified universally completable

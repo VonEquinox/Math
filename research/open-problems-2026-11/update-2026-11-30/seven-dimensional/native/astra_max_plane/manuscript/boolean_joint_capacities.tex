@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Joint capacities for Boolean subset-sum hyperplanes}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}\newcommand{\ind}{\mathbf1}
+\title{Joint capacities for Boolean subset-sum hyperplanes}
+\author{Research working note}\date{28 November 2026 $\,\cdot\,$ Unpublished}
+\begin{document}\maketitle
+\begin{abstract}
+We give two capacity principles for the Clifton--Huang weight of a real affine hyperplane on the Boolean cube. The first bounds a single weight by the fractional covering number of a low integer-sum hypergraph and admits a constructive fractional matching. A star example separates it by an unbounded factor from the coefficient-count and arithmetic age tests. The second is a joint identity for positive subset-sum levels in an ordered abelian group. It counts strict records among returns to a subgroup, divided by the number of residue classes encountered; it yields finite-population bounds for families of parallel hyperplanes.
+\end{abstract}
+
+Write $c(I)=\sum_{i\in I}c_i$ and $w_h(c)=\sum_{c(I)=h}1/(|I|\binom n{|I|})$ for a nonzero level $h$. Labels are distinct even for repeated coefficients. There are $n!w_h$ objects consisting of a hit set $I$, a cyclic order of $I$, and a linear order of its complement.
+
+\section{A low integer-sum packing}
+For real entries, let $\mathcal L=\{\emptyset\ne I\subseteq[n]:c(I)\in\Z,\ c(I)\le1\}$, a hypergraph on the labels.
+\begin{thm}\label{t:lp}
+$n w_1(c)\le\tau^*(\mathcal L)$, the minimum of $\sum_i\lambda_i$ subject to $\lambda_i\ge0$ and $\sum_{i\in I}\lambda_i\ge1$ for all $I\in\mathcal L$.
+\end{thm}
+\begin{proof}
+Fix a level-one object and arbitrarily cut its cyclic word. Write $H_0=0,\ldots,H_{s-1}$ for the pre-step heights and $H_s=1$ for the terminal height. In each residue class $C$ modulo $\Z$ represented among the pre-step heights, mark the first occurrence $g_C$ of its maximum $M_C$. Rotating to $g_C$ makes the endpoint of the cycle the first positive integer prefix sum: later heights in the same class are no larger, while earlier ones are at most $M_C-1$ before gaining $1$ upon wrapping. Complete such a rotation by the object's fixed tail. The resulting full permutations for different objects are disjoint since the first positive integer recovers the prefix and the tail.
+
+On the set of classes let $C$ point to the class $D$ immediately following its marked start in the cycle. Label the arrow by that first step $i_C$. Each vertex has one outgoing arrow, so there is a simple directed cycle, possibly a loop. Along every arrow,
+\[
+ c_{i_C}\equiv D-C\pmod\Z,\qquad
+ c_{i_C}\le M_D-M_C+\ind_{\{g_C=s-1\}}.
+\]
+Telescoping shows that the different arrow labels on the directed cycle sum to an integer at most $1$, since at most one arrow crosses the cut. They therefore form a hyperedge of $\mathcal L$. Its full rotations alone pay at least one unit in any feasible prices $\lambda$, where a permutation pays the price of its first label. Summing over the objects gives $n!w_1\le(n-1)!\sum_i\lambda_i$.
+
+Equivalently, select one such directed cycle per object $O$ and let $I(O)$ be its edge-label set. Then $z_I=\#\{O:I(O)=I\}/(n-1)!$ is feasible in the fractional matching dual: for each $i$, the objects using $i$ inject into the $(n-1)!$ orders starting with $i$. Its objective is exactly $nw_1$.
+\end{proof}
+The inclusion-minimal edges are precisely the zero-sum atoms modulo $\Z$ with actual sum at most $1$. Indeed, for any nonempty proper integral-sum subset, either it has sum at most $1$ or its complement in the low edge has negative sum. For common denominator $d$, such atoms have size at most $d$: among the first $d+1$ prefix residues there is a repetition. At fixed $d$ the primal therefore requires only $O_d(n^d)$ constraints.
+
+\begin{cor}\label{c:age}
+Let $u=\#\{i:c_i\in\Z,\ c_i\ge2\}$. For every $k\in\Z$,
+\[
+ n(1-w_1)\ge u+\sum_i\{kc_i\}.
+\]
+Taking $k=\pm1$ recovers a penalty of one half for each nonintegral coefficient, in addition to $u$.
+\end{cor}
+\begin{proof}
+Use price zero on the $u$ integer overshoots, and $1-\{kc_i\}$ elsewhere. A low integral edge retains at least one label after deleting integer overshoots. Its remaining coefficients sum to an integer, so their prices have strictly positive integer sum.
+\end{proof}
+For $n-1$ copies of $2/3$ and one $1/3$, the low-sum edges are precisely a star's pairs. Thus $\tau^*=1=nw_1$, whereas the best upper bound from Corollary~\ref{c:age} is $(n+1)/3$. In contrast $(1,1,-100)$ has $\tau^*=3$ and $nw_1=2$. The LP is not an equality in general.
+
+\section{Positive levels and local records}
+Let $A$ be a totally ordered abelian group, $G\le A$ a subgroup containing a finite set $F$ of positive levels. In a uniformly random full order let $S_j$ be the partial sums, including $S_0=0$. Record strict new highs among just the partial sums in $G$. If $h$ is the $K_h$-th positive record, reached at $\tau_h$, put $D_h=|\{S_0,\ldots,S_{\tau_h-1}\}\bmod G|$.
+\begin{thm}\label{t:records}
+With zero contribution at a missing record,
+\[
+                       w_h=\E\frac{\ind_{\{h\textup{ is a record}\}}}{K_hD_h}.
+\]
+\end{thm}
+\begin{proof}
+Extend the cyclic part of a level-$h$ object to a doubly infinite walk with $H_{i+s}=H_i+h$. In one fixed $G$-coset, an absolute record exceeds every previous height in that coset. Comparison with the preceding full period suffices because older period translates are strictly lower. The record epochs repeat periodically; the first maximum of each coset in any one period is an absolute record.
+
+An order cut at $i$ makes its endpoint a strict relative $G$-record exactly when $i+s$ is an absolute record in the coset of $i$: in both tests all same-coset sites of the preceding full period must be lower. By periodicity $i$ is then also an absolute record, so all relative records after $i$ in that period are precisely the absolute ones. If this coset has $k$ such epochs per period, it provides exactly $k$ good rotations with terminal record ordinal $k$. Each coset thus contributes one after division by $K_h$, and all see the same number $D_h$ of cosets up to translation. Different objects' good full orders are disjoint since a strictly increasing sequence of records identifies the unique level-$h$ prefix.
+\end{proof}
+Assign an integer $q_i\ge1$ to each label. The trivial assignment $q_i=1$ is always allowed. For $q_i\ge2$ require some $G_i\supseteq G$ excluding $c_i$ such that no nonempty set of fewer than $q_i$ coefficients outside $G_i$ has sum in $G_i$. The different groups need not be nested. For level weights $b_h\ge0$ write $b_{(k)}$ in decreasing order, $L=\min(|F|,n)$.
+\begin{cor}\label{c:local}
+\[
+ \sum_{h\in F}b_hw_h\ \le \sum_{k=1}^{L}\frac{b_{(k)}}{k\binom nk}
+          \sum_{|J|=k}\frac1{\max_{i\in J}q_i}.
+\]
+For a single certificate with $t$ outside and $n-t$ inside labels this becomes
+\[
+ \sum_{k=1}^L\frac{b_{(k)}}k\left(\frac1q+\left(1-\frac1q\right)
+                                  \frac{\binom{n-t}k}{\binom nk}\right).
+\]
+\end{cor}
+\begin{proof}
+Any hit prefix containing $i$ includes $q_i$ outside labels. The pre-step heights of its first $q_i$ such labels are distinct modulo $G_i$, by the short-return condition, hence also modulo $G$. A $k$-th record is reached after at least $k$ steps, so at a target record $D_h\ge Q_k=\max_{j\le k}q_{\pi_j}$. The available costs $1/(kQ_k)$ decrease and record ordinals do not repeat. Assigning decreasing weights to their greatest available costs bounds the payment in each permutation. Average over its uniformly random initial $k$-set.
+\end{proof}
+For $t=n$, at most $\lfloor n/q\rfloor$ records can occur. The corresponding harmonic upper endpoint is sharp: $c_i=1/q$, $G=\Z$, $F=\{1,\ldots,m\}$ and $n\ge qm$ give $w_j=1/(qj)$. The all-integral endpoint uses $c_i=1$. No general mixed-case equality is asserted.
+
+\paragraph{A parallel LP bound.}
+More generally suppose prices $\lambda_i\ge0$ cover every nonempty subset with sum in $G$ (here there is no upper-level truncation). Then
+\[
+          \sum_{h\in F} b_h w_h
+          \ \le\ \frac1n\sum_i\lambda_i\cdot\sum_{k=1}^L b_{(k)}/k .
+\]
+For a given object, independently select one good start uniformly from every coset's periodic record epochs. Directing a first-step arrow from each selected start again produces a directed cycle with total increment in $G$, so the selected prices sum to at least one. Averaging within the cosets gives a payment of $\lambda_{\pi_1}/K_h$ per good full order. Aggregate by distinct record ordinals, then average the first-label price. This last LP argument does not in general allow replacing the price by the minimum of arbitrary prices over a prefix.
+\end{document}

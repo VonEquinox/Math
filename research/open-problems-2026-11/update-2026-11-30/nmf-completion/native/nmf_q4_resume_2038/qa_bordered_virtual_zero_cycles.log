@@ -1,0 +1,6 @@
+virtual-only quadratic tolerance boundary z**2 - 17*z/6 + 4/3 (132/59, 179/80)
+sharp witness degree 2 critical cells 15 nonrational-only PASS
+sharp witness degree 3 critical cells 13 nonrational-only PASS
+sharp witness degree 4 critical cells 19 nonrational-only PASS
+5-square full unknown corner NO; direct NMF reference unknown
+PASS virtual-zero univariate cells 477 across 69 random rational inputs; direct nonnegative factors YES 59 NO 10 timeouts 0 (never counted)

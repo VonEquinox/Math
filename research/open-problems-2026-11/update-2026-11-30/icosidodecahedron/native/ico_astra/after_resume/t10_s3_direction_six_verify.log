@@ -1,0 +1,4 @@
+n 30 parallel support subspace 7 local relation rank 25
+all literal candidate supporting physical planes of ≥6 vertices 36 Counter({6: 30, 10: 6})
+physical-plane-first degree and four-cycle audit {(22, 6, 'root degree≥4'): 60, (22, 10, 'root degree≥4'): 60} candidates []
+PASS no common rank-three failure direction has six native vertices

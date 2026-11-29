@@ -1,0 +1,1 @@
+PASS each clause before and after compression against one concrete signed assignment on all critical descendants and all shared star paths: 4848 actual shapes 4848 universally proved 0 critical stages 18116 bounded SAT nodes 57191 giveup-as-possible 0 reduced clauses 611852 transported XORs 69129

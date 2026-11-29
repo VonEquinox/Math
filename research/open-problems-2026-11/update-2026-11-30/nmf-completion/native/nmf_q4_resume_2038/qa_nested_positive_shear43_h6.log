@@ -1,0 +1,5 @@
+whole nested-shear source 6 192 physical incidence 6 6 54
+whole nested-shear source 6 225 physical incidence 6 13 28
+whole nested-shear source 6 262 physical incidence 5 11 18
+whole nested-shear source 6 370 physical incidence 5 8 39
+PASS fixed unsigned genuinely hard original prefixes after restricted prior route 6 Counter({'all_with_inclusions': 341, 'hard_first_sign_actually_disallowed': 300, 'sat': 296, 'unsat': 4}) certified 22 examined 300
