@@ -1,0 +1,2516 @@
+NMF plain-text source / data volume: rank8-43
+@NMF_TEXT	["actual_hub43_labels.py",0,4423]
+"""For genuine unsigned 9x9 43-cell snapshots from an OUTSTANDING original degree type, certify ALL sign patterns with a finite portfolio of actual physical two-hub tree witnesses. Unresolved specimens distinguished; no single specimen is a degree-type closure."""
+from pathlib import Path
+from itertools import combinations
+from functools import cache
+import sys,time,re,hashlib,json
+from last112_forest_protocol import ev,ctx,L,Or,And
+from paired_tree_marking import marked,tr
+W=Path('.');R=range(9);U=lambda x:[i for i in range(x.bit_length())if x>>i&1]
+def witness(E,P):
+ n=len(E);Z=[e^p for e,p in zip(E,P)];active=(1<<n)-1;safe=[sum(1<<i for i in range(n)if i!=v and not(P[i]&Z[v]))for v in range(n)];port={}
+ for u in range(n):
+  for d in U(safe[u]):
+   x=P[d]&E[u];port[u,d]=Z[d]|(E[d]&(~x if x.bit_count()==1 else -1)if x else 0)
+ for u,v in combinations(range(n),2):
+  a=P[u];b=P[v];rest=active^(1<<u|1<<v);aa=rest&safe[u];bb=rest&safe[v];ca=U(aa&~bb);cb=U(bb&~aa)
+  for h in ca:a&=port[u,h]
+  for h in cb:b&=port[v,h]
+  def rec(z,A,B,V,D):
+   x=A&E[v];y=B&E[u]
+   if not(A&Z[v]or B&Z[u]or(x and y and(x|y).bit_count()>1)):return u,v,tuple(sorted(V)),tuple(sorted(D))
+   if not z:return
+   k=z&-z;i=k.bit_length()-1;return rec(z^k,A&port[u,i],B,V+[i],D)or rec(z^k,A,B&port[v,i],V,D+[i])
+  w=rec(aa&bb,a,b,ca,cb)
+  if w:return w
+def graph(w):
+ u,v,ci,cv=w;rows=[u,v,*ci,*cv];edges=[(0,1),*[(0,k+2)for k in range(len(ci))],*[(1,k+len(ci)+2)for k in range(len(cv))]];return rows,edges
+def base(Rows):
+ s=[];n=len(Rows);G={(i,j):f'p{i}_{j}'for i in range(n)for j in U(Rows[i])}
+ for e in G.values():s.append('(declare-const '+e+' Bool)')
+ for trans in (0,1):
+  E=tr(Rows,n)if trans else Rows;F=lambda i,j:G[j,i]if trans else G[i,j]
+  for i in range(n):s.append('(assert '+Or([F(i,j)for j in U(E[i])])+')')
+  for i,v in combinations(range(n),2):
+   w=U(E[i]&E[v]);a=[f'(xor {F(i,k)} {F(v,k)})'for k in w];a+=[And([F(i,j),F(v,j),F(i,k),F(v,k)])for j,k in combinations(w,2)];s.append('(assert '+Or(a)+')')
+ return '\n'.join(s),G
+def formula(Rows,G,tr0,w):
+ E=tr(Rows,len(Rows))if tr0 else Rows;n=len(Rows);F=lambda i,j:G[j,i]if tr0 else G[i,j];u,v,ci,cv=w;parts=[]
+ def states(u,cl):
+  out={}
+  for d in cl:parts.extend([f'(and {F(d,k)} (not {F(u,k)}))'for k in U(E[u]&E[d])])
+  for k in U(E[u]):
+   z=[F(u,k)]
+   for d in cl:
+    if not E[d]>>k&1:break
+    z.append(Or([f'(not {F(d,k)})',*[F(d,h)for h in U(E[d]&E[u]&~(1<<k))]]))
+   else:out[k]=And(z)
+  return out
+ a=states(u,ci);b=states(v,cv)
+ for k,nm in a.items():
+  if E[v]>>k&1:parts.append(And([nm,f'(not {F(v,k)})']))
+ for k,nm in b.items():
+  if E[u]>>k&1:parts.append(And([nm,f'(not {F(u,k)})']))
+ for k,w1 in a.items():
+  for h,w2 in b.items():
+   if k!=h and E[v]>>k&1 and E[u]>>h&1:parts.append(And([w1,w2]))
+ return Or(parts)
+def try_one(Rows,timeout=20000,limit=350):
+ t=time.monotonic();g,G=base(Rows);C=ctx();ev(C,f'(set-option :timeout {timeout})\n'+g);seen=set();proof=[];S0=tr(Rows,len(Rows))
+ while len(proof)<=limit:
+  y=ev(C,'(check-sat)')
+  if y!='sat':break
+  m=ev(C,'(get-value ('+' '.join(G.values())+'))');m={a:v=='true'for a,v in re.findall(r'\((p\d+_\d+) (true|false)\)',m)};assert len(m)==len(G);P=[sum(1<<j for j in U(e)if m[G[i,j]])for i,e in enumerate(Rows)];PP=tr(P,len(Rows));wins=[]
+  for tr0,E,Z in((0,Rows,P),(1,S0,PP)):
+   w=witness(E,Z)
+   if not w:continue
+   picks,H=graph(w);assert not marked([E[i]for i in picks],[Z[i]for i in picks],H);assert(tr0,w)not in seen;wins.append((tr0,w))
+  if not wins:y='unresolved';proof.append(('signed_pending',P));break
+  for tr0,w in wins:
+   seen.add((tr0,w));f=formula(Rows,G,tr0,w);ev(C,'(assert '+f+')');proof.append((tr0,w))
+ else:y='limit'
+ L.Z3_del_context(C);return y,proof,round(time.monotonic()-t,3)
+def main():
+ for parent in sys.argv[1:]:
+  f=Path(parent);i=int(f.parent.name.split('_')[1]);assert i in json.load(open('m43_1927_open_ids.json'))['9x9'];rs=f.read_text().splitlines()
+  for k,z in enumerate(rs[:20]):
+   rows=list(map(int,z.split()));assert len(rows)==9 and sum(x.bit_count()for x in rows)==43;h=hashlib.sha256(z.encode()).hexdigest();status,p,sec=try_one(rows);print('real',f.parent.name,k,len(rs),h[:12],status,len(p),sec,flush=True);d=W/'actual_hub43_certificates';d.mkdir(exist_ok=True);(d/(h+'.json')).write_text(json.dumps({'source':str(f),'raw_column_masks':rows,'certificates':p,'status':status},separators=(',',':'))+'\n')
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["actual_private_payer_43_orientations.py",0,1916]
+"""Never count an individual labelled true signed support as the whole universal degree case. All words canonically reduced up to shore swap."""
+from itertools import combinations
+from collections import Counter
+from true_private_payer_family import family,check
+from rank9_signed_joint_traffic import openpatterns
+from rank9_48_focus import A
+import sys
+def build(code):
+ n,M=family(8);pairs=list(combinations(range(3,9),2))
+ for l,(a,b)in enumerate(pairs):
+  M.pop((a,b),None);M.pop((b,a),None);u,v=(b,a)if code>>l&1 else(a,b);M[u,v]=0
+ return M
+def main(cut):
+ openW=openpatterns(cut);bank=A(9,9);M=build(0);rows=[sum((i,j)in M and(i<3 or j<3 or i==j)for j in range(9))for i in range(9)];cols=[sum((i,j)in M and(i<3 or j<3 or i==j)for i in range(9))for j in range(9)];pairs=list(combinations(range(3,9),2))
+ census=Counter();live=Counter();reps={}
+ for k in range(1<<15):
+  r=rows.copy();c=cols.copy()
+  for h,(i,j)in enumerate(pairs):
+   if k>>h&1:i,j=j,i
+   r[i]+=1;c[j]+=1
+  r,c=tuple(sorted(r,reverse=True)),tuple(sorted(c,reverse=True));w=(max(r,c),min(r,c));census[w]+=1
+  if w in openW:live[w]+=1;reps.setdefault(w,k)
+ for w,k in reps.items():
+  d,e,num=check(9,build(k));assert w==(max(d,e),min(d,e))and num>0
+ example=30;M=build(example);d,e,num=check(9,M);w=(max(d,e),min(d,e));assert w in live;print('PASS tested orientation counts =',sum(census.values()),'total distinct canonical degree pairs =',len(census),'still-open degrees containing this family =',len(live),'labelled signed masks among them =',sum(live.values()),'cut',cut);print('all actual square degree ids',sorted(bank.index(w)for w in live));print('example orientation',example,'id',bank.index(w),'degrees',w,'count of that degree=',live[w],'new positives',num);print('\n'.join(''.join('?'if(i,j)not in M else '+'if M[i,j]else'0'for j in range(9))for i in range(9)))
+if __name__=='__main__':main(sys.argv[1]if len(sys.argv)>1 else'1827')
+
+@NMF_END
+@NMF_TEXT	["add_weighted43.py",0,616]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'enumerate_rank8_43_wide.cpp').read_text()
+assert s.count('bool jointwit(int h){')==1;s=s.replace('bool jointwit(int h){','#include "weighted_merge_capacity43.hpp"\nbool jointwit(int h){')
+a='if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;'
+assert s.count(a)==1;s=s.replace(a,a+'if(!wmerge::test(h,f))return false;')
+s=s.replace('<<" prefix seen "<<shardSeen','<<" weighted-reject "<<wmerge::rejected<<" weighted-implied "<<wmerge::inferred<<" prefix seen "<<shardSeen')
+(W/'enumerate_rank8_43_weighted.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["all_sign_ordered_cylinders43.py",0,2605]
+"""True original h-row source. No certified cylinder is counted until independent exact symbolic physical replay. The finite iteration cap only marks an undisposed source, never establishes infeasibility."""
+from audit_prefix_atlas43 import audit,O
+from verify_nested_positive_shear43 import physical
+from verify_overlap_anchor_orders43 import phys
+from verify_selfscaled_shear43 import inspect
+from verify_ordered_mask_cover43 import ground,numerical
+from ordered_mask_cover43 import get as orders
+from full_shear_portfolio43 import nesting,overlap,get,run,json,gzip,Counter,sys
+from selfscaled_shear43 import recipes
+from pathlib import Path
+def main(h,cap,skip,steps):
+ load=lambda p:json.loads(gzip.decompress(p.read_bytes()));V=load(O/f'h{h}.inputs.gz')['job'];W=O.parent;seen={tuple(z[2])for z in load(W/'verified_atlas43_v2_records.json.gz')}|{tuple(z[2])for z in load(W/'verified_atlas43_shear_records.json.gz')};out=[];uniq=0;ct=Counter()
+ for f in sorted(O.glob(f'h{h}_*.json.gz'),key=lambda x:int(x.name.split('_')[1].split('.')[0])):
+  for ix,stat,w0,_ in load(f):
+   if stat!='unproved_sat':continue
+   E=tuple(V[ix][0]);wt=V[ix][1]
+   if E in seen:continue
+   uniq+=1
+   if uniq<=skip:continue
+   old={};ordc={};sh={};tags={};base=nesting(E);st,w=run(E,r=h-1,extra=base)
+   for step in range(steps):
+    if st!='sat':break
+    a=recipes(E,w,3);b=overlap(E,w,h-1,cap=2);c=get(E,w,maxkeep=3,r=h-1);d=orders(E,w,h-1,cap=6,side0=True,allstar=True)
+    if not any((a,b,c,d)):break
+    for g,p in a:sh[g]=p
+    for g,*p in b:ordc[g]=p
+    for g,*p in c:old[g]=p
+    for g,p in d:tags[g]=(w,p)
+    st,w=run(E,r=h-1,extra=base|set(old)|set(ordc)|set(sh)|set(tags))
+   ct[st]+=1;essential=False;num=0
+   if st=='unsat':
+    cl=physical(E)[0]|{phys(E,*z)[-1]for z in ordc.values()}|{inspect(E,z)[4]for z in sh.values()};pc={ground(E,h-1,z)[0]for w,z in tags.values()};assert audit(E,list(old.values()),cl|pc),(ix,len(pc));essential=not audit(E,list(old.values()),cl)
+    for w,z in tags.values():num+=numerical(E,w,h-1,z,7121+ix)
+   out.append([ix,E,wt,st,essential,list(old.values()),list(ordc.values()),list(sh.values()),list(tags.values())]);print('real unsigned',h,ix,wt,st,'new ordered-essential',essential,'rules',len(tags),'all rational cells',num,flush=True)
+   if len(out)>=cap:break
+  if len(out)>=cap:break
+ f=O/f'all_signed_ordered_h{h}_{cap}_{skip}_{steps}.json.gz';f.write_bytes(gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0));print('PASS real complete universal ground count',ct,'/ tested',len(out),flush=True)
+if __name__=='__main__':main(*map(int,sys.argv[1:]))
+
+@NMF_END
+@NMF_TEXT	["all_sign_tied_anchor43.py",0,2307]
+from pathlib import Path
+from collections import Counter
+import gzip,json,sys
+import audit_prefix_atlas43 as aa
+from selfscaled_shear43 import recipes
+from verify_selfscaled_shear43 import inspect
+from verify_overlap_anchor_orders43 import phys
+from verify_ordered_mask_cover43 import ground as g0
+from verify_tied_anchor43 import ground,numeric
+from ordered_tied_anchor43 import search,guard,data
+from ordered_mask_cover43 import get as ordered
+from nested_positive_shear43 import clauses as nesting
+from one_star_generic_protocol43 import run
+W=Path.cwd();O=aa.O;load=lambda f:json.loads(gzip.decompress(f.read_bytes()))
+def main():
+ v=load(O/'tied_anchor_hard43.json.gz');files={t[0]for t in v};db={nm:{x[0]:x for x in load(O/(nm+'.json.gz'))}for nm in files};out=[];ct=Counter()
+ for nm,ix,E,w0,p0,plain in v:
+  if plain:continue
+  h=len(E);q=max(E).bit_length();_,_,wt,st,_,old,ordc,sh,os=db[nm][ix];assert st=='sat';fix=nesting(E)|{phys(E,*z)[-1]for z in ordc}|{inspect(E,z)[4]for z in sh}|{g0(E,h-1,z)[0]for w,z in os};box=[];orig=aa.solve
+  try:
+   def collect(c,n):box.append(c);return True
+   aa.solve=collect;aa.audit(tuple(E),old,fix)
+  finally:aa.solve=orig
+  base=box[0];more={};new={};new[guard(E,p0)]=(w0,p0);st,w=run(E,r=h-1,extra=base|set(new))
+  for step in range(86):
+   if st!='sat':break
+   oo=ordered(E,w,h-1,cap=5);ss=[]
+   for d in [-1,*range(q)]:
+    ss.extend(search(E,w,h-1,d=d,cap=3))
+    if len(ss)>=7:break
+   if not ss and not oo:break
+   for f,z in oo:more[f]=(w,z)
+   for z in ss:new[guard(E,z)]=(w,z)
+   st,w=run(E,r=h-1,extra=base|set(new)|set(more))
+  ct[st]+=1;essential=False;cells=0
+  if st=='unsat':
+   F=fix|{g0(E,h-1,z)[0]for s,z in more.values()};tt={ground(E,h-1,z)[0]for s,z in new.values()};assert aa.audit(tuple(E),old,F|tt);essential=not aa.audit(tuple(E),old,F)
+   for s,z in new.values():n,_=numeric(E,h-1,z,s,1554+ix);cells+=n
+  out.append([nm,ix,E,wt,st,essential,list(more.values()),list(new.values())]);print('true unsigned initial order-only misses, add tied',h,ix,wt,st,essential,'joint recipes',len(new),'rational cells',cells,flush=True)
+ (O/'tied_anchor_all_signs43.json.gz').write_bytes(gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0));print('PASS true physical all-sign census',ct,flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["apply_wide_core43.py",0,1148]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'enumerate_rank8_43.cpp').read_text()
+s='#include "wide_core_rank8.hpp"\n'+s
+a='int triple=bc(tri[T]|(two[T]&row));'
+b='''int richMask=tri[T]|(two[T]&row),triple=bc(richMask);
+  if(widecert::known(size,slack,triple))return true;
+  if(triple>0&&triple<slack&&size<=widecert::central[slack-triple+1]){
+    int smallest=99;for(int u=richMask;u;u&=u-1){
+      int bit=u&-u,nn=(row&bit)!=0;for(int z=T;z;z&=z-1)nn+=!!(N[legal[__builtin_ctz(z)]]&bit);
+      if(nn<smallest)smallest=nn;}
+    if(widecert::known(size,slack,triple,smallest))return true;
+  }'''
+assert s.count(a)==1;s=s.replace(a,b);(W/'enumerate_rank8_43_wide.cpp').write_text(s)
+s=(W/'five_forest_43post.cpp').read_text();s='#include "wide_core_rank8.hpp"\n'+s
+a='if(c<n){cost[M]=c;';b='''if(n>=3){int ss=0,mind=99;for(int j=0;j<q;j++)if(!(S>>j&1)){int dg=0;for(int z=M;z;z&=z-1)dg+=(N[__builtin_ctz(z)]>>j)&1;if(dg>=3){ss++;mind=min(mind,dg);}}
+    for(int v=2;v<c&&v<=8;v++)if(widecert::known(n,v,ss,mind)){c=v;break;}}
+   if(c<n){cost[M]=c;'''
+assert s.count(a)==1;s=s.replace(a,b);(W/'wide_rank8_post.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["audit_and_run_chargedcover43.py",0,1142]
+from pathlib import Path
+import sys,time,re,subprocess as sp,os,json
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');f=W/'build_chargedcover43_native.log'
+while not f.is_file()or'chargedcover43 'not in f.read_text():time.sleep(.5)
+for p,q,i,j in [(10,9,910,2),(10,9,304,1),(10,9,890,1),(10,9,309,3),(10,9,988,2),(10,9,496,7),(10,9,1766,3)]:
+ e=dict(os.environ,**params(3937),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD='128',ROW_PREFIX_ID=str(j));v=[];marks=[]
+ for ty in ('privpayer43','chargedcover43'):
+  st=time.monotonic();r=sp.run([D/f'r8_43gen_{ty}',str(p),str(q),'7','43',str(i),str(len(A(p,q)))],env=e,capture_output=True,check=True);v.append(set(r.stdout.splitlines()));n=int(re.search(r'prefix seen (\d+)',r.stderr.decode())[1]);marks.append(n);a=re.search(r'CHARGE43 ([\d/]+)',r.stderr.decode());print('true masks',p,q,i,j,ty,n,len(v[-1]),int(re.search(r'visits (\d+)',r.stderr.decode())[1]),a[1]if a else'',round(time.monotonic()-st),flush=True)
+ assert v[1]<=v[0]and marks[0]==marks[1];print('PASS old full physical prefix census + monotonicity',p,q,i,j,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_and_run_doublehub43.py",0,1134]
+from pathlib import Path
+import sys,time,re,subprocess as sp,os,json
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');f=W/'build_doublehub43_native.log'
+while not f.is_file()or'doublehub43 'not in f.read_text():time.sleep(.5)
+for p,q,i,j in [(10,9,910,2),(9,9,495,7),(10,9,890,1),(9,9,350,5),(10,9,988,2),(9,9,494,2),(9,9,659,9)]:
+ e=dict(os.environ,**params(4137),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD='128',ROW_PREFIX_ID=str(j));v=[];marks=[]
+ for ty in ('chargedcover43','doublehub43'):
+  st=time.monotonic();r=sp.run([D/f'r8_43gen_{ty}',str(p),str(q),'7','43',str(i),str(len(A(p,q)))],env=e,capture_output=True,check=True);v.append(set(r.stdout.splitlines()));n=int(re.search(r'prefix seen (\d+)',r.stderr.decode())[1]);marks.append(n);a=re.search(r'DOUBLEHUB43 ([\d/]+)',r.stderr.decode());print('true masks',p,q,i,j,ty,n,len(v[-1]),int(re.search(r'visits (\d+)',r.stderr.decode())[1]),a[1]if a else'',round(time.monotonic()-st),flush=True)
+ assert v[1]<=v[0]and marks[0]==marks[1];print('PASS old full physical prefix census + monotonicity',p,q,i,j,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_and_run_hyphub43.py",0,1117]
+from pathlib import Path
+import sys,time,re,subprocess as sp,os,json
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');f=W/'build_hyphub43_native.log'
+while not f.is_file()or'hyphub43 'not in f.read_text():time.sleep(.5)
+for p,q,i,j in [(9,9,495,7),(9,9,701,7),(9,9,702,5),(9,9,89,3),(10,9,988,2),(9,9,494,2),(9,9,659,9)]:
+ e=dict(os.environ,**params(4337),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD='128',ROW_PREFIX_ID=str(j));v=[];marks=[]
+ for ty in ('doublehub43','hyphub43'):
+  st=time.monotonic();r=sp.run([D/f'r8_43gen_{ty}',str(p),str(q),'7','43',str(i),str(len(A(p,q)))],env=e,capture_output=True,check=True);v.append(set(r.stdout.splitlines()));n=int(re.search(r'prefix seen (\d+)',r.stderr.decode())[1]);marks.append(n);a=re.search(r'HYP_HUB43 ([\d/]+)',r.stderr.decode());print('true masks',p,q,i,j,ty,n,len(v[-1]),int(re.search(r'visits (\d+)',r.stderr.decode())[1]),a[1]if a else'',round(time.monotonic()-st),flush=True)
+ assert v[1]<=v[0]and marks[0]==marks[1];print('PASS old full physical prefix census + monotonicity',p,q,i,j,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_and_run_privpayer43.py",0,1134]
+from pathlib import Path
+import sys,time,re,subprocess as sp,os,json
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');f=W/'build_private_payer43_native.log'
+while not f.is_file()or'privpayer43 'not in f.read_text():time.sleep(.5)
+for p,q,i,j in [(10,9,910,2),(9,9,495,7),(10,9,890,1),(9,9,350,5),(10,9,988,2),(9,9,494,2),(9,9,659,9)]:
+ e=dict(os.environ,**params(3737),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD='128',ROW_PREFIX_ID=str(j));v=[];marks=[]
+ for ty in ('rectcone43','privpayer43'):
+  st=time.monotonic();r=sp.run([D/f'r8_43gen_{ty}',str(p),str(q),'7','43',str(i),str(len(A(p,q)))],env=e,capture_output=True,check=True);v.append(set(r.stdout.splitlines()));n=int(re.search(r'prefix seen (\d+)',r.stderr.decode())[1]);marks.append(n);a=re.search(r'PRIVPAYER43 ([\d/]+)',r.stderr.decode());print('true masks',p,q,i,j,ty,n,len(v[-1]),int(re.search(r'visits (\d+)',r.stderr.decode())[1]),a[1]if a else'',round(time.monotonic()-st),flush=True)
+ assert v[1]<=v[0]and marks[0]==marks[1];print('PASS old full physical prefix census + monotonicity',p,q,i,j,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_and_run_rectcone43.py",0,1119]
+from pathlib import Path
+import sys,hashlib,time,re,subprocess as sp,os,json
+from rank9_critical_transfer import A
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+while not (W/'qa_build_rectcone43_native.log').is_file()or'rectcone43 built'not in(W/'qa_build_rectcone43_native.log').read_text():time.sleep(1)
+from m43_pairinc_modes import params
+for i,j in [(890,1),(910,2),(988,2),(304,1),(309,3),(496,7)]:
+ e=dict(os.environ,**params(3337),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD='128',ROW_PREFIX_ID=str(j));v=[];marks=[]
+ for ty in ('scaffold43','rectcone43'):
+  st=time.monotonic();r=sp.run([D/f'r8_43gen_{ty}','10','9','7','43',str(i),str(len(A(10,9)))],env=e,capture_output=True,check=True);v.append(set(r.stdout.splitlines()));n=int(re.search(r'prefix seen (\d+)',r.stderr.decode())[1]);marks.append(n);a=re.search(r'RECT-CONE43 ([\d/]+)',r.stderr.decode());print('true masks',i,j,ty,n,len(v[-1]),int(re.search(r'visits (\d+)',r.stderr.decode())[1]),a[1]if a else'',round(time.monotonic()-st),flush=True)
+ assert v[1]<=v[0]and marks[0]==marks[1];print('PASS old full physical prefix census + monotonicity',i,j,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_m43_final_11x9.py",0,3141]
+"""Frozen five-size union, seven late 9x11 words, original unlimited physical transpose, and second original orientation for #1966. Option --rerun executes all seven native unmodified trees again."""
+from pathlib import Path
+import json,re,hashlib,sys,subprocess,os,itertools
+w=Path(__file__).resolve().parent
+def s(n):return sorted(x[::-1]for x in itertools.combinations_with_replacement(range(2,8),n)if sum(x)==43)
+def score(x):return sum(max(2*i*(d-i)+i*(i-1)//2 for i in range(d+1))for d in x)
+def words(p,q):return[(a,b)for a in s(p)for b in s(q)if score(a)>=q*(q-1)and score(b)>=p*(p-1)]
+A=words(11,9);B=words(9,11);D={x:i for i,x in enumerate(B)};assert len(A)==len(B)==14700
+old=json.loads((w/'m43_0117_open_ids.json').read_bytes())['11x9'];assert old==[296,320,790,1966,1970,2264,3445]
+F=w/'rank8_m43_DIM119_20261129_0127.json';f=json.loads(F.read_bytes());assert hashlib.sha256(F.read_bytes()).hexdigest()=='aed49a1e04b238f7239545427df8ee0f56dcaecfa56165121a7ede81bdfbe7b4'and f['sizes']['11x9']['union_closed']==7704 and not f['sizes']['11x9']['still_open']
+U=w/'rank8_m43_tail'/'0117_11x9_11x9_300000000_96_0of1g1';new=0;orig=0;tested=set()
+def inspect(p,q,j,tag,i,A0):
+ z=w/'rank8_m43_emitted'/f'{p}x{q}_{j}_{tag}';meta=json.loads((z/'original-degree.json').read_bytes());lines=[(z/f'{s}.log').read_text().strip()for s in ['gen','color','order','sg','exp']];lg=lines[0]
+ assert(meta['base'],meta['physical'],meta['mod'],meta['node_limit'],meta['native_order'],meta['degreeWords'])==(i,j,len(A0),None,int(tag)-30,[list(v)for v in A0[j]])
+ assert (z/'OK').read_text().strip()==' '.join(lines)and all(not(z/s).read_bytes()for s in ['gen','color','order','sg','exp'])
+ assert 'leaves 0 paritysurvivorleaves 0 parityorbits 0 'in lg and 'prefix seen 0 visited 0 id 0 mod 0 degcases 14700'in lg and lines[-1].endswith('forest 0 failed 0');res=int(re.search(r'visits (\d+)',lg).group(1))
+ if '--rerun'in sys.argv:
+  env={k:v for k,v in os.environ.items()if not k.startswith('ROW_PREFIX')and k not in('FLIP_DEGREE','ROW_CLASS_ORDER','SIG_ASC','COL_REVERSE')};env['ROW_ORDER']=str(meta['native_order'])
+  x=subprocess.run(['/tmp/euler_nmf_work/r8_43gen',*map(str,(p,q,7,43,j,len(A0)))],env=env,capture_output=True,check=True);assert not x.stdout and x.stderr.decode().strip()==lg
+ return res
+for z in sorted(U.glob('*.OK')):
+ ln=z.with_suffix('.words').read_text().split();i,sc,n,e,a,b=ln;i=int(i);a0,b0=A[i];assert i not in tested and(sc,e,a,b)==('C','0',''.join(map(str,a0)),''.join(map(str,b0)))and int(n)<300000000
+ j=D[b0,a0];o=inspect(9,11,j,33,i,B);new+=int(n);orig+=o;tested.add(i);print(i,a,b,'native-transpose',j,'new nodes',n,'old nodes',o,flush=True)
+assert sorted(tested)==old and new==52646365 and orig==566611156,(new,orig);print('PASS: same seven full words, new nodes',new,'opposite-shore original unbounded nodes',orig,'zero shapes')
+o=inspect(11,9,1966,33,1966,A);assert o==12506849;print('PASS last canonical #1966 another original tree in base orientation:',o,'zero shapes')
+
+o=inspect(9,11,D[A[1966][::-1]],31,1966,B);assert o==1033133762;print("PASS another transpose order for #1966:",o,"true nodes, zero shapes")
+
+@NMF_END
+@NMF_TEXT	["audit_m43_incremental_delta.py",0,2924]
+"""Quick exact chain check, not a substitute for occasional from-zero full replays. Both manifest hashes and previous per-size closed bitmaps verified.
+Usage: python3 -B audit_m43_incremental_delta.py 0257 0327. A fresh .base.json (already complete raw shard replayer output) for next must exist."""
+import json,sys,hashlib,itertools,datetime
+from pathlib import Path
+from functools import cache
+from audit_m43_tail_helpers import add,complete_individual
+from run_m43_census import S,g
+W=Path(__file__).resolve().parent;p,n=sys.argv[1:3];f=W/f'rank8_m43_20261129_{p}.json';nf=W/f'rank8_m43_20261129_{n}.base.json';O=json.loads(f.read_bytes());N=json.loads(nf.read_bytes());oldwords=json.loads((W/f'm43_{p}_open_ids.json').read_bytes())
+cut=datetime.datetime.fromisoformat(N['cutoff_utc']).timestamp();prev=datetime.datetime.fromisoformat(O['cutoff_utc']).timestamp();assert cut>prev
+dig=lambda z:hashlib.sha256(z).hexdigest()
+assert dig((W/O['full']['file']).read_bytes())==O['full']['sha256']
+@cache
+def A(p,q):return[(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and g(a)>=q*(q-1)and g(b)>=p*(p-1)]
+K={};idx={};proved={};pp={}
+for key,x in N['sizes'].items():
+ a,b=map(int,key.split('x'));L=A(a,b);idx[key]={v:i for i,v in enumerate(L)};K[key]={i for i,(u,v)in enumerate(L)if u.count(2)<=a-8 and v.count(2)<=b-8};seen=K[key]-set(oldwords[key]);assert len(seen)==O['sizes'][key]['union_closed'];bits=bytes(sum(1<<t for t in range(8)if 8*i+t in seen)for i in range((len(L)+7)//8));assert dig(bits)==O['sizes'][key]['closed_raw_index_bits_sha256']
+ pp[key]=set(seen);proved[key]=seen|{i for i in K[key]if str(i%x['mod'])in x['receipts']}
+census={str(x.parent.name+'/'+x.name)for x in (W/'rank8_m43_census').glob('*/*.OK')if x.stat().st_mtime<=cut};assert census==set(O['census'])
+news=lambda dr,pat,fro,form: sorted(form(x)for x in (W/dr).glob(pat)if form(x)not in fro and x.stat().st_mtime<=cut)
+u=news('rank8_m43_tail','*/*.OK',O['targeted'],lambda x:x.parent.name+'/'+x.name);v=news('rank8_m43_emitted','*/OK',O['whole_individual'],lambda x:x.parent.name)
+add(W,{'targeted':u},cut,None,A,idx,K,proved);complete_individual(W,{'whole_individual':v},cut,A,idx,K,proved)
+from audit_m43_word_partition import add as add_partitions
+newparts=news('rank8_m43_word_partitions','*/proof.json',O.get('word_partitions',{}),lambda x:x.parent.name)
+if newparts:add_partitions(W,{'word_partitions':newparts},cut,A,idx,K,proved)
+print('new complete unclipped native word-partitions',len(newparts))
+for key in sorted(K):print(key,len(proved[key]),'/',len(K[key]),'open',len(K[key]-proved[key]),'gain',len(proved[key]-pp[key]))
+closed=sum(map(len,proved.values()));tot=sum(map(len,K.values()));print('PASS chain increment',dig(f.read_bytes()),dig(nf.read_bytes()),N['cutoff_utc'],'new exact receipts',len(u),len(v),'verified from previous checkpoints and freshly checked complete shards:',closed,'/',tot,'remaining',tot-closed,flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_m43_tail_helpers.py",0,5552]
+"""V1 targeted proof import. Checks exact selected word list, actual labels, transposition, input hash and generator iffC receipt."""
+import datetime,hashlib,json,random,re
+from pathlib import Path
+def add(W,old,cut,census,A,idx,K,proved):
+ Z=W/'rank8_m43_tail';tail={};targetCache={}
+ bundle_names=sorted(old['targeted']) if old is not None else sorted(str(x.parent.name+'/'+x.name)for x in Z.glob('*/*.OK')if x.stat().st_mtime<=cut)
+ digest=lambda d:hashlib.sha256(d).hexdigest();parse=lambda s:tuple(map(int,s.split('x')))
+ for name in bundle_names:
+  f=Z/name;z=f.parent;run,key,phys,cap_,order_,part_=z.name.split('_');cap,order=map(int,(cap_,order_));gsize=int(part_.split('g')[1])if 'g'in part_ else 8;zz=part_.split('g')[0];part,np=map(int,zz.split('of'));assert 1<=gsize<=32;g=int(f.stem)
+  P,Q=parse(key);p,q=parse(phys);A0=A(P,Q);a0=A(p,q);assert sorted((p,q))==[Q,P]and q>=9 and cap>0
+  if z.name not in targetCache:
+   F=W/f'm43_{run}_open_ids.json';dat=F.read_bytes();t=json.loads(dat)[key];assert len(set(t))==len(t)and all(i in K[key]for i in t)
+   pidx={a:i for i,a in enumerate(a0)};nn=sorted(pidx[A0[i]if P==p else A0[i][::-1]]for i in t if i%np==part)
+   random.Random(20261128+P*3+Q).shuffle(nn);targetCache[z.name]=(nn,digest(dat))
+  nn,openhash=targetCache[z.name];ids=sorted(nn[gsize*g:gsize*g+gsize]);assert ids
+  raw={s:(z/f'{g}.{s}').read_bytes()for s in ('words','log','ids','OK')};assert raw['ids']==''.join(str(j)+'\n'for j in ids).encode()
+  receipt=json.loads(raw['OK']);lines=raw['words'].decode().splitlines();assert len(lines)==len(ids);stats={'C':0,'?':0,'E':0};n=e=0
+  for j,line in zip(ids,lines):
+   si,mode,u,v,ar,co=line.split();u,v=map(int,(u,v));a,b=a0[j]
+   assert int(si)==j and (ar,co)==(''.join(map(str,a)),''.join(map(str,b)))and mode in stats and 0<=v<=u<=cap
+   if mode=='C':assert not v;proved[key].add(idx[key][(a,b)if P==p else(b,a)])
+   if mode=='E':assert v
+   if mode=='?':assert u==cap
+   stats[mode]+=1;n+=u;e+=v
+  log=raw['log'].decode().strip();assert log.startswith(f'{p} {q} visits {n} ')and f'parityorbits {e} 'in log and f'prefix seen 0 visited 0 id 0 mod 0 degcases {len(a0)}'in log
+  assert receipt==dict(C=stats['C'],bounded=stats['?'],emitclasses=stats['E'],nodes=n,orbits=e,gen=digest(raw['log']),words=digest(raw['words']),ids=digest(raw['ids']),originalOpen=openhash)
+  tail[name]=digest(raw['OK'])
+ return tail
+
+def complete_individual(W,old,cut,A,idx,K,proved):
+ Z=W/'rank8_m43_emitted';out={}
+ names=sorted(old['whole_individual'])if old is not None else sorted(f.parent.name for f in Z.glob('*/OK')if f.stat().st_mtime<=cut)
+ for key in names:
+  phys,num,order=key.split('_');p,q=map(int,phys.split('x'));i=int(num);z=Z/key;pp=max(p,q);qq=min(p,q);norm=f'{pp}x{qq}';AA=A(p,q);a,b=AA[i];j=idx[norm][(a,b)if p>=q else(b,a)];assert j in K[norm]
+  files=['gen','color','order','sg','exp'];raw=[(z/f'{s}.log').read_bytes()for s in files];lines=[s.decode().strip()for s in raw];text=(z/'OK').read_bytes();assert text.decode().strip()==' '.join(lines)
+  lg,lc,lo,ls,le=lines;assert lg.startswith(f'{p} {q} visits ')and f'prefix seen 0 visited 0 id 0 mod 0 degcases {len(AA)}'in lg;em=int(re.search(r'parityorbits (\d+)',lg).group(1));assert em>=0
+  if int(order)in(31,33):
+   meta=json.loads((z/"original-degree.json").read_bytes());assert meta["physical"]==i and meta["base"]==j and meta["degreeWords"]==[list(a),list(b)]and meta["native_order"]==int(order)-30 and meta["mod"]==len(AA)and meta["node_limit"]is None
+  elif int(order)in(101,103,111,113):
+   meta=json.loads((z/"original-degree.json").read_bytes());pr=json.loads((W/"rank8_m43_degree_probes"/meta["probe_source"]).read_bytes());b0=pr["best"];fl=int(order)>=110;no=int(order)-100-10*fl
+   assert meta["physical"]==i and meta["base"]==j and meta["degreeWords"]==[list(a),list(b)] and meta["native_order"]==no and meta["flip"]==fl and (not fl or p==q) and meta["mod"]==len(AA)and meta["node_limit"] is None
+   assert b0 in pr["probe"] and (b0["p"],b0["q"],b0["index"],b0["T"],b0["order"],b0["flip"])==(p,q,i,len(AA),no,fl)and pr["native_proof"]==key and pr["actualNodes"]==int(re.search(r'visits (\d+)',lg)[1])
+  elif int(order)>=1100:
+   assert em>0;meta=json.loads((z/'advanced-degree.json').read_bytes());ss=W/meta['source'];so=ss.with_suffix('.OK')
+   assert meta['physical']==i and meta['canonical']==j and meta['degree']==[list(a),list(b)] and meta['native_order']==int(order)-1000 and meta['cap'] is None
+   assert hashlib.sha256(ss.read_bytes()).hexdigest()==meta['source_sha'] and hashlib.sha256(so.read_bytes()).hexdigest()==meta['source_receipt_sha']
+   assert meta['emits']==em and meta['visits']==int(re.search(r'visits (\d+)',lg)[1]);ln=f"{i} E {meta['visits']} {em} {''.join(map(str,a))} {''.join(map(str,b))}";assert ln in ss.read_text().splitlines()
+  else:assert em>0
+  ok,tot,rem=map(int,re.search(r'all-shape conflict coloring: (\d+)/(\d+) remainder (\d+)',lc).groups());assert ok+rem==tot==em
+  t,unused,left=map(int,re.search(r'(\d+) tested, (\d+) remaining without peel, (\d+) remaining after one optional peel',lo).groups());assert t==rem and t>=unused>=left
+  sh,end=map(int,re.search(r'shapes (\d+) xor-signs \d+ tree nodes \d+ propagated complete \d+ terminal (\d+)',ls).groups());ex,bad=map(int,re.search(r'shapes (\d+) parity \d+ merge \d+ elbow \d+ forest \d+ failed (\d+)\s*$',le).groups());assert sh==left and ex==end and bad==0
+  assert [len((z/s).read_bytes().splitlines())for s in files]==[em,rem,left,end,bad]
+  out[key]=hashlib.sha256(text).hexdigest();proved[norm].add(j)
+ return out
+
+@NMF_END
+@NMF_TEXT	["audit_m43_word_partition.py",0,11919]
+"""Check disjoint, exhaustive depth-h shard witnesses for one known 43-cell degree word, no node limits. Used only in later cuts."""
+import hashlib,json,re
+from pathlib import Path
+from m43_survivor_modes import parameters
+sh=lambda z:hashlib.sha256(z).hexdigest()
+def validate(z,A,idx):
+ raw=(z/'proof.json').read_bytes();m=json.loads(raw);p,q=m['p'],m['q'];T=len(A(p,q));assert T==m['T'];i=m['raw'];tag=m['mode'];H=m['depth'];L=m['mod'];assert 2<=H<=5 and 2<=L<=128
+ key=f'{max(p,q)}x{min(p,q)}';ab=A(p,q)[i];ci=idx[key][ab if p>=q else ab[::-1]]
+ assert z.name==f'{p}x{q}_{i}_{tag}_d{H}_m{L}'and m['degrees']==[list(a)for a in ab]and m['node_limit']is None
+ if p<q:assert m.get('variant')=='remaining-transpose-v3'and m['canonical_raw']==ci
+ else:assert ci==i
+ if m.get('variant')in('remaining-shore-v2','remaining-transpose-v3'):
+  from m43_pairinc_modes import params,exe
+  assert (p,q)in([(9,10)]if p<q else [(9,9),(10,9)])and H==4 and L in(8,16,32)and m['orderEnv']==params(tag)and m['generator']==exe(tag)
+  assert m['native_source_sha']==sh((z.parent.parent/f'enumerate_rank8_43_{exe(tag)}.cpp').read_bytes())
+  if m['generator']=='hyphub43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_hyphub43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'hypothetical_hub43.hpp', 'doublehub_mark43.hpp', 'charged_donor_cover43.hpp', 'private_payers_cone43.hpp', 'rect_cone_minor43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='doublehub43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_doublehub43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'doublehub_mark43.hpp', 'charged_donor_cover43.hpp', 'private_payers_cone43.hpp', 'rect_cone_minor43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='chargedcover43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_chargedcover43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'charged_donor_cover43.hpp', 'private_payers_cone43.hpp', 'rect_cone_minor43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='privpayer43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_privpayer43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'private_payers_cone43.hpp', 'rect_cone_minor43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='rectcone43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_rectcone43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'rect_cone_minor43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='scaffold43':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_scaffold43.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp', 'scaffold43_native.hpp', 'scaffold43_frozen_1657.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+   assert sh((root/'m43_1657_open_ids.json').read_bytes())=='7034ae50e8106ba02d0d0defd9786f81d1ad70c2f99fdce3c60c4bf00ffd9c2e'
+  if m['generator']=='orderedfast':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_orderedfast.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}==set(['verified_prefix_atlas43_v2.hpp', 'verified_atlas43_v2_digest.hpp', 'verified_prefix_ordered43_ext5.hpp', 'verified_ordered43_ext5_digest.hpp', 'fast_ordered_lookup43.hpp']) and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for stem in ('verified_atlas43_v2','verified_ordered43_ext5'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/(stem+'_digest.hpp')).read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin'/(stem+'.bin')).read_bytes())
+  if m['generator']=='prefixshear':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_prefixshear.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}=={'verified_prefix_atlas43_v2.hpp','verified_atlas43_v2_digest.hpp','verified_prefix_atlas43_shear.hpp','verified_atlas43_shear_digest.hpp'} and all(sh((root/f).read_bytes())==h for f,h in hh)
+   for vers in ('v2','shear'):
+    hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/f'verified_atlas43_{vers}_digest.hpp').read_text(),re.M)[1];assert hv==sh((root/f'nmf_recovery_bin/verified_atlas43_{vers}.bin').read_bytes())
+  if m['generator']=='prefixatlas2':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_prefixatlas2.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}=={'verified_prefix_atlas43_v2.hpp','verified_atlas43_v2_digest.hpp'} and all(sh((root/f).read_bytes())==h for f,h in hh)
+   hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/'verified_atlas43_v2_digest.hpp').read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin/verified_atlas43_v2.bin').read_bytes())
+  if m['generator']=='prefixatlas':
+   root=z.parent.parent;src=(root/'enumerate_rank8_43_prefixatlas.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}=={'verified_prefix_atlas43.hpp','verified_atlas43_v1_digest.hpp'} and all(sh((root/f).read_bytes())==h for f,h in hh)
+   hv=re.search(r'^// exact file SHA256 ([0-9a-f]{64})$',(root/'verified_atlas43_v1_digest.hpp').read_text(),re.M)[1];assert hv==sh((root/'nmf_recovery_bin/verified_atlas43_v1.bin').read_bytes())
+  if m['generator']=='localforest':
+   src=(z.parent.parent/'enumerate_rank8_43_localforest.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}=={'local_forest_star43.hpp','local_forest_native43.hpp'} and all(sh((z.parent.parent/f).read_bytes())==h for f,h in hh)
+  if m['generator']=='projectedcrit':
+   src=(z.parent.parent/'enumerate_rank8_43_projectedcrit.cpp').read_text();hh=re.findall(r'^// immutable-local-header ([^/ ]+\.hpp) ([0-9a-f]{64})$',src,re.M);assert {f for f,h in hh}=={'shared_critical_shapes43.hpp','projected_critical43.hpp'} and all(sh((z.parent.parent/f).read_bytes())==h for f,h in hh)
+ else:
+  assert p==q==10 and m['orderEnv']==parameters(tag)
+  if 'generator'in m:assert m['generator']=='pairinc'and L==8 and H==4
+ assert set(m['shards'])=={str(j)for j in range(L)};N=None;st=[0]*6
+ for j in range(L):
+  data=[(z/f'{j}.{s}.log').read_bytes()for s in ('gen','color','order','sg','exp')];Q=[x.decode().strip()for x in data];g,c,o,s,e=Q;ok=(z/f'{j}.OK').read_bytes();assert ok==(' '.join(Q)+'\n').encode()and m['shards'][str(j)]==sh(ok)
+  assert g.startswith(f'{p} {q} visits ');v=int(re.search(r'visits (\d+)',g)[1]);em=int(re.search(r'parityorbits (\d+)',g)[1]);nn,nv,a,b,t=map(int,re.search(r'prefix seen (\d+) visited (\d+) id (\d+) mod (\d+) degcases (\d+)\s*$',g).groups());assert(a,b,t)==(j,L,T)and nv==nn//L+(j<nn%L)
+  if N is None:N=nn
+  assert nn==N
+  good,tot,rem=map(int,re.search(r'all-shape conflict coloring: (\d+)/(\d+) remainder (\d+)',c).groups());assert good+rem==tot==em
+  t,mid,left=map(int,re.search(r'(\d+) tested, (\d+) remaining without peel, (\d+) remaining after one optional peel',o).groups());assert t==rem and t>=mid>=left
+  sg,term=map(int,re.search(r'shapes (\d+) xor-signs \d+ tree nodes \d+ propagated complete \d+ terminal (\d+)',s).groups());sg2,bad=map(int,re.search(r'shapes (\d+) parity \d+ merge \d+ elbow \d+ forest \d+ failed (\d+)\s*$',e).groups());assert sg==left and sg2==term and bad==0
+  counts=[len((z/f'{j}.{suffix}').read_bytes().splitlines())for suffix in ('gen','color','order','sg','exp')];assert counts==[em,rem,left,term,0]
+  for k,w in enumerate([v,em,rem,left,term,nv]):st[k]+=w
+ assert st[-1]==N and m['prefix_count']==N and m['stats']==st
+ return sh(raw),key,ci
+def add(W,old,cut,A,idx,K,proved):
+ Z=W/'rank8_m43_word_partitions';out={}
+ names=sorted(old['word_partitions'])if old is not None else sorted(f.parent.name for f in Z.glob('*/proof.json')if f.stat().st_mtime<=cut)
+ for name in names:
+  h,k,i=validate(Z/name,A,idx);assert i in K[k];proved[k].add(i);out[name]=h
+ return out
+
+@NMF_END
+@NMF_TEXT	["audit_one_star_generic43.py",0,2111]
+"""Independent audit: the unnamed Hall/edge/triangle event SAT encoding isn't imported. UNSAT: generate literal sufficient whole-row partitions using the original cell graph; SAT model: exhaustive minimum number of forest groups by different DP on every candidate D, both orientations."""
+import re,ast,itertools as it
+from pathlib import Path
+from last112_forest_protocol import Proof,U,ctx,ev,L
+from verify_forest_merge_protocol import groups
+W=Path.cwd();ans=[0,0]
+for line in (W/'qa_one_star_generic43.log').read_text().splitlines():
+ if ' only intrinsic'not in line:continue
+ t=line.split(' only intrinsic');p=ast.literal_eval(t[0].split(' ',1)[1]);a,w=ast.literal_eval(t[1].split('row-count ',1)[1].split(' plus charged')[0]);h=Proof(tuple(p),8);n=len(p)
+ if a=='sat':
+  for k in range(2):
+   E=h.E[k];g=h.G[k];P=[sum(1<<j for j in U(e)if w>>g[i,j]&1)for i,e in enumerate(E)]
+   for c in [-1,*range(n)]:
+    D=0 if c<0 else 1<<c;(_,x),(rr,y)=groups(E,P,D);assert rr>8-int(c>=0),(p,k,c,rr,w)
+  ans[0]+=1
+ else:
+  assert a=='unsat';cl=set();v=(1<<n)-1
+  for k in range(2):
+   E=h.E[k]
+   for c in [-1,*range(n)]:
+    d=0 if c<0 else 1<<c;w=(1<<n)-1 if not d else sum(1<<i for i,e in enumerate(E)if e&d);R=U(w)
+    def add(z,*gl):
+     t=v^z
+     for x in gl:assert x&t==x;t^=x
+     B=h.candidate(k,d,z,gl+tuple(1<<i for i in U(t)))
+     assert B is not None;cl.add(B)
+    if not d:
+     for i in R:add(1<<i)
+     for i,j in it.combinations(R,2):add(0,(1<<i)|(1<<j))
+     continue
+    for i,j in it.combinations(R,2):add((1<<i)|(1<<j))
+    for i,j,g in it.combinations(R,3):
+     b=(1<<i)|(1<<j)|(1<<g);add(0,b)
+     for u in [i,j,g]:add(1<<u,b^(1<<u))
+    for i,j,g,f in it.combinations(R,4):
+     b=(1<<i)|(1<<j)|(1<<g)|(1<<f)
+     for a0 in [j,g,f]:u=1<<i|1<<a0;add(0,u,b^u)
+  s=ev(h.ctx,'\n'.join('(assert '+x+')'for x in cl)+'\n(check-sat)');assert s=='unsat',(p,s);ans[1]+=1
+ L.Z3_del_context(h.ctx);print('shape replay',a,p,flush=True)
+assert ans==[11,22];print('PASS DP on all 11 explicit generic prime sign witnesses + 22 independent full partition-form UNSAT; all 33 leftovers covered',flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_prefix_atlas43.py",0,3669]
+"""Independent sign formulas for positive generic forest groups, via explicit 4- and 6-cycles on physical rows; compact version never calls production pair, triangle, or source-rule constructors."""
+from pathlib import Path
+from itertools import combinations
+from functools import cache
+from verify_shared_critical_z3 import solve,Or,Not,And
+from universal_prefix_atlas43 import O,queue
+import json,gzip,sys,re,fcntl
+W=Path.cwd()
+def audit(E,rr,extra=()):
+ n=len(E);q=max(E).bit_length();A={}
+ for i,z in enumerate(E):
+  for j in range(q):
+   if z>>j&1:A[i,j]=len(A)
+ tabs=(A,{(j,i):k for(i,j),k in A.items()});cla=set(extra);v=lambda u:'x'+str(u)
+ @cache
+ def compatible(side,d,g):
+  G=tabs[side];term=[];J={j for(i,j)in G if i in g and j!=d}
+  for j in J:
+   obs=[v(G[i,j])for i in g if(i,j)in G]
+   term.extend(f'(= {a} {b})'for a,b in combinations(obs,2))
+  for i,h in combinations(g,2):
+   overlap=[j for j in J if(i,j)in G and(h,j)in G]
+   for a,b in combinations(overlap,2):term.append(Not(And([v(G[i,a]),v(G[i,b]),v(G[h,a]),v(G[h,b])])))
+  if len(g)==3:
+   a,b,c=g
+   for j in J:
+    for k in J-{j}:
+     for l in J-{j,k}:
+      es=[(a,j),(b,j),(b,k),(c,k),(c,l),(a,l)]
+      if all(z in G for z in es):term.append(Not(And([v(G[z])for z in es])))
+  return frozenset(term)
+ for side,g in enumerate(tabs):
+  if len({i for i,j in g})!=n:continue
+  Q=sorted(set(j for i,j in g))
+  for d in [-1,*Q]:
+   R=range(n)if d<0 else[i for i in range(n)if(i,d)in g]
+   @cache
+   def zero(i):return frozenset(Not(v(z))for(h,j),z in g.items()if h==i and j!=d)
+   def cond(Z,*blocks):
+    tt=set()
+    for a in Z:tt.update(zero(a))
+    for B in blocks:tt.update(compatible(side,d,tuple(sorted(B))))
+    cla.add(Not(And(sorted(tt))))
+   if d<0:
+    for i in R:cond((i,))
+    for i,j in combinations(R,2):cond((),(i,j))
+   else:
+    for a,b in combinations(R,2):cond((a,b))
+    for g3 in combinations(R,3):
+     cond((),g3)
+     for a in g3:cond((a,),tuple(i for i in g3 if i!=a))
+    for g4 in combinations(R,4):
+     for a in g4[1:]:V=(g4[0],a);cond((),V,tuple(i for i in g4 if i not in V))
+ for side,d,rec in rr:
+  g=tabs[side];assert len({i for i,j in g})==n and len(rec)==(1 if d<0 else 2);used=set();pred=set()
+  for typ,i,T in rec:
+   G={i,T}if typ=='pair'else set(T)|{i};assert not used&G;used|=G
+   if typ=='pair':pred.update(compatible(side,d,tuple(sorted(G))))
+   else:
+    assert typ=='cone'and i not in T
+    for j in {j for h,j in g if h==i and j!=d}:
+     y=g[i,j];H=[g[k,j]for k in T if(k,j)in g]
+     if len(H)==len(T):pred.add(Not(v(y)))
+     for a in H:pred.add(Or([v(y),Not(v(a))]))
+  cla.add(Not(And(sorted(pred))))
+ return not solve(cla,len(A))
+def collect(h0,h1,cap):
+ items=[]
+ for h in range(h0,h1+1):
+  f=O/f'h{h}.inputs.gz'
+  if not f.exists():continue
+  L=json.loads(gzip.decompress(f.read_bytes()))['job'];files=sorted(O.glob(f'h{h}_*.json.gz'),key=lambda d:int(d.name.split('_')[1].split('.')[0]))
+  for d in files:
+   for i,tag,w,p in json.loads(gzip.decompress(d.read_bytes())):
+    if tag not in ('cone','forest'):continue
+    E=tuple(L[i][0]);items.append([h,i,E,p,tag, L[i][1]])
+    if len(items)>=cap:return items
+ return items
+if __name__=='__main__':
+ h1,h2,cap=map(int,sys.argv[1:4]);L=collect(h1,h2,cap);fn=O/f'groundverified_{h1}_{h2}_{cap}.json.gz';out=[]
+ for h,i,E,p,tag,weight in L:
+  assert audit(E,p),(E,i);out.append([h,i,E,p,tag,weight]);print('UNSAT independent explicit private cycles & completed conic recipes',h,i,E,len(p),weight,flush=True)
+ fn.write_bytes(gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0));print('PASS frozen ground truth independent cylinders',len(out),sum(z[-1]for z in out),flush=True)
+
+@NMF_END
+@NMF_TEXT	["audit_rank8_m43_snapshot.py",0,4552]
+"""Freeze a strictly deduplicated original 43-cell proving checkpoint without counting any interrupted job.
+From this directory: python3 -B audit_rank8_m43_snapshot.py --freeze rank8_m43_YYYYMMDD_HHMM.json
+Then verify the frozen cut even after more shards close: python3 -B audit_rank8_m43_snapshot.py --check FILE
+Untested future degree words and partial prefixes are never charged. Parent theorem K(8)>=42 remains separate.
+"""
+import argparse,collections,datetime,hashlib,itertools,json,re,sys,os
+from pathlib import Path
+from functools import cache
+D=Path(__file__).resolve().parent;W=D/'rank8_m43_work'
+size=((9,9,256),(10,9,256),(11,9,256),(12,9,128),(10,10,256),(11,10,256),(12,10,64),(11,11,64))
+expect={(9,9):(4851,2628),(10,9):(13426,7344),(11,9):(14700,7704),(12,9):(9864,4094),(10,10):(9453,5253),(11,10):(20250,10700),(12,10):(3375,348),(11,11):(5565,1953)}
+t=argparse.ArgumentParser();z=t.add_mutually_exclusive_group();z.add_argument('--freeze',type=Path);z.add_argument('--check',type=Path);o=t.parse_args()
+saved=json.loads(o.check.read_text())if o.check else None
+def iso():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+cut=saved['cutoff_utc']if saved else iso();millis=datetime.datetime.fromisoformat(cut).timestamp();result={'cutoff_utc':cut,'sizes':{}}
+@cache
+def S(n):return sorted(x[::-1]for x in itertools.combinations_with_replacement(range(2,8),n)if sum(x)==43)
+@cache
+def v(a):return sum(max(2*k*(d-k)+k*(k-1)//2 for k in range(d+1)) for d in a)
+def intm(r,s):return int(re.search(r,s).group(1))
+for p,q,mod in size:
+ sizekey=f'{p}x{q}';A=[(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and v(a)>=q*(q-1)and v(b)>=p*(p-1)]
+ kept=[j for j,(a,b)in enumerate(A)if a.count(2)<=p-8 and b.count(2)<=q-8];assert(len(A),len(kept))==expect[p,q]
+ files={}
+ if saved:
+  for key,item in saved['sizes'][sizekey]['receipts'].items():files[int(key)]=W/item['directory']/f'{key}.OK'
+ else:
+  for kind in ('','_wide'):
+   folder=W/f'{p}_{q}_{mod}{kind}'
+   for X in folder.glob('*.OK'):
+    j=int(X.stem);assert 0<=j<mod
+    if X.stat().st_mtime>millis:continue
+    files.setdefault(j,X)
+ receipts={};nodes=orbits=terminals=0
+ for j,X in sorted(files.items()):
+  dat=X.read_bytes();stem=X.parent/f'{j}';pieces=[(X.parent/f'{j}.{s}.log').read_text().strip() for s in ('gen','color','order','sg','exp')]
+  assert dat.decode().strip()==' '.join(pieces)and not (X.parent/f'{j}.exp').stat().st_size
+  g,c,h,s,e=pieces;assert re.search(fr'^{p} {q} visits \d+ ',g)and intm(r'degcases (\d+)$',g)==len(A)
+  n=intm(r'\bvisits (\d+)',g);emit=intm(r'\bparityorbits (\d+)',g)
+  ok,tot,rem=map(int,re.search(r'all-shape conflict coloring: (\d+)/(\d+) remainder (\d+)',c).groups());assert ok+rem==tot==emit
+  M=re.search(r'(\d+) tested, (\d+) remaining without peel, (\d+) remaining after one optional peel',h);y,u,t=map(int,M.groups());assert y==rem and y>=u>=t
+  sh,term=map(int,re.search(r'shapes (\d+) xor-signs \d+ tree nodes \d+ propagated complete \d+ terminal (\d+)',s).groups());xp,bad=map(int,re.search(r'shapes (\d+) parity \d+ merge \d+ elbow \d+ forest \d+ failed (\d+)\s*$',e).groups());assert sh==t and xp==term and bad==0
+  # independently check raw streaming cardinalities (some stages tag extra fields but keep one shape/sign per nonempty line).
+  for suffix,nlines in [('gen',emit),('color',rem),('order',t),('sg',term),('exp',bad)]:
+   with(X.parent/f'{j}.{suffix}').open('rb')as raw:assert sum(bool(line.strip())for line in raw)==nlines,(p,q,j,suffix,nlines)
+  receipts[str(j)]={'directory':X.parent.name,'sha256':hashlib.sha256(dat).hexdigest()};nodes+=n;orbits+=emit;terminals+=term
+ done=sum(j%mod in files for j in kept)
+ R={'raw':len(A),'thin':len(A)-len(kept),'after_thin':len(kept),'verified_after_thin':done,'remaining_after_thin':len(kept)-done,'mod':mod,'checked_residues':len(files),'complete':done==len(kept),'generation_nodes':nodes,'canonical_shapes':orbits,'terminal_signs':terminals,'receipts':receipts}
+ result['sizes'][sizekey]=R
+ print(f'{sizekey}: {len(files)}/{mod} residues; {done}/{len(kept)} retained; {len(kept)-done} open; nodes {nodes}, canonical {orbits}, terminal {terminals}.',flush=True)
+if saved:assert saved==result
+if o.freeze:
+ with o.freeze.open('x')as f:json.dump(result,f,sort_keys=True,indent=1);f.write('\n')
+print('Complete sizes',sum(v['complete']for v in result['sizes'].values()),'of',len(size),'cutoff',cut,'all available retained',sum(x['verified_after_thin']for x in result['sizes'].values()),'of',sum(x['after_thin']for x in result['sizes'].values()))
+
+@NMF_END
+@NMF_TEXT	["audit_rank8_m43_union.py",0,5546]
+"""Immutable union of completed full residue proofs and bounded exhaustive per-profile proofs.
+Normal orientation P>=Q with true physical degree double words; transpose mapping rederived from degree multisets.
+A bounded '?' item and a finished E item are never certified by the capped generator. Complete C means ZERO outputs.
+Usage in this directory: python3 -B audit_rank8_m43_union.py --freeze name.json   (also freezes name.base.json)
+                         python3 -B audit_rank8_m43_union.py --check name.json
+"""
+import argparse,collections,datetime,functools,hashlib,itertools,json,re,subprocess,sys
+from pathlib import Path
+W=Path(__file__).resolve().parent;Z=W/'rank8_m43_census'
+a=argparse.ArgumentParser();a.add_argument('--open-list',type=Path);a.add_argument('--include-tail',action='store_true');g=a.add_mutually_exclusive_group(required=True);g.add_argument('--freeze',type=Path);g.add_argument('--check',type=Path);o=a.parse_args()
+f=(o.freeze or o.check).resolve();old=json.loads(f.read_text())if o.check else None
+base=f.with_suffix('.base.json')if not old else f.parent/old['full']['file']
+sp=subprocess.run([sys.executable,'-B',str(W/'audit_rank8_m43_snapshot.py'),'--check'if old else'--freeze',str(base)],text=True,capture_output=True);assert sp.returncode==0,sp.stdout+sp.stderr
+bb=json.loads(base.read_bytes());cu=bb['cutoff_utc'];cut=datetime.datetime.fromisoformat(cu).timestamp();res={'cutoff_utc':cu,'full':{'file':base.name,'sha256':hashlib.sha256(base.read_bytes()).hexdigest()},'census':{},'sizes':{}}
+@functools.cache
+def seq(n):return sorted(x[::-1]for x in itertools.combinations_with_replacement(range(2,8),n)if sum(x)==43)
+@functools.cache
+def g(x):return sum(max(2*k*(d-k)+k*(k-1)//2 for k in range(d+1))for d in x)
+@functools.cache
+def A(p,q):return[(x,y)for x in seq(p)for y in seq(q)if(p!=q or x>=y)and g(x)>=q*(q-1)and g(y)>=p*(p-1)]
+idx={};K={};B={};proved={}
+for key,stat in bb['sizes'].items():
+ p,q=map(int,key.split('x'));A0=A(p,q);idx[key]={a:j for j,a in enumerate(A0)};K[key]={j for j,(u,v)in enumerate(A0)if u.count(2)<=p-8 and v.count(2)<=q-8}
+ B[key]={j for j in K[key]if str(j%stat['mod'])in stat['receipts']};assert len(K[key])==stat['after_thin'] and len(B[key])==stat['verified_after_thin'];proved[key]=set()
+bundles=sorted(old['census'])if old else sorted(str(x.parent.name+'/'+x.name)for x in Z.glob('*/*.OK')if x.stat().st_mtime<=cut)
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+for bundle in bundles:
+ F=Z/bundle;d=F.parent;p,q,cap,order=map(int,d.name.split('_'));j=int(F.stem);mod=16;assert 0<=j<mod;words=d/f'{j}.words';lg=d/f'{j}.log'
+ res['census'][bundle]=dict(words=digest(words),gen=digest(lg),receipt=digest(F))
+ used,shapes,thin,closed,left=0,0,0,0,0;expected=A(p,q);norm=f'{max(p,q)}x{min(p,q)}';lines=words.read_text().splitlines();rng=range(j,len(expected),mod);assert len(lines)==len(rng)
+ for line,i in zip(lines,rng):
+  num,mode,v,e,as_,bs_=line.split();u,y=expected[i]
+  assert (int(num),as_,bs_)==(i,''.join(map(str,u)),''.join(map(str,y)));v,e=map(int,(v,e));assert mode in ('?','E','C') and 0<=v<=cap and 0<=e<=v
+  if mode=='?':assert v==cap
+  if mode=='C':assert not e
+  if mode=='E':assert e>0
+  used+=v;shapes+=e
+  ix=idx[norm][(u,y)if p>=q else(y,u)]
+  if ix not in K[norm]:assert(mode,v,e)==('C',0,0);thin+=1
+  elif mode=='C':closed+=1;proved[norm].add(ix)
+  else:left+=1
+ log=lg.read_text().strip();assert re.search(fr'^{p} {q} visits {used} ',log) and f'parityorbits {shapes} 'in log and f'prefix seen 0 visited 0 id 0 mod 0 degcases {len(expected)}'in log
+ assert F.read_text().strip()==f'{len(rng)} raw, {thin} thin, {closed} newly closed among retained, {left} left (overlap with full shards not subtracted), {used} nodes, {shapes} emitted'
+if (old is not None and 'targeted'in old)or(o.include_tail and not old):
+ from audit_m43_tail_helpers import add
+ res['targeted']=add(W,old,cut,res['census'],A,idx,K,proved)
+if(old is not None and 'whole_individual'in old)or(o.include_tail and not old):
+ from audit_m43_tail_helpers import complete_individual
+ res['whole_individual']=complete_individual(W,old,cut,A,idx,K,proved)
+if (old is not None and 'word_partitions' in old) or (old is None and o.include_tail and any(p.stat().st_mtime<=cut for p in (W/'rank8_m43_word_partitions').glob('*/proof.json'))):
+ from audit_m43_word_partition import add as add_partitions
+ res['word_partitions']=add_partitions(W,old,cut,A,idx,K,proved)
+total=open_=0;openwords={}
+for key in sorted(K):
+ ids=B[key]|proved[key];ex=proved[key]-B[key];rem=len(K[key]-ids);total+=len(ids);open_+=rem
+ openwords[key]=sorted(K[key]-ids)
+ packed=bytes(sum((1<<t) for t in range(8)if 8*i+t in ids)for i in range((len(idx[key])+7)//8))
+ res['sizes'][key]={'after_thin':len(K[key]),'full_residues_only':len(B[key]),'bounded_only_after_union':len(ex),'union_closed':len(ids),'still_open':rem,'closed_raw_index_bits_sha256':hashlib.sha256(packed).hexdigest()}
+ print(key,'fully proven',len(ids),'/',len(K[key]),'remaining',rem,': full-residue',len(B[key]),'+ bounded per-profile nonduplicate',len(ex),flush=True)
+if o.open_list:o.open_list.write_text(json.dumps(openwords,separators=(',',':'))+'\n')
+if old:assert old==res
+else:
+ with f.open('x')as h:json.dump(res,h,indent=1,sort_keys=True);h.write('\n')
+print('PASS: nonduplicate exact degree shapes',total,'remaining',open_,'out of',total+open_,'closed whole dimensions',sum(x['still_open']==0 for x in res['sizes'].values()),'of',len(K),'original cutoff',cu,'full receipts plus per-word census bundles',len(bundles))
+
+@NMF_END
+@NMF_TEXT	["batch_live_forest_cones43.py",0,3495]
+"""Nine genuinely OPEN 9×9 degree types at the independently frozen 13:57 checkpoint. Fixed raw mask cohort. Repeated/partially written batches excluded; complete cases never interpreted as entire degree profiles. Capped/unknown = not proved."""
+from pathlib import Path
+from one_star_generic_protocol43 import run
+from disjoint_cone_portfolio43 import get
+from collections import Counter
+import hashlib,json,gzip,sys,time,fcntl,os,itertools
+W=Path.cwd();R=W/'live_1357_forest_batch43';R.mkdir(exist_ok=True);dd=['9x9_336_232_d4_m8','9x9_442_737_d4_m8','9x9_107_1541_d4_m8','9x9_384_232_d4_m8','9x9_538_537_d4_m8','9x9_132_1741_d4_m8','9x9_21_231_d4_m8','9x9_88_537_d4_m8','9x9_18_737_d4_m8']
+def sh(b):return hashlib.sha256(b).hexdigest()
+def init():
+ m=R/'manifest.json';meta={}
+ if m.exists():return json.loads(m.read_bytes())
+ L=json.loads((W/'m43_1357_open_ids.json').read_bytes())
+ for d in dd:
+  i=int(d.split('_')[1]);assert i in L['9x9'];t=W/'rank8_m43_word_partitions'/d;files=sorted(f for f in t.glob('*.gen')if f.stat().st_size and(f.parent/(f.stem+'.OK')).is_file());observed=sorted({tuple(map(int,l.split()))for f in files for l in f.read_bytes().splitlines()});assert observed and all(len(z)==9 and max(z).bit_length()==9 and sum(x.bit_count()for x in z)==43 for z in observed)
+  data=''.join(' '.join(map(str,z))+'\n'for z in observed).encode();compressed=gzip.compress(data,mtime=0);(R/f'{i}.rows.gz').write_bytes(compressed);meta[str(i)]={'directory':d,'total':len(observed),'inputsha':sh(data),'finished_original_numeric_shards':{f.stem:sh((f.parent/(f.stem+'.OK')).read_bytes())for f in files}}
+ m.write_text(json.dumps(meta,sort_keys=True,separators=(',',':'))+'\n');return meta
+def total(meta):
+ ct=Counter();by={}
+ for i,v in meta.items():
+  c=Counter()
+  for f in R.glob(i+'_*.json.gz'):
+   a=json.loads(gzip.decompress(f.read_bytes()));c.update(z[1]for z in a)
+  by[i]=dict(c);ct.update(c)
+ return sum(v['total']for v in meta.values()),ct,by
+def work(one=0,step=1):
+ M=init();print('frozen complete physical residues, no degree type counted',sum(v['total']for v in M.values()),{k:x['total']for k,x in M.items()},flush=True)
+ for j,(key,v)in enumerate(sorted(M.items(),key=lambda t:t[1]['total'])):
+  b=gzip.decompress((R/f'{key}.rows.gz').read_bytes());assert sh(b)==v['inputsha'];ls=[tuple(map(int,t.split()))for t in b.splitlines()]
+  for k in range(0,len(ls),32):
+   if ((k//32)+j)%step!=one:continue
+   target=R/f'{key}_{k}.json.gz'
+   with (R/f'{key}_{k}.lease').open('a')as lock:
+    if target.exists():continue
+    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:continue
+    if target.exists():continue
+    out=[]
+    for idx,p in enumerate(ls[k:k+32],k):
+     sta,w=run(p);ex={};origw=w;num=0
+     while sta=='sat'and num<20:
+      zz=get(p,w);assert all(c not in ex for c,a,g,t in zz)
+      if not zz:break
+      for t,c,j,rr in zz:ex[t]=(c,j,rr)
+      num+=1;sta,w=run(p,extra=ex)
+     res=('cone'if ex else'forest')if sta=='unsat'else('unproved_'+sta);out.append([idx,res,origw,list(ex.values())])
+    z=gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0);tmp=target.with_name('.'+target.name+str(os.getpid()));tmp.write_bytes(z);tmp.replace(target);print('checked full real slice',key,k,len(out),Counter(v[1]for v in out),flush=True)
+ print('results',total(M),flush=True)
+if __name__=='__main__':
+ if len(sys.argv)>1 and sys.argv[1]=='status':print(total(init()),flush=True)
+ else:work(*map(int,sys.argv[1:]))
+
+@NMF_END
+@NMF_TEXT	["bench_actual_critical43.py",0,1875]
+"""Replay actual original canonical full-tree output masks. Compare physical critical recursion with the independent pre-existing per-mask algebra/forest universal certificates."""
+from pathlib import Path
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+import sys,subprocess as s,os,time,collections
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');ev=dict(os.environ,**params(227))
+X=[('9x9',40),('9x9',112),('9x9',113),('9x9',188),('10x9',1084),('9x9',2585)]
+# A cached old manifest is an input-source shortcut only; if absent construct entire original tree in the reference program.
+def get(k,j):
+ p,q=map(int,k.split('x'));A0=A(p,q);cache=sorted(W.glob(f'rank8_m43_word_partitions/{k}_{j}_*/proof.json'))
+ if cache:
+  f=cache[0].parent;return set(l for a in sorted(f.glob('*.gen'))for l in a.read_bytes().splitlines()),f.name
+ out=s.run([D/'r8_43gen_exterior',*map(str,(p,q,7,43,j,len(A0)))],env=ev,capture_output=True,check=True);return set(out.stdout.splitlines()),'fresh'
+for key,j in X:
+ p,q=map(int,key.split('x'));m,src=get(key,j)
+ words=sorted(m)
+ if len(words)>7000:words=words[:7000]
+ def test(r,words):
+  v=''.join(f'{r} {len(w)} '+' '.join(map(str,w))+'\n'for w in words)
+  o=s.run([W/'nmf_recovery_bin/actualcrit43','90'],input=v,text=True,capture_output=True,check=True);return list(map(int,o.stdout.split())),o.stderr.strip()
+ arr=[list(map(int,w.split()))for w in words]
+ v,stat=test(8,arr);f=b''.join(w+b'\n'for w,o in zip(words,v)if o)
+ for prog,args in[(W/'rank7fresh35/universal_colors7.bin',[p,q,8]),(D/'r8_43post',[p,q]),(D/'sig8groups',[p,q]),(W/'rank8pilot42/exp.bin',[p,q])]:f=s.run([prog,*map(str,args)],input=f,capture_output=True,check=True).stdout
+ assert not f,(key,j,len(f));print('case',key,j,src,len(words),'new real-neighborhood proof',sum(v),'independently established by old NMF pipeline',sum(v),stat,flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["bench_paid_matching43.py",0,1447]
+"""Do not count any new raw shape as a new degree profile. Benchmark the matching rule on old, independently proved whole specimens, preserving absolute coordinates."""
+from pathlib import Path
+import json,sys,subprocess as sp,time
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+names=['9x9_335_228_d4_m8','9x9_327_737_d4_m8','9x9_718_537_d4_m8','9x9_534_537_d4_m8','9x9_713_537_d4_m8','9x9_477_1738_d4_m8','9x9_112_1541_d4_m8','9x9_113_1541_d4_m8']
+for n in names:
+ f=W/'rank8_m43_word_partitions'/n;meta=json.load(open(f/'proof.json'));p=meta['p'];q=meta['q'];words=sorted(set(l for x in sorted(f.glob('*.gen'))for l in x.read_bytes().splitlines()));v=''.join(f'8 {q} '+w.decode('ascii')+'\n'for w in words);opts=[(1,1),(1,2),(1,3),(2,3)];last=set();counts=[]
+ for opt in opts:
+  z=sp.run([W/'nmf_recovery_bin/paidmatch43',*map(str,opt),'128'],input=v,text=True,capture_output=True,check=True);w={w for w,x in zip(words,z.stdout.split())if x=='1'};counts.append((len(w),len(w-last)));last|=w
+  print(n,len(words),'paid config',opt,'proved, gain',counts[-1],z.stderr.strip(),flush=True)
+ data=b''.join(w+b'\n'for w in last)
+ for prog,args in [(W/'rank7fresh35/universal_colors7.bin',[p,q,8]),(D/'r8_43post',[p,q]),(D/'sig8groups',[p,q]),(W/'rank8pilot42/exp.bin',[p,q])]:data=sp.run([prog,*map(str,args)],input=data,capture_output=True,check=True).stdout
+ assert not data;print('PASS full data independent original pipeline',n,len(last),flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["bench_shared_critical43.py",0,1584]
+"""Old physical data: canonical whole-tree leaf masks, retaining true coordinates. Compare single-specimen source rule to the basic 43 sign test and simultaneous lower-rank physical cone; independently verify additional complete-shape certificates downstream."""
+from pathlib import Path
+import json,sys,subprocess as sp,collections
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+names=['9x9_335_228_d4_m8','9x9_327_737_d4_m8','9x9_718_537_d4_m8','9x9_534_537_d4_m8','9x9_713_537_d4_m8','9x9_477_1738_d4_m8','9x9_112_1541_d4_m8','9x9_113_1541_d4_m8']
+for n in names:
+ f=W/'rank8_m43_word_partitions'/n;meta=json.load(open(f/'proof.json'));p=meta['p'];q=meta['q'];words=sorted(set(l for x in sorted(f.glob('*.gen'))for l in x.read_bytes().splitlines()));v=''.join(f'8 {q} '+w.decode('ascii')+'\n'for w in words)
+ def test(g):
+  z=sp.run([W/'nmf_recovery_bin/sharedcrit43',str(g),'128'],input=v,text=True,capture_output=True,check=True);return set(w for w,x in zip(words,z.stdout.split())if x=='1'),z.stderr.strip()
+ a,st0=test(1);b,st=test(50);delta=b-a
+ data=b''.join(w+b'\n'for w in b)
+ for prog,args in [(W/'rank7fresh35/universal_colors7.bin',[p,q,8]),(D/'r8_43post',[p,q]),(D/'sig8groups',[p,q]),(W/'rank8pilot42/exp.bin',[p,q])]:data=sp.run([prog,*map(str,args)],input=data,capture_output=True,check=True).stdout
+ assert not data
+ print(n,'old raw full-shapes',len(words),'base signed',len(a),'simultaneous signed',len(b),'strict extra via actual lower-star pullback',len(delta),st,flush=True)
+ if delta:print('example original column masks',min(delta).decode().strip(),flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["build_anchored_minor43.py",0,854]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for pre in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{pre}thinhub.cpp').read_text()
+ def sub(k,y):
+  global s
+  assert s.count(k)==1,(pre,k,s.count(k));s=s.replace(k,y)
+ sub('#include "pivot_witness43.hpp"','#include "pivot_witness43.hpp"\n#include "anchored_minor43.hpp"')
+ sub('if(h>=4 && h<P && !futureSlot(h,missing))return;','if(!anchored43::prep(h))return; if(h>=4 && h<P && !futureSlot(h,missing))return;')
+ sub('tsginfer+=kk;int jj=0;','tsginfer+=kk;if(!anchored43::signs(h,f)){anchored43::nrex++;return false;}int jj=0;')
+ sub('<<" THIN-HUB "','<<" ANCHORED-MINOR "<<anchored43::calls<<"/"<<anchored43::srex<<"/"<<anchored43::nrex<<"/"<<anchored43::ninfer<<"/"<<anchored43::minorct<<"/"<<anchored43::cyct<<" THIN-HUB "')
+ (W/f'enumerate_rank8_43_{pre}anchorminor.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_chargedcover43_native.py",0,1168]
+from pathlib import Path
+import hashlib,subprocess as sp
+W=Path.cwd();h=W/'charged_donor_cover43.hpp';s=(W/'enumerate_rank8_43_privpayer43.cpp').read_text();s='// immutable-local-header '+h.name+' '+hashlib.sha256(h.read_bytes()).hexdigest()+'\n'+s
+i='bool jointwit(int h){';a='if(!privpayer43::check(h,f))return false;';z='<<" RECT-CONE43 "'
+assert s.count(i)==s.count(a)==s.count(z)==1;s=s.replace(i,'#include "charged_donor_cover43.hpp"\n'+i).replace(a,a+'if(!charged43::check(h,f))return false;').replace(z,'<<" CHARGE43 "<<charged43::calls<<"/"<<charged43::targets<<"/"<<charged43::ass<<"/"<<charged43::win<<"/"<<charged43::strict<<"/"<<charged43::tight<<"/"<<charged43::stop<<"/"<<charged43::unit'+z)
+p=W/'enumerate_rank8_43_chargedcover43.cpp';p.write_text(s);dst=W/'nmf_recovery_bin/r8_43gen_chargedcover43';sp.run(['g++','-O1','--param','ggc-min-expand=15','--param','ggc-min-heapsize=16384','-std=c++17',p,'-o',dst],check=True);link=Path('/tmp/euler_nmf_work/r8_43gen_chargedcover43');link.unlink(missing_ok=True);link.symlink_to(dst);print('chargedcover43',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_doublehub43_native.py",0,1075]
+from pathlib import Path
+import hashlib,subprocess as sp
+W=Path.cwd();h=W/'doublehub_mark43.hpp';s=(W/'enumerate_rank8_43_chargedcover43.cpp').read_text();s='// immutable-local-header '+h.name+' '+hashlib.sha256(h.read_bytes()).hexdigest()+'\n'+s
+i='bool jointwit(int h){';a='if(!charged43::check(h,f))return false;';z='<<" RECT-CONE43 "'
+assert s.count(i)==s.count(a)==s.count(z)==1;s=s.replace(i,'#include "doublehub_mark43.hpp"\n'+i).replace(a,a+'if(!doublehub43::check(h,f))return false;').replace(z,'<<" DOUBLEHUB43 "<<doublehub43::calls<<"/"<<doublehub43::eligible<<"/"<<doublehub43::centers<<"/"<<doublehub43::wins'+z)
+p=W/'enumerate_rank8_43_doublehub43.cpp';p.write_text(s);dst=W/'nmf_recovery_bin/r8_43gen_doublehub43';sp.run(['g++','-O1','--param','ggc-min-expand=15','--param','ggc-min-heapsize=16384','-std=c++17',p,'-o',dst],check=True);link=Path('/tmp/euler_nmf_work/r8_43gen_doublehub43');link.unlink(missing_ok=True);link.symlink_to(dst);print('doublehub43',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_hyphub43_native.py",0,1029]
+from pathlib import Path
+import hashlib,subprocess as sp
+W=Path.cwd();h=W/'hypothetical_hub43.hpp';s=(W/'enumerate_rank8_43_doublehub43.cpp').read_text();s='// immutable-local-header '+h.name+' '+hashlib.sha256(h.read_bytes()).hexdigest()+'\n'+s
+i='bool jointwit(int h){';a='if(!doublehub43::check(h,f))return false;';z='<<" RECT-CONE43 "'
+assert s.count(i)==s.count(a)==s.count(z)==1;s=s.replace(i,'#include "hypothetical_hub43.hpp"\n'+i).replace(a,a+'if(!hyp43::check(h,f))return false;').replace(z,'<<" HYP_HUB43 "<<hyp43::calls<<"/"<<hyp43::trials<<"/"<<hyp43::unit<<"/"<<hyp43::both'+z)
+p=W/'enumerate_rank8_43_hyphub43.cpp';p.write_text(s);dst=W/'nmf_recovery_bin/r8_43gen_hyphub43';sp.run(['g++','-O1','--param','ggc-min-expand=15','--param','ggc-min-heapsize=16384','-std=c++17',p,'-o',dst],check=True);link=Path('/tmp/euler_nmf_work/r8_43gen_hyphub43');link.unlink(missing_ok=True);link.symlink_to(dst);print('hyphub43',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_joint_minor_order43.py",0,847]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'anchored_minor43.hpp').read_text()
+s=s.replace('#pragma once','#pragma once\n#include <array>\n#include "joint_minor_order43.hpp"')
+s=s.replace('minorct++;if(!edge(0','minorct++;if(!jointorder43::accept(i,k,a,b)){cyct++;return false;}if(!edge(0')
+s=s.replace('epoch++;bool changed=false;','epoch++;jointorder43::init(P,Q);bool changed=false;')
+(W/'anchored_joint_order43.hpp').write_text(s)
+for pre in ('','targeted_'):
+ f=(W/f'enumerate_rank8_43_{pre}parallelanchor.cpp').read_text().replace('#include "anchored_minor43.hpp"','#include "anchored_joint_order43.hpp"').replace('<<" PARALLEL-ANCHOR "','<<" JOINT-ORDER "<<jointorder43::inputs<<"/"<<jointorder43::inferred<<"/"<<jointorder43::blocked<<" PARALLEL-ANCHOR "')
+ (W/f'enumerate_rank8_43_{pre}jointminor.cpp').write_text(f)
+
+@NMF_END
+@NMF_TEXT	["build_m43_batch_frontier.py",0,965]
+from pathlib import Path
+w=Path(__file__).resolve().parent;s=(w/'enumerate_rank8_43_targeted_prefix_edges.cpp').read_text()
+a='struct DegreeAudit {';assert s.count(a)==1;s=s.replace(a,'long long probes=0,lastProbe=0; int probeDepth=4;\n'+a)
+a='baseVisits=visits;baseEmits=emitted;exhausted=false;';assert s.count(a)==1;s=s.replace(a,a+'lastProbe=probes;')
+a="cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';";assert s.count(a)==1;s=s.replace(a,"cout<<k<<\" PROBE_ONLY \"<<visits-baseVisits<<' '<<probes-lastProbe<<' ';")
+a='void gen(int h,B cp){if(exhausted)return;';assert s.count(a)==1;s=s.replace(a,'void gen(int h,B cp){if(h==probeDepth){probes++;return;}if(exhausted)return;')
+a='assert(argc==5||argc==7);';assert s.count(a)==1;s=s.replace(a,a+'probeDepth=getenv("M43_PROBE_DEPTH")?atoi(getenv("M43_PROBE_DEPTH")):4;assert(probeDepth>=2&&probeDepth<=5);')
+(w/'m43_batch_frontier.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_census.py",0,1577]
+"""Add per-degree word hard CPU budgets to the reviewed universal generator, fail open.
+Unprocessed and emitted classes are explicitly unresolved, never counted as theorem.
+A class finishing without reaching node budget or emitting any shape has exact replay of original tree.
+"""
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'enumerate_rank8_43.cpp').read_text()
+def sub(a,b):
+ global s
+ assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+sub('int shardH,shardI,shardM;', '''long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\\n';}
+};
+int shardH,shardI,shardM;''')
+sub('void gen(int h,B cp){if(shardM', 'void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM')
+sub('long long k=degcases++;if(k%step!=skip)continue;', 'long long k=degcases++;if(k%step!=skip)continue;DegreeAudit audit(k,a,b);')
+sub('emitted++;for(int x:C)cout<<x<<" ";cout<<"\\n";return;', 'emitted++;return;')
+sub('prepscore(); int F=', 'assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=')
+(W/'enumerate_rank8_43_census.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_coupled.py",0,711]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for base in ('','_census'):
+ p=W/f'enumerate_rank8_43{base}.cpp';s=p.read_text()
+ for a,b in [('bool jointwit(int h){','#include "witness_coupled43.hpp"\nbool jointwit(int h){'),('if(P!=9)return true;\n int U[16]', 'if(P!=9)return wc43::run(h,f,nullptr);\n int U[16]'),('}}return true;\n}\n// Universally solve', '}}return wc43::run(h,f,dm);\n}\n// Universally solve'),('<<" prefix seen "<<shardSeen','<<" coupled-pruned "<<wc43::pruned<<" coupled-tested "<<wc43::called<<" coupled-open "<<wc43::timeout<<" prefix seen "<<shardSeen')]:
+  assert s.count(a)==1,(p,a,s.count(a));s=s.replace(a,b)
+ (W/f'enumerate_rank8_43{base}_coupled.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_covered.py",0,787]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_pivw.cpp','enumerate_rank8_43_covered.cpp'),('enumerate_rank8_43_targeted_pivw.cpp','enumerate_rank8_43_targeted_covered.cpp')]:
+ s=(w/inf).read_text();a='#include "pivot_witness43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "covered_pivot43.hpp"\nlong long cvpr=0,cvin=0;')
+ a='pwin+=jj;';assert s.count(a)==1;s=s.replace(a,a+'int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;')
+ a='<<" PIVW-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin'+a);(w/outf).write_text(s)
+s=(w/'qa_pivw_real43.py').read_text().replace('pivw','covered').replace('PIVW-pruned','COVER-PIV-pruned');(w/'qa_covered_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_cutmerge.py",0,1109]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}pairlook.cpp').read_text()
+ def ch(x,y):
+  global s
+  assert s.count(x)==1,(t,x,s.count(x));s=s.replace(x,y)
+ ch('int shardH,shardI,shardM;','#include "cut_merge43.hpp"\nint shardH,shardI,shardM;')
+ ch('B notCovered=need^cp;','B notCovered=(need^cp)|cut43::extra[h];if(cut43::extra[h])cut43::marked++;')
+ ch('ref==count128(pairIncident[j]&notCovered)','ref==count128(pairIncident[j]&(need^cp))')
+ ch('if(count128(cover[x]&~cp)+upper-', 'if(count128(cover[x]&notCovered)+upper-')
+ ch('int z=bc(x&R[i]);if(!z||z>covermax[i])','int ov=x&R[i],z=bc(ov);if(cut43::bad(h,i,ov)){if(z==1)cut43::pairkill++;else cut43::multikill++;ok=false;break;}if(!z||z>covermax[i])')
+ ch('R[h]=x;sg[h]=siglookup[x];','cut43::extra[h+1]=cut43::next(h,x,cp);R[h]=x;sg[h]=siglookup[x];')
+ ch(';gen(0,0);',';cut43::setup();gen(0,0);')
+ ch('<<" PAIRCORE-prunes "','<<" CUT-MERGE "<<cut43::marked<<"/"<<cut43::pairkill<<"/"<<cut43::multikill<<" PAIRCORE-prunes "')
+ (W/f'enumerate_rank8_43_{t}cutmerge.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_deepcan.py",0,1297]
+"""Same canonical 'can(h)' used by the old proof, now safely applied to deeper prefixes. Vague probe labels never enter the proof."""
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for src,dst in [('enumerate_rank8_43_smalljoint.cpp','enumerate_rank8_43_deepcan.cpp'),('enumerate_rank8_43_targeted_smalljoint.cpp','enumerate_rank8_43_targeted_deepcan.cpp')]:
+ s=(W/src).read_text()
+ a='int shardH,shardI,shardM;';assert s.count(a)==1;s=s.replace(a,'int deepMask=1016;long long deepPruned=0,deepCalls=0;\n'+a)
+ a=' if(h>=4 && h<P && !futureSlot(h,missing))return;';assert s.count(a)==1
+ s=s.replace(a,'''
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+'''+a)
+ a='if(h>=3&&h<=5&&!can(h))return;';assert s.count(a)==1;s=s.replace(a,'if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;')
+ a='if(getenv("ROW_PREFIX_MOD"))';assert s.count(a)==1;s=s.replace(a,'if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}'+a)
+ a='<<" SMALL-JOINT-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" DEEP-CAN "<<deepCalls<<" pruned "<<deepPruned'+a)
+ (W/dst).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_domains.py",0,585]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}pairlook.cpp').read_text()
+ a='int shardH,shardI,shardM;';assert s.count(a)==1;s=s.replace(a,'#include "future_domain43.hpp"\n'+a)
+ a='usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}';assert s.count(a)==1;s=s.replace(a,a+'\n if(!futureDomain(h,notCovered,missing)){domainHits++;return;}')
+ a='<<" PAIRCORE-prunes "';assert s.count(a)==1;s=s.replace(a,'<<" FUTURE-DOMAIN "<<domainCalls<<"/"<<domainHits'+a)
+ (W/f'enumerate_rank8_43_{t}domain.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_frontier.py",0,553]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43.cpp','enumerate_rank8_43_frontier.cpp'),('enumerate_rank8_43_targeted.cpp','enumerate_rank8_43_targeted_frontier.cpp')]:
+ s=(w/inf).read_text()
+ q='int shardH,shardI,shardM;';assert s.count(q)==1;s=s.replace(q,'#include "joint_future43.hpp"\n'+q)
+ a='if(h>=4 && h<P && !futureSlot(h,missing))return;';assert s.count(a)==1;s=s.replace(a,'if(h>=3 && h<P && !jointfuture::test(h,P,Q,R.data(),C.data(),d.data(),e.data()))return;\n '+a)
+ (w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_generator.py",0,2257]
+"""Construct conservative m=43 generator from the reviewed 42-cell engine; every size-dependent pruning change asserted below."""
+from pathlib import Path
+W=Path(__file__).resolve().parent
+s=(W/'rank8_five_custom.cpp').read_text()
+def sub(a,b,n=1):
+ global s
+ assert s.count(a)==n,(a,s.count(a),n)
+ s=s.replace(a,b)
+sub('assert(d<=6)','assert(d<=7)')
+# A sign XOR outside a deleted *maximum* star still needs K7=35; for 43 cells it is degree 7, not 6.
+sub('e[__builtin_ctz(other)]==6','e[__builtin_ctz(other)]==7')
+sub('if(d[i]==6)sixD','if(d[i]==7)sixD')
+sub('if(e[j]==6)sixE','if(e[j]==7)sixE',2)
+sub('d[i]+e[j]>=8','d[i]+e[j]>=9')
+sub('e[__builtin_ctz(x)]+sn>=8','e[__builtin_ctz(x)]+sn>=9')
+sub('(tr?d[center]:e[center])!=5','(tr?d[center]:e[center])!=6')
+sub('Clause L[900]','Clause L[4096]')
+sub('Pair ep[12]','Pair ep[24]')
+sub('int one[1024],two[1024],tri[1024]','int one[4096],two[4096],tri[4096]')
+sub("ord[t]<='6'","ord[t]<='7'")
+sub("if(bc(low)>=th)return true; // 8-2>=max opposite degree 6",'''int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}''')
+# The old mirrored two-deletion shortcut assumes column max<=6. A complete transposed call below has the improved check.
+sub('if(bc(M2c|M3c)>=Q-8+2)for(int i=0;i<h;i++)for(int k=0;k<i;k++)\n  if(bc((M2c&(R[i]|R[k]))|(M3c&(R[i]&R[k])))>=Q-8+2)return;','// Do not apply m42 degree-six mirrored shortcut on partial m43 columns.')
+sub('M=atoi(av[4]);if(argc==7)', 'M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7)')
+# Additional stage checks: tree arrays use h<=12, hence 2^(h-1)<=2048.
+sub('int last=legal[n-1],row=N[last],m=1<<(n-1);','int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);')
+sub('if(!nl)return true;','assert(nl<=4096);if(!nl)return true;')
+(W/'enumerate_rank8_43.cpp').write_text('// 43 observations only: safe coupled conversion, see build_m43_generator.py.\n'+s)
+q=(W/'five_forest_post.cpp').read_text();assert q.count('cost[2048],dp[2048]')==1
+(W/'five_forest_43post.cpp').write_text(q.replace('cost[2048],dp[2048]','cost[8192],dp[8192]'))
+
+@NMF_END
+@NMF_TEXT	["build_m43_joint_root_score.py",0,699]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_shared_color.cpp','enumerate_rank8_43_joint_root_score.cpp'),('enumerate_rank8_43_targeted_shared_color.cpp','enumerate_rank8_43_targeted_joint_root_score.cpp')]:
+ s=(w/inf).read_text();a='bool jointwit(int h){';assert s.count(a)==1;s=s.replace(a,'#include "joint_root_score43.hpp"\n'+a)
+ a='if(P!=9)return true;\n int U[';assert s.count(a)==1;s=s.replace(a,'if(h>=P-4&&!jrs::can(h,f))return false;'+a)
+ a='<<" SHAREDCOLOR-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" JSCORE-pruned "<<(jrs::rawReject+jrs::oneReject+jrs::crossReject)<<" JSCORE-cross "<<jrs::crossReject'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_locked.py",0,745]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43.cpp','enumerate_rank8_43_locked.cpp'),('enumerate_rank8_43_targeted.cpp','enumerate_rank8_43_targeted_locked.cpp')]:
+ s=(w/inf).read_text();a='bool jointwit(int h){';assert s.count(a)==1;s=s.replace(a,'#include "locked_sign_capacity43.hpp"\n'+a)
+ a='if(P!=9)return true;';assert s.count(a)==1;s=s.replace(a,'if(!locked43::ok(h,P,Q,R.data(),C.data(),d.data(),e.data(),f))return false;'+a)
+ # Counters before historic summary; audit parsers match the named fields, not counter absence.
+ a='<<" ORDER4-prunes "';assert s.count(a)==1;s=s.replace(a,'<<" LOCKED-pruned "<<locked43::failed<<" LOCKED-called "<<locked43::called'+a)
+ (w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_marked.py",0,618]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}cutmerge.cpp').read_text()
+ for a,b in [('int shardH,shardI,shardM;','#include "marked_sources43.hpp"\nint shardH,shardI,shardM;'),('if(h>=4 && h<P && !futureSlot(h,missing))return;','if(h>=4 && h<P && !futureSlot(h,missing))return; if(!marked43::check(h)){marked43::fail++;return;}'),('<<" CUT-MERGE "','<<" WITNESS-DUAL "<<marked43::calls<<"/"<<marked43::fail<<"/"<<marked43::countfail<<" CUT-MERGE "')]:
+  assert s.count(a)==1;s=s.replace(a,b)
+ (W/f'enumerate_rank8_43_{t}marked.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_marked_joint.py",0,1122]
+"""Create a purely degree-sequence screener specifically at m43, by marking at most TWO critical 7-degree stars (others remain in the residual budget)."""
+from pathlib import Path
+w=Path(__file__).resolve().parent;s=(w/'m44_marked_joint.cpp').read_text();s=s.replace('if(d==8){++h;continue;}', 'if(d==7&&h<2){++h;continue;}').replace("A[0]!='8'","A[0]!='7'").replace('16-q','14-q').replace('q-16+s','q-14+s').replace('h==2?8:0','h==2?7:0').replace('T.h==2?8:0','T.h==2?7:0').replace('s<=8','s<=7').replace('t<=8','t<=7').replace('8-s','7-s').replace('8-t','7-t').replace('q-8,0,0,0','q-7,0,0,0').replace('7*bb','6*bb').replace('sc(8,','sc(7,').replace('if(req[0]>8)','if(req[0]>7)').replace('a==8','a==7')
+# c is STILL q-8: paying one rank-one star leaves rank 7. Upper bound from a q-7 matching is q-8.
+s=s.replace('T.e[s][t].push_back','T.e[s][t].push_back').replace('if(possible(A,B)&&possible(B,A))v[1]++;','if(possible(A,B)&&possible(B,A))v[1]++;else cerr<<A<<" "<<B<<"\\n";')
+(w/'m43_marked_joint.cpp').write_text('// 43 observations, mark one or two degree-SEVEN rows, never transfer a 44-specific threshold.\n'+s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_memo.py",0,674]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_prefix_edges.cpp','enumerate_rank8_43_memo.cpp'),('enumerate_rank8_43_targeted_prefix_edges.cpp','enumerate_rank8_43_targeted_memo.cpp')]:
+ s=(w/inf).read_text();a='int shardH,shardI,shardM;';assert s.count(a)==1;s=s.replace(a,'#include "memo_joint43.hpp"\n'+a)
+ a='if(h>=4&&!colscore(h))return;';b='if(!jointwit(h))return;';assert s.count(a)==s.count(b)==1;s=s.replace(a,'if(!memsign43::ok(h))return;');s=s.replace(b,'')
+ a='<<" EDGEPREFIX-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" MEMOHITS "<<memsign43::hits<<" MEMOMISS "<<memsign43::miss'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_mixed_owner.py",0,693]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_shared_color.cpp','enumerate_rank8_43_mixed_owner.cpp'),('enumerate_rank8_43_targeted_shared_color.cpp','enumerate_rank8_43_targeted_mixed_owner.cpp')]:
+ s=(w/inf).read_text();a='long long pairHits=0;';assert s.count(a)==1;s=s.replace(a,'\n#include "mixed_owner43.hpp"\nlong long mixing=0;'+a)
+ a='if(triple>slack-2)continue;';assert s.count(a)==1;s=s.replace(a,'''if(h>=Ptot-4 && mix43::can(N,T,legal,row,one[T],sh,tri[T]|(two[T]&row),slack)){mixing++;return true;}
+  '''+a)
+ a='<<" SHAREDCOLOR-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" MIXED-pruned "<<mixing'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_pairincidence.py",0,1619]
+"""Exact algebraic replacement for per-prefix column pair census. No change to tree/search/certificate, including all clash counters."""
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for src,dst in [('enumerate_rank8_43_deepcan.cpp','enumerate_rank8_43_pairinc.cpp'),('enumerate_rank8_43_targeted_deepcan.cpp','enumerate_rank8_43_targeted_pairinc.cpp')]:
+ s=(W/src).read_text()
+ def sub(a,b):
+  global s
+  assert s.count(a)==1,a
+  s=s.replace(a,b)
+ sub('vector<B> cover;B need;','vector<B> cover;B need;B pairIncident[16];int prefixUpper[17];')
+ a='visits++; if(h>=2)for(int j=0;j<Q;j++){int u=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))u++;\n  int rem=e[j]-bc(C[j]),lim=0;if(rem<0 || rem>P-h)return;lim=suff[h][rem];if(u>lim)return;}\n int missing=count128(need^cp),upper=0;for(int i=h;i<P;i++)upper+=d[i]*(d[i]-1)/2;if(upper<missing)return;'
+ b='''visits++; B notCovered=need^cp;int missing=count128(notCovered),upper=prefixUpper[h];
+#ifdef PAIR_INCIDENCE_QA
+ int refUpper=0;for(int i=h;i<P;i++)refUpper+=d[i]*(d[i]-1)/2;assert(refUpper==upper);
+ for(int j=0;j<Q;j++){int ref=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))ref++;assert(ref==count128(pairIncident[j]&notCovered));}
+#endif
+ if(upper<missing)return;
+ if(h>=2)for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(rem<0 || rem>P-h)return;if(count128(pairIncident[j]&notCovered)>suff[h][rem])return;}'''
+ sub(a,b)
+ sub('need=cover[F];','need=cover[F];for(int j=0;j<Q;j++)pairIncident[j]=need^cover[F^(1<<j)];')
+ sub('gen(0,0);','prefixUpper[P]=0;for(int i=P-1;i>=0;i--)prefixUpper[i]=prefixUpper[i+1]+d[i]*(d[i]-1)/2;gen(0,0);')
+ (W/dst).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_pairlook.py",0,1621]
+"""Project true next-row capacities backwards BEFORE the child call; no canonical datum or sign heuristic is changed."""
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ a=W/f'enumerate_rank8_43_{t}pairinc.cpp';s=a.read_text()
+ p=' int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));'
+ add=r''' int req[16]={},chk=0,covermax[16],top=P-h-1;
+ if(h){
+ for(int j=0;j<Q;j++){int r=e[j]-bc(C[j]),needj=count128(pairIncident[j]&notCovered);if(r<=top && needj>suff[h+1][r])force|=1<<j;
+ if(r){req[j]=needj-suff[h+1][r-1];if(req[j]>d[h]-1)ban|=1<<j;else if(req[j]>0)chk|=1<<j;}}
+ for(int i=0;i<h;i++)covermax[i]=1+freeSlack[R[i]]-usedSlack[h][i];
+ if(h>=3){for(int loop=0;loop<16;loop++){int F0=force,B0=ban;if(force&ban)return;
+ for(int i=0;i<h;i++){int av=R[i]&~ban;if(!av)return;if(!(av&(av-1)))force|=av;
+ int v=bc(R[i]&force);if(v>covermax[i])return;if(v==covermax[i])ban|=R[i]&~force;}
+ if(bc(force)>d[h]||Q-bc(ban)<d[h])return;if(bc(force)==d[h])ban|=((1<<Q)-1)^force;
+ if(Q-bc(ban)==d[h])force|=((1<<Q)-1)^ban;if(F0==force&&B0==ban)break;}}
+ }
+'''
+ assert s.count(p)==1;s=s.replace(p,add+p)
+ old='bool ok=true;for(int i=0;i<h;i++)if(!(x&R[i])){ok=false;break;}if(!ok)continue;'
+ new='''bool ok=true;int incsum=0;for(int i=0;i<h;i++){int z=bc(x&R[i]);if(!z||z>covermax[i]){ok=false;break;}incsum+=z-1;}if(!ok||incsum>freeSlack[x])continue;
+  for(int z=x&chk;z;z&=z-1){int j=__builtin_ctz(z);if(count128(pairIncident[j]&notCovered&cover[x])<req[j]){ok=false;break;}}if(!ok)continue;'''
+ assert s.count(old)==1;s=s.replace(old,new)
+ (W/f'enumerate_rank8_43_{t}pairlook.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_peakpack.py",0,875]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_prefix_edges.cpp','enumerate_rank8_43_peakpack.cpp'),('enumerate_rank8_43_targeted_prefix_edges.cpp','enumerate_rank8_43_targeted_peakpack.cpp')]:
+ s=(w/inf).read_text();a='#include "prefix_edges43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "peakpack43.hpp"\nlong long peakPruned=0;')
+ a='if(h>=4&&!colscore(h))return;';assert s.count(a)==1;s=s.replace(a,'''if(h>=2*(P-7)&&P>=10&&peakpack::test(R,P,(1<<h)-1,(1<<h)-1,1<<(h-1))){peakPruned++;return;}
+ if(h>=3){int sat=0,fresh=0;for(int c=0;c<Q;c++)if(bc(C[c])==e[c])sat|=1<<c;
+  if(sat && (sat&R[h-1]) && Q>=10 && peakpack::test(C,Q,(1<<Q)-1,sat,sat&R[h-1])){peakPruned++;return;}}
+ '''+a)
+ a='<<" EDGEPREFIX-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" PEAKPACK-pruned "<<peakPruned'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_pivw.py",0,794]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_tightsign.cpp','enumerate_rank8_43_pivw.cpp'),('enumerate_rank8_43_targeted_tightsign.cpp','enumerate_rank8_43_targeted_pivw.cpp')]:
+ s=(w/inf).read_text();a='#include "tight_sign43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "pivot_witness43.hpp"\nlong long pwpr=0,pwin=0;')
+ a='tsginfer+=kk;';assert s.count(a)==1;s=s.replace(a,a+'int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;')
+ a='<<" TIGHTSIGN-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" PIVW-pruned "<<pwpr<<" refined "<<pwin'+a);(w/outf).write_text(s)
+s=(w/'qa_tightsign_real43.py').read_text().replace('tightsign','pivw').replace('TIGHTSIGN-pruned','PIVW-pruned');(w/'qa_pivw_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_posmatch.py",0,824]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_tightsign.cpp','enumerate_rank8_43_posmatch.cpp'),('enumerate_rank8_43_targeted_tightsign.cpp','enumerate_rank8_43_targeted_posmatch.cpp')]:
+ s=(w/inf).read_text();a='#include "tight_sign43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "positive_matching43.hpp"\nlong long mfpr=0,mfin=0;')
+ a='tsginfer+=kk;';assert s.count(a)==1;s=s.replace(a,a+'int mf=0;if(!posmatch43::run(h,f,mf)){mfpr++;return false;}mfin+=mf;')
+ a='<<" TIGHTSIGN-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" POSMATCH-pruned "<<mfpr<<" forced "<<mfin'+a);(w/outf).write_text(s)
+s=(w/'qa_tightsign_real43.py').read_text().replace('tightsign','posmatch').replace('TIGHTSIGN-pruned','POSMATCH-pruned');(w/'qa_posmatch_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_prefix_edges.py",0,838]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_shared_color.cpp','enumerate_rank8_43_prefix_edges.cpp'),('enumerate_rank8_43_targeted_shared_color.cpp','enumerate_rank8_43_targeted_prefix_edges.cpp')]:
+ s=(w/inf).read_text();a='long long pairHits=0;';assert s.count(a)==1;s=s.replace(a,'\n#include "prefix_edges43.hpp"\nlong long edgePref=0;'+a)
+ a='if(h>=4&&!colscore(h))return;';assert s.count(a)==1;s=s.replace(a,a+'''if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+  ''')
+ a='<<" SHAREDCOLOR-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" EDGEPREFIX-pruned "<<edgePref'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_private_axis.py",0,861]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43.cpp','enumerate_rank8_43_private_axis.cpp'),('enumerate_rank8_43_targeted.cpp','enumerate_rank8_43_targeted_private_axis.cpp')]:
+ s=(w/inf).read_text();a='long long pairHits=0;';assert s.count(a)==1;s=s.replace(a,'long long localShared=0;'+a)
+ a='int triple=bc(tri[T]|(two[T]&row));';assert s.count(a)==1;s=s.replace(a,'''int sh=two[T]|(one[T]&row),baxes=bc(sh);
+  if(baxes<slack){localShared++;return true;}
+  if(baxes==slack){bool idle=(row&~sh)&&((row&sh)==sh);
+   for(int ws=T;ws&&!idle;ws&=ws-1){int rr=N[legal[__builtin_ctz((unsigned)ws)]];if((rr&~sh)&&((rr&sh)==sh))idle=true;}
+   if(!idle){localShared++;return true;}
+  }
+  '''+a)
+ a='<<" ORDER4-prunes "';assert s.count(a)==1;s=s.replace(a,'<<" SHAREDCOL-pruned "<<localShared'+a)
+ (w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_ratio.py",0,808]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_pivw.cpp','enumerate_rank8_43_ratio.cpp'),('enumerate_rank8_43_targeted_pivw.cpp','enumerate_rank8_43_targeted_ratio.cpp')]:
+ s=(w/inf).read_text();a='#include "pivot_witness43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "ratio_pivot43.hpp"\nlong long rapr=0,rain=0,ragr=0;')
+ a='pwin+=jj;';assert s.count(a)==1;s=s.replace(a,a+'int gg=0,rr=0;if(!ratio43::run(h,f,rr,gg)){rapr++;return false;}rain+=rr;ragr+=gg;')
+ a='<<" PIVW-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" RATIO-pruned "<<rapr<<" forced "<<rain<<" groups "<<ragr'+a);(w/outf).write_text(s)
+s=(w/'qa_pivw_real43.py').read_text().replace('pivw','ratio').replace('PIVW-pruned','RATIO-pruned');(w/'qa_ratio_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_repeats.py",0,1156]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}pairlook.cpp').read_text()
+ def ch(x,y):
+  global s
+  assert s.count(x)==1,(t,x,s.count(x));s=s.replace(x,y)
+ ch('int shardH,shardI,shardM;','#include "critical_repeat43.hpp"\nint shardH,shardI,shardM;')
+ ch('B notCovered=need^cp;','B notCovered=(need^cp)|repeat43::extra[h];if(repeat43::extra[h])repeat43::rexp++;')
+ ch('ref==count128(pairIncident[j]&notCovered)','ref==count128(pairIncident[j]&(need^cp))')
+ ch('if(count128(cover[x]&~cp)+upper-', 'if(count128(cover[x]&notCovered)+upper-')
+ ch('int z=bc(x&R[i]);if(!z||z>covermax[i])','int ov=x&R[i],z=bc(ov);if(repeat43::active&&z==1&&(ov&sixE)&&repeat43::impossible[h][i]){repeat43::xkill++;ok=false;break;}if(!z||z>covermax[i])')
+ ch('R[h]=x;sg[h]=siglookup[x];','repeat43::extra[h+1]=(repeat43::extra[h]&~cover[x])|(repeat43::must[x]&~cp);R[h]=x;sg[h]=siglookup[x];')
+ ch(';gen(0,0);',';repeat43::setup();gen(0,0);')
+ ch('<<" PAIRCORE-prunes "','<<" CRITICAL-REPEAT "<<repeat43::rexp<<"/"<<repeat43::xkill<<" PAIRCORE-prunes "')
+ (W/f'enumerate_rank8_43_{t}repeat.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_shared_color.py",0,696]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43.cpp','enumerate_rank8_43_shared_color.cpp'),('enumerate_rank8_43_targeted.cpp','enumerate_rank8_43_targeted_shared_color.cpp')]:
+ s=(w/inf).read_text();a='long long pairHits=0;';assert s.count(a)==1;s=s.replace(a,'#include "shared_color43.hpp"\nlong long localShared=0;'+a)
+ a='int triple=bc(tri[T]|(two[T]&row));';assert s.count(a)==1;s=s.replace(a,'''int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  '''+a)
+ a='<<" ORDER4-prunes "';assert s.count(a)==1;s=s.replace(a,'<<" SHAREDCOLOR-pruned "<<localShared'+a)
+ (w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_signbudget.py",0,892]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_prefix_edges.cpp','enumerate_rank8_43_signbudget.cpp'),('enumerate_rank8_43_targeted_prefix_edges.cpp','enumerate_rank8_43_targeted_signbudget.cpp')]:
+ s=(w/inf).read_text();a='bool jointwit(int h){';assert s.count(a)==1;s=s.replace(a,'#include "signbudget43.hpp"\nlong long sjt[4]={};\n'+a)
+ a='if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;';assert s.count(a)==1;s=s.replace(a,a+'int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}')
+ a='<<" EDGEPREFIX-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]'+a);(w/outf).write_text(s)
+s=(w/'qa_peakpack_real43.py').read_text().replace('peakpack','signbudget').replace('PEAKPACK-pruned','SIGNB-pruned');(w/'qa_signbudget_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_smalljoint.py",0,867]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,out in [('enumerate_rank8_43_covered.cpp','enumerate_rank8_43_smalljoint.cpp'),('enumerate_rank8_43_targeted_covered.cpp','enumerate_rank8_43_targeted_smalljoint.cpp')]:
+ s=(w/inf).read_text();a='#include "covered_pivot43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "small_joint43.hpp"\nlong long smpr=0,sminf=0,smgr=0;')
+ a='cvin+=cv;';assert s.count(a)==1;s=s.replace(a,a+'int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;')
+ a='<<" COVER-PIV-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" SMALL-JOINT-pruned "<<smpr<<" forced "<<sminf<<" cores "<<smgr'+a);(w/out).write_text(s)
+s=(w/'qa_covered_real43.py').read_text().replace('covered','smalljoint').replace('COVER-PIV-pruned','SMALL-JOINT-pruned');(w/'qa_smalljoint_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_suffix3.py",0,597]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}pairlook.cpp').read_text();k='int shardH,shardI,shardM;';assert s.count(k)==1;s=s.replace(k,'#include "suffix43_exact3.hpp"\n'+k)
+ k='if(h>=3 && h<P && (deepMask&(1<<h)))';assert s.count(k)==1;s=s.replace(k,'if(!suffix3::test(h)){suffix3::fail++;return;}\n '+k)
+ k='<<" PAIRCORE-prunes "';assert s.count(k)==1;s=s.replace(k,'<<" EXACT-SUFFIX3 "<<suffix3::calls<<"/"<<suffix3::fail<<"/"<<suffix3::lim<<"/"<<suffix3::steps'+k)
+ (W/f'enumerate_rank8_43_{t}suffix3.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_suffix_joint.py",0,669]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_shared_color.cpp','enumerate_rank8_43_suffix_joint.cpp'),('enumerate_rank8_43_targeted_shared_color.cpp','enumerate_rank8_43_targeted_suffix_joint.cpp')]:
+ s=(w/inf).read_text();a='int shardH,shardI,shardM;';assert s.count(a)==1;s=s.replace(a,'#include "suffix_joint43.hpp"\n'+a)
+ a='if(h>=4 && h<P && !futureSlot(h,missing))return;';assert s.count(a)==1;s=s.replace(a,a+'if(h>=P-4 && !sfx2::ok(h))return;')
+ a='<<" SHAREDCOLOR-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" SUFFIXJ-pruned "<<(sfx2::hr+sfx2::nr)<<" SUFFIXJ-split "<<sfx2::nr'+a);(w/outf).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_survivor_probe.py",0,944]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'enumerate_rank8_43_targeted_smalljoint.cpp').read_text()
+a='struct DegreeAudit {';assert s.count(a)==1;s=s.replace(a,'long long probing=0,priorProbe=0;int depthProbe=4;\n'+a)
+a='baseVisits=visits;baseEmits=emitted;exhausted=false;';assert s.count(a)==1;s=s.replace(a,a+'priorProbe=probing;')
+a="cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';" ;assert s.count(a)==1;s=s.replace(a,'cout<<k<<" SURVIVOR_PROBE_ONLY "<<visits-baseVisits<<\' \'<<probing-priorProbe<<\' \';')
+a='if(h==P){if(Q==9&&!witnessShape(C,Q))';assert s.count(a)==1;s=s.replace(a,'if(h==depthProbe){probing++;return;}\n '+a)
+a='assert(argc==5||argc==7);';assert s.count(a)==1;s=s.replace(a,a+'depthProbe=getenv("PROBE_DEPTH")?atoi(getenv("PROBE_DEPTH")):4;assert(depthProbe>=3&&depthProbe<=5);')
+(W/'m43_smalljoint_survivor_probe.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_targeted.py",0,868]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for src,out in [('enumerate_rank8_43_census.cpp','enumerate_rank8_43_targeted.cpp'),('enumerate_rank8_43_census_coupled.cpp','enumerate_rank8_43_targeted_coupled.cpp')]:
+ s=(W/src).read_text()
+ for a,b in [('#include <algorithm>','#include <algorithm>\n#include <fstream>\n#include <set>'),('long long boundedCap=0','std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0'),('if(k%step!=skip)continue;DegreeAudit','if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit'),('assert(!shardM);boundedCap=','if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=')]:
+  assert s.count(a)==1,(src,a,s.count(a));s=s.replace(a,b)
+ (W/out).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_tetra.py",0,846]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for pre,n in [('enumerate_rank8_43_deepcan.cpp','enumerate_rank8_43_tetra.cpp'),('enumerate_rank8_43_targeted_deepcan.cpp','enumerate_rank8_43_targeted_tetra.cpp')]:
+ s=(W/pre).read_text();a='#include "small_joint43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "tetra_selector43.hpp"\nlong long tetraSelect=0;')
+ a=' if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;';assert s.count(a)==1;s=s.replace(a,'''
+ if(h>=5 && tetra43::test(R,P,(1<<h)-1,1<<(h-1))){tetraSelect++;return;}
+ if(h>=5 && (Q==9||Q==10)){int sv=0;for(int c=0;c<Q;c++)if(bc(C[c])==e[c])sv|=1<<c;
+  int touched=(h==5?sv:sv&R[h-1]);if(tetra43::test(C,Q,sv,touched)){tetraSelect++;return;}}
+'''+a)
+ a='<<" DEEP-CAN "';assert s.count(a)==1;s=s.replace(a,'<<" SELECT-K4 "<<tetraSelect'+a);(W/n).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_thinhub.py",0,1301]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for tag in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{tag}marked.cpp').read_text()
+ def one(x,y):
+  global s
+  assert s.count(x)==1,(tag,x,s.count(x));s=s.replace(x,y)
+ one('#include "marked_sources43.hpp"','#include "marked_sources43.hpp"\n#include "thin_hub43.hpp"')
+ one('B notCovered=(need^cp)|cut43::extra[h];','B notCovered=(need^cp)|cut43::extra[h]|thinhub43::pending[h];')
+ one('cut43::extra[h+1]=cut43::next(h,x,cp);','if(!thinhub43::next(h,x,cp)){thinhub43::stop++;continue;}cut43::extra[h+1]=cut43::next(h,x,cp);')
+ one('cut43::setup();gen(0,0);','cut43::setup();thinhub43::setup();gen(0,0);')
+ # Each thin line has exactly one positive along a small shore, using the global positive witness marks.
+ one('auto force=[&](int i,int j,bool b)', '''if(P==9)for(int i=0;i<h;i++)if(d[i]==2){int x=R[i],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(i*Q+a,i*Q+b))return false;}
+ if(Q==9)for(int j=0;j<Q;j++)if(e[j]==2&&bc(C[j])==2){int x=C[j],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(a*Q+j,b*Q+j))return false;}
+ auto force=[&](int i,int j,bool b)''')
+ one('<<" CUT-MERGE "', '<<" THIN-HUB "<<thinhub43::needs<<"/"<<thinhub43::stop<<" CUT-MERGE "')
+ (W/f'enumerate_rank8_43_{tag}thinhub.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_three_local.py",0,653]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for tgt in ['', 'targeted_']:
+ A=W/f'enumerate_rank8_43_{tgt}threehelly.cpp';s=A.read_text()
+ s=s.replace('#include "three_helly43.hpp"','#include "three_helly43.hpp"\n#include "three_local43.hpp"\nlong long local3count[8]={};')
+ s=s.replace('int rs=signbudget43::run(h,f);','int hs2=t3local::run(h,f);if(hs2){local3count[hs2]++;return false;}int rs=signbudget43::run(h,f);')
+ s=s.replace('<<" 3HELLY "','<<" LOCAL3 "<<local3count[3]<<"/"<<local3count[4]<<"/"<<local3count[5]<<"/"<<local3count[6]<<"/"<<local3count[7]<<" 3HELLY "')
+ (W/f'enumerate_rank8_43_{tgt}three_local.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_threehelly.py",0,680]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for a,b in [('enumerate_rank8_43_pairinc.cpp','enumerate_rank8_43_threehelly.cpp'),('enumerate_rank8_43_targeted_pairinc.cpp','enumerate_rank8_43_targeted_threehelly.cpp')]:
+ s=(W/a).read_text()
+ def sub(x,y):
+  global s;assert s.count(x)==1,x;s=s.replace(x,y)
+ sub('#include "small_joint43.hpp"','#include "small_joint43.hpp"\n#include "three_helly43.hpp"\nlong long weakHelly=0,anchHelly=0;')
+ sub('smgr+=sg;int rs=','smgr+=sg;int hs=h3cap::run(h,f);if(hs){if(hs==1)weakHelly++;else anchHelly++;return false;}int rs=')
+ sub('<<" DEEP-CAN "','<<" 3HELLY "<<weakHelly<<"/"<<anchHelly<<" DEEP-CAN "')
+ (W/b).write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_tight_sign.py",0,865]
+from pathlib import Path
+w=Path(__file__).resolve().parent
+for inf,outf in [('enumerate_rank8_43_signbudget.cpp','enumerate_rank8_43_tightsign.cpp'),('enumerate_rank8_43_targeted_signbudget.cpp','enumerate_rank8_43_targeted_tightsign.cpp')]:
+ s=(w/inf).read_text();a='#include "signbudget43.hpp"';assert s.count(a)==1;s=s.replace(a,a+'\n#include "tight_sign43.hpp"\nlong long tsgprune=0,tsginfer=0;')
+ a='int rs=signbudget43::run(h,f);';assert s.count(a)==1;s=s.replace(a,'int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;'+a)
+ a='<<" SIGNB-pruned "';assert s.count(a)==1;s=s.replace(a,'<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer'+a);(w/outf).write_text(s)
+s=(w/'qa_signbudget_real43.py').read_text().replace('signbudget','tightsign').replace('SIGNB-pruned','TIGHTSIGN-pruned');(w/'qa_tightsign_real43.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_m43_unique.py",0,626]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for t in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{t}pairlook.cpp').read_text()
+ a='int shardH,shardI,shardM;';assert s.count(a)==1;s=s.replace(a,'#include "unique_pair_cover_budget.hpp"\n'+a)
+ a='if(h>=4 && h<P && !futureSlot(h,missing))return;';assert s.count(a)==1;s=s.replace(a,a+'\n if(!uniqueCap::run(h,cp,notCovered,missing)){uniqueCap::hit++;return;}')
+ a='<<" PAIRCORE-prunes "';assert s.count(a)==1;s=s.replace(a,'<<" UNIQUE-CAP "<<uniqueCap::call<<"/"<<uniqueCap::nontriv<<"/"<<uniqueCap::hit'+a)
+ (W/f'enumerate_rank8_43_{t}unique.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_original_path43.py",0,4437]
+"""Search for a true rank-eight path-winning support where NO row- or column-sided star saving even on a subset is possible. Correctness of output is independent of search completeness; rational exact data audit and fooling set are separate."""
+from itertools import combinations
+from paired_tree_marking import marked,any_star,tr,LP,data
+from rank9_signed_joint_traffic import openpatterns
+from rank9_48_focus import A as Bank
+from collections import Counter
+from random import Random
+from fractions import Fraction as F
+import sys,json
+def anchors(E,P):
+ A=[]
+ for i,t in enumerate(P):
+  g=t
+  for j,d in enumerate(P):
+   if j==i or d&(E[i]^t):continue
+   x=d&E[i];g&=E[j]&(~d|(~x if x.bit_count()==1 else -1))
+  A.append(g)
+ return A
+def build(R,P,f,roles,code):
+ E=list(R)+[1<<i for i in range(4,9)];S=list(P)+[1<<i for i in range(4,9)]
+ for i,(ar,ac)in enumerate(roles,4):
+  E[i]|=ac
+  for j in range(4):
+   if ar>>j&1:E[j]|=1<<i
+ for k,(i,j)in enumerate(combinations(range(4,9),2)):
+  if code>>k&1:i,j=j,i
+  E[i]|=1<<j
+ assert sum(v.bit_count()for v in E)==43 and len(E)==9 and not marked(E[:4],S[:4],[(0,1),(1,2),(2,3)])and not any_star(E,S)and not any_star(tr(E,9),tr(S,9))
+ F=(*f,*[(i,i)for i in range(4,9)]);assert all(S[i]>>j&1 for i,j in F)and all(((E[i]^S[i])>>v&1 or(E[u]^S[u])>>j&1)for(i,j),(u,v)in combinations(F,2))
+ return E,S
+def find(cut):
+ O=openpatterns(cut);B=Bank(9,9);tt={}
+ for k in range(1024):
+  d=[0]*5
+  for e,(i,j)in enumerate(combinations(range(5),2)):d[j if k>>e&1 else i]+=1
+  tt.setdefault(tuple(d),k)
+ exam=0;seeds=sorted([list(map(int,line.split()))for line in open('all_small_private_path4.txt')])
+ for sn,row in enumerate(seeds):
+  m=row[0];R=row[1:5];P=row[5:9];f=list(zip(row[9::2],row[10::2]));C=tr(R,4);Y=tr(P,4);prior=anchors(R,P)+anchors(C,Y);assert min(prior)>0
+  opts=[]
+  for a in range(16):
+   for b in range(16):
+    c=a.bit_count()+b.bit_count()
+    if c<3 or c>16-m or any(not ((a>>i&1)or(b>>j&1))for i,j in f):continue
+    g=[15 if a>>i&1 else b for i in range(4)]+[15 if b>>i&1 else a for i in range(4)]
+    if all(x&y for x,y in zip(prior,g)):opts.append((c,a,b,g))
+  opts.sort(key=lambda x:(x[0],x[1],x[2]));base=list(map(int.bit_count,R+C));budget=43-15-m
+  def search(k,h,g,ag,d0,ss):
+   nonlocal exam
+   if h==5:
+    if d0!=budget:return
+    exam+=1;ext=[(a,b)for c,a,b,mask in ss];rbase=tuple(ag[:4]);cbase=tuple(ag[4:]);dr=[1+b.bit_count()for a,b in ext];dc=[5+a.bit_count()for a,b in ext]
+    for deg,code in tt.items():
+     rr=tuple(sorted((*rbase,*[u+v for u,v in zip(dr,deg)]),reverse=True));cc=tuple(sorted((*cbase,*[u-v for u,v in zip(dc,deg)]),reverse=True))
+     if (rr,cc)not in O:continue
+     E,S=build(R,P,f,ext,code);t=tuple(sorted(map(int.bit_count,E),reverse=True));u=tuple(sorted(map(int.bit_count,tr(E,9)),reverse=True));assert(t,u)==(rr,cc)
+     name=B.index((max(t,u),min(t,u)));print('PASS true 43 in open degree',name,'cut',cut,'base observations',m,'seed',sn,'crosses',ext,'tournament',code,'full degrees',t,u,'fool',f,'examined qualified configurations',exam);print('\n'.join(''.join('+'if y>>j&1 else('0'if w>>j&1 else'.')for j in range(9))for w,y in zip(E,S)));cert={'cut':cut,'canonical9x9':name,'E':E,'P':S,'baseE':R,'baseP':P,'f':f,'ext':ext,'code':code};return cert
+    return
+   for l in range(k,len(opts)):
+    c,a,b,v=opts[l];dd=d0+c
+    if dd+3*(4-h)>budget:break
+    gg=[x&y for x,y in zip(g,v)]
+    if min(gg)==0:continue
+    aa=[x+int(a>>j&1)for j,x in enumerate(ag[:4])]+[x+int(b>>j&1)for j,x in enumerate(ag[4:])]
+    if max(aa)>7:continue
+    ans=search(l,h+1,gg,aa,dd,ss+[opts[l]])
+    if ans:return ans
+  ans=search(0,0,prior,base,0,[])
+  if ans:
+   return ans
+ print('No original sharp rank-eight embedding within this restricted first-fooling-set construction; not an impossibility assertion. eligible configurations',exam)
+def witness(z):
+ E=z['E'];P=z['P'];c=z['code'];assert build(z['baseE'],z['baseP'],[tuple(v)for v in z['f']],[tuple(v)for v in z['ext']],c)==(E,P);rng=Random(29111950)
+ for h in range(20):assert LP(E[:4],P[:4],[(0,1),(1,2),(2,3)],data(E[:4],P[:4],{},9,rng))
+ print('PASS independent numerical rational LP witness first 4 retained rows x 9 columns 20/20, all other rows arbitrary singleton, lower bound exact 8 all data')
+if __name__=='__main__':
+ v=find(sys.argv[1]if len(sys.argv)>1 else'1857')
+ if v:
+  witness(v);open('actual_path43_single_nonstar.json','w').write(json.dumps(v,separators=(',',':'))+'\n')
+
+@NMF_END
+@NMF_TEXT	["build_parallel_anchor43.py",0,664]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for pre in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{pre}anchorminor.cpp').read_text()
+ for n,r in(('#include "anchored_minor43.hpp"','#include "anchored_minor43.hpp"\n#include "parallel_anchor43.hpp"'),('tsginfer+=kk;if(!anchored43::signs','tsginfer+=kk;if(!paranti43::run(h,f)){paranti43::failed++;return false;}if(!anchored43::signs'),('<<" ANCHORED-MINOR "','<<" PARALLEL-ANCHOR "<<paranti43::calls<<"/"<<paranti43::failed<<"/"<<paranti43::units<<"/"<<paranti43::cuts<<" ANCHORED-MINOR "')):
+  assert s.count(n)==1;s=s.replace(n,r)
+ (W/f'enumerate_rank8_43_{pre}parallelanchor.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_private_fan43.py",0,934]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+s=(W/'anchored_joint_order43.hpp').read_text();a='for(int i=0;i<n;i++)for(int a=0;a<ambient;a++){int u=ug[i][a];for(int v=u;v;v&=v-1){int j=__builtin_ctz(v);';b='''for(int i=0;i<n;i++)for(int a=0;a<ambient;a++){int u=ug[i][a];if(!fan3win43::center(h,tr,n,ambient,done,nb,a,u)&&!setmark(i,a))return false;for(int v=u;v;v&=v-1){int j=__builtin_ctz(v);''';assert s.count(a)==1;s=s.replace(a,b);(W/'fan_anchored_minor43.hpp').write_text(s)
+for pre in('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{pre}twothree.cpp').read_text().replace('#include "anchored_joint_order43.hpp"','#include "private_fan_source_window43.hpp"\n#include "fan_anchored_minor43.hpp"');s=s.replace('<<" THIN-PRESSURE "','<<" FAN-WINDOW "<<fan3win43::fall<<"/"<<fan3win43::fcuts<<" THIN-PRESSURE "');assert '#include "fan_anchored_minor43.hpp"'in s;(W/f'enumerate_rank8_43_{pre}fanwindow.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_private_payer43_native.py",0,1041]
+from pathlib import Path
+import hashlib,subprocess as sp
+W=Path.cwd();h=W/'private_payers_cone43.hpp';s=(W/'enumerate_rank8_43_rectcone43.cpp').read_text();s='// immutable-local-header '+h.name+' '+hashlib.sha256(h.read_bytes()).hexdigest()+'\n'+s
+i='bool jointwit(int h){';a='if(!rectcone43::check(h,f))return false;';z='<<" RECT-CONE43 "'
+assert s.count(i)==s.count(a)==s.count(z)==1;s=s.replace(i,'#include "private_payers_cone43.hpp"\n'+i).replace(a,a+'if(!privpayer43::check(h,f))return false;').replace(z,'<<" PRIVPAYER43 "<<privpayer43::calls<<"/"<<privpayer43::targets<<"/"<<privpayer43::tried<<"/"<<privpayer43::forced<<"/"<<privpayer43::stops'+z)
+p=W/'enumerate_rank8_43_privpayer43.cpp';p.write_text(s);dst=W/'nmf_recovery_bin/r8_43gen_privpayer43';sp.run(['g++','-O3','-std=c++17',p,'-o',dst],check=True);link=Path('/tmp/euler_nmf_work/r8_43gen_privpayer43');link.unlink(missing_ok=True);link.symlink_to(dst);print('privpayer43',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_qa_two_three43.py",0,1840]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'qa_thin_residual_pressure43.cpp').read_text().replace('#include "thin_residual_pressure43.hpp"','#include "thin_three_joint43.hpp"').replace('35000','200000').replace('int good=0,sub=0','int good=0,sub=0, special=0').replace('if(!pass)continue;++good;', '''int X=0,Y=0,I=0,I3=0,Y3=0,X3=0;for(int i=1;i<9;i++){if(bc(V[i])<3)pass=false;int t=V[i]&3;if(t==1)X|=1<<i;else if(t==2)Y|=1<<i;else I|=1<<i;if(bc(V[i])==3){if(t==1)X3++;else if(t==2)Y3|=1<<i;else I3|=1<<i;}}if(bc(X)<2||bc(Y)<2)pass=false;if(!pass)continue;
+ int cs[12]{};for(int j=0;j<m;j++)for(int i=0;i<n;i++)if(V[i]>>j&1)cs[j]|=1<<i;
+ std::vector<std::vector<int>> choices;for(int i=1;i<n;i++)if(Y3>>i&1){std::vector<int>cand;for(int j=2;j<m;j++)if(V[i]>>j&1){if((cs[j]&Y)!=Y||!(cs[j]&~Y))pass=false;if((cs[j]&(X|Y))==(X|Y))cand.push_back(j);}choices.push_back(cand);}
+ if(choices.size()>2)pass=false;else if(!choices.empty()){bool one=false;for(int j:choices[0])if(choices.size()==1)one=true;else for(int k:choices[1])if(j!=k)one=true;pass=pass&&one;}
+ int fixes=0;for(int i=1;i<n;i++)if(I3>>i&1){int j=__builtin_ctz(V[i]&~3);if((cs[j]&Y)!=Y){if((cs[j]&X)!=X||X3>1)pass=false;fixes++;}}if(fixes>1)pass=false;
+ if(!pass)continue;++good;if(I3||Y3)special++;''').replace('thinpress43::left(h,(1<<ai)|(1<<bi),1<<ai)','thin3x43::left(h,1<<ai,1<<bi)').replace('thinpress43::right(h,tidx,ai,bi)','thin3x43::right(h,tidx,ai,bi)').replace('assert(good>500);','assert(good>500&&special>100);').replace('<<sub<<','<<special<<" three-involved; "<<sub<<');(W/'qa_two_three43.cpp').write_text(s)
+s=(W/'qa_m43_thin_pressure.py').read_text().replace("['jointminor','thinpressure']","['thinpressure','twothree']").replace("('10x9',3565)","('9x9',42)").replace("('10x9',3278)","('9x9',723)");(W/'qa_m43_two_three.py').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_rectcone43_native.py",0,1140]
+from pathlib import Path
+import hashlib,subprocess as sp
+W=Path.cwd();h=W/'rect_cone_minor43.hpp';src=(W/'enumerate_rank8_43_scaffold43.cpp').read_text();src='// immutable-local-header '+h.name+' '+hashlib.sha256(h.read_bytes()).hexdigest()+'\n'+src
+a='bool jointwit(int h){';assert a in src;src=src.replace(a,'#include "rect_cone_minor43.hpp"\n'+a);k='sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);';assert k in src;src=src.replace(k,'sminf+=sm;smgr+=sg;if(!rectcone43::check(h,f))return false;int rs=signbudget43::run(h,f);')
+src=src.replace('<<" SCAFFOLD49 "','"dummy"') if False else src.replace('<<" SCAFFOLD49 "','<<" RECT-CONE43 "<<rectcone43::calls<<"/"<<rectcone43::tested<<"/"<<rectcone43::forced<<"/"<<rectcone43::stops<<" SCAFFOLD49 "')
+p=W/'enumerate_rank8_43_rectcone43.cpp';p.write_text(src);dst=W/'nmf_recovery_bin/r8_43gen_rectcone43';sp.run(['g++','-O3','-std=c++17',p,'-o',dst],check=True);link=Path('/tmp/euler_nmf_work/r8_43gen_rectcone43');link.unlink(missing_ok=True);link.symlink_to(dst);print('rectcone43 built',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_scaffold43_native.py",0,1836]
+from pathlib import Path
+import hashlib,json,subprocess as sp
+from rank9_critical_transfer import A
+W=Path.cwd();t=W/'scaffold43_frozen_1657.hpp';keys=[A(9,9)[i]for i in json.loads((W/'m43_1657_open_ids.json').read_bytes())['9x9']];tab=sorted((int(''.join(map(str,a))),int(''.join(map(str,b))))for a,b in keys);assert all(a>=b for a,b in tab)and len(tab)==285
+s='#pragma once\nnamespace scaffold43_1657 {static constexpr int num='+str(len(tab))+';static constexpr std::pair<unsigned long long,unsigned long long> words[]={\n'+''.join('{'+str(a)+'ull,'+str(b)+'ull},\n'for a,b in tab)+'};}\n';t.write_text(s)
+src=(W/'enumerate_rank8_43_orderedfast.cpp').read_text();a=W/'scaffold43_native.hpp';src=''.join('// immutable-local-header '+f.name+' '+hashlib.sha256(f.read_bytes()).hexdigest()+'\n'for f in(a,t))+src;src=src.replace('void gen(int h,B cp){','#include "scaffold43_native.hpp"\nvoid gen(int h,B cp){');assert '#include "scaffold43_native.hpp"'in src;src=src.replace('visits++; if(orderfast43::reject(h))','visits++; if(!scaffold43::permit(h))return;if(orderfast43::reject(h))').replace('orderfast43::setup();gen(0,0);','orderfast43::setup();scaffold43::init();gen(0,0);').replace('cerr<<P<<" "<<Q<<" visits "','cerr<<P<<" "<<Q<<" visits "').replace('<<" prefix seen "<<shardSeen','<<" SCAFFOLD49 "<<scaffold43::calls<<"/"<<scaffold43::stops<<" prefix seen "<<shardSeen');dst=W/'enumerate_rank8_43_scaffold43.cpp';src=src.replace(';#include',';'+chr(10)+'#include');dst.write_text(src);sp.run(['g++','-O3','-std=c++17',str(dst),'-o',str(W/'nmf_recovery_bin/r8_43gen_scaffold43')],check=True);out=Path('/tmp/euler_nmf_work/r8_43gen_scaffold43');out.unlink(missing_ok=True);out.symlink_to(W/'nmf_recovery_bin/r8_43gen_scaffold43');print('frozen square pairs',len(tab),'SHA',hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
+
+@NMF_END
+@NMF_TEXT	["build_thin_pressure43.py",0,641]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for pre in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{pre}jointminor.cpp').read_text()
+ for k,v in [('#include "thin_hub43.hpp"','#include "thin_hub43.hpp"\n#include "thin_residual_pressure43.hpp"'),('if(!anchored43::prep(h))return;','if(!thinpress43::check(h))return;if(!anchored43::prep(h))return;'),('<<" JOINT-ORDER "','<<" THIN-PRESSURE "<<thinpress43::leftcalls<<"/"<<thinpress43::leftkill<<"/"<<thinpress43::rightcalls<<"/"<<thinpress43::rightkill<<" JOINT-ORDER "')]:
+  assert s.count(k)==1;s=s.replace(k,v)
+ (W/f'enumerate_rank8_43_{pre}thinpressure.cpp').write_text(s)
+
+@NMF_END
+@NMF_TEXT	["build_two_arm_external43.py",0,675]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+for pre in ('','targeted_'):
+ s=(W/f'enumerate_rank8_43_{pre}fanwindow.cpp').read_text()
+ s=s.replace('#include "thin_two_three_press43.hpp"','#include "thin_two_three_press43.hpp"\n#include "two_arm_external_common43.hpp"')
+ o='if(!thinpress43::check(h))return;';assert s.count(o)==1;s=s.replace(o,o+'if(!externalbudget43::check(h))return;')
+ o='<<" FAN-WINDOW "';assert s.count(o)==1;s=s.replace(o,'<<" EXTERNAL-BUDGET "<<externalbudget43::calls<<"/"<<externalbudget43::oriented_rejects<<"/"<<externalbudget43::stops<<"/"<<externalbudget43::reserved'+o)
+ (W/f'enumerate_rank8_43_{pre}exterior.cpp').write_text(s)
+
+
+@NMF_END
+@NMF_TEXT	["build_verified_prefix_atlas43.py",0,2539]
+"""Library of rigorously certified h×ALL local row masks, rank h−1 for every filling. Permute rows/columns freely and delete one observed cell if desired. All distinct keys checked and frozen."""
+from collections import Counter,defaultdict
+from itertools import permutations,product
+from pathlib import Path
+import json,struct,gzip,hashlib,sys
+W=Path.cwd();O=W/'live_1357_prefix_atlas43';bin=W/'nmf_recovery_bin/verified_atlas43_v1.bin'
+def variants(E):
+ n=len(E);classes=defaultdict(list)
+ for r in E:classes[r.bit_count()].append(r)
+ H=[set(permutations(classes[v]))for v in sorted(classes,reverse=True)];return (sum(x,())for x in product(*H))
+def key(T):
+ h=len(T);C=sorted(y for j in range(max(T).bit_length())if (y:=sum(1<<i for i,v in enumerate(T)if v>>j&1)));assert h*len(C)<=63
+ return sum(v<<(h*j)for j,v in enumerate(C))
+def dg(T):return sum(v.bit_count()<<(4*j)for j,v in enumerate(T))
+def make(A):
+ keys=defaultdict(set);degree=defaultdict(set);before=Counter()
+ for h,i,E,P,f,w in A:
+  E=tuple(E);assert all(E)and 4<=h<=7
+  sub=[E]+[tuple(z^(1<<j)if k==a else z for a,z in enumerate(E))for k,v in enumerate(E)for j in range(v.bit_length())if v>>j&1]
+  for F in sub:
+   if not all(F):continue
+   for T in variants(F):
+    K=key(T);D=dg(T);keys[h].add(K);degree[h].add(D);before[h]+=1
+ data=bytearray()
+ for h in range(4,8):
+  X=sorted(keys[h]);Y=sorted(degree[h]);data.extend(struct.pack('<QQ',len(X),len(Y)));data.extend(struct.pack('<'+'Q'*len(X),*X));data.extend(struct.pack('<'+'Q'*len(Y),*Y));print('true universal template bank',h,before[h],len(X),len(Y),flush=True)
+ hv=14695981039346656037
+ for b in data:hv=((hv^b)*1099511628211)&((1<<64)-1)
+ return bytes(data),hv
+if __name__=='__main__':
+ # Named original ground-verified certificates (no unchecked atlas candidate).
+ a=[]
+ for f in ['groundverified_4_5_400.json.gz','groundverified_7_7_88.json.gz']:a+=json.loads(gzip.decompress((O/f).read_bytes()))
+ old=bin.exists();data,h=make(a);vhash=hashlib.sha256(data).hexdigest();records=gzip.compress(json.dumps(a,separators=(',',':')).encode(),mtime=0);i=W/'verified_atlas43_v1_records.json.gz';hdr=W/'verified_atlas43_v1_digest.hpp';val=f'#pragma once\n#define V43_LEN {len(data)}ULL\n#define V43_FNV {h}ULL\n// exact file SHA256 {vhash}\n'
+ if old:assert bin.read_bytes()==data and hdr.read_text()==val and i.read_bytes()==records
+ else:bin.write_bytes(data);hdr.write_text(val);i.write_bytes(records)
+ print('PASS exact compact table from signed proofs; records',len(a),'bytes',len(data),'SHA256',vhash,flush=True)
+
+@NMF_END
+@NMF_TEXT	["certify_shared_removed43.py",0,1276]
+"""Independent full-shape witness for the new shared-column/private-source test. No generator code used."""
+from pathlib import Path
+from itertools import combinations
+w=Path(__file__).resolve().parent; found=0
+for f in sorted((w/'rank8_m43_shared_qa').glob('*.words')):
+ old=(w/'rank8_m43_frontier_qa'/f.name).read_text().splitlines();new=f.read_text().splitlines()
+ p,q=map(int,f.stem.split('_')[0].split('x'))
+ for line in sorted(set(old)-set(new)):
+  C=list(map(int,line.split()));R=[sum(1<<j for j,c in enumerate(C)if c>>i&1)for i in range(p)]
+  cert=None
+  for side,N,n in [('row',R,q),('column',C,p)]:
+   for s in range(2,len(N)+1):
+    for S in combinations(range(len(N)),s):
+     shared={j for j in range(n) if sum((N[i]>>j)&1 for i in S)>=2}
+     single={j for j in range(n)if sum((N[i]>>j)&1 for i in S)==1}
+     sh=sum(1<<j for j in shared);si=sum(1<<j for j in single)
+     extra=any((N[i]&sh)==sh and (N[i]&si)!=0 for i in S)
+     if len(N)-s+len(shared)+int(extra)<=8:cert=(side,S,sorted(shared),int(extra));break
+    if cert:break
+   if cert:break
+  assert cert;found+=1;print(f.name,'side,S,shared,spare=',cert,'columns',C)
+assert found==2
+print('PASS two canonical whole shapes removed; explicit magnitude-independent rank-eight witness for every signing.')
+
+@NMF_END
+@NMF_TEXT	["close_m43_advanced_emits.py",0,4119]
+"""Turn genuine E outputs of the signed families into COMPLETE native certificates by exact fresh, unlimited replay and four corrected downstream stages. No capped E is credited directly."""
+from pathlib import Path
+from nmf_tmp_spool import newdir
+import time,hashlib,json,re,sys,os,subprocess as sp
+from functools import cache
+from run_m43_census import S,g
+from m43_survivor_modes import modes as sm,parameters as ss
+from m43_deepcan_modes import modes as dm,parameters as ds
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work')
+@cache
+def A(p,q):return [(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and g(a)>=q*(q-1)and g(b)>=p*(p-1)]
+@cache
+def idx(p,q):return{v:i for i,v in enumerate(A(p,q))}
+from m43_pairinc_modes import modes as pm,params as ps,exe as pe
+def conf(k):
+ if k in pm:return pe(k),ps(k)
+ if k in dm:return 'deepcan',ds(k)
+ if k in sm:return 'smalljoint_hw',ss(k)
+ t={123:(3,0),124:(3,1),125:(1,0),126:(1,1),127:(2,0),128:(2,1)}
+ if k in t:
+  a,b=t[k];return'pivw',dict(ROW_ORDER=str(a),FLIP_DEGREE=str(b))
+ t={129:(3,0),130:(3,1),131:(1,0),132:(1,1),133:(3,0),134:(3,1),135:(1,0),136:(1,1)}
+ if k in t:
+  a,b=t[k];return'covered',dict(ROW_ORDER=str(a),FLIP_DEGREE=str(b),SIG_ASC=str(int(k>=133)))
+ return None
+def sha(b):return hashlib.sha256(b).hexdigest()
+base={k:v for k,v in os.environ.items()if not k.startswith('ROW_PREFIX')and k not in('SIG_ASC','FLIP_DEGREE','ROW_CLASS_ORDER','ROW_ORDER','COL_REVERSE','M43_TARGETS','M43_CLASS_BUDGET','CAN_EARLY_MASK')}
+def scan():
+ f=max(W.glob('m43_[0-9][0-9][0-9][0-9]_open_ids.json'),key=lambda x:x.stat().st_mtime);OP={s:set(v)for s,v in json.loads(f.read_bytes()).items()};v=[]
+ for folder in (W/'rank8_m43_tail').iterdir():
+  if not folder.is_dir():continue
+  run,norm,phy,cap,k,part=folder.name.split('_');k=int(k);cf=conf(k)
+  if cf is None:continue
+  p,q=map(int,phy.split('x'));aa=A(p,q);pp,qq=max(p,q),min(p,q)
+  for x in folder.glob('*.words'):
+   if not x.with_suffix('.OK').is_file():continue
+   raw=x.read_bytes()
+   if b' E ' not in raw:continue
+   for line in raw.splitlines():
+    i,m,n,e,*_=line.split()
+    if m!=b'E':continue
+    i,n,e=map(int,(i,n,e));ab=aa[i];j=idx(pp,qq)[ab if p>=q else ab[::-1]]
+    if j not in OP[norm]:continue
+    z=W/'rank8_m43_emitted'/f'{phy}_{i}_{1000+k}'
+    if (z/'OK').is_file()or (z/'OPEN.log').is_file():continue
+    v.append((n,x.as_posix(),p,q,i,j,e,k,cf,z))
+ return sorted(v)
+def one(s):
+ n,source,p,q,i,j,em,k,cf,z=s;exe,env=cf;env=dict(base,**env);aa=A(p,q);newdir(z);data=b'';logs=[]
+ for name,exe,args in [('gen',D/f'r8_43gen_{exe}',[p,q,7,43,i,len(aa)]),('color',W/'rank7fresh35/universal_colors7.bin',[p,q,8]),('order',D/'r8_43post',[p,q]),('sg',D/'sig8groups',[p,q]),('exp',W/'rank8pilot42/exp.bin',[p,q])]:
+  o=sp.run([str(exe),*map(str,args)],input=data,env=env,capture_output=True,check=True);data=o.stdout;logs.append(o.stderr.decode().strip());(z/name).write_bytes(data);(z/(name+'.log')).write_bytes(o.stderr)
+  if name=='gen':assert re.search(fr'visits {n} ',logs[0])and f'parityorbits {em} 'in logs[0]and len(data.splitlines())==em
+ if data or not logs[-1].endswith('failed 0'):(z/'OPEN.log').write_text(' '.join(logs)+'\n');print('OPEN',p,q,i,j,n,em,flush=True);return
+ src=Path(source);sr=src.with_suffix('.OK');meta=dict(physical=i,canonical=j,degree=[list(x)for x in aa[i]],native_order=k,native_env=cf[1],generator=cf[0],cap=None,source=str(src.relative_to(W)),source_sha=sha(src.read_bytes()),source_receipt_sha=sha(sr.read_bytes()),visits=n,emits=em)
+ (z/'advanced-degree.json').write_text(json.dumps(meta,sort_keys=True)+'\n');pending=z/'validated.pending';pending.write_text(' '.join(logs)+'\n');pending.replace(z/'OK');print('TRUE complete previously-emitting signed degree',p,q,i,j,k,n,em,flush=True)
+until=time.monotonic()+int(sys.argv[1]);done=0
+while True:
+ jobs=scan();print('current real E options',len(jobs),flush=True)
+ for item in jobs:
+  if not(item[-1]/'OK').is_file()and not(item[-1]/'OPEN.log').is_file():one(item);done+=1
+ if time.monotonic()>=until:break
+ time.sleep(100)
+print('total examined with genuine uncapped outputs',done,flush=True)
+
+@NMF_END
+@NMF_TEXT	["close_m43_advanced_emits_213plus.py",0,4128]
+"""Turn genuine E outputs of the signed families into COMPLETE native certificates by exact fresh, unlimited replay and four corrected downstream stages. No capped E is credited directly."""
+from pathlib import Path
+from nmf_tmp_spool import newdir
+import time,hashlib,json,re,sys,os,subprocess as sp
+from functools import cache
+from run_m43_census import S,g
+from m43_survivor_modes import modes as sm,parameters as ss
+from m43_deepcan_modes import modes as dm,parameters as ds
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work')
+@cache
+def A(p,q):return [(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and g(a)>=q*(q-1)and g(b)>=p*(p-1)]
+@cache
+def idx(p,q):return{v:i for i,v in enumerate(A(p,q))}
+from m43_pairinc_modes import modes as pm,params as ps,exe as pe
+def conf(k):
+ if k in pm:return pe(k),ps(k)
+ if k in dm:return 'deepcan',ds(k)
+ if k in sm:return 'smalljoint_hw',ss(k)
+ t={123:(3,0),124:(3,1),125:(1,0),126:(1,1),127:(2,0),128:(2,1)}
+ if k in t:
+  a,b=t[k];return'pivw',dict(ROW_ORDER=str(a),FLIP_DEGREE=str(b))
+ t={129:(3,0),130:(3,1),131:(1,0),132:(1,1),133:(3,0),134:(3,1),135:(1,0),136:(1,1)}
+ if k in t:
+  a,b=t[k];return'covered',dict(ROW_ORDER=str(a),FLIP_DEGREE=str(b),SIG_ASC=str(int(k>=133)))
+ return None
+def sha(b):return hashlib.sha256(b).hexdigest()
+base={k:v for k,v in os.environ.items()if not k.startswith('ROW_PREFIX')and k not in('SIG_ASC','FLIP_DEGREE','ROW_CLASS_ORDER','ROW_ORDER','COL_REVERSE','M43_TARGETS','M43_CLASS_BUDGET','CAN_EARLY_MASK')}
+def scan():
+ f=max(W.glob('m43_[0-9][0-9][0-9][0-9]_open_ids.json'),key=lambda x:x.stat().st_mtime);OP={s:set(v)for s,v in json.loads(f.read_bytes()).items()};v=[]
+ for folder in (W/'rank8_m43_tail').iterdir():
+  if not folder.is_dir():continue
+  run,norm,phy,cap,k,part=folder.name.split('_');k=int(k);cf=conf(k)
+  if cf is None or k<213:continue
+  p,q=map(int,phy.split('x'));aa=A(p,q);pp,qq=max(p,q),min(p,q)
+  for x in folder.glob('*.words'):
+   if not x.with_suffix('.OK').is_file():continue
+   raw=x.read_bytes()
+   if b' E ' not in raw:continue
+   for line in raw.splitlines():
+    i,m,n,e,*_=line.split()
+    if m!=b'E':continue
+    i,n,e=map(int,(i,n,e));ab=aa[i];j=idx(pp,qq)[ab if p>=q else ab[::-1]]
+    if j not in OP[norm]:continue
+    z=W/'rank8_m43_emitted'/f'{phy}_{i}_{1000+k}'
+    if (z/'OK').is_file()or (z/'OPEN.log').is_file():continue
+    v.append((n,x.as_posix(),p,q,i,j,e,k,cf,z))
+ return sorted(v)
+def one(s):
+ n,source,p,q,i,j,em,k,cf,z=s;exe,env=cf;env=dict(base,**env);aa=A(p,q);newdir(z);data=b'';logs=[]
+ for name,exe,args in [('gen',D/f'r8_43gen_{exe}',[p,q,7,43,i,len(aa)]),('color',W/'rank7fresh35/universal_colors7.bin',[p,q,8]),('order',D/'r8_43post',[p,q]),('sg',D/'sig8groups',[p,q]),('exp',W/'rank8pilot42/exp.bin',[p,q])]:
+  o=sp.run([str(exe),*map(str,args)],input=data,env=env,capture_output=True,check=True);data=o.stdout;logs.append(o.stderr.decode().strip());(z/name).write_bytes(data);(z/(name+'.log')).write_bytes(o.stderr)
+  if name=='gen':assert re.search(fr'visits {n} ',logs[0])and f'parityorbits {em} 'in logs[0]and len(data.splitlines())==em
+ if data or not logs[-1].endswith('failed 0'):(z/'OPEN.log').write_text(' '.join(logs)+'\n');print('OPEN',p,q,i,j,n,em,flush=True);return
+ src=Path(source);sr=src.with_suffix('.OK');meta=dict(physical=i,canonical=j,degree=[list(x)for x in aa[i]],native_order=k,native_env=cf[1],generator=cf[0],cap=None,source=str(src.relative_to(W)),source_sha=sha(src.read_bytes()),source_receipt_sha=sha(sr.read_bytes()),visits=n,emits=em)
+ (z/'advanced-degree.json').write_text(json.dumps(meta,sort_keys=True)+'\n');pending=z/'validated.pending';pending.write_text(' '.join(logs)+'\n');pending.replace(z/'OK');print('TRUE complete previously-emitting signed degree',p,q,i,j,k,n,em,flush=True)
+until=time.monotonic()+int(sys.argv[1]);done=0
+while True:
+ jobs=scan();print('current real E options',len(jobs),flush=True)
+ for item in jobs:
+  if not(item[-1]/'OK').is_file()and not(item[-1]/'OPEN.log').is_file():one(item);done+=1
+ if time.monotonic()>=until:break
+ time.sleep(100)
+print('total examined with genuine uncapped outputs',done,flush=True)
+
+@NMF_END
+@NMF_TEXT	["close_m43_emitted.py",0,2729]
+"""When a capped degree run genuinely finishes but emits canonical shapes, independently regenerate its entire uncapped tree and invoke four downstream universal numerical certificate stages. Preserve all raw streams."""
+from pathlib import Path
+from run_m43_census import S,g
+import json,os,subprocess as sp,sys,time,re
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');E=W/'rank8_m43_emitted';E.mkdir(exist_ok=True)
+def seq(p,q):return[(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and g(a)>=q*(q-1)and g(b)>=p*(p-1)]
+until=time.monotonic()+(int(sys.argv[1])if len(sys.argv)>1 else 0)
+while 1:
+ for folder in sorted((W/'rank8_m43_tail').glob('*')):
+  cut,key,phys,cap,order,part=folder.name.split('_');p,q=map(int,phys.split('x'));A=None;env={k:v for k,v in os.environ.items()if not k.startswith('ROW_PREFIX')and k not in ('FLIP_DEGREE','ROW_CLASS_ORDER','SIG_ASC','COL_REVERSE')};env['ROW_ORDER']=order
+  if order in ('93','94','95','96'):env['ROW_ORDER']='3'
+  if order in ('11','97'):assert p==q;env.update(ROW_ORDER='3',FLIP_DEGREE='1')
+  if order=='98':env['ROW_ORDER']='1'
+  if order=='7':env['ROW_CLASS_ORDER']='237654'
+  if order=='8':env['SIG_ASC']='1'
+  for f in folder.glob('*.OK'):
+   if not json.loads(f.read_text())['emitclasses']:continue
+   for l in (folder/f'{f.stem}.words').read_text().splitlines():
+    j,mode,visits,emit,ax,bx=l.split()
+    if mode!='E':continue
+    z=E/f'{phys}_{j}_{order}';z.mkdir(exist_ok=True)
+    if(z/'OK').is_file()or(z/'FAILED').is_file():continue
+    if A is None:A=seq(p,q)
+    a,b=A[int(j)];T=len(A);assert (ax,bx)==(''.join(map(str,a)),''.join(map(str,b)));data=b'';logs=[]
+    for kind,prg,args in [('gen',D/('r8_43gen_prefix_edges'if order in ('96','97','98')else'r8_43gen_shared_color'if order=='95'else'r8_43gen_private_axis'if order=='94'else'r8_43gen_frontier'if order=='93'else'r8_43gen'),[p,q,7,43,j,T]),('color',W/'rank7fresh35/universal_colors7.bin',[p,q,8]),('order',D/'r8_43post',[p,q]),('sg',D/'sig8groups',[p,q]),('exp',W/'rank8pilot42/exp.bin',[p,q])]:
+     out=sp.run([str(prg),*map(str,args)],input=data,capture_output=True,env=env);data=out.stdout;logs.append(out.stderr.decode().strip());(z/kind).write_bytes(data);(z/(kind+'.log')).write_bytes(out.stderr)
+     if kind=='gen':assert logs[0].startswith(f'{p} {q} visits {visits} ')and f'parityorbits {emit} 'in logs[0]and len(data.splitlines())==int(emit)
+     if out.returncode:break
+    if out.returncode or data or not logs[-1].endswith('failed 0'):(z/'FAILED').write_text(' '.join(logs)+'\n');continue
+    (z/'OK').write_text(' '.join(logs)+'\n');print(phys,j,'true entire degree via output:',emit,'canonical, final',logs[-1],flush=True)
+ if time.monotonic()>=until:break
+ time.sleep(45)
+
+@NMF_END
+@NMF_TEXT	["compare_atlas43_v2_original.py",0,1497]
+"""Use the same true canonical prefix residue and compare *actual exact surviving leaves*. Departures receive an independent local proof for all signs. Not full degree objects."""
+import sys,os,subprocess as sp,time,re
+from pathlib import Path
+from m43_pairinc_modes import params
+from rank9_critical_transfer import A
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+for key,i,k,L,j in [('9x9',18,737,320,25),('9x9',335,228,128,3),('9x9',108,1541,128,3),('9x9',112,1541,128,0),('9x9',21,1541,128,7)]:
+ p,q=map(int,key.split('x'));c=dict(os.environ,**params(k),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD=str(L),ROW_PREFIX_ID=str(j));osg=None;orig=None
+ for nm in ('exterior','prefixatlas2'):
+  st=time.time();v=sp.run([D/f'r8_43gen_{nm}',*map(str,[p,q,7,43,i,len(A(p,q))])],cwd=W,env=c,capture_output=True,check=True);lines=set(v.stdout.splitlines());g=v.stderr.decode().strip();n=int(re.search('visits (\\d+)',g)[1]);em=int(re.search('parityorbits (\\d+)',g)[1]);assert em==len(lines);print(key,i,k,L,j,nm,'nodes',n,'survivors',em,'secs',round(time.time()-st,1),flush=True)
+  if nm=='exterior':orig=lines;osg=g
+  else:
+   assert lines<=orig;bad=orig-lines
+   if bad:
+    d=sp.run([D/'qa_atlas43_v2'],input=b'\n'.join(bad)+b'\n',capture_output=True,check=True);c0=re.search(rb'original unsigned masks (\d+).*?subshadows (\d+)',d.stdout);assert c0 and int(c0[1])==int(c0[2])==len(bad),d.stdout
+   print('PASS all actually suppressed original obstacles own a full-ground prefix certificate',len(bad),flush=True)
+
+@NMF_END
+@NMF_TEXT	["compare_native_nested_shear43.py",0,2484]
+"""Identical genuine row-prefix residues for two true 43 generators. Every omitted full physical mask is independently re-proved by direct all-sign forest + conic or multistage real-observation clauses. Does not count as full degree classes."""
+import subprocess as sp,re,os,sys,time,json
+from pathlib import Path
+from m43_pairinc_modes import params
+from rank9_critical_transfer import A
+from verify_nested_positive_shear43 import physical
+from one_star_generic_protocol43 import run
+from disjoint_cone_portfolio43 import get
+from verify_shared_critical_z3 import clauses,solve
+from audit_prefix_atlas43 import audit
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+def audit_shape(rows):
+    E=tuple(rows);N=len(E);extra,zz=physical(E);d={};s,w=run(E,extra=extra,r=8)
+    for k in range(30):
+        if s!='sat':break
+        V=get(E,w,maxkeep=8,r=8)
+        if not V:break
+        for c,a,b,rec in V:d[c]=(a,b,rec)
+        s,w=run(E,extra=set(d)|extra,r=8)
+    if s=='unsat' and len(E)==9 and audit(E,list(d.values()),extra):return 'independent full forest/cone/shear'
+    G={(i,j):sum(e.bit_count()for e in E[:i])+(E[i]&((1<<j)-1)).bit_count() for i,e in enumerate(E)for j in range(max(E).bit_length())if e>>j&1};out=set(extra);todo=[(8,G)];seen=set()
+    while todo:
+        r,g=todo.pop(0);key=r,tuple(sorted(g.items()))
+        if key in seen:continue
+        seen.add(key);assert len(seen)<20000
+        C,ne=clauses(g,r);out.update(C);todo.extend(ne)
+    if not solve(out,43):return 'independent physical critical reduction + shear'
+    return 'unresolved'
+for key,i,mode,L,j in [('9x9',18,737,320,25),('9x9',335,228,128,3),('9x9',108,1541,128,3),('9x9',21,1541,128,7)]:
+    p,q=map(int,key.split('x'));c=dict(os.environ,**params(mode),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD=str(L),ROW_PREFIX_ID=str(j));orig=None
+    for nm in ('exterior','shear'):
+        t=time.time();v=sp.run([D/f'r8_43gen_{nm}',*map(str,[p,q,7,43,i,len(A(p,q))])],cwd=W,env=c,capture_output=True,check=True);z=v.stderr.decode();H=set(v.stdout.splitlines());print('real true-residue geometry',key,i,mode,L,j,nm,'visits',re.search('visits (\\d+)',z)[1],'real emitted',len(H),'seconds',round(time.time()-t,1),flush=True)
+        if orig is None:orig=H;continue
+        assert H<=orig;ct={}
+        for b in orig-H:
+            row=tuple(map(int,b.split()));how=audit_shape(row);ct[how]=ct.get(how,0)+1
+        print('all actual suppressed physical masks',len(orig-H),ct,flush=True);assert not ct.get('unresolved')
+
+@NMF_END
+@NMF_TEXT	["compare_orderfast_original43.py",0,1368]
+"""Same complete unbounded physical shard, before/after precise limit. No extra degree-profile credit."""
+import sys,os,time,re,subprocess as sp
+from pathlib import Path
+from m43_pairinc_modes import params
+from rank9_critical_transfer import A
+W=Path.cwd();D=Path('/tmp/euler_nmf_work')
+for key,i,k,L,j in [('9x9',18,737,320,25),('9x9',335,228,128,3),('9x9',108,1541,128,3),('9x9',112,1541,128,0)]:
+ p,q=map(int,key.split('x'));c=dict(os.environ,**params(k),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD=str(L),ROW_PREFIX_ID=str(j))
+ sets=[];stats=[]
+ for nm in ('prefixatlas2','orderedfast'):
+  st=time.time();v=sp.run([D/f'r8_43gen_{nm}',*map(str,[p,q,7,43,i,len(A(p,q))])],cwd=W,env=c,capture_output=True,check=True)
+  g=v.stderr.decode().strip();L=set(v.stdout.splitlines());n=int(re.search(r'visits (\d+)',g)[1]);em=int(re.search(r'parityorbits (\d+)',g)[1]);assert len(L)==em
+  sets.append(L);stats.append((nm,n,em,round(time.time()-st,1)));print(i,stats[-1],flush=True)
+ orig,new=sets;assert new<=orig;rr=orig-new
+ if rr:
+  vr=sp.run([D/'qa_order43_ext5'],input=b'\n'.join(rr)+b'\n',capture_output=True,check=True);m=re.search(rb'original unsigned masks (\d+).*?subshadows (\d+)',vr.stdout);assert m and int(m[1])==int(m[2])==len(rr)
+ print('PASS complete original subbranch hereditary certified drops',i,len(rr),'depth visits saved',stats[0][1]-stats[1][1],flush=True)
+
+@NMF_END
+@NMF_TEXT	["compare_scaffold43_original.py",0,1429]
+from pathlib import Path
+from rank9_critical_transfer import A
+from m43_pairinc_modes import params
+import sys,os,re,time,subprocess as sp
+W=Path.cwd();D=Path('/tmp/euler_nmf_work');D0=D/'r8_43gen_scaffold43'
+while not (W/'qa_build_scaffold43.log').is_file()or'frozen square pairs'not in(W/'qa_build_scaffold43.log').read_text():time.sleep(1)
+for key,i,k,L,j in [('10x9',304,137,128,0),('10x9',309,137,128,1),('9x9',42,137,128,0),('10x9',496,137,128,0),('10x9',324,137,128,3),('9x9',63,138,128,0)]:
+ p,q=map(int,key.split('x'));env=dict(os.environ,**params(3000+k),ROW_PREFIX_DEPTH='4',ROW_PREFIX_MOD=str(L),ROW_PREFIX_ID=str(j));sets=[];stats=[]
+ for ty in ('orderedfast','scaffold43'):
+  start=time.monotonic();v=sp.run([D/f'r8_43gen_{ty}',*map(str,(p,q,7,43,i,len(A(p,q))))],env=env,capture_output=True,check=True);seen=int(re.search(rb'prefix seen (\d+)',v.stderr)[1]);nodes=int(re.search(rb'visits (\d+)',v.stderr)[1]);cut=re.search(rb'SCAFFOLD49 (\d+)/(\d+)',v.stderr);chains=set(v.stdout.splitlines());sets.append(chains);stats.append([ty,seen,nodes,len(chains),int(cut[2])if cut else 0]);print('real degree',key,i,'unclipped physical shard',j,L,stats[-1],'sec',round(time.monotonic()-start,1),flush=True)
+ assert sets[1]<=sets[0]and stats[0][1]==stats[1][1]
+ print('PASS same entire original physical prefix numeration; visits saved',stats[0][2]-stats[1][2],'terminal masks newly closed',len(sets[0]-sets[1]),flush=True)
+
+@NMF_END
+@NMF_TEXT	["coupled_shear_copy43.py",0,4255]
+"""Min-positive counterexample: a row subtracts its neighbor on common observations; nonnested target columns are repaired as nonnegative combinations of unaffected columns, potentially several columns for one target. Computes witness guards with actual original physical indices."""
+from functools import cache
+from pathlib import Path
+from itertools import permutations
+from collections import Counter
+import gzip,json,sys
+from one_star_generic_protocol43 import run
+from disjoint_cone_portfolio43 import get
+from nested_positive_shear43 import clauses as nesting
+from last112_forest_protocol import U,And,Or
+from audit_prefix_atlas43 import O
+W=Path.cwd();nt=lambda s:'(not '+s+')'
+def geos(E):
+ G={}
+ for i,x in enumerate(E):
+  for j in U(x):G[i,j]=len(G)
+ return [G,{(j,i):z for(i,j),z in G.items()}]
+def recipes(E,w,limit=10):
+ z=lambda i:(w>>i)&1;ans={};atm=lambda i:'x'+str(i)
+ for side,G in enumerate(geos(E)):
+  I=sorted(set(i for i,j in G));J=sorted(set(j for i,j in G));DD={i:{j:G[i,j]for j in J if(i,j)in G}for i in I}
+  for i,h in permutations(I,2):
+   row,src=DD[i],DD[h];exc=sorted(row.keys()-src.keys())
+   if not exc:continue
+   common=sorted(row.keys()&src.keys())
+   if any(not z(row[j])and z(src[j])for j in common):continue
+   pivot=next((j for j in common if z(row[j])and z(src[j])),None)
+   if pivot is None:continue
+   fixed={row[pivot]:1,src[pivot]:1};plans=[];unsigned=len(fixed)
+   # positivity leak constraints on every common column are encoded as implications, not imposed beyond what is necessary.
+   mismatch=[Or([atm(row[j]),nt(atm(src[j]))]) for j in common]
+   for j in exc:
+    physical=[t for t in I if(t,j)in G];pos=[t for t in physical if z(G[t,j])]
+    if not pos:
+     for t in physical:fixed[G[t,j]]=0
+     plans.append((j,[]));continue
+    vs=[];valid=True
+    for t in pos:
+     eligible=[]
+     for k in src:
+      conditions={};ok=True;how=None
+      for a in physical:
+       want=a==t
+       if a==i:
+        if want and z(src[k]):
+         conditions[src[k]]=1;how='source-positive'
+        elif k in row and z(row[k])==int(want):
+         conditions[row[k]]=int(want);how='common-original'
+        else:ok=False;break
+       elif(a,k)not in G or z(G[a,k])!=int(want):ok=False;break
+       else:conditions[G[a,k]]=int(want)
+      if ok:eligible.append((sum(c not in fixed for c in conditions),len(conditions),k,how,conditions))
+     if not eligible:valid=False;break
+     _,_,k,how,cond=min(eligible,key=lambda a:a[:3]);fixed.update(cond);vs.append([t,k,how])
+    if not valid:break
+    for a in physical:fixed[G[a,j]]=z(G[a,j])
+    plans.append([j,vs])
+   else:
+    assert len(plans)==len(exc);cond=nt(And(sorted(set(mismatch)|{atm(id)if v else nt(atm(id))for id,v in fixed.items()})))
+    ans.setdefault(cond,[side,i,h,pivot,plans])
+ return sorted(ans.items(),key=lambda kv:len(kv[0]))[:limit]
+def execute(h,num,skip=0):
+ D=json.loads(gzip.decompress((O/f'h{h}.inputs.gz').read_bytes()))['job'];out=[];ct=Counter();tried=0
+ for f in sorted(O.glob(f'h{h}_*.json.gz'),key=lambda g:int(g.name.split('_')[1].split('.')[0])):
+  for ix,tag,first,old0 in json.loads(gzip.decompress(f.read_bytes())):
+   if tag!='unproved_sat':continue
+   E=tuple(D[ix][0]);weight=D[ix][1];s0=nesting(E);initial=recipes(E,first)
+   if not initial:continue
+   tried+=1
+   if tried<=skip:continue
+   old={};new={};sta,w=run(E,r=h-1,extra=s0)
+   steps=0
+   for k in range(28):
+    if sta!='sat':break
+    V=recipes(E,w,limit=10)
+    if V:
+     for guard,plan in V:assert guard not in new;new[guard]=plan
+    else:
+     V=get(E,w,maxkeep=9,r=h-1)
+     if not V:break
+     for g,a,b,rr in V:assert g not in old;old[g]=(a,b,rr)
+    sta,w=run(E,r=h-1,extra=s0|set(old)|set(new));steps+=1
+   ct[sta,bool(new)]+=1;out.append([ix,E,weight,sta,list(old.values()),list(new.values())])
+   if sta=='unsat'and new:print('new coupled row+column capacity restores',h,ix,weight,steps,len(new),flush=True)
+   if len(out)>=num:break
+  if len(out)>=num:break
+ fn=O/f'coupled_shear_h{h}_{num}_{skip}.json.gz';fn.write_bytes(gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0));print('complete unsigned original prefix results with row+column repairs',h,len(out),ct,flush=True)
+if __name__=='__main__':execute(*map(int,sys.argv[1:]))
+
+@NMF_END
+@NMF_TEXT	["degree_signed_q4_43.py",0,4261]
+"""Original joint unknown shape and signs (no stored geometric mask). Robust ordinary or numerical/Boolean cone tests are necessary tests for a true NMF obstruction, except MODE=boolean (explicit relaxation only). SAT/unknown proves nothing; UNSAT requires separate replay."""
+from pathlib import Path
+from rank9_critical_transfer import A as degree_words
+from verify_shared_critical_z3 import L,ct,Or,And,Not
+from itertools import combinations,permutations
+import json,sys,time,hashlib
+W=Path.cwd()
+def pb(op,k,V):
+ if op=='at-most'and k>=len(V)or op=='at-least'and k==0:return 'true'
+ if op=='at-least'and k>len(V):return 'false'
+ return '((_ '+op+' '+str(k)+') '+' '.join(V)+')'
+def create(dr,dc,which,time):
+ n=len(dr);q=len(dc);f=[f'(set-option :timeout {time})','(set-option :sat.random_seed 719)'];add=lambda c:f.append('(assert '+c+')')
+ def name(k,c):f.append('(define-fun '+k+' () Bool '+c+')');return k
+ G={(i,j):[f'e{i}_{j}',f'p{i}_{j}',f'z{i}_{j}']for i in range(n)for j in range(q)}
+ for E,P,Z in G.values():
+  for a in (E,P):f.append(f'(declare-const {a} Bool)')
+  add('(=> '+P+' '+E+')');name(Z,And([E,Not(P)]))
+ for side in range(2):
+  r,d=(dr,dc)if side==0 else(dc,dr);m,v=len(r),len(d);g=G if side==0 else{(j,i):v for(i,j),v in G.items()};sex='s'+str(side)+'x';NF={};TW={};CJ={}
+  for i,D in enumerate(r):
+   V=[g[i,j][0]for j in range(v)];P=[g[i,j][1]for j in range(v)];add(pb('at-least',D,V));add(pb('at-most',D,V));add(Or(P))
+   X=['(ite '+p+' #b10 (ite '+e+' #b01 #b00))'for e,p,_ in[g[i,j]for j in range(v)]];f.append(f'(define-fun {sex}v{i} () (_ BitVec {2*v}) (concat '+' '.join(X)+'))')
+   if i and r[i-1]==D:add(f'(bvuge {sex}v{i-1} {sex}v{i})')
+  for i,h in combinations(range(m),2):
+   a=[name(f'{sex}m{i}_{h}_{j}',Or([And([g[i,j][1],g[h,j][2]]),And([g[h,j][1],g[i,j][2]])]))for j in range(v)]
+   b=[name(f'{sex}b{i}_{h}_{j}',And([g[i,j][1],g[h,j][1]]))for j in range(v)]
+   common=[name(f'{sex}c{i}_{h}_{j}',And([g[i,j][0],g[h,j][0]]))for j in range(v)]
+   two=TW[i,h]=TW[h,i]=name(f'{sex}two{i}_{h}',pb('at-least',2,b));add(Or([Or(a),two]))
+   h0=name(f'{sex}m0{i}_{h}',pb('at-most',0,a));h1=name(f'{sex}m1{i}_{h}',pb('at-most',1,a));c2=name(f'{sex}p2{i}_{h}',pb('at-most',2,b))
+   for j in range(v):
+    ok=name(f'{sex}ok{i}_{h}_{j}',Or([And([a[j],h1,Not(two)]),And([b[j],h0,c2])]))
+    CJ[i,h,j]=ok
+    gap=8-d[j]
+    if gap+1<=min(r[i],r[h]):add(Not(And([ok,pb('at-least',gap+1,common)])))
+   for u,y in[(i,h),(h,i)]:
+    NF[u,y]=name(f'{sex}safe{u}_{y}',And([Or([Not(g[u,j][2]),Not(g[y,j][1])])for j in range(v)]))
+  for i in range(m):
+   for j in range(v):
+    if r[i]-1>=8-d[j]:add('(=> '+g[i,j][1]+' '+Or([g[i,k][1]for k in range(v)if k!=j])+')' if False else '(=> '+g[i,j][0]+' '+Or([g[i,k][1]for k in range(v)if k!=j])+')')
+  if m!=9:continue
+  for i in range(m):
+   demand=[]
+   for j in range(v):
+    block=[]
+    for h in range(m):
+     if i==h:continue
+     s=g[h,j][2]if which=='bool'else And([g[h,j][0],Or([Not(g[h,j][1]),TW[i,h]])])
+     block.append(Or([Not(NF[i,h]),s]))
+    demand.append(And([g[i,j][1],*block]))
+   add(Or(demand))
+  for j in range(v):
+   for a,b,c,d0 in combinations(range(m),4):
+    for i,h,k,t in [(a,b,c,d0),(a,c,b,d0),(a,d0,b,c)]:add(Not(And([CJ[i,h,j],CJ[k,t,j]])))
+ return '\n'.join(f)+'\n(check-sat)'
+def solve(dr,dc,what,runms):
+ cfg=L.Z3_mk_config();ct0=L.Z3_mk_context(cfg);L.Z3_del_config(cfg);txt=create(dr,dc,what,runms);t=time.time();s=L.Z3_eval_smtlib2_string(ct0,txt.encode()).decode().strip();L.Z3_del_context(ct0);assert s in ('sat','unsat','unknown'),s;return s,round(time.time()-t,2),len(txt),hashlib.sha256(txt.encode()).hexdigest()
+def go(cut,num,ms,which):
+ Z=json.loads((W/f'm43_{cut}_open_ids.json').read_bytes());s=lambda a:sum(max(2*t*(d-t)+t*(t-1)//2 for t in range(d+1))for d in a);K=[]
+ for p,q in [(9,9),(10,9)]:
+  v=degree_words(p,q);ids=Z[f'{p}x{q}']
+  for i in ids:
+   u,w=v[i];ds=s(u)-q*(q-1)+s(w)-p*(p-1);K.append((ds,-(u.count(7)+w.count(7)),i,p,q,u,w))
+ for st,mins,i,p,q,dr,dc in sorted(K)[:num]:
+  ans=solve(dr,dc,which,ms);print('actual original degree (not input masks)',which,p,q,i,dr,dc,'score slack',st,'joint symbolic status/time/bytes/digest',ans,flush=True)
+if __name__=='__main__':go(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4])
+
+@NMF_END
+@NMF_TEXT	["disjoint_cone_portfolio43.py",0,3547]
+"""Source-disjoint conic elimination with strict small multipliers. This is stronger than each target using one scalar-multiple row, but does not claim completeness for NMF. Each extra blocker contains an explicit recoverable certificate for the actually successful sign subfamily."""
+from one_star_generic_protocol43 import run
+from last112_forest_protocol import And,Or,U
+from pathlib import Path
+from itertools import combinations,chain
+import ast
+W=Path.cwd()
+def nt(x):return '(not '+x+')'
+def get(p,w,maxkeep=8,r=None):
+ n=len(p);g={(i,j):sum(s.bit_count()for s in p[:i])+(p[i]&((1<<j)-1)).bit_count()for i,z in enumerate(p)for j in U(z)};out=[]
+ q=max(p).bit_length();rank_target=(n-1)if r is None else r
+ for side,a in enumerate((g,{(j,i):v for(i,j),v in g.items()})):
+  n,q0=((len(p),q)if side==0 else(q,len(p)))
+  if n!=rank_target+1:continue
+  E=[sum(1<<j for (k,j)in a if k==i)for i in range(n)];P=[sum(1<<j for(k,j),v in a.items()if i==k and w>>v&1)for i in range(n)]
+  for c in [-1,*range(q0)]:
+   D=0 if c==-1 else 1<<c;tps=[];PP=[v&~D for v in P];EE=[v&~D for v in E]
+   def term(i,T):
+    A=EE[i];B=PP[i];z=A^B;cov=0
+    for h in T:
+     if PP[h]&z:return None
+     cov|=A&~EE[h]
+    if B&~cov:return None
+    d={nt('x'+str(a[i,j]))for j in U(A&~cov)}
+    for h in T:
+     for j in U(A&EE[h]):d.add('(or x'+str(a[i,j])+' (not x'+str(a[h,j])+'))')
+    return d
+   for i in range(n):
+    J=[j for j in range(n)if j!=i and not PP[j]&(EE[i]^PP[i]) and PP[i]&~EE[j]];masks=[]
+    for k in range(min(len(J),PP[i].bit_count())+1):
+     for T in combinations(J,k):
+      b=sum(1<<j for j in T)
+      if any((b&v)==v for v in masks):continue
+      d=term(i,T)
+      if d is None:continue
+      masks.append(b);tps.append((i,b|(1<<i),d,('cone',i,T)))
+    if c>=0:
+     for j in range(i):
+      J=EE[i]&EE[j];Z=(PP[i]^PP[j])&J;B=PP[i]&PP[j]
+      if Z or B.bit_count()>1:continue
+      d={f'(= x{a[i,v]} x{a[j,v]})'for v in U(J)}
+      d|={f'(not (and x{a[i,v]} x{a[i,u]}))'for v,u in combinations(U(J),2)}
+      tps.append((i,(1<<i)|(1<<j),d,('pair',i,j)))
+   if c==-1:
+    for i,b,d,r in tps:out.append((nt(And(sorted(d))),side,c,(r,)))
+   else:
+    for (i,b,d,r),(j,bb,dd,rr)in combinations(tps,2):
+     if not b&bb:out.append((nt(And(sorted(d|dd))),side,c,(r,rr)))
+  # Keep a variety of disjoint source supports. Ranking affects speed, never proof validity.
+ F={}
+ for c,a,b,z in sorted(out,key=lambda x:(len(x[0]),x[0])):F.setdefault(c,(a,b,z))
+ return [(c,*v)for c,v in list(F.items())[:maxkeep]]
+if __name__=='__main__':
+ open0={}
+ for l in (W/'qa_one_star_generic43.log').read_text().splitlines():
+  if " only intrinsic row-count ('sat'"not in l:continue
+  a,b=l.split(' only intrinsic row-count ');p=tuple(ast.literal_eval(a.split(' ',1)[1]));w=ast.literal_eval(b.split(' plus charged')[0])[1];open0[p]=w
+ result=[];proofs=[]
+ for p,w in open0.items():
+  ex={};bucket=[w];last='sat'
+  for s in range(80):
+   z=get(p,w);assert all(c not in ex for c,_,_,_ in z)
+   if not z:break
+   for c,a,b,r in z:ex[c]=(a,b,r)
+   last,w=run(p,extra=ex)
+   if last!='sat':break
+   bucket.append(w)
+  result.append(last);print(p,'complete-row protocol + disjoint cones',last,'additional plans',len(ex),'new sign models',len(bucket),'strictly surviving target',w,flush=True)
+  if last=='unsat':
+   from hashlib import sha256
+   import json
+   proofs.append(json.dumps([p,list(ex.values())]))
+ (W/'disjoint_cone43_prooflist.jsonl').write_text('\n'.join(proofs)+'\n')
+ print('DONE count',len(result),{i:result.count(i)for i in set(result)},flush=True)
+
+@NMF_END
+@NMF_TEXT	["enroll_exterior43.py",0,1015]
+from pathlib import Path
+W=Path(__file__).resolve().parent
+s=(W/'m43_pairinc_modes.py').read_text();point='def params(k):'
+if not 'exterior_modes=' in s:
+ assert point in s and 'def exe(k):'in s
+ s=s.replace(point,'exterior_modes={1600+k:k for k in old};modes.update({k:(v,-8)for k,v in exterior_modes.items()})\n'+point+'\n if k in exterior_modes:return dict(param(exterior_modes[k]),CAN_EARLY_MASK="1016")').replace('def exe(k):','def exe(k):\n if k in exterior_modes:return "exterior"')
+ (W/'m43_pairinc_modes.py').write_text(s)
+s=(W/'qa_m43_fanwindow.py').read_text().replace("['twothree','fanwindow']","['fanwindow','exterior']").replace('(?:FAN-WINDOW|','(?:EXTERNAL-BUDGET|FAN-WINDOW|')
+(W/'qa_m43_two_arm_external.py').write_text(s)
+s=(W/'run_fanwindow_targets.py').read_text().replace('mode=1400+','mode=1600+').replace("f'fanwindow_", "f'externalmarks_").replace('if not min(a+b)>=2:continue','if not any(len(v)==9 and 2 in v for v in (a,b)):continue')
+(W/'run_external_mark_targets43.py').write_text(s)
+
+
+@NMF_END
+@NMF_TEXT	["enroll_two_three43.py",0,865]
+from pathlib import Path
+W=Path(__file__).resolve().parent;s=(W/'m43_pairinc_modes.py').read_text();target='pressure_modes={1000+k:k for k in old};modes.update({k:(v,-5)for k,v in pressure_modes.items()})'
+assert target in s
+if 'twothree_modes'not in s:
+ s=s.replace(target,target+'\ntwothree_modes={1200+k:k for k in old};modes.update({k:(v,-6)for k,v in twothree_modes.items()})').replace('def params(k):','def params(k):\n if k in twothree_modes:return dict(param(twothree_modes[k]),CAN_EARLY_MASK="1016")').replace('def exe(k):','def exe(k):\n if k in twothree_modes:return "twothree"');(W/'m43_pairinc_modes.py').write_text(s)
+s=(W/'run_thin_hub_targets.py').read_text().replace('mode=400+','mode=1200+').replace("f'thinhub_","f'twothree_");(W/'run_two_three_targets.py').write_text(s)
+import time
+while not(W/'m43_1127_open_ids.json').is_file():time.sleep(1)
+
+@NMF_END
+@NMF_TEXT	["finalize_ready_m43_partitions.py",0,1807]
+"""Idempotently publish only *complete* 8-/16-shard intrinsic proofs. Wait for actual bytes and independently call original validator; never mint a receipt from partial work."""
+from pathlib import Path
+import re,time,sys,json,tempfile,os
+from run_m43_census import S,g
+from m43_survivor_modes import parameters
+from audit_m43_word_partition import validate,sh
+W=Path(__file__).resolve().parent
+def A(p,q):return [(a,b)for a in S(p)for b in S(q)if(p!=q or a>=b)and g(a)>=q*(q-1)and g(b)>=p*(p-1)]
+M=A(10,10);idx={'10x10':{v:j for j,v in enumerate(M)}}
+def check(i,mode,mod):
+ z=W/f'rank8_m43_word_partitions/10x10_{i}_{mode}_d4_m{mod}';f=z/'proof.json'
+ if f.exists():assert validate(z,A,idx)[2]==i;return True
+ if any(not(z/f'{j}.OK').is_file()for j in range(mod)):return False
+ st=[0]*6;hashes={};prefix=None
+ for j in range(mod):
+  b=(z/f'{j}.gen.log').read_text();n=int(re.search(r'visits (\d+)',b)[1]);ps,pv=map(int,re.search(r'prefix seen (\d+) visited (\d+)',b).groups());prefix=ps if prefix is None else prefix;assert prefix==ps
+  le=[len((z/f'{j}.{nm}').read_bytes().splitlines())for nm in ['gen','color','order','sg']];st=[x+y for x,y in zip(st,[n,*le,pv])];hashes[str(j)]=sh((z/f'{j}.OK').read_bytes())
+ meta=dict(p=10,q=10,T=len(M),raw=i,mode=mode,depth=4,mod=mod,orderEnv=parameters(mode),degrees=[list(v)for v in M[i]],node_limit=None,shards=hashes,prefix_count=prefix,stats=st)
+ if mod==8:meta['generator']='pairinc'
+ value=(json.dumps(meta,sort_keys=True)+'\n').encode()
+ with tempfile.NamedTemporaryFile(dir=z,delete=False)as o:o.write(value);n=o.name
+ os.replace(n,f);assert validate(z,A,idx)[2]==i
+ print('true complete',i,mod,st,'manifest',sh(f.read_bytes()),flush=True);return True
+todo=[(2,141,16),(5,147,8)]
+while todo:
+ todo=[t for t in todo if not check(*t)]
+ if todo:time.sleep(2)
+
+@NMF_END
+@NMF_TEXT	["freeze_additional_anchor43.py",0,3009]
+"""Independent secondary proof source, frozen separately from the active native ext5 table. Collect only actual physical UNSAT after independent removal controls in both formula families."""
+from verify_ordered_mask_cover43 import ground as g0,numerical
+from verify_tied_anchor43 import ground as g1,numeric
+from verify_nested_positive_shear43 import physical
+from verify_overlap_anchor_orders43 import phys
+from verify_selfscaled_shear43 import inspect
+from audit_prefix_atlas43 import audit,O
+from pathlib import Path
+import gzip,json,hashlib,subprocess as sp
+from collections import Counter
+W=O.parent;D=Path('/tmp/euler_nmf_work');g=lambda p:json.loads(gzip.decompress(p.read_bytes()));H=lambda b:hashlib.sha256(b).hexdigest()
+def wr(p,raw):
+ if p.exists():assert p.read_bytes()==raw
+ else:p.write_bytes(raw)
+def prior(E,r,old,o,sh,orders):
+ return physical(E)[0]|{phys(E,*t)[-1]for t in o}|{inspect(E,t)[4]for t in sh}, {g0(E,r,t)[0]for wa,t in orders}
+def main():
+ rec=[];ct=Counter();f=O/'all_signed_ordered_h6_210_100_64.json.gz';source=H(f.read_bytes())
+ for ix,E,wt,st,es,old,o,sh,orders in g(f):
+  if st!='unsat':continue
+  base,cur=prior(E,5,old,o,sh,orders);assert audit(tuple(E),old,base|cur) and (not audit(tuple(E),old,base))==es;ct['new6']+=1;ct['essential6']+=es
+  rec.append((6,ix,E,[],f.name,wt,source))
+ f=O/'tied_anchor_all_signs43.json.gz';source=H(f.read_bytes());cache={}
+ for nm,ix,E,wt,st,es,more,tied in g(f):
+  if st!='unsat':continue
+  if nm not in cache:cache[nm]={x[0]:x for x in g(O/(nm+'.json.gz'))}
+  _,F,w0,st0,_,old,o,sh,os=cache[nm][ix];r=len(E)-1;assert E==F and w0==wt and st0=='sat';b,x=prior(E,r,old,o,sh,os+more);base=b|x;cur={g1(E,r,z)[0]for w,z in tied};assert audit(tuple(E),old,base|cur)and es==(not audit(tuple(E),old,base))
+  ct['newtied']+=1;ct['essentialtied']+=es;ct['rational_tied_cells']+=sum(numeric(E,r,z,w,92341+ix)[0]for w,z in tied)
+  rec.append((len(E),ix,E,[],f.name,wt,source))
+ assert len(rec)==len({tuple(E)for h,ix,E,*_ in rec});print('PASS independent source families',ct,flush=True);raw=gzip.compress(json.dumps(rec,separators=(',',':')).encode(),mtime=0);wr(W/'additional_ordered_tied43_records.json.gz',raw)
+ p=D/'additional_ordered_tied43.bin';data=''.join(f'{h} {max(E).bit_length()} '+str({4:4,5:3,6:2}[h])+' '+' '.join(map(str,E))+'\n'for h,i,E,*_ in rec);sp.run([D/'shadow_orbits43',p],input=data,text=True,check=True);b=p.read_bytes();hv=14695981039346656037
+ for x in b:hv=((hv^x)*1099511628211)&((1<<64)-1)
+ name='additional_ordered_tied43';wr(W/f'nmf_recovery_bin/{name}.bin',b);wr(W/(name+'_digest.hpp'),(f'#pragma once\n#define V43_LEN {len(b)}ULL\n#define V43_FNV {hv}ULL\n// exact file SHA256 {H(b)}\n').encode());head='verified_prefix_additional43.hpp';wr(W/head,(W/'verified_prefix_atlas43_v2.hpp').read_text().replace('verified_atlas43_v2',name).replace('namespace prefixatlas43','namespace prefixextra43').encode());print('PASS final new source second stage',len(rec),len(b),H(b),flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["freeze_atlas43_v2.py",0,2941]
+"""Immutable second original 43-source bank. Every local candidate gets an independent physical UNSAT proof, including genuinely overlapping anchors, before its keys are used."""
+import json,gzip,hashlib,time,subprocess as sp
+from pathlib import Path
+from audit_prefix_atlas43 import collect,audit
+from build_verified_prefix_atlas43 import make
+from verify_overlap_anchor_orders43 import phys,numeric_data
+W=Path.cwd();O=W/'live_1357_prefix_atlas43';B=W/'nmf_recovery_bin';H=lambda b:hashlib.sha256(b).hexdigest();records=W/'verified_atlas43_v2_records.json.gz'
+def verify(z):
+ h,i,E,old,new,t,w=z;inst=[]
+ for side,c,tar,T in new:inst.append(phys(E,side,c,tar,T)[-1])
+ assert audit(tuple(E),old,inst),(h,i,E)
+def main():
+ fresh=not records.exists()
+ if fresh:
+  data=collect(4,5,70)+collect(6,6,530)+collect(7,7,500);V=[];seen=set()
+  for h,i,E,P,t,w in data:
+   ek=tuple(E)
+   if ek in seen:continue
+   seen.add(ek);v=[h,i,E,P,[],t,w];verify(v);V.append(v)
+   if len(V)%150==0:print('actual original joint-label signed proof bank',len(V),flush=True)
+  for h,cap in [(7,11),(6,220)]:
+   f=O/f'overlap_h{h}_{cap}.json.gz'
+   while not f.exists():time.sleep(.5)
+   for ix,res,E,old,new,w in json.loads(gzip.decompress(f.read_bytes())):
+    if res!='unsat'or not new or tuple(E)in seen:continue
+    seen.add(tuple(E));v=[h,ix,E,old,new,'shared',w];verify(v);V.append(v)
+  raw=gzip.compress(json.dumps(V,separators=(',',':')).encode(),mtime=0);records.write_bytes(raw)
+ else:
+  V=json.loads(gzip.decompress(records.read_bytes()))
+  for vv in V:verify(vv)
+ print('all physical signed records verified',len(V),H(records.read_bytes()),flush=True)
+ C=[(h,i,E,old,t,w)for h,i,E,old,n,t,w in V];b,hv=make(C);hv0=H(b);path=B/'verified_atlas43_v2.bin';head=W/'verified_atlas43_v2_digest.hpp'
+ val=f'#pragma once\n#define V43_LEN {len(b)}ULL\n#define V43_FNV {hv}ULL\n// exact file SHA256 {hv0}\n'
+ if path.exists():assert path.read_bytes()==b and head.read_text()==val
+ else:path.write_bytes(b);head.write_text(val)
+ hdr=W/'verified_prefix_atlas43_v2.hpp';src=W/'enumerate_rank8_43_prefixatlas2.cpp';hh=(W/'verified_prefix_atlas43.hpp').read_text().replace('verified_atlas43_v1','verified_atlas43_v2');g=(W/'enumerate_rank8_43_prefixatlas.cpp').read_text().splitlines();g=[line for line in g if not line.startswith('// immutable-local-header')];g='// immutable-local-header '+hdr.name+' '+H(hh.encode())+'\n// immutable-local-header '+head.name+' '+H(val.encode())+'\n'+'\n'.join(g).replace('verified_prefix_atlas43.hpp',hdr.name)+'\n';test=W/'qa_prefix_atlas_native43_v2.cpp';QA=(W/'qa_prefix_atlas_native43.cpp').read_text().replace('verified_prefix_atlas43.hpp',hdr.name)
+ if hdr.exists():assert hdr.read_text()==hh and src.read_text()==g and test.read_text()==QA
+ else:hdr.write_text(hh);src.write_text(g);test.write_text(QA)
+ print('PASS final signed ground proofs then subshadow bank',len(V),len(b),hv0,flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["freeze_heldout_ordered43.py",0,2059]
+"""Freeze tests without consulting performance or tag ranks: original canonical shards finished by 2026-11-29 13:54:00 local, excluding the nine training degree types. At most 40 lowest SHA examples per source profile; one lexicographic nonempty native directory per profile."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,gzip,json,collections
+W=Path.cwd();P=W/'rank8_m43_word_partitions';cut=datetime(2026,11,29,5,54,tzinfo=timezone.utc).timestamp();train={336,442,107,384,538,132,21,88,18}
+def main():
+ ds={};raw=collections.Counter();letters=collections.Counter();C={}
+ for d in sorted(P.iterdir()):
+  if not d.is_dir():continue
+  z=d.name.split('_');p,q=map(int,z[0].split('x'));idx=int(z[1])
+  if (p,q)not in ((9,9),(10,9))or p==9 and idx in train or(p,q,idx)in ds:continue
+  F=[f for f in sorted(d.glob('*.gen'))if f.stat().st_size and(f.with_suffix('.OK')).is_file()and f.with_suffix('.OK').stat().st_mtime<=cut]
+  if not F:continue
+  dat={tuple(map(int,z.split()))for f in F for z in f.read_bytes().splitlines()};assert all(len(s)==q and max(s).bit_length()<=p and sum(t.bit_count()for t in s)==43 for s in dat)
+  if not dat:continue
+  # transposed native and direct native are not pooled: no duplicate orientation under two seed IDs.
+  ds[p,q,idx]=d.name;raw[p,q]+=len(dat);rows=sorted(dat,key=lambda line:hashlib.sha256(('Euler16-27 '+str(line)).encode()).digest())[:40];letters[p,q]+=len(rows);C[d.name]={'p':p,'q':q,'raw':len(dat),'proof_shas':{f.name:hashlib.sha256(f.with_suffix('.OK').read_bytes()).hexdigest()for f in F},'heldout':rows}
+ fn=W/'ordered43_unseen_1354_physical.json.gz';body=gzip.compress(json.dumps(C,separators=(',',':'),sort_keys=True).encode(),mtime=0)
+ if fn.exists():assert fn.read_bytes()==body
+ else:fn.write_bytes(body)
+ print('frozen BEFORE reading new coverage; nontraining archives by sizes',collections.Counter(z[:2]for z in ds),'raw eligible',raw,'heldout per fixed digest',letters,'ordered sample SHA',hashlib.sha256(body).hexdigest(),flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["freeze_ordered_multi43.py",0,3581]
+"""Replay signed local certificates from immutable physical data; compare native one-deletion coder exactly against independent Python encoder before exporting deeper subshadow layers. Narrow bank adds positive labels only, never subtracts a genuine source."""
+from pathlib import Path
+import gzip,json,sys,hashlib,struct,subprocess as sp
+from collections import Counter
+from audit_prefix_atlas43 import O,audit
+from verify_nested_positive_shear43 import physical
+from verify_overlap_anchor_orders43 import phys
+from verify_selfscaled_shear43 import inspect
+from verify_ordered_mask_cover43 import ground,numerical
+from build_verified_prefix_atlas43 import make
+W=Path.cwd();B=W/'nmf_recovery_bin';D=Path('/tmp/euler_nmf_work');H=lambda v:hashlib.sha256(v).hexdigest();g=lambda p:json.loads(gzip.decompress(p.read_bytes()))
+def persistent(p,b):
+ if p.exists():assert p.read_bytes()==b,p
+ else:p.write_bytes(b)
+def main(label):
+ files=['all_signed_ordered_h4_93_0_60','all_signed_ordered_h6_100_0_60']
+ if label=='ext5':files+=['all_signed_ordered_h5_180_0_75']
+ v=[];ct=Counter();rat=0;essential=0
+ for nm in files:
+  f=O/(nm+'.json.gz');ss=H(f.read_bytes())
+  for ix,E,wt,st,strict,old,orders,sh,tuples in g(f):
+   if st!='unsat':continue
+   h=len(E);base=physical(E)[0]|{inspect(E,z)[4]for z in sh}|{phys(E,*z)[-1]for z in orders};ww={ground(E,h-1,z)[0]for w,z in tuples}
+   assert audit(tuple(E),old,base|ww)and strict==(not audit(tuple(E),old,base))
+   for w,z in tuples:rat+=numerical(E,w,h-1,z,17008+ix)
+   ct[h]+=1;essential+=strict;v.append([h,ix,E,[],nm,wt,ss])
+ print('PASS independently regenerated full signed source formulas',dict(ct),'strict using ordered row directions',essential,'rational known entries',rat,flush=True);raw=gzip.compress(json.dumps(v,separators=(',',':')).encode(),mtime=0);persistent(W/f'verified_ordered43_{label}_records.json.gz',raw)
+ def expand(name,src,ds):
+  p=D/f'orb_{label}_{name}.bin';s=''.join(f'{h} {max(E).bit_length()} {ds[h]} '+ ' '.join(map(str,E))+'\n'for h,i,E,*rest in src);sp.run([D/'shadow_orbits43',p],input=s,text=True,check=True);return p.read_bytes()
+ # Includes all same high-level records plus 32 previous source supplements with deeper deletion.
+ pre=g(W/'verified_atlas43_shear_records.json.gz');coll=v+pre
+ b=expand('one',coll,{h:1 for h in range(4,8)});ref,_=make([a[:6] for a in coll]);assert b==ref
+ data=expand('more',coll,{4:4,5:3,6:2,7:1});bn='verified_ordered43_'+label
+ persistent(B/(bn+'.bin'),data);hv=14695981039346656037
+ for x in data:hv=((hv^x)*1099511628211)&((1<<64)-1)
+ val=f'#pragma once\n#define V43_LEN {len(data)}ULL\n#define V43_FNV {hv}ULL\n// exact file SHA256 {H(data)}\n';persistent(W/(bn+'_digest.hpp'),val.encode())
+ hd='verified_prefix_ordered43_'+label+'.hpp';base=(W/'verified_prefix_atlas43_v2.hpp').read_text().replace('verified_atlas43_v2',bn).replace('namespace prefixatlas43','namespace prefixnew43');persistent(W/hd,base.encode())
+ src=(W/'qa_native_shear_supplement43.cpp').read_text().replace('verified_prefix_atlas43_shear.hpp',hd).replace('prefixshear43','prefixnew43').replace('if(__builtin_popcount((unsigned)m)==6&&(prefixnew43::matches(X,9,m,6)||prefixnew43::matches(Y,9,m,6)))s=true;', 'if(int h=__builtin_popcount((unsigned)m);h>=4&&h<=7&&!prefixnew43::K[h].empty()&&(prefixnew43::matches(X,9,m,h)||prefixnew43::matches(Y,9,m,h)))s=true;');persistent(W/f'qa_native_ordered43_{label}.cpp',src.encode())
+ print('PASS 1-deletion equality against Python; cumulative higher deletion bank SHA',H(data),'length',len(data),flush=True)
+if __name__=='__main__':main(sys.argv[1])
+
+@NMF_END
+@NMF_TEXT	["freeze_shear_supplement43.py",0,3691]
+"""Frozen v2 plus local exact shear probes at the 15:57 checkpoint. Independently re-derive physical UNSAT for every new source (row values need not be rational); then construct a separate key bank. No existing source, .bin or receipt is modified."""
+from audit_prefix_atlas43 import audit,O
+from verify_nested_positive_shear43 import physical
+from verify_coupled_shear_copy43 import inspect as cp
+from verify_selfscaled_shear43 import inspect as ss
+from verify_overlap_anchor_orders43 import phys
+from build_verified_prefix_atlas43 import make
+from pathlib import Path
+from collections import Counter
+import struct,json,gzip,hashlib,sys
+W=Path.cwd();B=W/'nmf_recovery_bin';H=lambda x:hashlib.sha256(x).hexdigest()
+g=lambda f:json.loads(gzip.decompress(f.read_bytes()))
+def write(p,v):
+ if p.exists():assert p.read_bytes()==v,p
+ else:p.write_bytes(v)
+def main():
+ seen={tuple(row[2])for row in g(W/'verified_atlas43_v2_records.json.gz')};final=[];ct=Counter()
+ for typ,fn in [('nested','nested_shear_h6_300'),('coupled','coupled_shear_h6_160_0'),('portfolio','full_portfolio_h6_150_0'),('self_scaled','self_scaled_h6_130_0')]:
+  f=O/(fn+'.json.gz');hh=H(f.read_bytes())
+  for line in g(f):
+   ix,E,w,st=line[:4];E=tuple(E)
+   if st!='unsat' or E in seen:continue
+   old=line[4];cl=physical(E)[0];orders=[];reps=[]
+   if typ=='coupled':reps=line[5]
+   elif typ in ('portfolio','self_scaled'):orders,reps=line[5:]
+   for side,k,t,A in orders:cl.add(phys(E,side,k,t,A)[-1])
+   for rec in reps:cl.add(ss(E,rec)[4]if typ=='self_scaled'else cp(E,rec)[-1])
+   assert audit(E,old,cl),(typ,ix);seen.add(E);ct[typ]+=1;final.append([6,ix,E,[],typ,w,fn,hh])
+ print('All-source physical UNSAT:',dict(ct),'total unique',len(final),'actual incidences',sum(z[5]for z in final),flush=True)
+ b,sign=make([z[:6]for z in final]);sha=H(b);bn='verified_atlas43_shear';hd=bn+'_digest.hpp'
+ write(B/(bn+'.bin'),b);write(W/hd,('#pragma once\n#define V43_LEN %dULL\n#define V43_FNV %dULL\n// exact file SHA256 %s\n'%(len(b),sign,sha)).encode());write(W/(bn+'_records.json.gz'),gzip.compress(json.dumps(final,separators=(',',':')).encode(),mtime=0))
+ hname='verified_prefix_atlas43_shear.hpp';header=(W/'verified_prefix_atlas43_v2.hpp').read_text().replace('verified_atlas43_v2',bn).replace('namespace prefixatlas43','namespace prefixshear43');write(W/hname,header.encode())
+ # Combined QA: identical orientation/subset code used for both supplements. Count union actually improving over v2; show actual examples.
+ c=(W/'qa_prefix_atlas_native43_v2.cpp').read_text().replace('#include "verified_prefix_atlas43_v2.hpp"','#include "verified_prefix_atlas43_v2.hpp"\n#undef V43_LEN\n#undef V43_FNV\n#include "'+hname+'"').replace('using namespace prefixatlas43;init();','using namespace prefixatlas43;init();prefixshear43::init();').replace('!matches(Y,9,mask,n))','!matches(Y,9,mask,n)&&!prefixshear43::matches(X,9,mask,n)&&!prefixshear43::matches(Y,9,mask,n))').replace('std::string line;','long long before=0,delta=0,both=0;std::string line;').replace('if(ok)matched++;','bool s=false;for(int m=1;m<512&&!s;m++)if(__builtin_popcount((unsigned)m)==6&&(prefixshear43::matches(X,9,m,6)||prefixshear43::matches(Y,9,m,6)))s=true;if(ok)before++;if(s&&ok)both++;if(s&&!ok&&delta++<5)std::cout<<"physical new cylinder "<<line<<"\\n";if(ok||s)matched++;').replace('<<"CALIBRATION original unsigned masks "', '<<"PASS actual old "<<before<<" additional "<<delta<<" intersection "<<both<<" checked union "<<matched<<" CALIBRATION original unsigned masks "');write(W/'qa_native_shear_supplement43.cpp',c.encode())
+ print('PASS compact supplemental shadow table SHA256',sha,'bytes',len(b),flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["full_shear_portfolio43.py",0,3078]
+"""Actual old unsigned Q4 h-row residues: CEGAR with a joint row-ratio subtraction, a multi-column exact reconstruction, overlapping ordered anchors, and disjoint conic or forest assignments. Historic hash banks are baselines only, never accepted as all-shape proofs for new objects."""
+import sys,json,gzip
+from collections import Counter
+from audit_prefix_atlas43 import O,audit
+from one_star_generic_protocol43 import run
+from disjoint_cone_portfolio43 import get
+from overlap_anchor_orders43 import get as overlap
+from coupled_shear_copy43 import recipes
+from verify_coupled_shear_copy43 import inspect,witness
+from verify_overlap_anchor_orders43 import phys
+from nested_positive_shear43 import clauses as nesting
+from verify_nested_positive_shear43 import physical
+def run_it(h,cap,skip):
+    load=lambda f:json.loads(gzip.decompress(f.read_bytes()))
+    D=load(O/f'h{h}.inputs.gz')['job'];seen=set()
+    for f in O.glob('overlap_h'+str(h)+'_*.json.gz'):
+        seen|={v[0]for v in load(f)if v[1]=='unsat'}
+    for name in ('nested_shear_h','coupled_shear_h'):
+        for f in O.glob(name+str(h)+'_*.json.gz'):seen|={v[0]for v in load(f)if v[3]=='unsat'}
+    ct=Counter();candidates=0;result=[]
+    for f in sorted(O.glob(f'h{h}_*.json.gz'),key=lambda t:int(t.name.split('_')[1].split('.')[0])):
+        for ix,tag,first,rr in load(f):
+            if tag!='unproved_sat'or ix in seen:continue
+            E=tuple(D[ix][0]);wt=D[ix][1]
+            if not recipes(E,first,limit=2)and not overlap(E,first,h-1,cap=1):continue
+            candidates+=1
+            if candidates<=skip:continue
+            basic=nesting(E);old={};cones={};sh={};st,w=run(E,r=h-1,extra=basic)
+            for step in range(42):
+                if st!='sat':break
+                a=recipes(E,w,limit=6);b=overlap(E,w,h-1,cap=4);c=get(E,w,maxkeep=5,r=h-1)
+                if not a and not b and not c:break
+                for f0,z in a:assert f0 not in sh;sh[f0]=z
+                for f0,*z in b:assert f0 not in cones;cones[f0]=z
+                for f0,*z in c:assert f0 not in old;old[f0]=z
+                st,w=run(E,r=h-1,extra=basic|set(old)|set(cones)|set(sh))
+            ct[st]+=1;result.append([ix,E,wt,st,list(old.values()),list(cones.values()),list(sh.values())])
+            if st=='unsat':
+                cl0=physical(E)[0];ordc={phys(E,ss,k,tar,T)[-1]for ss,k,tar,T in cones.values()};g={inspect(E,z)[-1]for z in sh.values()};assert audit(E,list(old.values()),cl0|ordc|g)
+                for k,z in enumerate(sh.values()):witness(E,z,7145+ix+k)
+                print('NEW verified full signed physical cylinder independent root proof',h,ix,'physical count',wt,'old/ordered/non-nested',len(old),len(cones),len(sh),flush=True)
+            if len(result)>=cap:break
+        if len(result)>=cap:break
+    name=O/f'full_portfolio_h{h}_{cap}_{skip}.json.gz';name.write_bytes(gzip.compress(json.dumps(result,separators=(',',':')).encode(),mtime=0));print('PASS prior families excludes',len(seen),'tested',len(result),ct,flush=True)
+if __name__=='__main__':run_it(*map(int,sys.argv[1:]))
+
+@NMF_END
+@NMF_TEXT	["future_m43_freeze.py",0,1172]
+"""Clock-slotted whole + completely independent full reread and fast delta; no values generated by prediction."""
+import datetime as dt,time,sys,subprocess as sp
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+here=Path(__file__).resolve().parent
+def run(prev,slot,utc):
+ cut=dt.datetime.fromisoformat(utc).timestamp();time.sleep(max(0,cut-time.time()))
+ f=f'rank8_m43_20261129_{slot}.json';b=here/f.replace('.json','.base.json')
+ def whole():
+  with(here/f'rank8_m43_{slot}_union_audit.log').open('w')as out:
+   for args in [['--include-tail','--open-list',f'm43_{slot}_open_ids.json','--freeze',f],['--check',f]]:
+    sp.run([sys.executable,'-B','audit_rank8_m43_union.py',*args],cwd=here,stdout=out,check=True)
+ def delta():
+  while not b.is_file()or not b.stat().st_size:time.sleep(2)
+  time.sleep(2)
+  with(here/f'rank8_m43_{slot}_fast_delta.log').open('w')as out:sp.run([sys.executable,'-B','audit_m43_incremental_delta.py',prev,slot],cwd=here,stdout=out,check=True)
+ with ThreadPoolExecutor(2)as ex:
+  fs=[ex.submit(x)for x in(whole,delta)]
+  for t in fs:t.result()
+if __name__=='__main__':
+ prev,slot,utc=sys.argv[1:];run(prev,slot,utc)
+
+@NMF_END
+@NMF_TEXT	["independent_hub43_portfolio.py",0,3214]
+"""Do NOT use the compact double-hub formula: for every tree enumerate NEW Boolean markers for every actually observed position of that row and check edge-local Farkas obstructions explicitly. A common remaining sign witness is impossible, independently via Z3."""
+import sys,json,hashlib,subprocess as sp,time
+from pathlib import Path
+from random import Random
+from itertools import combinations
+from actual_hub43_labels import try_one
+from last112_forest_protocol import ctx,L,ev,And,Or
+from paired_tree_marking import tr
+W=Path('.');T=W/'actual_hub43_certificates'
+def certify(rows,proof,tm=32000):
+ n=len(rows);C=ctx();F={(i,j):f'w_{i}_{j}'for i in range(n)for j in range(9)if rows[i]>>j&1};src=[f'(declare-const {v} Bool)'for v in F.values()];neg=lambda s:f'(not {s})'
+ for side in (0,1):
+  V=(lambda i,j:F.get((j,i)))if side else(lambda i,j:F.get((i,j)))
+  for i in range(n):src.append('(assert '+Or([V(i,j)for j in range(n)if V(i,j) is not None])+')')
+  for u,v in combinations(range(n),2):
+   J=[j for j in range(n)if V(u,j)is not None and V(v,j)is not None];no=Or([f'(distinct {V(u,j)} {V(v,j)})'for j in J]);two='false'if len(J)<2 else '((_ at-least 2) '+' '.join(And([V(u,j),V(v,j)])for j in J)+')';src.append('(assert '+Or([no,two])+')')
+ for b,(side,w)in enumerate(proof):
+  u,v,aa,bb=w;edges=[(u,v),*[(u,k)for k in aa],*[(v,k)for k in bb]];I=[u,v,*aa,*bb];assert len(set(I))==len(I)
+  V=(lambda i,j:F.get((j,i)))if side else(lambda i,j:F.get((i,j)));m={}
+  for i in I:
+   for j in range(n):
+    p=V(i,j)
+    if p is None:continue
+    nm=f'm_{b}_{i}_{j}';m[i,j]=nm;src.extend((f'(declare-const {nm} Bool)',f'(assert (=> {nm} {p}))'))
+   ls=[z for (x,y),z in m.items()if x==i]
+   if len(ls)>1:src.append('(assert ((_ at-most 1) '+' '.join(ls)+'))')
+  src.append('(assert '+Or(list(m.values()))+')')
+  for i,h in [*edges,*[(v,u)for u,v in edges]]:
+   for j in range(n):
+    if(i,j)not in m:continue
+    if V(h,j)is None:src.append(f'(assert (not {m[i,j]}))');continue
+    ok=Or([neg(V(h,j)),*[z for (x,k),z in m.items()if x==h and k!=j]]);src.append(f'(assert (=> {m[i,j]} {ok}))')
+ ans=ev(C,f'(set-option :timeout {tm})\n(set-option :memory_max_size 280)\n'+'\n'.join(src)+'\n(check-sat)');L.Z3_del_context(C);return ans
+def main(f):
+ raw=Path(f).read_text().splitlines();stat={};check=0;t=time.monotonic();num=0
+ for i,line in enumerate(raw):
+  h=hashlib.sha256(line.encode()).hexdigest();dst=T/(h+'.json');rows=list(map(int,line.split()))
+  if dst.exists():
+   d=json.loads(dst.read_bytes());ans=d['status'];p=d['certificates']
+  else:
+   ans,p,ts=try_one(rows);dst.write_text(json.dumps(dict(source=str(f),raw_column_masks=rows,certificates=p,status=ans),separators=(',',':'))+'\n')
+  if ans=='unsat':
+   r=certify(rows,p);assert r in('unsat','unknown'),(i,r);check+=r=='unsat';num+=len(p)
+  else:r=ans
+  stat[r]=stat.get(r,0)+1;print('true unsigned',i,len(raw),ans,'independent',r,'physical trees',len(p),flush=True)
+ print('FINAL genuine unsigneds',len(raw),'result',stat,'exact branch portfolios validated',check,'total witness trees',num,'seconds',round(time.monotonic()-t,1),'source digest',hashlib.sha256(Path(f).read_bytes()).hexdigest(),flush=True)
+if __name__=='__main__':main(sys.argv[1])
+
+@NMF_END

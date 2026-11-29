@@ -1,0 +1,1688 @@
+NMF plain-text source / data volume: archived-logs
+@NMF_TEXT	["rank9_49_1257_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 522 -> 521 [((10, 10), 123), ((10, 11), 264), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 5, 5, 5, 5, 5, 5, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 519 [((10, 10), 121), ((10, 11), 264), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1257_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 527 -> 522 size [((10, 10), 124), ((10, 11), 264), ((11, 11), 134)] fresh cut IDs [415, 519, 520, 525, 526]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1257_secondary.log",0,121]
+PASS from complete baseline 555 directly replay current geometry 527 [((10, 10), 128), ((10, 11), 265), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1257_triple_fast.log",0,1061]
+warm original 1227 531 minus triple degree words 527 [((10, 10), 128), ((10, 11), 265), ((11, 11), 134)]
+new complete unclipped native word-partitions 61
+10x10 5253 / 5253 open 0 gain 0
+10x9 6829 / 7344 open 515 gain 16
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2299 / 2628 open 329 gain 44
+PASS chain increment 9e21e85042fb0d9e744dd64f3e1fe26418fc0264c31b1579f5e6ec58f6f58965 43e6e7d6176146af85efbb7f3b49407757a03e0b85693eba0d1be1b543a2126e 2026-11-29T04:55:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39180 / 40024 remaining 844
+fresh current stars + all old exact banks 527 [((10, 10), 128), ((10, 11), 265), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 523 [((10, 10), 124), ((10, 11), 265), ((11, 11), 134)] extra 4
+PASS fresh all external3/2 522 [((10, 10), 124), ((10, 11), 264), ((11, 11), 134)] extra 1
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_12shore_pack.log",0,128]
+open classes [1723, 1724, 1730, 1731, 1736, 1744, 1745, 1746, 1747, 1751, 1752, 1753, 1757, 1758, 1761, 1762, 1763, 1767, 1768]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_12shore_recheck_0.log",0,92]
+PASS twelve-shore exact integer partition 0 2 checked [(10, 42), (11, 37)] min strict gap 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_12shore_recheck_1.log",0,92]
+PASS twelve-shore exact integer partition 1 2 checked [(10, 41), (11, 37)] min strict gap 2
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1327_baseline_full.log",0,434]
+cut 1327 after previous immutable proofs 666 [((10, 10), 166), ((10, 11), 311), ((11, 11), 189)] thin-star additional complete exclusions 101 [((10, 10), 11), ((10, 11), 43), ((11, 11), 47)] joint still open 565 [((10, 10), 155), ((10, 11), 268), ((11, 11), 142)] brute orbits crosschecked 0
+two-three 1327 old 565 other exact unions 14 new arm coupling 0 left 551 [((10, 10), 151), ((10, 11), 266), ((11, 11), 134)] label checks 551
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1327_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 516 -> 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 513 [((10, 10), 118), ((10, 11), 261), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1327_full_triple_audit.log",0,178]
+PASS independent full source reconstruction, three-arm re-screen 522 -> 516 size [((10, 10), 121), ((10, 11), 261), ((11, 11), 134)] fresh cut IDs [411, 459, 514, 515, 520, 521]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1327_secondary.log",0,121]
+PASS from complete baseline 551 directly replay current geometry 522 [((10, 10), 126), ((10, 11), 262), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1327_triple_fast.log",0,1061]
+warm original 1257 527 minus triple degree words 522 [((10, 10), 124), ((10, 11), 264), ((11, 11), 134)]
+new complete unclipped native word-partitions 47
+10x10 5253 / 5253 open 0 gain 0
+10x9 6856 / 7344 open 488 gain 27
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2315 / 2628 open 313 gain 16
+PASS chain increment 76e78b2006d7b184ba6d33bb86c9ae22e5461e65ea2be4b9dd84818752b216ea 1b75f732d0774ad183ab33d8142488df6404033f1a37f7d9e66ac3b0951c390b 2026-11-29T05:25:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39223 / 40024 remaining 801
+fresh current stars + all old exact banks 518 [((10, 10), 123), ((10, 11), 261), ((11, 11), 134)] cutoff gain 4
+fresh 2-star secondary as well 517 [((10, 10), 122), ((10, 11), 261), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 516 [((10, 10), 121), ((10, 11), 261), ((11, 11), 134)] extra 1
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1357_baseline_full.log",0,434]
+cut 1357 after previous immutable proofs 665 [((10, 10), 166), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 101 [((10, 10), 11), ((10, 11), 43), ((11, 11), 47)] joint still open 564 [((10, 10), 155), ((10, 11), 268), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1357 old 564 other exact unions 13 new arm coupling 0 left 551 [((10, 10), 151), ((10, 11), 266), ((11, 11), 134)] label checks 551
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1357_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 515 -> 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1357_full_triple_audit.log",0,178]
+PASS independent full source reconstruction, three-arm re-screen 521 -> 515 size [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] fresh cut IDs [411, 458, 513, 514, 519, 520]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1357_secondary.log",0,121]
+PASS from complete baseline 551 directly replay current geometry 521 [((10, 10), 125), ((10, 11), 262), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1357_triple_fast.log",0,1060]
+warm original 1327 522 minus triple degree words 516 [((10, 10), 121), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 16
+10x10 5253 / 5253 open 0 gain 0
+10x9 6867 / 7344 open 477 gain 11
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2320 / 2628 open 308 gain 5
+PASS chain increment 0ec4ce5a5ed11f24b44423103a5e2a32aba14b6d6c866aab27301666550aeb1f 66eecbbf1f0a911aa36c19efd21645fc64bad8dabe1b6943c9e3c6b5f2a2d0c1 2026-11-29T05:55:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39239 / 40024 remaining 785
+fresh current stars + all old exact banks 516 [((10, 10), 121), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1427_baseline_full.log",0,434]
+cut 1427 after previous immutable proofs 665 [((10, 10), 166), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 101 [((10, 10), 11), ((10, 11), 43), ((11, 11), 47)] joint still open 564 [((10, 10), 155), ((10, 11), 268), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1427 old 564 other exact unions 13 new arm coupling 0 left 551 [((10, 10), 151), ((10, 11), 266), ((11, 11), 134)] label checks 551
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1427_triple_fast.log",0,1058]
+warm original 1357 521 minus triple degree words 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 2
+10x10 5253 / 5253 open 0 gain 0
+10x9 6868 / 7344 open 476 gain 1
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2321 / 2628 open 307 gain 1
+PASS chain increment 8583bbd0d82e2e36eca945f2ce0260e35e5a99cd5cceb05343a1dc2a52223c3e 986b41febaa6684ff466257865baca1f5d8d683a74691fde4284b30f075c6977 2026-11-29T06:25:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39241 / 40024 remaining 783
+fresh current stars + all old exact banks 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS fresh all external3/2 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1457_baseline_full.log",0,434]
+cut 1457 after previous immutable proofs 665 [((10, 10), 166), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 562 [((10, 10), 154), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1457 old 562 other exact unions 13 new arm coupling 0 left 549 [((10, 10), 150), ((10, 11), 265), ((11, 11), 134)] label checks 549
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1457_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 514 -> 513 [((10, 10), 118), ((10, 11), 261), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 511 [((10, 10), 116), ((10, 11), 261), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1457_full_triple_audit.log",0,178]
+PASS independent full source reconstruction, three-arm re-screen 520 -> 514 size [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] fresh cut IDs [411, 458, 512, 513, 518, 519]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1457_secondary.log",0,121]
+PASS from complete baseline 549 directly replay current geometry 520 [((10, 10), 124), ((10, 11), 262), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1457_triple_fast.log",0,1058]
+warm original 1427 521 minus triple degree words 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 5
+10x10 5253 / 5253 open 0 gain 0
+10x9 6871 / 7344 open 473 gain 3
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2323 / 2628 open 305 gain 2
+PASS chain increment 4bbb88ac42585251a22b797459478e4b4021b03a676fffc9f1e2ee20ccf611eb 6bc20c484c7c20df1ae3d2543c7816f76c54696e3b28996386e3ad46c800ed34 2026-11-29T06:55:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39246 / 40024 remaining 778
+fresh current stars + all old exact banks 515 [((10, 10), 120), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1527_baseline_full.log",0,434]
+cut 1527 after previous immutable proofs 665 [((10, 10), 166), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 562 [((10, 10), 154), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1527 old 562 other exact unions 13 new arm coupling 0 left 549 [((10, 10), 150), ((10, 11), 265), ((11, 11), 134)] label checks 549
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1527_triple_fast.log",0,1058]
+warm original 1457 520 minus triple degree words 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 1
+10x10 5253 / 5253 open 0 gain 0
+10x9 6871 / 7344 open 473 gain 0
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2324 / 2628 open 304 gain 1
+PASS chain increment 442247247a20c3a1ad2505b4228967e142806c2c8ffc07acec20e95415e4e4ec b974efdd8d10bf3915add0e10e4c7c43cb509dcb2c67183b4e302145759d65a8 2026-11-29T07:25:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39247 / 40024 remaining 777
+fresh current stars + all old exact banks 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS fresh all external3/2 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1557_baseline_full.log",0,434]
+cut 1557 after previous immutable proofs 665 [((10, 10), 166), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 562 [((10, 10), 154), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1557 old 562 other exact unions 13 new arm coupling 0 left 549 [((10, 10), 150), ((10, 11), 265), ((11, 11), 134)] label checks 549
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1557_triple_fast.log",0,1060]
+warm original 1527 520 minus triple degree words 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 22
+10x10 5253 / 5253 open 0 gain 0
+10x9 6884 / 7344 open 460 gain 13
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2333 / 2628 open 295 gain 9
+PASS chain increment ee3874580c497bab475861bca4291612f083cfb3812f96bc4ecc44788272a428 0c4a91f196eee66e91b686d2b5144ff4b933e8cfa616262f0173ac2f686d7442 2026-11-29T07:55:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39269 / 40024 remaining 755
+fresh current stars + all old exact banks 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS fresh all external3/2 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1627_baseline_full.log",0,434]
+cut 1627 after previous immutable proofs 662 [((10, 10), 163), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 559 [((10, 10), 151), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1627 old 559 other exact unions 12 new arm coupling 0 left 547 [((10, 10), 148), ((10, 11), 265), ((11, 11), 134)] label checks 547
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1627_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 512 -> 511 [((10, 10), 116), ((10, 11), 261), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 509 [((10, 10), 114), ((10, 11), 261), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1627_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 517 -> 512 size [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] fresh cut IDs [410, 509, 510, 515, 516]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1627_secondary.log",0,121]
+PASS from complete baseline 547 directly replay current geometry 517 [((10, 10), 121), ((10, 11), 262), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1627_triple_fast.log",0,1058]
+warm original 1557 520 minus triple degree words 514 [((10, 10), 119), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 6
+10x10 5253 / 5253 open 0 gain 0
+10x9 6885 / 7344 open 459 gain 1
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2338 / 2628 open 290 gain 5
+PASS chain increment ff5631cc75a6e6fc8fe08c63846f1eec018cfd3c92316448166d3d9e2f1d7f4f bc52147d7206f9a46be0ff2ee5f47deb2e28e27641640a4032b86af404e20051 2026-11-29T08:25:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39275 / 40024 remaining 749
+fresh current stars + all old exact banks 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] cutoff gain 2
+fresh 2-star secondary as well 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS fresh all external3/2 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1657_baseline_full.log",0,434]
+cut 1657 after previous immutable proofs 662 [((10, 10), 163), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 559 [((10, 10), 151), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1657 old 559 other exact unions 12 new arm coupling 0 left 547 [((10, 10), 148), ((10, 11), 265), ((11, 11), 134)] label checks 547
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1657_triple_fast.log",0,1059]
+warm original 1627 517 minus triple degree words 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 12
+10x10 5253 / 5253 open 0 gain 0
+10x9 6892 / 7344 open 452 gain 7
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2343 / 2628 open 285 gain 5
+PASS chain increment 41c56cd15ea6883d37756016f6cbe25b30373ce354a5a0aa830e7ca46793a9f2 5638ca3210bd8750982cd8c52745fa2370a3a053ebfa2dfd6bf0f7c1fb82b0f1 2026-11-29T08:55:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39287 / 40024 remaining 737
+fresh current stars + all old exact banks 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS fresh all external3/2 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1723_pack.log",0,10]
+PACK 2058
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1723_recheck.log",0,529]
+SKELETON Counter({'canonical': 179, 'two6-exact': 7, 'domains': 7}) all types 179
+DONE skeleton 0 nodes 231441 geometry 0 sign 0
+DONE skeleton 1 nodes 1423000 geometry 0 sign 0
+DONE skeleton 2 nodes 217570 geometry 0 sign 0
+DONE skeleton 3 nodes 1515073 geometry 0 sign 0
+DONE skeleton 4 nodes 1515073 geometry 0 sign 0
+DONE skeleton 5 nodes 2509432 geometry 0 sign 0
+DONE skeleton 6 nodes 1423000 geometry 0 sign 0
+PASS profile 1723 fully excluded; all degree-3 signed anchors, 179 kernel orbits and seven full domain searches.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1724_pack.log",0,32]
+PACK 951 ['1.1.14', '14.14.14']
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1724_recheck.log",0,439]
+PASS 512 exact bipartite graphs and all 27 possible third-supplier maps; degree-five incidences must be even.
+DONE distribution 0 degree-valid complete supports 40 sign-compatible 0 nodes 0 0 0 0 0 1 1 4 144 1294 952 40
+DONE distribution 1 degree-valid complete supports 18836 sign-compatible 0 nodes 0 0 0 0 1 1 4 252 5730 10915 38336 18836
+PASS profile 1724 fully excluded, both 9-column block enumerations and all anchor sign branches.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1727_baseline_full.log",0,434]
+cut 1727 after previous immutable proofs 662 [((10, 10), 163), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 103 [((10, 10), 12), ((10, 11), 44), ((11, 11), 47)] joint still open 559 [((10, 10), 151), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1727 old 559 other exact unions 12 new arm coupling 0 left 547 [((10, 10), 148), ((10, 11), 265), ((11, 11), 134)] label checks 547
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1727_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 511 -> 510 [((10, 10), 116), ((10, 11), 260), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 508 [((10, 10), 114), ((10, 11), 260), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1727_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 516 -> 511 size [((10, 10), 117), ((10, 11), 260), ((11, 11), 134)] fresh cut IDs [409, 508, 509, 514, 515]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1727_secondary.log",0,121]
+PASS from complete baseline 547 directly replay current geometry 516 [((10, 10), 121), ((10, 11), 261), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1727_triple_fast.log",0,1059]
+warm original 1657 517 minus triple degree words 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)]
+new complete unclipped native word-partitions 12
+10x10 5253 / 5253 open 0 gain 0
+10x9 6898 / 7344 open 446 gain 6
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2349 / 2628 open 279 gain 6
+PASS chain increment 693bc17d9a004ad9602dd5058ed5e94facadc9a606fb12f445e07635efaaabd3 b4db5877feff60c8c2524c97528522b088e0da75b08a1e4920dd432add738436 2026-11-29T09:25:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39299 / 40024 remaining 725
+fresh current stars + all old exact banks 512 [((10, 10), 117), ((10, 11), 261), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 511 [((10, 10), 117), ((10, 11), 260), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 511 [((10, 10), 117), ((10, 11), 260), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1746_pack.log",0,22]
+PACK 1207 ['4.7.7.9']
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1746_recheck.log",0,115]
+PASS 1746 all chosen thin-column signatures, 14 integer/local mix cuts and last 81 labelled assignments give zero.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1757_baseline_full.log",0,434]
+cut 1757 after previous immutable proofs 662 [((10, 10), 163), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 104 [((10, 10), 13), ((10, 11), 44), ((11, 11), 47)] joint still open 558 [((10, 10), 150), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1757 old 558 other exact unions 12 new arm coupling 0 left 546 [((10, 10), 147), ((10, 11), 265), ((11, 11), 134)] label checks 546
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1757_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 509 -> 508 [((10, 10), 115), ((10, 11), 259), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 506 [((10, 10), 113), ((10, 11), 259), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1757_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 514 -> 509 size [((10, 10), 116), ((10, 11), 259), ((11, 11), 134)] fresh cut IDs [407, 506, 507, 512, 513]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1757_secondary.log",0,121]
+PASS from complete baseline 546 directly replay current geometry 514 [((10, 10), 120), ((10, 11), 260), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1757_triple_fast.log",0,1058]
+warm original 1727 516 minus triple degree words 511 [((10, 10), 117), ((10, 11), 260), ((11, 11), 134)]
+new complete unclipped native word-partitions 8
+10x10 5253 / 5253 open 0 gain 0
+10x9 6901 / 7344 open 443 gain 3
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2354 / 2628 open 274 gain 5
+PASS chain increment a0ef03c475e256a345f7fbe8bfb657c884814361001126840a32512ee8c4e662 81bdd87fb475294960f48d8337d47612944a3da4c94152f36652bb2c4a311369 2026-11-29T09:55:21+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39307 / 40024 remaining 717
+fresh current stars + all old exact banks 511 [((10, 10), 117), ((10, 11), 260), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 509 [((10, 10), 116), ((10, 11), 259), ((11, 11), 134)] extra 2
+PASS fresh all external3/2 509 [((10, 10), 116), ((10, 11), 259), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1827_baseline_full.log",0,434]
+cut 1827 after previous immutable proofs 662 [((10, 10), 163), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 106 [((10, 10), 15), ((10, 11), 44), ((11, 11), 47)] joint still open 556 [((10, 10), 148), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1827 old 556 other exact unions 12 new arm coupling 0 left 544 [((10, 10), 145), ((10, 11), 265), ((11, 11), 134)] label checks 544
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1827_ext_audit.log",0,476]
+SAME frozen bank, carry only independently proved degreeword 507 -> 506 [((10, 10), 114), ((10, 11), 258), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 504 [((10, 10), 112), ((10, 11), 258), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1827_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 512 -> 507 size [((10, 10), 115), ((10, 11), 258), ((11, 11), 134)] fresh cut IDs [406, 504, 505, 510, 511]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1827_secondary.log",0,121]
+PASS from complete baseline 544 directly replay current geometry 512 [((10, 10), 119), ((10, 11), 259), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1827_triple_fast.log",0,1058]
+warm original 1757 514 minus triple degree words 509 [((10, 10), 116), ((10, 11), 259), ((11, 11), 134)]
+new complete unclipped native word-partitions 5
+10x10 5253 / 5253 open 0 gain 0
+10x9 6904 / 7344 open 440 gain 3
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2356 / 2628 open 272 gain 2
+PASS chain increment a29d8f605f5f95a9606f0aa26fcd8017ae3993a9bd914f78176813058b7ce355 e9f8ce7a15fe5d33c6e618f21f9fae2cf98088f7d6ce6f5bef028402286b558e 2026-11-29T10:25:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39312 / 40024 remaining 712
+fresh current stars + all old exact banks 508 [((10, 10), 115), ((10, 11), 259), ((11, 11), 134)] cutoff gain 1
+fresh 2-star secondary as well 507 [((10, 10), 115), ((10, 11), 258), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 507 [((10, 10), 115), ((10, 11), 258), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1857_baseline_full.log",0,434]
+cut 1857 after previous immutable proofs 661 [((10, 10), 162), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 105 [((10, 10), 14), ((10, 11), 44), ((11, 11), 47)] joint still open 556 [((10, 10), 148), ((10, 11), 267), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1857 old 556 other exact unions 12 new arm coupling 0 left 544 [((10, 10), 145), ((10, 11), 265), ((11, 11), 134)] label checks 544
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1857_ext_audit.log",0,610]
+SAME frozen bank, carry only independently proved degreeword 504 -> 503 [((10, 10), 112), ((10, 11), 257), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 5, 5, 5, 4, 4, 2), (6, 6, 5, 5, 5, 5, 5, 5, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 500 [((10, 10), 109), ((10, 11), 257), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1857_full_triple_audit.log",0,173]
+PASS independent full source reconstruction, three-arm re-screen 509 -> 504 size [((10, 10), 113), ((10, 11), 257), ((11, 11), 134)] fresh cut IDs [404, 501, 502, 507, 508]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1857_secondary.log",0,121]
+PASS from complete baseline 544 directly replay current geometry 509 [((10, 10), 117), ((10, 11), 258), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1857_triple_fast.log",0,1059]
+warm original 1827 512 minus triple degree words 507 [((10, 10), 115), ((10, 11), 258), ((11, 11), 134)]
+new complete unclipped native word-partitions 12
+10x10 5253 / 5253 open 0 gain 0
+10x9 6912 / 7344 open 432 gain 8
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2360 / 2628 open 268 gain 4
+PASS chain increment d7978ce86076e0fecadd4b1cd5ad2fa129f3a2f3c0424711e231edc7c2908aa3 1b3e539cee0416aca4cf12473d1538e19c22a481855f6b61d2cf5d816cd61d40 2026-11-29T10:55:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39324 / 40024 remaining 700
+fresh current stars + all old exact banks 507 [((10, 10), 115), ((10, 11), 258), ((11, 11), 134)] cutoff gain 0
+fresh 2-star secondary as well 504 [((10, 10), 113), ((10, 11), 257), ((11, 11), 134)] extra 3
+PASS fresh all external3/2 504 [((10, 10), 113), ((10, 11), 257), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1927_baseline_full.log",0,434]
+cut 1927 after previous immutable proofs 660 [((10, 10), 161), ((10, 11), 311), ((11, 11), 188)] thin-star additional complete exclusions 106 [((10, 10), 14), ((10, 11), 45), ((11, 11), 47)] joint still open 554 [((10, 10), 147), ((10, 11), 266), ((11, 11), 141)] brute orbits crosschecked 0
+two-three 1927 old 554 other exact unions 12 new arm coupling 0 left 542 [((10, 10), 144), ((10, 11), 264), ((11, 11), 134)] label checks 542
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1927_ext_audit.log",0,610]
+SAME frozen bank, carry only independently proved degreeword 501 -> 500 [((10, 10), 111), ((10, 11), 255), ((11, 11), 134)]
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 5, 5, 5, 4, 4, 2), (6, 6, 5, 5, 5, 5, 5, 5, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 5, 5, 5, 5, 4, 4, 3))
+additional independent helper REQUIRED for fresh new cut degree word ((6, 6, 6, 6, 6, 5, 4, 4, 4, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3))
+all 3-arm envelope rescreen 497 [((10, 10), 108), ((10, 11), 255), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1927_full_triple_audit.log",0,168]
+PASS independent full source reconstruction, three-arm re-screen 505 -> 501 size [((10, 10), 112), ((10, 11), 255), ((11, 11), 134)] fresh cut IDs [402, 498, 499, 504]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1927_secondary.log",0,121]
+PASS from complete baseline 542 directly replay current geometry 505 [((10, 10), 115), ((10, 11), 256), ((11, 11), 134)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_1927_triple_fast.log",0,1059]
+warm original 1857 509 minus triple degree words 504 [((10, 10), 113), ((10, 11), 257), ((11, 11), 134)]
+new complete unclipped native word-partitions 18
+10x10 5253 / 5253 open 0 gain 0
+10x9 6919 / 7344 open 425 gain 7
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2368 / 2628 open 260 gain 8
+PASS chain increment aa2347da50444df756a99422106e4ba3e39c8ebb045fc333724cff02347b8182 1869bac94e16368a0cb4d8f6c0d8570dcc3c1faea7a9cd2bece6b96cb2461e38 2026-11-29T11:25:20+00:00 new exact receipts 0 0 verified from previous checkpoints and freshly checked complete shards: 39339 / 40024 remaining 685
+fresh current stars + all old exact banks 502 [((10, 10), 112), ((10, 11), 256), ((11, 11), 134)] cutoff gain 2
+fresh 2-star secondary as well 501 [((10, 10), 112), ((10, 11), 255), ((11, 11), 134)] extra 1
+PASS fresh all external3/2 501 [((10, 10), 112), ((10, 11), 255), ((11, 11), 134)] extra 0
+PASS independent full original open bitmap equality
+
+@NMF_END
+@NMF_TEXT	["rank9_49_coupled_1127_checked.log",0,931]
+cut 1057 after previous immutable proofs 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)] thin-star additional complete exclusions 115 [((10, 10), 9), ((10, 11), 54), ((11, 11), 52)] joint still open 643 [((10, 10), 162), ((10, 11), 308), ((11, 11), 173)] brute orbits crosschecked 0
+two-three 1057 old 643 other exact unions 20 new arm coupling 0 left 623 [((10, 10), 157), ((10, 11), 306), ((11, 11), 160)] label checks 623
+cut 1127 after previous immutable proofs 721 [((10, 10), 170), ((10, 11), 345), ((11, 11), 206)] thin-star additional complete exclusions 118 [((10, 10), 11), ((10, 11), 56), ((11, 11), 51)] joint still open 603 [((10, 10), 159), ((10, 11), 289), ((11, 11), 155)] brute orbits crosschecked 0
+two-three 1127 old 603 other exact unions 18 new arm coupling 0 left 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)] label checks 585
+under identical new bank and geometric interface cutoff gain 38
+
+@NMF_END
+@NMF_TEXT	["rank9_49_coupled_1127_fast.log",0,927]
+cut 1057 after previous immutable proofs 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)] thin-star additional complete exclusions 115 [((10, 10), 9), ((10, 11), 54), ((11, 11), 52)] joint still open 643 [((10, 10), 162), ((10, 11), 308), ((11, 11), 173)] brute orbits crosschecked 0
+two-three 1057 old 643 other exact unions 20 new arm coupling 0 left 623 [((10, 10), 157), ((10, 11), 306), ((11, 11), 160)] label checks 0
+cut 1127 after previous immutable proofs 721 [((10, 10), 170), ((10, 11), 345), ((11, 11), 206)] thin-star additional complete exclusions 118 [((10, 10), 11), ((10, 11), 56), ((11, 11), 51)] joint still open 603 [((10, 10), 159), ((10, 11), 289), ((11, 11), 155)] brute orbits crosschecked 0
+two-three 1127 old 603 other exact unions 18 new arm coupling 0 left 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)] label checks 0
+under identical new bank and geometric interface cutoff gain 38
+
+@NMF_END
+@NMF_TEXT	["rank9_49_coupled_1157_checked.log",0,932]
+cut 1127 after previous immutable proofs 721 [((10, 10), 170), ((10, 11), 345), ((11, 11), 206)] thin-star additional complete exclusions 118 [((10, 10), 11), ((10, 11), 56), ((11, 11), 51)] joint still open 603 [((10, 10), 159), ((10, 11), 289), ((11, 11), 155)] brute orbits crosschecked 0
+two-three 1127 old 603 other exact unions 18 new arm coupling 0 left 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)] label checks 585
+cut 1157 after previous immutable proofs 683 [((10, 10), 170), ((10, 11), 324), ((11, 11), 189)] thin-star additional complete exclusions 107 [((10, 10), 11), ((10, 11), 49), ((11, 11), 47)] joint still open 576 [((10, 10), 159), ((10, 11), 275), ((11, 11), 142)] brute orbits crosschecked 0
+two-three 1157 old 576 other exact unions 15 new arm coupling 1 left 560 [((10, 10), 154), ((10, 11), 272), ((11, 11), 134)] label checks 561
+under identical new bank and geometric interface cutoff gain 25
+
+@NMF_END
+@NMF_TEXT	["rank9_49_coupled_1227_full.log",0,434]
+cut 1227 after previous immutable proofs 682 [((10, 10), 169), ((10, 11), 324), ((11, 11), 189)] thin-star additional complete exclusions 107 [((10, 10), 11), ((10, 11), 49), ((11, 11), 47)] joint still open 575 [((10, 10), 158), ((10, 11), 275), ((11, 11), 142)] brute orbits crosschecked 0
+two-three 1227 old 575 other exact unions 15 new arm coupling 1 left 559 [((10, 10), 153), ((10, 11), 272), ((11, 11), 134)] label checks 560
+
+@NMF_END
+@NMF_TEXT	["rank9_49_first_frontier_comparison.log",0,392]
+before 49-only six-star degree frontier 0857 1801 [((10, 10), 238), ((10, 11), 774), ((10, 12), 83), ((11, 11), 613), ((11, 12), 93)]
+after 49-only six-star degree frontier 0927 1778 [((10, 10), 228), ((10, 11), 765), ((10, 12), 83), ((11, 11), 609), ((11, 12), 93)]
+decrease 23 [((10, 10), 10), ((10, 11), 9), ((11, 11), 4)]
+PASS complete old/new degree transfer; 49 NOT UNIVERSALLY SOLVED.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_incremental1127.log",0,716]
+new complete unclipped native word-partitions 44
+10x10 5253 / 5253 open 0 gain 0
+10x9 6728 / 7344 open 616 gain 39
+11x10 10700 / 10700 open 0 gain 0
+11x11 1953 / 1953 open 0 gain 0
+11x9 7704 / 7704 open 0 gain 0
+12x10 348 / 348 open 0 gain 0
+12x9 4094 / 4094 open 0 gain 0
+9x9 2211 / 2628 open 417 gain 15
+PASS chain increment 06e175d645f26088a080643161775ee0323650eee7c86bbeb0235ff14a368afe 0c8a49447b84231cc610d8c93f4edcdf67aba8b4dea04bb34a54fb45125ded2c 2026-11-29T03:25:20+00:00 new exact receipts 26 0 verified from previous checkpoints and freshly checked complete shards: 38991 / 40024 remaining 1033
+PASS fresh 49 implied by entire incremental bitmaps 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)]
+
+@NMF_END
+@NMF_TEXT	["rank9_49_joined_1027.log",0,708]
+CUT 0957 six-star all 1484 [((10, 10), 219), ((10, 11), 648), ((10, 12), 82), ((11, 11), 444), ((11, 12), 91)] strict small bank present 406 all large stage 19 new thin bank present 12 joint remaining 912 [((10, 10), 173), ((10, 11), 423), ((11, 11), 309), ((11, 12), 7)]
+CUT 1027 six-star all 1224 [((10, 10), 215), ((10, 11), 535), ((10, 12), 82), ((11, 11), 308), ((11, 12), 84)] strict small bank present 267 all large stage 19 new thin bank present 12 joint remaining 798 [((10, 10), 172), ((10, 11), 383), ((11, 11), 236), ((11, 12), 7)]
+same fully-replayed banks, decrease 114 [((10, 10), 1), ((10, 11), 40), ((11, 11), 73)]
+PASS immutable-cut/profile identity intersection. This is not universal 49.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_joined_1027_final.log",0,708]
+CUT 0957 six-star all 1484 [((10, 10), 219), ((10, 11), 648), ((10, 12), 82), ((11, 11), 444), ((11, 12), 91)] strict small bank present 406 all large stage 19 new thin bank present 13 joint remaining 911 [((10, 10), 173), ((10, 11), 423), ((11, 11), 309), ((11, 12), 6)]
+CUT 1027 six-star all 1224 [((10, 10), 215), ((10, 11), 535), ((10, 12), 82), ((11, 11), 308), ((11, 12), 84)] strict small bank present 267 all large stage 19 new thin bank present 13 joint remaining 797 [((10, 10), 172), ((10, 11), 383), ((11, 11), 236), ((11, 12), 6)]
+same fully-replayed banks, decrease 114 [((10, 10), 1), ((10, 11), 40), ((11, 11), 73)]
+PASS immutable-cut/profile identity intersection. This is not universal 49.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_joined_1057_final.log",0,589]
+cut 1027 raw six-star 1224 [((10, 10), 215), ((10, 11), 535), ((10, 12), 82), ((11, 11), 308), ((11, 12), 84)] all-12 removed; small strict present 292 joint left 766 [((10, 10), 172), ((10, 11), 368), ((11, 11), 226)]
+cut 1057 raw six-star 1201 [((10, 10), 206), ((10, 11), 526), ((10, 12), 81), ((11, 11), 305), ((11, 12), 83)] all-12 removed; small strict present 279 joint left 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)]
+difference at identical certificates 8 [((10, 10), 1), ((10, 11), 6), ((11, 11), 1)]
+PASS no duplicate degree-pair union, not a universal proof of 49.
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1745_p0.log",0,123]
+PASS strict all-thin kernel freeze 1745 shard 0 2 seen 22 of 43 modes {'strict': 21, 'empty': 1} min gap 1 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1745_p1.log",0,123]
+PASS strict all-thin kernel freeze 1745 shard 1 2 seen 21 of 43 modes {'strict': 20, 'empty': 1} min gap 6 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1745_pack.log",0,56]
+FROZEN 1745 all multi 11 all signed cores 43 bytes 2965
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1752_p0.log",0,124]
+PASS strict all-thin kernel freeze 1752 shard 0 2 seen 47 of 93 modes {'strict': 41, 'empty': 6} min gap 34 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1752_p1.log",0,124]
+PASS strict all-thin kernel freeze 1752 shard 1 2 seen 46 of 93 modes {'strict': 40, 'empty': 6} min gap 43 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1752_pack.log",0,56]
+FROZEN 1752 all multi 28 all signed cores 93 bytes 5832
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1762_p0.log",0,125]
+PASS strict all-thin kernel freeze 1762 shard 0 2 seen 71 of 141 modes {'empty': 46, 'strict': 25} min gap 9 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1762_p1.log",0,126]
+PASS strict all-thin kernel freeze 1762 shard 1 2 seen 70 of 141 modes {'empty': 41, 'strict': 29} min gap 54 smallest dual 1
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1762_pack.log",0,56]
+FROZEN 1762 all multi 2 all signed cores 141 bytes 4626
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1763_p0.log",0,117]
+PASS strict all-thin kernel freeze 1763 shard 0 2 seen 55 of 110 modes {'empty': 55} min gap None smallest dual None
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1763_p1.log",0,117]
+PASS strict all-thin kernel freeze 1763 shard 1 2 seen 55 of 110 modes {'empty': 55} min gap None smallest dual None
+
+@NMF_END
+@NMF_TEXT	["rank9_49_kernels_1038_1763_pack.log",0,56]
+FROZEN 1763 all multi 1 all signed cores 110 bytes 3182
+
+@NMF_END
+@NMF_TEXT	["rank9_49_stars_1109_p0.log",0,140]
+PASS full regenerated exact proofs, shard 0 3 totals {'fan_1057': 1, 'star subbranches': 20, 'square11_anchor_1027': 4, 'weak1027extra': 2}
+
+@NMF_END
+@NMF_TEXT	["rank9_49_stars_1109_p1.log",0,140]
+PASS full regenerated exact proofs, shard 1 3 totals {'fan_1057': 1, 'star subbranches': 21, 'square11_anchor_1027': 4, 'weak1027extra': 2}
+
+@NMF_END
+@NMF_TEXT	["rank9_49_stars_1109_p2.log",0,125]
+PASS full regenerated exact proofs, shard 2 3 totals {'star subbranches': 27, 'square11_anchor_1027': 5, 'weak1027extra': 2}
+
+@NMF_END
+@NMF_TEXT	["rank9_49_stars_tail1119_p0.log",0,69]
+PASS full regenerated exact proofs, shard 0 2 totals {'fan_1057': 2}
+
+@NMF_END
+@NMF_TEXT	["rank9_49_stars_tail1119_p1.log",0,69]
+PASS full regenerated exact proofs, shard 1 2 totals {'fan_1057': 2}
+
+@NMF_END
+@NMF_TEXT	["rank9_49_thin_star_1057.log",0,625]
+cut 1027 after previous immutable proofs 766 [((10, 10), 172), ((10, 11), 368), ((11, 11), 226)] thin-star additional complete exclusions 111 [((10, 10), 7), ((10, 11), 52), ((11, 11), 52)] joint still open 655 [((10, 10), 165), ((10, 11), 316), ((11, 11), 174)] brute orbits crosschecked 766
+cut 1057 after previous immutable proofs 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)] thin-star additional complete exclusions 115 [((10, 10), 9), ((10, 11), 54), ((11, 11), 52)] joint still open 643 [((10, 10), 162), ((10, 11), 308), ((11, 11), 173)] brute orbits crosschecked 758
+common strong filter exact decrease 12
+
+@NMF_END
+@NMF_TEXT	["rank9_49_thin_star_1057_fast.log",0,615]
+cut 1027 after previous immutable proofs 766 [((10, 10), 172), ((10, 11), 368), ((11, 11), 226)] thin-star additional complete exclusions 111 [((10, 10), 7), ((10, 11), 52), ((11, 11), 52)] joint still open 655 [((10, 10), 165), ((10, 11), 316), ((11, 11), 174)] brute orbits crosschecked 0
+cut 1057 after previous immutable proofs 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)] thin-star additional complete exclusions 115 [((10, 10), 9), ((10, 11), 54), ((11, 11), 52)] joint still open 643 [((10, 10), 162), ((10, 11), 308), ((11, 11), 173)] brute orbits crosschecked 0
+same-bank direct before/after 12
+
+@NMF_END
+@NMF_TEXT	["rank9_49_thin_star_1127.log",0,626]
+cut 1057 after previous immutable proofs 758 [((10, 10), 171), ((10, 11), 362), ((11, 11), 225)] thin-star additional complete exclusions 115 [((10, 10), 9), ((10, 11), 54), ((11, 11), 52)] joint still open 643 [((10, 10), 162), ((10, 11), 308), ((11, 11), 173)] brute orbits crosschecked 758
+cut 1127 after previous immutable proofs 721 [((10, 10), 170), ((10, 11), 345), ((11, 11), 206)] thin-star additional complete exclusions 118 [((10, 10), 11), ((10, 11), 56), ((11, 11), 51)] joint still open 603 [((10, 10), 159), ((10, 11), 289), ((11, 11), 155)] brute orbits crosschecked 721
+common strong filter exact decrease 40
+
+@NMF_END
+@NMF_TEXT	["rank9_49_three_1111_p0.log",0,545]
+replayed signedthree ((6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3), (6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3)) 35
+replayed threestar ((6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3), (6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3)) 35
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)) 6244
+replayed threestar ((6, 6, 5, 5, 5, 5, 4, 4, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 16863
+replayed threestar ((6, 6, 6, 6, 6, 6, 4, 4, 3, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3)) 546
+PASS recomputed using independent peer disintegration and bitsets 0 2 5 23723
+
+@NMF_END
+@NMF_TEXT	["rank9_49_three_1111_p1.log",0,460]
+replayed signedthree ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)) 40918
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (5, 5, 5, 5, 5, 5, 5, 4, 4, 3, 3)) 994
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3)) 3759
+replayed threestar ((6, 6, 5, 5, 5, 5, 5, 3, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 3528
+PASS recomputed using independent peer disintegration and bitsets 1 2 4 49199
+
+@NMF_END
+@NMF_TEXT	["rank9_49_three_1119_p0.log",0,743]
+replayed signedthree ((6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3), (6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3)) 35
+replayed signedthree ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)) 40918
+replayed signedthree ((6, 6, 5, 5, 5, 5, 4, 4, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 176940
+replayed threestar ((6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3), (6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 3)) 35
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)) 6244
+replayed threestar ((6, 6, 5, 5, 5, 5, 4, 4, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 16863
+replayed threestar ((6, 6, 6, 6, 6, 6, 4, 4, 3, 2), (6, 6, 6, 6, 6, 5, 4, 4, 3, 3)) 546
+PASS recomputed using independent peer disintegration and bitsets 0 2 7 241581
+
+@NMF_END
+@NMF_TEXT	["rank9_49_three_1119_p1.log",0,655]
+replayed signedthree ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (5, 5, 5, 5, 5, 5, 5, 4, 4, 3, 3)) 4909
+replayed signedthree ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3)) 20857
+replayed signedthree ((6, 6, 5, 5, 5, 5, 5, 3, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 26838
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (5, 5, 5, 5, 5, 5, 5, 4, 4, 3, 3)) 994
+replayed threestar ((6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4), (6, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3)) 3759
+replayed threestar ((6, 6, 5, 5, 5, 5, 5, 3, 3, 3, 3), (6, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4)) 3528
+PASS recomputed using independent peer disintegration and bitsets 1 2 6 60885
+
+@NMF_END
+@NMF_TEXT	["rank9_49_warm1127.log",0,352]
+strong previous 1057 623 basis 623 all-five residual complement 0 left 623 [((10, 10), 157), ((10, 11), 306), ((11, 11), 160)]
+strong fresh without new five star 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)]
+strong fresh ALL FIVE and SIX included 1127 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)] extra 0 same exact rule gained 38
+
+@NMF_END
+@NMF_TEXT	["rank9_49_warm1157.log",0,352]
+strong previous 1127 623 basis 585 all-five residual complement 0 left 585 [((10, 10), 154), ((10, 11), 287), ((11, 11), 144)]
+strong fresh without new five star 560 [((10, 10), 154), ((10, 11), 272), ((11, 11), 134)]
+strong fresh ALL FIVE and SIX included 1157 560 [((10, 10), 154), ((10, 11), 272), ((11, 11), 134)] extra 0 same exact rule gained 25
+
+@NMF_END
+@NMF_TEXT	["rank9_anchor_F3F1_0852_replay.log",0,1335]
+strict 0,0,3/0,0,1 atoms 3251 627 660
+strict 0,0,3/0,0,2 atoms 3463 1284 1298
+strict 0,0,3/0,0,3 atoms 1861 18286 18296
+strict 0,1,2/0,0,1 atoms 6468 627 660
+strict 0,1,2/0,0,2 atoms 4193 2383 2454
+strict 0,1,2/0,1,0 atoms 3926 594 660
+strict 0,1,2/0,1,1 atoms 6856 627 660
+strict 0,1,2/0,1,2 atoms 4615 1906 2044
+strict 0,2,1/0,0,1 atoms 4464 127 176
+strict 0,2,1/0,1,0 atoms 7632 594 660
+strict 0,2,1/0,1,1 atoms 8115 -50 0
+strict 0,2,1/0,2,0 atoms 4835 594 660
+strict 0,2,1/0,2,1 atoms 5251 -50 0
+strict 0,3,0/0,1,0 atoms 4982 -498 -357
+strict 0,3,0/0,2,0 atoms 5375 -498 -357
+strict 0,3,0/0,3,0 atoms 2678 -498 -357
+strict 1,0,2/0,0,1 atoms 3136 561 660
+strict 1,0,2/0,0,2 atoms 2038 594 660
+strict 1,0,2/1,0,0 atoms 1906 528 660
+strict 1,0,2/1,0,1 atoms 3317 561 660
+strict 1,0,2/1,0,2 atoms 2244 594 660
+strict 1,1,1/0,0,1 atoms 3710 561 660
+strict 1,1,1/0,1,0 atoms 3758 528 660
+strict 1,1,1/0,1,1 atoms 3945 561 660
+strict 1,1,1/1,0,0 atoms 3705 528 660
+strict 1,1,1/1,0,1 atoms 3965 561 660
+strict 1,1,1/1,1,0 atoms 4000 528 660
+strict 1,1,1/1,1,1 atoms 4389 561 660
+strict 1,2,0/0,1,0 atoms 4349 -150 0
+strict 1,2,0/0,2,0 atoms 2767 -150 0
+strict 1,2,0/1,0,0 atoms 2558 -498 -357
+strict 1,2,0/1,1,0 atoms 4638 -498 -357
+strict 1,2,0/1,2,0 atoms 3002 -150 0
+PASS anchored strict 33 33 exactly complete 55555554333_55555444443
+
+@NMF_END
+@NMF_TEXT	["rank9_critical_transfer.log",0,1769]
+10 10 initial 3 survive both critical residua 3 actual [((5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 5, 5, 5, 4, 4)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 5, 5, 5, 4, 4)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 5, 5, 5, 5, 3))]
+10 11 initial 8 survive both critical residua 8 actual [((5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3)), ((5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)), ((5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)), ((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3))]
+10 12 initial 14 survive both critical residua 1 actual [((5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4))]
+11 11 initial 10 survive both critical residua 10 actual [((5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3), (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3)), ((5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3), (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3)), ((5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3), (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)), ((5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3), (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4)), ((5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3), (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3)), ((5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3), (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3)), ((5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3), (5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3))]
+
+@NMF_END
+@NMF_TEXT	["rank9_exact3fan_1125.log",0,54]
+PASS exact fan independent subset polynomial 0 1 1 35
+
+@NMF_END
+@NMF_TEXT	["rank9_multianchor_F2F0_0851_replay.log",0,171]
+STRICT 330/330/330/320/256/256/256/256/256/256/256 cap None 0
+STRICT 330/330/328/322/256/256/256/256/256/256/256 cap 363 396
+PASS multi 2 2 ALL 55555544433 55554444444 33
+
+@NMF_END
+@NMF_TEXT	["rank9_simul_0757.log",0,1434]
+SURVIVES 5555555544 5555555544 five-neighborhood hist counts 3 3
+EXCLUDED 5555555553 5555555544 five-neighborhood hist counts 2 2
+SURVIVES 5555555553 5555555553 five-neighborhood hist counts 2 2
+SURVIVES 5555555544 55554444444 five-neighborhood hist counts 3 2
+SURVIVES 5555555544 55555444443 five-neighborhood hist counts 7 2
+SURVIVES 5555555544 55555544433 five-neighborhood hist counts 9 2
+SURVIVES 5555555544 55555554333 five-neighborhood hist counts 6 2
+EXCLUDED 5555555553 55554444444 five-neighborhood hist counts 2 1
+EXCLUDED 5555555553 55555444443 five-neighborhood hist counts 5 1
+EXCLUDED 5555555553 55555544433 five-neighborhood hist counts 8 1
+EXCLUDED 5555555553 55555554333 five-neighborhood hist counts 4 1
+SURVIVES 55554444444 55554444444 five-neighborhood hist counts 2 2
+SURVIVES 55555444443 55554444444 five-neighborhood hist counts 4 4
+SURVIVES 55555444443 55555444443 five-neighborhood hist counts 7 7
+SURVIVES 55555544433 55554444444 five-neighborhood hist counts 4 6
+SURVIVES 55555544433 55555444443 five-neighborhood hist counts 8 9
+SURVIVES 55555544433 55555544433 five-neighborhood hist counts 9 9
+SURVIVES 55555554333 55554444444 five-neighborhood hist counts 3 4
+SURVIVES 55555554333 55555444443 five-neighborhood hist counts 8 5
+SURVIVES 55555554333 55555544433 five-neighborhood hist counts 8 5
+EXCLUDED 55555554333 55555554333 five-neighborhood hist counts 5 5
+exactly inconsistent 6 of 21 frozen 0757
+
+@NMF_END
+@NMF_TEXT	["rank9_simul_0827.log",0,1434]
+SURVIVES 5555555544 5555555544 five-neighborhood hist counts 2 2
+EXCLUDED 5555555553 5555555544 five-neighborhood hist counts 0 2
+EXCLUDED 5555555553 5555555553 five-neighborhood hist counts 0 0
+SURVIVES 5555555544 55554444444 five-neighborhood hist counts 3 2
+SURVIVES 5555555544 55555444443 five-neighborhood hist counts 7 2
+SURVIVES 5555555544 55555544433 five-neighborhood hist counts 8 2
+SURVIVES 5555555544 55555554333 five-neighborhood hist counts 6 2
+EXCLUDED 5555555553 55554444444 five-neighborhood hist counts 0 1
+EXCLUDED 5555555553 55555444443 five-neighborhood hist counts 0 1
+EXCLUDED 5555555553 55555544433 five-neighborhood hist counts 0 1
+EXCLUDED 5555555553 55555554333 five-neighborhood hist counts 0 1
+SURVIVES 55554444444 55554444444 five-neighborhood hist counts 1 1
+SURVIVES 55555444443 55554444444 five-neighborhood hist counts 4 4
+SURVIVES 55555444443 55555444443 five-neighborhood hist counts 7 7
+SURVIVES 55555544433 55554444444 five-neighborhood hist counts 4 5
+SURVIVES 55555544433 55555444443 five-neighborhood hist counts 8 9
+SURVIVES 55555544433 55555544433 five-neighborhood hist counts 9 9
+SURVIVES 55555554333 55554444444 five-neighborhood hist counts 3 4
+SURVIVES 55555554333 55555444443 five-neighborhood hist counts 8 5
+SURVIVES 55555554333 55555544433 five-neighborhood hist counts 8 5
+EXCLUDED 55555554333 55555554333 five-neighborhood hist counts 5 5
+exactly inconsistent 7 of 21 frozen 0827
+
+@NMF_END
+@NMF_TEXT	["rank9_thin_1031_devA.log",0,574]
+1746 4.7.7.9 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+DONE 1746 Counter({'shapes': 0, 'arc': 0})
+1762 1.1.1.4 signed thin incidence 100 after six-true graph exact arc consistency 58 smallest thick domain 126
+1762 1.1.4.4 signed thin incidence 41 after six-true graph exact arc consistency 32 smallest thick domain 145
+DONE 1762 Counter({'shapes': 141, 'arc': 90})
+1763 1.1.1.4.4 signed thin incidence 110 after six-true graph exact arc consistency 68 smallest thick domain 58
+DONE 1763 Counter({'shapes': 110, 'arc': 68})
+
+@NMF_END
+@NMF_TEXT	["rank9_thin_1031_devB.log",0,4288]
+1745 1.1.4 signed thin incidence 5 after six-true graph exact arc consistency 2 smallest thick domain 350
+1745 1.1.7 signed thin incidence 5 after six-true graph exact arc consistency 2 smallest thick domain 350
+1745 1.1.9 signed thin incidence 5 after six-true graph exact arc consistency 2 smallest thick domain 350
+1745 1.4.4 signed thin incidence 5 after six-true graph exact arc consistency 5 smallest thick domain 350
+1745 1.4.7 signed thin incidence 5 after six-true graph exact arc consistency 3 smallest thick domain 364
+1745 1.4.9 signed thin incidence 2 after six-true graph exact arc consistency 2 smallest thick domain 322
+1745 1.7.7 signed thin incidence 5 after six-true graph exact arc consistency 5 smallest thick domain 350
+1745 1.7.9 signed thin incidence 2 after six-true graph exact arc consistency 2 smallest thick domain 322
+1745 1.9.9 signed thin incidence 7 after six-true graph exact arc consistency 7 smallest thick domain 322
+1745 4.7.9 signed thin incidence 1 after six-true graph exact arc consistency 1 smallest thick domain 364
+1745 7.7.9 signed thin incidence 1 after six-true graph exact arc consistency 1 smallest thick domain 420
+DONE 1745 Counter({'shapes': 43, 'arc': 32})
+1752 1.1.4.10 signed thin incidence 3 after six-true graph exact arc consistency 3 smallest thick domain 210
+1752 1.1.7.10 signed thin incidence 3 after six-true graph exact arc consistency 3 smallest thick domain 210
+1752 1.1.10.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.4.4.4 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 336
+1752 1.4.4.7 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 336
+1752 1.4.4.10 signed thin incidence 9 after six-true graph exact arc consistency 9 smallest thick domain 133
+1752 1.4.4.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.4.7.7 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 336
+1752 1.4.7.10 signed thin incidence 9 after six-true graph exact arc consistency 7 smallest thick domain 168
+1752 1.4.7.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.4.10.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.4.14.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.7.7.10 signed thin incidence 9 after six-true graph exact arc consistency 9 smallest thick domain 133
+1752 1.7.7.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.7.10.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.7.14.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.10.14.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 1.14.14.14 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 336
+1752 4.4.4.7 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 224
+1752 4.4.7.7 signed thin incidence 6 after six-true graph exact arc consistency 2 smallest thick domain 224
+1752 4.4.7.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 4.7.7.7 signed thin incidence 6 after six-true graph exact arc consistency 3 smallest thick domain 224
+1752 4.7.7.10 signed thin incidence 8 after six-true graph exact arc consistency 8 smallest thick domain 147
+1752 4.7.7.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 4.7.10.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 4.7.14.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+1752 7.7.7.10 signed thin incidence 10 after six-true graph exact arc consistency 10 smallest thick domain 203
+1752 7.7.10.14 signed thin incidence 0 after six-true graph exact arc consistency 0 smallest thick domain 0
+DONE 1752 Counter({'shapes': 93, 'arc': 69})
+
+@NMF_END
+@NMF_TEXT	["rank9_through_12_full_replay.log",0,21647]
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B audit_rank8_m43_union.py --check rank8_m43_20261129_0827.json
+10x10 fully proven 5253 / 5253 remaining 0 : full-residue 841 + bounded per-profile nonduplicate 4412
+10x9 fully proven 6358 / 7344 remaining 986 : full-residue 0 + bounded per-profile nonduplicate 6358
+11x10 fully proven 10700 / 10700 remaining 0 : full-residue 10700 + bounded per-profile nonduplicate 0
+11x11 fully proven 1953 / 1953 remaining 0 : full-residue 1953 + bounded per-profile nonduplicate 0
+11x9 fully proven 7704 / 7704 remaining 0 : full-residue 5277 + bounded per-profile nonduplicate 2427
+12x10 fully proven 348 / 348 remaining 0 : full-residue 348 + bounded per-profile nonduplicate 0
+12x9 fully proven 4094 / 4094 remaining 0 : full-residue 4094 + bounded per-profile nonduplicate 0
+9x9 fully proven 1998 / 2628 remaining 630 : full-residue 0 + bounded per-profile nonduplicate 1998
+PASS: nonduplicate exact degree shapes 38408 remaining 1616 out of 40024 closed whole dimensions 6 of 8 original cutoff 2026-11-29T00:25:20+00:00 full receipts plus per-word census bundles 240
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B audit_rank8_m43_union.py --check rank8_m43_20261129_0857.json
+10x10 fully proven 5253 / 5253 remaining 0 : full-residue 841 + bounded per-profile nonduplicate 4412
+10x9 fully proven 6406 / 7344 remaining 938 : full-residue 0 + bounded per-profile nonduplicate 6406
+11x10 fully proven 10700 / 10700 remaining 0 : full-residue 10700 + bounded per-profile nonduplicate 0
+11x11 fully proven 1953 / 1953 remaining 0 : full-residue 1953 + bounded per-profile nonduplicate 0
+11x9 fully proven 7704 / 7704 remaining 0 : full-residue 5277 + bounded per-profile nonduplicate 2427
+12x10 fully proven 348 / 348 remaining 0 : full-residue 348 + bounded per-profile nonduplicate 0
+12x9 fully proven 4094 / 4094 remaining 0 : full-residue 4094 + bounded per-profile nonduplicate 0
+9x9 fully proven 2028 / 2628 remaining 600 : full-residue 0 + bounded per-profile nonduplicate 2028
+PASS: nonduplicate exact degree shapes 38486 remaining 1538 out of 40024 closed whole dimensions 6 of 8 original cutoff 2026-11-29T00:55:20+00:00 full receipts plus per-word census bundles 240
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B qa_rank9_maximal_unique.py
+PASS 1630 all mixed local graphs and terminal contraction schedules in degrees3/4/5
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_48_square_three.py
+canonical 0 confirmed 8/8, stats [6846631, 0, 0, 0, 0, 2953] sha a85348bbf6911df5e2fe8a6d3730c172f35d1c192f2ad25fc9e249f670bd3672
+canonical 1 confirmed 8/8, stats [1121397, 0, 0, 0, 0, 866] sha 4d595b1bbe4eaae37111d40da2a55cc7821ee0bc35cd2374475bbb464c70e0f8
+canonical 99 confirmed 8/8, stats [6623982, 0, 0, 0, 0, 1045] sha 30d8694bde1350ecf67de08828767f5f18f3864ad5df62bbc0af5fcbf85f8a8b
+PASS three exact rank8 degree word proofs for all 10x10 rank9/48
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_full_unique_traffic.py 0827 check
+STRICT 5555555544_5555555544 0 66 atoms 438 weights 4
+STRICT 5555555553_5555555544 None 0 atoms 113 weights 0
+STRICT 5555555553_5555555553 None 0 atoms 26 weights 0
+STRICT 5555555544_55555544433 -356 -332 atoms 1050 weights 5
+STRICT 5555555544_55555554333 48 114 atoms 805 weights 3
+STRICT 5555555553_55554444444 None 0 atoms 167 weights 0
+STRICT 5555555553_55555444443 None 0 atoms 237 weights 0
+STRICT 5555555553_55555544433 None 0 atoms 251 weights 0
+STRICT 5555555553_55555554333 None 0 atoms 237 weights 0
+STRICT 55554444444_55554444444 1453 1848 atoms 326 weights 2
+STRICT 55555444443_55554444444 18919 18940 atoms 794 weights 12
+STRICT 55555554333_55554444444 3419 3456 atoms 742 weights 5
+STRICT 55555554333_55555544433 1390 1530 atoms 1617 weights 10
+STRICT 55555554333_55555554333 -63 9 atoms 1240 weights 9
+PASS strict full unique graph exclusions 14 of21 for 0827
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_anchor_traffic.py 55555444443 5555555544 0827 3 signed check
+strict 0,3/0,1 atoms 3267 1423 1560
+strict 0,3/0,2 atoms 3497 209 213
+strict 0,3/0,3 atoms 1590 789 1076
+strict 1,2/0,1 atoms 4534 900 1000
+strict 1,2/0,2 atoms 2765 140 182
+strict 1,2/1,0 atoms 2554 900 1000
+strict 1,2/1,1 atoms 4759 138 149
+strict 1,2/1,2 atoms 2983 180 196
+strict 2,1/0,1 atoms 1011 800 1000
+strict 2,1/1,0 atoms 1822 800 1000
+strict 2,1/1,1 atoms 1923 900 1000
+strict 2,1/2,0 atoms 1073 900 1000
+strict 2,1/2,1 atoms 1147 109 198
+PASS anchored strict 13 13 exactly complete 55555444443_5555555544
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_multianchor_traffic.py 55555544433 55554444444 0827 33 check
+STRICT 330/330/330/320/256/256/256/256/256/256/256 cap None 0
+STRICT 330/330/328/322/256/256/256/256/256/256/256 cap 363 396
+PASS multi 2 2 ALL 55555544433 55554444444 33
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_anchor_traffic.py 55555554333 55555444443 0827 3 signed check
+strict 0,0,3/0,0,1 atoms 3251 627 660
+strict 0,0,3/0,0,2 atoms 3463 1284 1298
+strict 0,0,3/0,0,3 atoms 1861 18286 18296
+strict 0,1,2/0,0,1 atoms 6468 627 660
+strict 0,1,2/0,0,2 atoms 4193 2383 2454
+strict 0,1,2/0,1,0 atoms 3926 594 660
+strict 0,1,2/0,1,1 atoms 6856 627 660
+strict 0,1,2/0,1,2 atoms 4615 1906 2044
+strict 0,2,1/0,0,1 atoms 4464 127 176
+strict 0,2,1/0,1,0 atoms 7632 594 660
+strict 0,2,1/0,1,1 atoms 8115 -50 0
+strict 0,2,1/0,2,0 atoms 4835 594 660
+strict 0,2,1/0,2,1 atoms 5251 -50 0
+strict 0,3,0/0,1,0 atoms 4982 -498 -357
+strict 0,3,0/0,2,0 atoms 5375 -498 -357
+strict 0,3,0/0,3,0 atoms 2678 -498 -357
+strict 1,0,2/0,0,1 atoms 3136 561 660
+strict 1,0,2/0,0,2 atoms 2038 594 660
+strict 1,0,2/1,0,0 atoms 1906 528 660
+strict 1,0,2/1,0,1 atoms 3317 561 660
+strict 1,0,2/1,0,2 atoms 2244 594 660
+strict 1,1,1/0,0,1 atoms 3710 561 660
+strict 1,1,1/0,1,0 atoms 3758 528 660
+strict 1,1,1/0,1,1 atoms 3945 561 660
+strict 1,1,1/1,0,0 atoms 3705 528 660
+strict 1,1,1/1,0,1 atoms 3965 561 660
+strict 1,1,1/1,1,0 atoms 4000 528 660
+strict 1,1,1/1,1,1 atoms 4389 561 660
+strict 1,2,0/0,1,0 atoms 4349 -150 0
+strict 1,2,0/0,2,0 atoms 2767 -150 0
+strict 1,2,0/1,0,0 atoms 2558 -498 -357
+strict 1,2,0/1,1,0 atoms 4638 -498 -357
+strict 1,2,0/1,2,0 atoms 3002 -150 0
+PASS anchored strict 33 33 exactly complete 55555554333_55555444443
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B verify_rank9_three_rows.py
+55555444443 55555444443 PASS exact required degree3 signatures ['0,0,3/0,0,2', '0,0,3/0,0,3', '0,1,2/0,0,2']
+55555444443 55555544433 PASS exact required degree3 signatures ['0,0,3/0,0,2', '0,0,3/0,0,3', '0,1,2/0,0,2']
+55555544433 55555444443 PASS exact required degree3 signatures ['0,0,3/0,0,2', '0,0,3/0,0,3', '0,1,2/0,0,2']
+55555544433 55555544433 PASS exact required degree3 signatures ['0,0,3/0,0,2', '0,0,3/0,0,3', '0,1,2/0,0,2']
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_patch_certificate.py 55555444443 55555444443 check
+patch cert 323/322/322/320/320/256/256/256/256/256/196_323/322/322/320/320/256/256/256/256/256/196 regions 90 remaining [0, 23, 32] closed ranges 11
+patch cert 323/322/322/320/320/256/256/256/256/256/196_322/322/322/320/320/256/256/256/256/256/196 regions 39 remaining [] closed ranges 1
+patch cert 322/322/322/320/320/256/256/256/256/256/196_322/322/322/320/320/256/256/256/256/256/196 regions 24 remaining [1] closed ranges 5
+patch cert 323/322/322/320/320/256/256/256/256/256/196_322/322/320/320/320/259/256/256/256/256/196 regions 331 remaining [3, 277] closed ranges 16
+patch cert 322/322/322/320/320/256/256/256/256/256/196_322/322/320/320/320/259/256/256/256/256/196 regions 154 remaining [] closed ranges 1
+patch cert 322/322/320/320/320/259/256/256/256/256/196_322/322/320/320/320/259/256/256/256/256/196 regions 1140 remaining [0, 92] closed ranges 15
+PASS honest unsigned/positive/zero patch partition 55555444443 55555444443 anchor pairs 6
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_patch_certificate.py 55555444443 55555544433 check
+patch cert 323/322/322/320/320/256/256/256/256/256/196_323/322/322/320/320/320/256/256/256/196/192 regions 1140 remaining [0, 490] closed ranges 17
+patch cert 322/322/322/320/320/256/256/256/256/256/196_323/322/322/320/320/320/256/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 322/322/320/320/320/259/256/256/256/256/196_323/322/322/320/320/320/256/256/256/196/192 regions 1140 remaining [3] closed ranges 10
+patch cert 323/322/322/320/320/256/256/256/256/256/196_322/322/322/320/320/320/256/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 322/322/322/320/320/256/256/256/256/256/196_322/322/322/320/320/320/256/256/256/196/192 regions 210 remaining [] closed ranges 1
+patch cert 322/322/320/320/320/259/256/256/256/256/196_322/322/322/320/320/320/256/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 323/322/322/320/320/256/256/256/256/256/196_322/322/320/320/320/320/259/256/256/196/192 regions 1140 remaining [3] closed ranges 10
+patch cert 322/322/322/320/320/256/256/256/256/256/196_322/322/320/320/320/320/259/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 322/322/320/320/320/259/256/256/256/256/196_322/322/320/320/320/320/259/256/256/196/192 regions 1140 remaining [92] closed ranges 10
+PASS honest unsigned/positive/zero patch partition 55555444443 55555544433 anchor pairs 9
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_patch_certificate.py 55555544433 55555544433 check
+patch cert 323/322/322/320/320/320/256/256/256/196/192_323/322/322/320/320/320/256/256/256/196/192 regions 1140 remaining [0, 490] closed ranges 17
+patch cert 323/322/322/320/320/320/256/256/256/196/192_322/322/322/320/320/320/256/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 322/322/322/320/320/320/256/256/256/196/192_322/322/322/320/320/320/256/256/256/196/192 regions 210 remaining [3] closed ranges 7
+patch cert 323/322/322/320/320/320/256/256/256/196/192_322/322/320/320/320/320/259/256/256/196/192 regions 1140 remaining [3] closed ranges 10
+patch cert 322/322/322/320/320/320/256/256/256/196/192_322/322/320/320/320/320/259/256/256/196/192 regions 484 remaining [] closed ranges 1
+patch cert 322/322/320/320/320/320/259/256/256/196/192_322/322/320/320/320/320/259/256/256/196/192 regions 1140 remaining [] closed ranges 1
+PASS honest unsigned/positive/zero patch partition 55555544433 55555544433 anchor pairs 6
+> g++ -O3 -std=c++17 /tmp/nmf-q4-replay/rank9_signed_skeleton.cpp -o /tmp/euler_nmf_work/r9skel
+> g++ -O3 -std=c++17 /tmp/nmf-q4-replay/rank9_skeleton_independent.cpp -o /tmp/euler_nmf_work/r9alternate
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555444443 55555444443 direct 1
+complete jobs 9 55555444443 55555444443 direct
+ok literal 0 sig 23 sha 1c1dea5299346e43be19c4dd030613a6a0925c7fccd2d2ebca1e9c1a07490ded visits 348451 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 3 18 3 144 2473 59002 201740 83254 1812 0
+ok literal 1 sig 32 sha 24f410c293df17373aa54a5bfa524b083aac8a147a4dfd1e77b8140d11091c39 visits 7083443 fulls 20 signchecks 20 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 3 20 17 1198 24711 781330 3770987 2425295 79860 20
+ok literal 2 sig 0 sha 0837d4dd3b9930a75435410576fe94413a5c96a08c64e27fe11d3f8929b3bb2b visits 164772 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 3 13 1 68 1144 27985 96019 38956 581 0
+ok literal 3 sig 0 sha 4547ad75c0d7717615aed2e78f88b5a0fe1fc26bbb479135902380d3f96d97f5 visits 176912 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 3 13 1 68 1136 28806 100482 45194 1207 0
+ok literal 4 sig 1 sha c3833c638f1a179b8a0c3734a79bb78f43a23b315228bd3c9778687a17667a2a visits 708734 fulls 6 signchecks 6 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 3 20 3 165 1836 67002 365354 268161 6182 6
+ok literal 5 sig 277 sha 1df7393b46f1f386c705fffe3d02231add1cb08506e5014eeeacd4af0baae521 visits 264355 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 4 26 7 193 2219 41081 139745 76995 4083 0
+ok literal 6 sig 3 sha 783802fc367919a661d01f4c2c60be90918f42a7721c691019905ba542e5950a visits 3102848 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 4 28 17 1203 17689 403564 1626854 1013722 39765 0
+ok literal 7 sig 0 sha 099d38e90f7e3e3c22e82759252be1196faaf3412cf228021827402b232fb358 visits 195737 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 4 26 4 107 1969 10838 89483 85412 7892 0
+ok literal 8 sig 92 sha 0e04e7b2589e3de40890bac5dee7eed6fff5d4794b4e362767bb9f9dba3663a6 visits 292804 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 4 28 4 268 5198 17844 136274 127622 5560 0
+PASS full enumeration NO NODE CUTOFF 55555444443 55555444443 direct covered 9
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555444443 55555544433 direct 1
+complete jobs 6 55555444443 55555544433 direct
+ok literal 0 sig 490 sha f63ce617b3ee8c2043992680e886219f0f4ca00c492b1aef7b3a983c93cf6db0 visits 8598855 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 74 154 6909 60393 1455319 5102267 1947395 26335 0
+ok literal 1 sig 0 sha 27b6a3048a02e7893d4ceb7def43708d38c7bd2c31508ad76e3f2101abae9b44 visits 455671 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 43 21 848 6059 110688 273047 64575 381 0
+ok literal 2 sig 0 sha ae447ec43dac2a940ecab073807536a7500c92e0d6698709b6362eea48a0eb6e visits 443222 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 43 21 850 5824 104240 261779 69635 821 0
+ok literal 3 sig 3 sha 53bf607c8ef78379d31265341e501acc95c7ff4ce9c478c08835eda062b91bb3 visits 630751 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 74 33 1837 25352 42002 331122 226160 4162 0
+ok literal 4 sig 3 sha fc1a47b8365bd4ba32e08e41ba8cbc937ca2061b3632ea0dc247886cf0d76010 visits 2110003 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 6 61 111 4466 23856 398947 1200673 474841 7040 0
+ok literal 5 sig 92 sha 18a41032790f4a7faf9cd4836afa725192a03bb53a467b68ceffcc4d4dd6f6cc visits 83389 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 6 61 22 1052 7831 5549 38799 29424 643 0
+PASS full enumeration NO NODE CUTOFF 55555444443 55555544433 direct covered 6
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555544433 55555544433 direct 1
+complete jobs 5 55555544433 55555544433 direct
+ok literal 0 sig 490 sha 6ac6525f83e5708e102ffdb81be62070bf452d31d01ed054671b43174be2e838 visits 665430 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 74 154 6909 60393 52979 370333 173773 806 0
+ok literal 1 sig 0 sha badb0d723bd7d00bec078c721a9eb9fc9889fc52566f8d2df64cf14ea8ff204f visits 38102 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 43 21 848 6059 4682 21175 5256 9 0
+ok literal 2 sig 0 sha ad0cf0b508b3537f93605987372e0b8636269c501f57ae2bc97d6d2a4b167b44 visits 37970 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 43 21 850 5824 4302 20205 6654 62 0
+ok literal 3 sig 3 sha dd584e3feac75ca42624cada3815349bda2d2118dac92f32e49ff20d110b0280 visits 56914 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 7 74 31 963 5151 4171 32964 13503 48 0
+ok literal 4 sig 3 sha f0435f989be8f2b83e041e497d8243a18cbadaa8a6a40a3b6c4ee30719135254 visits 148768 fulls 0 signchecks 0 signnodes 0 witnesses 0 clipped 0 stopped 0 shard 0/0 levels 1 1 6 61 111 4466 23866 11666 73814 34720 56 0
+PASS full enumeration NO NODE CUTOFF 55555544433 55555544433 direct covered 5
+FULL20 direct 25607131 sign checks 26
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555444443 55555444443 alt-transpose 1
+complete jobs 9 55555444443 55555444443 alt-transpose
+ok literal 0 sig 23 sha 0e1dea72a70d96fccf4a372260f50a8c5e8a8b2fac920da70add99d1d7cc0542 visits 343470 leaves 4 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 1 sig 32 sha 56b09494c3713003b4587590a7ea60e2d8793b910e71d347348046f070de992e visits 6989759 leaves 134 signed 6 cnfnodes 6 witnesses 0 clipped 0 stopped 0
+ok literal 2 sig 0 sha 0d91e77e35d0373e809ed9b3d81acbb4643cf72a92423c492bb34513cf8ffa4b visits 162286 leaves 1 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 3 sig 0 sha 621ea4c5f5f4a0690c1517f33dd3960c03acff60e0f4ed93e94c1171437039a9 visits 170828 leaves 4 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 4 sig 1 sha 84d5479bc19e35cef9e86c7ab419ca3a04ed8e26ba9bfd76119f6e6fc8a18563 visits 695122 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 5 sig 277 sha be61249cb8555c5e952490dfa53568838ce6257aa27edc4a4bc7efaaac0d30e2 visits 163607 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 6 sig 3 sha 41357e90667f928c05ad6c2c0fc4e44a5c610bfcbced775010a879c41827e48b visits 1358231 leaves 34 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 7 sig 0 sha 3dcf2fb64855e6eb9bb9a46a51582c788fe8ad44246bd6b06018aabc853adad8 visits 194215 leaves 25 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 8 sig 92 sha c68b2561c674d31a3379333d70f6a5afe1d90744f8d58ce47b980b9eda43dabd visits 291532 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+PASS full enumeration NO NODE CUTOFF 55555444443 55555444443 alt-transpose covered 9
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555444443 55555544433 alt-transpose 1
+complete jobs 6 55555444443 55555544433 alt-transpose
+ok literal 0 sig 490 sha 5d5e71ff9021b59e392b77f6022c327e8b3a3a9a778ad4a10e3f6e781a18bebe visits 3010752 leaves 40 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 1 sig 0 sha eb56d7f5aa3b5611c6249d7075ea231974ba8e34f74f7efc7e17194ca0f28470 visits 136828 leaves 1 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 2 sig 0 sha b9774c57cab4aa2d51f2d47aabed068ed4ad5f91bc2c30bdf85a85ad9e0e9686 visits 126366 leaves 1 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 3 sig 3 sha 28265cdec322939d65b5de2c984480664101a781b33052c5c4dee0480454f086 visits 1543105 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 4 sig 3 sha 17c0206cf75439a7368ced2814ec2333cf5b99c86adbb62d523acf12ea967518 visits 245695 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 5 sig 92 sha 8f221a77da21503b42f6c5f1a2c7cf6dec912b24b70bfa6b0f9b9e71a3948f24 visits 83261 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+PASS full enumeration NO NODE CUTOFF 55555444443 55555544433 alt-transpose covered 6
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank9_skeleton_final.py 55555544433 55555544433 alt-transpose 1
+complete jobs 5 55555544433 55555544433 alt-transpose
+ok literal 0 sig 490 sha a6a7e7b90f3809a5415fb3037c7d8489d63f567175ba8a7103905209891eedff visits 664608 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 1 sig 0 sha e872aa3ba22753b1ae1fa2425e77513773a3e0c50afbd3023c8b0f6dc65bfa19 visits 38081 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 2 sig 0 sha 608d1fba2517459123e1a661cafce7c001618ae71b7e2b39a12f686335c36a9f visits 37935 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 3 sig 3 sha 2f97cac7a282c4dcc4bb25288b71818f4a6932f8a2dd0c23076f4e9b41afee6d visits 56914 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+ok literal 4 sig 3 sha 1ea2df3b783e0284e0357f8b26a217924ea5b6643e8eb69bc3f9c671830ad44b visits 79578 leaves 0 signed 0 cnfnodes 0 witnesses 0 clipped 0 stopped 0
+PASS full enumeration NO NODE CUTOFF 55555544433 55555544433 alt-transpose covered 5
+FULL20 alt-transpose 16392173 sign checks 6
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank10_54_transfer.py 0857 check
+strict54 0_0 [1, 1] 6 2508 2574
+strict54 1_0 [1, 1] 17 4488 4680
+strict54 1_1 [1, 1] 11 11811 12214
+strict54 2_0 [0, 1] 22 4320 4680
+strict54 2_1 [0, 1] 26 3080 3232
+strict54 2_2 [0, 0] 13 9674 9966
+strict54 3_0 [0, 1] 16 6600 7200
+strict54 3_1 [0, 1] 20 2940 3232
+strict54 3_2 [0, 0] 18 2310 2442
+strict54 3_3 [0, 0] 5 5922 6000
+PASS r10 54 raw shape exclusions 10 of 10
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank11_60_transfer.py 0857 check
+strict60 0_0 [1, 1] 4 6268 6968
+strict60 1_0 [1, 1] 11 5800 6800
+strict60 1_1 [1, 1] 7 3738 4908
+strict60 2_0 [1, 1] 8 5500 6800
+strict60 2_1 [1, 1] 11 3360 4908
+strict60 2_2 [1, 1] 4 4000 5500
+PASS rank11 / 60 strict exclusions 6 of6
+> /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B rank12_66_transfer.py 0857 check
+PASS rank12 66 only degree type 3 1 -8000 -4800
+PASS local certificate replay INCLUDING all 2×20 complete primitive trees: original Q4 K(9)≥48,K(10)≥54,K(11)≥60,K(12)≥66.
+
+@NMF_END
+@NMF_TEXT	["rank9_two_six_1723_full.log",0,334]
+DONE skeleton 0 nodes 231441 geometry 0 sign 0
+DONE skeleton 1 nodes 1423000 geometry 0 sign 0
+DONE skeleton 2 nodes 217570 geometry 0 sign 0
+DONE skeleton 3 nodes 1515073 geometry 0 sign 0
+DONE skeleton 4 nodes 1515073 geometry 0 sign 0
+DONE skeleton 5 nodes 2509432 geometry 0 sign 0
+DONE skeleton 6 nodes 1423000 geometry 0 sign 0
+
+@NMF_END
+@NMF_TEXT	["rank9_two_six_1723_pre.log",0,203]
+SKELETON Counter({'canonical': 179, 'two6-exact': 7, 'domains': 7}) all types 179
+SKELETON Counter({'canonical': 179, 'two6-exact': 7, 'domains': 7}) all types 179
+PASS reg domains Counter({4: 6, 3: 1})
+
+@NMF_END
+@NMF_TEXT	["rank9_two_six_1724_A.log",0,110]
+DONE distribution 0 degree-valid complete supports 40 sign-compatible 0 nodes 0 0 0 0 0 1 1 4 144 1294 952 40
+
+@NMF_END
+@NMF_TEXT	["rank9_two_six_1724_B.log",0,122]
+DONE distribution 1 degree-valid complete supports 18836 sign-compatible 0 nodes 0 0 0 0 1 1 4 252 5730 10915 38336 18836
+
+@NMF_END
+@NMF_TEXT	["rank9_two_sixes_parity_test.log",0,110]
+PASS 512 exact bipartite graphs and all 27 possible third-supplier maps; degree-five incidences must be even.
+
+@NMF_END
+@NMF_TEXT	["rank_threshold_degrees_0820.log",0,771]
+11 58 nonclosed next m,D 59 5 sizes [(13, 13)]
+12 64 nonclosed next m,D 65 6 sizes [(14, 14)]
+13 70 nonclosed next m,D 71 6 sizes [(15, 15)]
+14 76 nonclosed next m,D 77 6 sizes [(16, 16)]
+15 83 nonclosed next m,D 84 7 sizes [(17, 17)]
+16 90 nonclosed next m,D 91 7 sizes [(18, 18)]
+17 97 nonclosed next m,D 98 7 sizes [(19, 19)]
+18 105 nonclosed next m,D 106 8 sizes [(20, 20)]
+19 113 nonclosed next m,D 114 8 sizes [(21, 21)]
+20 121 nonclosed next m,D 122 8 sizes [(22, 22)]
+21 130 nonclosed next m,D 131 9 sizes [(23, 23), (23, 24), (24, 24)]
+22 139 nonclosed next m,D 140 9 sizes [(24, 24), (24, 25), (25, 25)]
+23 148 nonclosed next m,D 149 9 sizes [(25, 25), (25, 26)]
+24 157 nonclosed next m,D 158 9 sizes [(26, 26)]
+25 166 nonclosed next m,D 167 9 sizes [(27, 27)]
+
+@NMF_END
+@NMF_TEXT	["replay_locked_removed43.log",0,138]
+PASS independent raw-clause exhaustive 10x9 index7279 removed shape; 43 observed, 164 clauses, 40 signed XOR pairs, 1 search nodes, UNSAT
+
+@NMF_END
+@NMF_TEXT	["replay_m43_census_sample.log",0,1478]
+10_10_1200_3 original uncapped physical degree word 8447/9453: 82 identical nodes, zero output
+10_10_2400_1 original uncapped physical degree word 6729/9453: 1580 identical nodes, zero output
+10_11_2400_1 original uncapped physical degree word 10019/20250: 492 identical nodes, zero output
+10_11_8000_3 original uncapped physical degree word 15674/20250: 4741 identical nodes, zero output
+10_9_1200_3 original uncapped physical degree word 8587/13426: 749 identical nodes, zero output
+11_10_1200_3 original uncapped physical degree word 11658/20250: 72 identical nodes, zero output
+11_9_1200_3 original uncapped physical degree word 8846/14700: 1082 identical nodes, zero output
+9_10_2400_1 original uncapped physical degree word 12517/13426: 1429 identical nodes, zero output
+9_10_8000_3 original uncapped physical degree word 9873/13426: 577 identical nodes, zero output
+9_11_2400_1 original uncapped physical degree word 13765/14700: 482 identical nodes, zero output
+9_11_8000_3 original uncapped physical degree word 10891/14700: 3887 identical nodes, zero output
+9_9_1200_3 original uncapped physical degree word 4261/4851: 703 identical nodes, zero output
+9_9_2400_1 original uncapped physical degree word 2398/4851: 1133 identical nodes, zero output
+9_9_8000_3 original uncapped physical degree word 2084/4851: 2214 identical nodes, zero output
+PASS preset sampled physical words against separate uncapped original generator, not a replacement for the exhaustive ledger.
+
+@NMF_END
+@NMF_TEXT	["replay_m43_final_11x10.log",0,869]
+#422 = 10x11 physical 2553/20250: uncapped 937249 visits exactly, no shape.
+#424 = 10x11 physical 2853/20250: uncapped 594802 visits exactly, no shape.
+#456 = 10x11 physical 7653/20250: uncapped 642727 visits exactly, no shape.
+#694 = 10x11 physical 2855/20250: uncapped 4566218 visits exactly, no shape.
+#696 = 10x11 physical 3155/20250: uncapped 1128494 visits exactly, no shape.
+#704 = 10x11 physical 4355/20250: uncapped 842007 visits exactly, no shape.
+#2481 = 10x11 physical 7668/20250: uncapped 303370 visits exactly, no shape.
+#2721 = 10x11 physical 3170/20250: uncapped 1753676 visits exactly, no shape.
+#2729 = 10x11 physical 4370/20250: uncapped 1159518 visits exactly, no shape.
+#2763 = 10x11 physical 9470/20250: uncapped 1059946 visits exactly, no shape.
+PASS every one of the last ten original minimization degree classes independently fully regenerated
+
+@NMF_END
+@NMF_TEXT	["robust_ball_all_rank.log",0,316]
+PASS d,r,n,number of interior tests 1 3 7 4
+PASS d,r,n,number of interior tests 2 4 10 9
+PASS d,r,n,number of interior tests 3 5 13 8
+PASS d,r,n,number of interior tests 3 5 13 27
+PASS 48 all-positive factor witnesses multiply back, same matrix across every deletion, every missing test has negative last coordinate
+
+@NMF_END
+@NMF_TEXT	["robust_ball_two_r_rows.log",0,205]
+PASS d,r,n,tests 1 3 6 6
+PASS d,r,n,tests 2 4 8 9
+PASS d,r,n,tests 3 5 10 8
+PASS d,r,n,tests 3 5 10 27
+PASS 50 positive rational single-test deletion witnesses for 2r rows, all given cells multiplied back
+
+@NMF_END
+@NMF_TEXT	["row_color_finite.log",0,302]
+50 10 2 (14, True)
+100 16 2 (19, True)
+101 16 3 (18, True)
+150 20 3 (27, True)
+1000 60 2 (39, True)
+selected [2, 8] events 2 all exact 2
+selected [1, 3, 32] events 9 all exact 3
+selected [34, 33, 52, 4] events 19 all exact 4
+PASS exact weighted conditional probabilities and whole-matrix factor checks
+
+@NMF_END
+@NMF_TEXT	["search_branch_tie_gap.log",0,54]
+no separation found in fixed 5000 random forest masks
+
+@NMF_END
+@NMF_TEXT	["simultaneous_source_quarter.log",0,1039]
+all ternary 4x2 patterns and triples: 26244 bad groups 3636
+actual rational completion 11x13, group=3, h=2: guaranteed 3, simultaneous 3
+actual rational completion 15x16, group=4, h=2: guaranteed 3, simultaneous 3
+actual rational completion 19x20, group=5, h=2: guaranteed 3, simultaneous 3
+actual rational completion 30x23, group=4, h=3: guaranteed 7, simultaneous 7
+all patterns n,d,s,h=(1024, 16, 3, 2) at least 298 simultaneously; bad upper 9584/74679
+all patterns n,d,s,h=(10000, 80, 3, 2) at least 2250 simultaneously; bad upper 16243280/49985001
+all patterns n,d,s,h=(4000, 40, 3, 2) at least 1062 simultaneously; bad upper 37880/185907
+all patterns n,d,s,h=(10000, 120, 4, 2) at least 982 simultaneously; bad upper 10121560/16661667
+all patterns n,d,s,h=(100000, 400, 4, 2) at least 9365 simultaneously; bad upper 347442400/555538889
+all patterns n,d,s,h=(1000000, 1500, 5, 2) at least 43264 simultaneously; bad upper 3957985000/5050489899
+PASS: finite bounds, weighted conditional expectations and all requested rational products
+
+@NMF_END
+@NMF_TEXT	["single_tw2_57.log",0,513]
+raw 38 57 {0: 29, 1: 27, 2: 1}
+shape 19 19 unique 2 at (1, 1)
+r 4 actual nonzero-support+parity states/vertex 80 remaining root pairs 0 surviving total bag pairs 192656
+r 3 all1 nonzero-support+parity states/vertex 26 remaining root pairs 0 surviving total bag pairs 18084
+r 4 all1 nonzero-support+parity states/vertex 80 remaining root pairs 96 surviving total bag pairs 192752
+PASS private-cycle relaxation excludes rank 4, binary support phase boundary checked, rank5 actual rational factors re-multiplied: 57
+
+@NMF_END
+@NMF_TEXT	["six_wide_actual_audit.log",0,168]
+PASS all 1130 critical support patterns; full rational UV products 81360 , exact private row-pair interpolations 74580 ; all columns copied 863 , one pivot recoded 267
+
+@NMF_END
+@NMF_TEXT	["six_wide_private.log",0,91]
+selection inputs 1130 actual incomparable/private witnesses 1130 no witness yet 0 cap 1200
+
+@NMF_END
+@NMF_TEXT	["six_wide_suffix.log",0,2020]
+z 0 exceptions 0+0 cumulative 0 0 0 0
+z 0 exceptions 0+1 cumulative 0 0 0 0
+z 0 exceptions 0+2 cumulative 0 0 0 0
+z 1 exceptions 0+0 cumulative 0 0 0 0
+z 1 exceptions 0+1 cumulative 0 0 0 0
+z 1 exceptions 0+2 cumulative 0 0 0 0
+z 1 exceptions 1+0 cumulative 0 0 0 0
+z 1 exceptions 1+1 cumulative 0 0 0 0
+z 2 exceptions 0+0 cumulative 0 0 0 0
+z 2 exceptions 0+1 cumulative 0 0 0 0
+z 2 exceptions 0+2 cumulative 101604 135 14 8
+z 2 exceptions 1+0 cumulative 101604 135 14 8
+z 2 exceptions 1+1 cumulative 126885 135 14 8
+z 2 exceptions 2+0 cumulative 126885 135 14 8
+z 3 exceptions 0+0 cumulative 126885 135 14 8
+z 3 exceptions 0+1 cumulative 131253 137 15 9
+z 3 exceptions 0+2 cumulative 1076169 149 19 10
+z 3 exceptions 1+0 cumulative 1077513 151 20 11
+z 3 exceptions 1+1 cumulative 1737995 1342 451 437
+z 3 exceptions 2+0 cumulative 1800203 1354 457 441
+z 4 exceptions 0+0 cumulative 1800203 1354 457 441
+z 4 exceptions 0+1 cumulative 1821147 1355 457 441
+z 4 exceptions 0+2 cumulative 4546499 1363 457 441
+z 4 exceptions 1+0 cumulative 4559771 1364 457 441
+z 4 exceptions 1+1 cumulative 7333570 1371 457 441
+z 4 exceptions 2+0 cumulative 8102926 1589 457 441
+z 5 exceptions 0+0 cumulative 8102947 1589 457 441
+z 5 exceptions 0+1 cumulative 8144869 1590 458 442
+z 5 exceptions 0+2 cumulative 12379539 1820 567 516
+z 5 exceptions 1+0 cumulative 12414385 1821 567 516
+z 5 exceptions 1+1 cumulative 17956656 1828 571 518
+z 5 exceptions 2+0 cumulative 20431667 1836 571 518
+z 6 exceptions 0+0 cumulative 20431703 1836 571 518
+z 6 exceptions 0+1 cumulative 20480535 1838 572 519
+z 6 exceptions 0+2 cumulative 24594399 1850 576 520
+z 6 exceptions 1+0 cumulative 24643231 1853 578 522
+z 6 exceptions 1+1 cumulative 31483316 3148 1196 1121
+z 6 exceptions 2+0 cumulative 35597180 3172 1212 1130
+z 7 exceptions 0+0 cumulative 35597201 3172 1212 1130
+z 7 exceptions 1+0 cumulative 35639123 3173 1212 1130
+COMPLETE z 0..7 representatives 35639123; fail all single-pivot layers 3173; fail proper bulk fixing 1212; distinct hard 1130
+
+@NMF_END
+@NMF_TEXT	["small_joint_critical_core.log",0,2878]
+eight strong joint witnesses (irredundant core size and distinct original data cells; not global optimum) [((20, 18, 3), [336, 448, 420, 184, 482, 119, 489, 350, 414]), ((22, 22, 4), [387, 452, 456, 368, 241, 158, 370, 428, 127]), ((23, 22, 3), [202, 300, 464, 480, 339, 185, 422, 124, 471]), ((25, 24, 3), [178, 356, 424, 464, 59, 481, 334, 220, 471]), ((26, 24, 3), [402, 204, 308, 480, 171, 465, 110, 376, 471]), ((28, 25, 3), [450, 108, 408, 480, 155, 361, 310, 244, 471]), ((33, 29, 3), [60, 396, 464, 480, 91, 425, 230, 370, 471]), ((34, 31, 3), [392, 344, 480, 110, 342, 434, 436, 411, 237])]
+original physical row masks, 1-based coordinates row:first list, col:bit0..8 [336, 448, 420, 184, 482, 119, 489, 350, 414]
+stage 0 rank 8 shape 9 9 number original cell labels 43 absent relative to original []
+stage 1 rank 7 shape 8 9 number original cell labels 36 absent relative to original [(1, 9), (8, 9), (2, 9), (3, 9), (9, 9), (5, 9), (7, 9)]
+physical current rows unions:  [[(6, 1), (7, 1)], [(5, 2), (6, 2), (8, 2), (9, 2)], [(3, 3), (6, 3), (8, 3), (9, 3)], [(4, 4), (7, 4), (8, 4), (9, 4)], [(1, 5), (4, 5), (6, 5), (8, 5), (9, 5)], [(3, 6), (4, 6), (5, 6), (6, 6), (7, 6)], [(1, 7), (2, 7), (5, 7), (6, 7), (7, 7), (8, 7)], [(2, 8), (3, 8), (4, 8), (5, 8), (7, 8), (9, 8)]]
+stage 2 rank 7 shape 8 8 number original cell labels 36 absent relative to original [(1, 9), (8, 9), (2, 9), (3, 9), (9, 9), (5, 9), (7, 9)]
+physical current rows unions:  [[(2, 7), (2, 8)], [(1, 5), (1, 7), (3, 3), (3, 6), (3, 8)], [(4, 4), (4, 5), (4, 6), (4, 8)], [(5, 2), (5, 6), (5, 7), (5, 8)], [(6, 1), (6, 2), (6, 3), (6, 5), (6, 6), (6, 7)], [(7, 1), (7, 4), (7, 6), (7, 7), (7, 8)], [(8, 2), (8, 3), (8, 4), (8, 5), (8, 7)], [(9, 2), (9, 3), (9, 4), (9, 5), (9, 8)]]
+stages (2,) rule (or (not (1,5)) (4,5) (6,5) (8,5) (9,5))
+stages (0,) rule (or (not (2,8)) (3,8) (4,8) (5,8) (7,8) (9,8))
+stages (1,) rule (or (xor (1,5) (8,5)) (xor (1,7) (8,7)) (and (1,5) (8,5) (1,7) (8,7)))
+stages (0, 1) rule (or (xor (4,5) (4,8)) (xor (9,5) (9,8)) (and (4,5) (4,8) (9,5) (9,8)))
+stages (1, 2) rule (or (xor (2,7) (5,7)) (xor (2,8) (5,8)) (and (2,7) (5,7) (2,8) (5,8)))
+stages (1, 2) rule (or (xor (2,7) (7,7)) (xor (2,8) (7,8)) (and (2,7) (7,7) (2,8) (7,8)))
+stages (1,) rule (or (1,5) (1,7))
+stages (0, 1, 2) rule (or (6,1) (7,1))
+stages (1, 2) rule (or (2,7) (2,8))
+stages (0, 1) rule (xor (1,5) (4,5))
+stages (1,) rule (xor (1,5) (9,5))
+stages (1,) rule (xor (1,7) (5,7))
+stages (1,) rule (xor (1,7) (7,7))
+stages (1,) rule (xor (1,7) (2,7))
+stages (0, 1, 2) rule (xor (6,1) (6,5))
+stages (0, 1, 2) rule (xor (7,1) (7,8))
+stages (1, 2) rule (xor (2,7) (8,7))
+stages (0, 1, 2) rule (xor (2,8) (4,8))
+stages (1, 2) rule (xor (2,8) (9,8))
+stages (1,) rule (xor (2,8) (3,8))
+individual stage satisfiable [True, True, True] root+individual [True, True, True]
+minimum among harvested (20, 18, 3)
+
+@NMF_END
+@NMF_TEXT	["small_prime_subcube.log",0,407]
+2 no nonunit primes.
+n 3 nonunit prime matrices 6; maximum prime-only cube dimension 0; minimum fixed bits 9; top cubes 6; representative (fixed-ones,free) 238,0; checked normalized nonunit factor pairs 60214
+n 4 nonunit prime matrices 264; maximum prime-only cube dimension 0; minimum fixed bits 16; top cubes 264; representative (fixed-ones,free) 5804,0; checked normalized nonunit factor pairs 253859000
+
+@NMF_END
+@NMF_TEXT	["strict_rank_all_lift.log",0,250]
+PASS 56 bounded signed examples for r=3..10; all real observed lift data positive, all r barycentric factors strictly positive, every entry reconstructed exactly; same number of full-rank negative controls rejected by independent Gaussian Schur rank
+
+@NMF_END
+@NMF_TEXT	["subdivided_interval_verify.log",0,294]
+PASS all anchor support pairs r=2..5 with four middle targets: 4930 rational factorizations, 46 out-of-interval
+PASS certified 10560 two/three-link constraints after rational difference-graph refit; 253 both-full bounds and 365 same-pure bounds; deliberately inconsistent weight cycle rejected
+
+@NMF_END
+@NMF_TEXT	["subdivision_rank2.log",0,382]
+PASS base K4,4 length-three links: 100 independently balanced systems and 100 cycles made inconsistent by a single parity flip
+PASS C12 all 4096 patterns: 4096 constructive rational factors, 0 forced-axis contradictions; C18 alternating rejected
+PASS arbitrary mixed subdivisions: 398 feasible, 0 axis-inconsistent; signs preserved under independent rational magnitude reassignment
+
+@NMF_END
+@NMF_TEXT	["tetra_paircore_replay.log",0,229]
+tetrahedral universal vs adversarial patterns: {False: 23, True: 41} directions tested through first counterexample: 675
+five simple pairs on complete K5: 1000/1024 rank-three-compatible directed tournaments; 24 exactly regular.
+
+@NMF_END
+@NMF_TEXT	["tetra_selector43.log",0,209]
+PASS 5 all rich-triple hypergraphs 1024 embedding-equivalent 26 exact reconstructed observations 1117
+PASS 6 all rich-triple hypergraphs 1048576 embedding-equivalent 261 exact reconstructed observations 19134
+
+@NMF_END
+@NMF_TEXT	["three_row_helly.log",0,375]
+PASS actual rank-2 factors on every proper subfamily of sharp 7 columns: 127 proper subfamilies
+PASS actual rank-2 factors on every proper subfamily of sharp 5 columns: 31 proper subfamilies
+PASS random [tested, irreducible original obstructions, exact rational factorizations, independent strict-positive capacity formula] [420, 96, 324, 140] max counts general/thin [4, 3]
+
+@NMF_END
+@NMF_TEXT	["three_sign_profile.log",0,219]
+PASS independent exact 3-row rational cone checker, grouped by full-column positive count (patterns, exact adverse witness, exact fitted random magnitudes) [[144, 1, 429], [142, 47, 285], [139, 40, 297], [135, 6, 387]]
+
+@NMF_END
+@NMF_TEXT	["tied4fast_case9.log",0,60]
+162 all input 57 after no star 6 after optional single star
+
+@NMF_END
+@NMF_TEXT	["tied4fast_hard.log",0,62]
+410 all input 194 after no star 83 after optional single star
+
+@NMF_END
+@NMF_TEXT	["tied_anchor_table.log",0,3031]
+weak labels 149 two-mask families 152118
+anchor 15 ordinary triple multiplicities (0, 0, 0, 0) universal 249
+anchor 15 ordinary triple multiplicities (0, 0, 0, 1) universal 0
+anchor 15 ordinary triple multiplicities (0, 0, 0, 2) universal 0
+anchor 15 ordinary triple multiplicities (0, 0, 1, 1) universal 0
+anchor 15 ordinary triple multiplicities (0, 0, 1, 2) universal 0
+anchor 15 ordinary triple multiplicities (0, 0, 2, 2) universal 0
+anchor 15 ordinary triple multiplicities (0, 1, 1, 1) universal 0
+anchor 15 ordinary triple multiplicities (0, 1, 1, 2) universal 0
+anchor 15 ordinary triple multiplicities (0, 1, 2, 2) universal 0
+anchor 15 ordinary triple multiplicities (0, 2, 2, 2) universal 0
+anchor 15 ordinary triple multiplicities (1, 1, 1, 1) universal 0
+anchor 15 ordinary triple multiplicities (1, 1, 1, 2) universal 0
+anchor 15 ordinary triple multiplicities (1, 1, 2, 2) universal 0
+anchor 15 ordinary triple multiplicities (1, 2, 2, 2) universal 0
+anchor 15 ordinary triple multiplicities (2, 2, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (0, 0, 0, 0) universal 549
+anchor 14 ordinary triple multiplicities (0, 0, 0, 1) universal 243
+anchor 14 ordinary triple multiplicities (0, 0, 0, 2) universal 243
+anchor 14 ordinary triple multiplicities (0, 0, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (0, 0, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (0, 0, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (0, 1, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (0, 1, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (0, 1, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (0, 2, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (1, 0, 0, 0) universal 514
+anchor 14 ordinary triple multiplicities (1, 0, 0, 1) universal 243
+anchor 14 ordinary triple multiplicities (1, 0, 0, 2) universal 243
+anchor 14 ordinary triple multiplicities (1, 0, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (1, 0, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (1, 0, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (1, 1, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (1, 1, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (1, 1, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (1, 2, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (2, 0, 0, 0) universal 513
+anchor 14 ordinary triple multiplicities (2, 0, 0, 1) universal 243
+anchor 14 ordinary triple multiplicities (2, 0, 0, 2) universal 243
+anchor 14 ordinary triple multiplicities (2, 0, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (2, 0, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (2, 0, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (2, 1, 1, 1) universal 0
+anchor 14 ordinary triple multiplicities (2, 1, 1, 2) universal 0
+anchor 14 ordinary triple multiplicities (2, 1, 2, 2) universal 0
+anchor 14 ordinary triple multiplicities (2, 2, 2, 2) universal 0
+
+@NMF_END
+@NMF_TEXT	["tied_four_k4_rational.log",0,154]
+PASS 5103 nonempty sign choices, separately constructed explicit rational row and column factors; 15 specified cells checked per instance; largest T 4096
+
+@NMF_END
+@NMF_TEXT	["tied_table_ablation.log",0,168]
+PASS 249 full-anchor modes coincide exactly with bipartite pair graph; 19 additional genuine one-triple modes all nonbipartite; another 1 two-triple gain; K4 verified.
+
+@NMF_END
+@NMF_TEXT	["tripleonly_hard.log",0,62]
+410 all input 194 after no star 92 after optional single star
+
+@NMF_END
+@NMF_TEXT	["tw2_72.log",0,293]
+PASS actual two-tree bags, nonempty guards, rank4 exclusion and exact rank5 factors: 50 vertices 72 observations {'empty intersection': 3713, 'incompatible exact slopes': 104} largest factor denominator 1
+reconstructed only from 72 observations; elimination order seed 0
+size 25 25 nnz obs 72
+
+@NMF_END
+@NMF_TEXT	["tw2_binomial_locus.log",0,276]
+row-pure unique cycle [(0, 1), (0, 10), (10, 15), (1, 15)] col-pure unique cycle [(0, 1), (0, 29), (24, 29), (1, 24)]
+PASS 90 arbitrary exact rational data with chosen minor zero and 90 perturbations of that minor; dimensions positive torus 28, each component codimension one
+
+@NMF_END
+@NMF_TEXT	["tw2_independent.log",0,206]
+PASS actual two-tree bags, nonempty guards, rank4 exclusion and exact rank5 factors: 210 vertices 313 observations {'empty intersection': 5612, 'incompatible exact slopes': 80} largest factor denominator 2
+
+@NMF_END
+@NMF_TEXT	["tw2_synthesis.log",0,504]
+depth 1 witnessed 29 max surrogate 3
+depth 2 witnessed 41 max surrogate 17
+depth 3 witnessed 43 max surrogate 24
+depth 4 witnessed 46 max surrogate 50
+depth 5 witnessed 47 max surrogate 166
+depth 6 witnessed 51 max surrogate 192
+depth 7 witnessed 52 max surrogate 194
+depth 8 witnessed 52 max surrogate 194
+candidate 0 None v 220 m 334
+candidate 1 None v 448 m 661
+candidate 1 0 v 210 m 313
+candidate 1 1 v 240 m 350
+saved /tmp/euler_nmf_work/TREEWIDTH2_RANK5.json rows/cols 103 107 cells 313 recipes 25
+
+@NMF_END
+@NMF_TEXT	["two_tied_table.log",0,445]
+weak labels 149 two-mask families 152118
+two specified anchors 15 14 universal 0 minimal eligibility states 1 unique pair-state families 130
+two specified anchors 14 14 universal 521 minimal eligibility states 10 unique pair-state families 60
+two specified anchors 14 13 universal 245 minimal eligibility states 43 unique pair-state families 86
+two specified anchors 15 15 universal 0 minimal eligibility states 1 unique pair-state families 114
+
+@NMF_END
+@NMF_TEXT	["uniform4_case9.log",0,72]
+6 tested, 6 remaining without peel, 6 remaining after one optional peel
+
+@NMF_END
+@NMF_TEXT	["uniform4_hard.log",0,75]
+83 tested, 83 remaining without peel, 83 remaining after one optional peel
+
+@NMF_END
+@NMF_TEXT	["uniform4_table.log",0,624]
+one 5 3 True
+two 5 3 3 1 True
+two 5 3 3 2 True
+two 5 3 3 3 True
+one 5 4 True
+two 5 4 3 2 True
+two 5 4 3 3 False
+two 5 4 4 3 False
+two 5 4 4 4 False
+one 5 5 False
+two 5 5 3 3 False
+two 5 5 4 4 False
+two 5 5 5 5 False
+one 6 3 True
+two 6 3 3 0 True
+two 6 3 3 1 True
+two 6 3 3 2 True
+two 6 3 3 3 True
+one 6 4 True
+two 6 4 3 1 True
+two 6 4 3 2 True
+two 6 4 3 3 False
+two 6 4 4 2 False
+two 6 4 4 3 False
+two 6 4 4 4 False
+one 6 5 False
+two 6 5 3 2 False
+two 6 5 3 3 False
+two 6 5 4 3 False
+two 6 5 4 4 False
+two 6 5 5 4 False
+two 6 5 5 5 False
+one 6 6 False
+two 6 6 3 3 False
+two 6 6 4 4 False
+two 6 6 5 5 False
+two 6 6 6 6 False
+
+@NMF_END
+@NMF_TEXT	["verify_complex_positive_psd.log",0,261]
+PASS Gaussian-rational exact recovered observations 315 instances 90 finite phase candidates tested 845
+PASS rigorous finite graph-core audit 70122 masks; full and every single-hole positive examples checked
+PASS strict exact PSD trace obstructions 1000 orders
+
+@NMF_END
+@NMF_TEXT	["verify_covered_star_pivot.log",0,184]
+PASS 1800 independent signed rational shapes, 12922 exact all-cardinality gains, 58027 factor residual checks; 43-cell 10x10 single blocked but remove-six-star then double-star to 27.
+
+@NMF_END
+@NMF_TEXT	["verify_deg2_copy_signs.log",0,179]
+PASS 218400 mixed signed paths/cycles and 11497768 independent candidate private edge colorings; 6 exceptional odd alternations. 540 exact multicolorings up to C31 and 36 layers.
+
+@NMF_END
+@NMF_TEXT	["verify_degree_sizes_m43.log",0,389]
+9 9 raw 4851 retained 2628
+9 10 raw 13426 retained 7344
+9 11 raw 14700 retained 7704
+9 12 raw 9864 retained 4094
+9 13 raw 112 retained 0
+10 10 raw 9453 retained 5253
+10 11 raw 20250 retained 10700
+10 12 raw 3375 retained 348
+11 11 raw 5565 retained 1953
+11 12 raw 168 retained 0
+PASS full range [9,21] on both shores; 10 raw nonempty size pairs, 8 after thin, 40024 actual remaining words
+
+@NMF_END
+@NMF_TEXT	["verify_diagonal_component_slots.log",0,291]
+PASS 729 masks 2x3, t=2: full independent tag pairs legal 60527, distinct positive observed traces summed 5759 equal component-slot predictions.
+PASS 729 masks 2x3, t=3: full independent tag pairs legal 624712, distinct positive observed traces summed 8454 equal component-slot predictions.
+
+@NMF_END
+@NMF_TEXT	["verify_diagonal_shuffle.log",0,99]
+PASS 926 independent masks/layer sets, 62130 specified cross-layer and same-layer integer products
+
+@NMF_END
+@NMF_TEXT	["verify_eight_binary_saving.log",0,127]
+PASS exact conflict C5, 1..11 layers, all specified diagonal and off-diagonal entries at nonconstant rational positive values.
+
+@NMF_END
+@NMF_TEXT	["verify_first_joint_pivot_obstruction.log",0,317]
+PASS partial 3x3 241950 positive pivots admitted 763452 full 3x3 signed integer tables 19682 blocked 768 all equivalent to parity inequality. Cross shapes 10000 pure rectangle cores 163 {(2, 2, 4): 1, (2, 3, 6): 1, (3, 3, 7): 18, (3, 3, 8): 9, (3, 3, 9): 1, (2, 4, 8): 1, (3, 4, 8): 18, (3, 4, 9): 96, (4, 4, 8): 18}
+
+@NMF_END
+@NMF_TEXT	["verify_first_saving_3x3.log",0,161]
+PASS 78732 ternary valued 3x3 instances with seven specified cells; rank-three 3600, clique3 2880, triangular block determinant 360, joint private-capacity 360.
+
+@NMF_END
+@NMF_TEXT	["verify_full_positive_pivot_witness.log",0,300]
+minimal 3x4 powers-of-two example; [((0, 1, 2), [(0, 2)]), ((0, 1, 3), [(0, 3)]), ((0, 2, 3), [(1, 0)]), ((1, 2, 3), [(1, 1)])]
+PASS exhaustive tied 3-row integer subsets 12376 blocked 225 all have 3/4-core; generic global 7500 blocked 3793 all obey max(p,4); proper cyclic submatrices 4070 all good
+
+@NMF_END
+@NMF_TEXT	["verify_joint_pivot_three.log",0,148]
+PASS all 8 witness choices, integer-identity directed cycles: {2: 6, 3: 2} ; embedded rational 43-cell cases 4096 actual scalar inequalities 176128
+
+@NMF_END
+@NMF_TEXT	["verify_m43_memo_batches.log",0,556]
+9x9 0 word/nodes/hits/misses/seconds 24 1080000 24076 234920 [58.638, 57.704]
+9x9 1 word/nodes/hits/misses/seconds 24 1080000 6674 230229 [45.406, 49.2]
+10x9 0 word/nodes/hits/misses/seconds 24 1080000 6505 96702 [30.143, 40.045]
+10x9 1 word/nodes/hits/misses/seconds 24 1080000 6852 111138 [39.095, 25.58]
+10x10 0 word/nodes/hits/misses/seconds 24 1080000 7505 58070 [6.515, 12.156]
+10x10 1 word/nodes/hits/misses/seconds 24 1080000 9415 40395 [8.846, 9.572]
+PASS byte-identical node budgets, rows, emissions, signs and statuses: 144 6480000 61027 771454
+
+@NMF_END
+@NMF_TEXT	["verify_nonnegative_vandermonde_threshold.log",0,109]
+PASS 2600 ordinary vs nonnegative exact rational interpolants, 64316 checked entries, 999 integer thresholds
+
+@NMF_END
+@NMF_TEXT	["verify_petersen_branch.log",0,378]
+matrix (zero-based rows,columns; missing=*)
+1 1 * * 1 * * * * *
+* * 1 * 0 * 0 * 0 *
+* * * 1 0 0 * 0 * *
+* 0 * * * 1 * * 0 *
+* 0 * * * * 1 0 * *
+0 * * * * * * 1 * *
+0 * * * * * * * 1 *
+0 0 * * 0 * * * * 1
+labels 75 maximal KG elemental stars 5
+PASS KG(5,2) conflict graph, 25 cells, all legal labelled sets by enumeration, t=1..13, 20475 exact rational fully checked layer pairs
+
+@NMF_END
+@NMF_TEXT	["verify_positive_cactus_copy.log",0,150]
+PASS exact cactus families, observed copy entries, unbalanced blocks sharing active entrance, positive residual gluing events: 1098 1540712 1245 1245
+
+@NMF_END
+@NMF_TEXT	["verify_psd_rank3_norm_sharp.log",0,209]
+PASS exact 4x5 rational PSD factors and matrix ordinary rank 4; column ranks 1,1,1,3,3; 2-valuation sanity samples 40400
+PASS Schur-complement exact rational rank-two target columns for norm-class examples 43
+
+@NMF_END
+@NMF_TEXT	["verify_psd_threshold.log",0,163]
+PASS exact rational PSD / real rank-one-sided-square examples 3200 observed traces 18522 all signed triangular masks 1098 staircase margins tested through order 5
+
+@NMF_END
+@NMF_TEXT	["verify_psd_zero_sensitivity.log",0,202]
+PASS Hall exact dimensions/masks 99407 classified exceptions 49
+PASS complex minor deterministic deletions / independent matches 1256
+PASS actual exact rational signed two-group exceptional boundary 30
+
+@NMF_END
+@NMF_TEXT	["verify_real_positive_sqrt.log",0,250]
+PASS exact uniform F2 rank counts and strict simultaneous-event marginal bounds 14190
+PASS full integer budget knapsacks 190
+PASS actual rational signed roots, termwise exact square constraints 971 tested instances 97 joint sign allocations tried 99
+
+@NMF_END
+@NMF_TEXT	["verify_regularized_private.log",0,360]
+n 2 d=1..3 exact finite costs 1 2
+n 3 d=1..3 exact finite costs 1 3 3
+n 4 d=1..3 exact finite costs 1 10/3 4
+n 5 d=1..3 exact finite costs 1 10/3 5
+n 6 d=1..3 exact finite costs 1 7/2 6
+n 7 d=1..3 exact finite costs 1 7/2 7
+PASS 32740 actual numeric diagonal/off-layer observations on all small masks; d2 formula matches independent exhaustive weighted covers
+
+@NMF_END
+@NMF_TEXT	["verify_set_cover_transfer.log",0,233]
+PASS Fano legal nonempty projected classes and exact t3 scalar products: (455, 567)
+PASS weighted 2,3,3: blocks, typed points, all exact scalar entries, positive/zero tally: (696, 232, 1418448, Counter({False: 1416360, True: 2088}))
+
+@NMF_END
+@NMF_TEXT	["verify_shared_colors43.log",0,952]
+PASS 30556 fits, 187422 exact observed values
+10x9_7279.words side/subset/axes/shared-column-color-classes row (0, 1, 2, 3, 4, 6, 7) 5 [[0], [3], [5], [1, 4], [2, 6]] columns [671, 481, 558, 342, 824, 968, 752, 896, 896]
+10x9_7653.words side/subset/axes/shared-column-color-classes row (0, 1, 2, 3, 4, 5) 4 [[0], [2], [3], [1, 4]] columns [423, 603, 760, 220, 804, 904, 912, 864, 960]
+10x9_7653.words side/subset/axes/shared-column-color-classes row (0, 1, 2, 3, 4, 5) 4 [[0], [2], [3], [1, 4]] columns [679, 347, 732, 248, 804, 904, 912, 864, 960]
+9x9_2393.words side/subset/axes/shared-column-color-classes row (0, 1, 2, 3, 4, 6) 5 [[0], [2], [3], [4], [1, 5]] columns [499, 423, 429, 250, 476, 112, 304, 448, 448]
+9x9_2393.words side/subset/axes/shared-column-color-classes row (0, 1, 2, 3, 4, 6) 5 [[0], [2], [3], [4], [1, 5]] columns [499, 423, 429, 474, 252, 112, 304, 448, 448]
+PASS independently recovered all 5 finite whole-shape compressions
+
+@NMF_END
+@NMF_TEXT	["verify_small_weighted_set_cover_gap_5.log",0,804]
+completed usable support size 2 per-universe lower records ['1', '1', '1', '1', '1'] Counter()
+completed usable support size 3 per-universe lower records ['1', '1', '4/3', '1', '1'] Counter({'rational comparisons': 4, 'supports': 1})
+completed usable support size 4 per-universe lower records ['1', '1', '4/3', '3/2', '4/3'] Counter({'rational comparisons': 26, 'supports': 5})
+completed usable support size 5 per-universe lower records ['1', '1', '4/3', '3/2', '8/5'] Counter({'rational comparisons': 185, 'supports': 28})
+PASS 5 ['1', '1', '4/3', '3/2', '8/5'] Counter({'rational comparisons': 185, 'supports': 28}) [None, None, None, (3, (3, 5, 6), (1, 1, 1), 2, (1, 1, 1), 2), (4, (7, 11, 13, 14), (1, 1, 1, 1), 3, (1, 1, 1, 1), 2), (5, (15, 23, 27, 29, 30), (1, 1, 1, 1, 1), 4, (1, 1, 1, 1, 1), 2)]
+
+@NMF_END
+@NMF_TEXT	["verify_small_weighted_set_cover_gap_6.log",0,1069]
+completed usable support size 2 per-universe lower records ['1', '1', '1', '1', '1', '1'] Counter()
+completed usable support size 3 per-universe lower records ['1', '1', '4/3', '1', '1', '1'] Counter({'rational comparisons': 4, 'supports': 1})
+completed usable support size 4 per-universe lower records ['1', '1', '4/3', '3/2', '4/3', '3/2'] Counter({'rational comparisons': 37, 'supports': 6})
+completed usable support size 5 per-universe lower records ['1', '1', '4/3', '3/2', '8/5', '3/2'] Counter({'rational comparisons': 396, 'supports': 51})
+completed usable support size 6 per-universe lower records ['1', '1', '4/3', '3/2', '8/5', '5/3'] Counter({'rational comparisons': 4496, 'supports': 479})
+PASS 6 ['1', '1', '4/3', '3/2', '8/5', '5/3'] Counter({'rational comparisons': 4496, 'supports': 479}) [None, None, None, (3, (3, 5, 6), (1, 1, 1), 2, (1, 1, 1), 2), (4, (7, 11, 13, 14), (1, 1, 1, 1), 3, (1, 1, 1, 1), 2), (5, (15, 23, 27, 29, 30), (1, 1, 1, 1, 1), 4, (1, 1, 1, 1, 1), 2), (6, (31, 47, 55, 59, 61, 62), (1, 1, 1, 1, 1, 1), 5, (1, 1, 1, 1, 1, 1), 2)]
+
+@NMF_END
+@NMF_TEXT	["weighted43_unit.log",0,174]
+PASS 40000 small XOR/merge CSPs by exhaustive truth tables; 16000 complete signed-star instances by independent direct weighted-matching recursion (15778 with a paid match).
+
+@NMF_END
+@NMF_TEXT	["wide8_after5.log",0,72]
+8 tested, 8 remaining without peel, 8 remaining after one optional peel
+
+@NMF_END
+@NMF_TEXT	["width2_dense_rank2.log",0,118]
+PASS all 307 deleted single dense-comparison columns across six sizes; exact 2-label rational weak-column completions
+
+@NMF_END
+@NMF_TEXT	["witness_pair_blocker.log",0,173]
+minimal [(0, 0, 0, 2, 0), (0, 0, 1, 0, 1), (0, 1, 0, 0, 0), (1, 0, 1, 1, 0), (2, 0, 0, 0, 0)]
+all extreme blocker inequalities: [((1, 2, 0, 1, 2), 2), ((1, 2, 2, 1, 0), 2)]
+
+@NMF_END

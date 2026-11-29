@@ -1,0 +1,2855 @@
+NMF plain-text source / data volume: archived-logs
+@NMF_TEXT	["qa_overlap_independent7.log",0,592]
+independent whole signed source cylinder 3 [352, 108, 87, 107, 397, 398, 496] old 128 shared 12
+independent whole signed source cylinder 225 [56, 78, 167, 217, 361, 398, 496] old 72 shared 1
+independent whole signed source cylinder 283 [88, 60, 151, 171, 299, 460, 496] old 72 shared 2
+independent whole signed source cylinder 384 [193, 275, 103, 333, 406, 488, 496] old 96 shared 7
+PASS independent physical ordered-label roots and exact reconstructions {'numeric cells': 1408, 'strict positives': 1149, 'shared plans': 22, 'new true ground prefixes': 4, 'old physical mask incidences': 16}
+
+@NMF_END
+@NMF_TEXT	["qa_paid_matching43.log",0,243]
+PASS each clause before and after compression against one concrete signed assignment on all critical descendants and all shared star paths: 734 physical masks 734 proved 0 gives up 0 clauses 4927977 paid single/pairs/triples 9446 84021 425422
+
+@NMF_END
+@NMF_TEXT	["qa_paid_matching43_native.log",0,2041]
+native 10x9 3565 227 0 0 exterior seconds 0.407 visited 11722 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3565 227 0 0 paidmatching seconds 0.448 visited 11722 emit 0 new calls/rej/leaf/stages/giveups 0/0/0/0/0
+PASS complete fragment 10x9 3565 0 0 newly pruned leaves 0 all independently verified universally completable
+native 10x9 3854 227 0 0 exterior seconds 0.816 visited 19586 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3854 227 0 0 paidmatching seconds 0.751 visited 19586 emit 0 new calls/rej/leaf/stages/giveups 0/0/0/0/0
+PASS complete fragment 10x9 3854 0 0 newly pruned leaves 0 all independently verified universally completable
+native 9x9 112 1541 128 0 exterior seconds 21.406 visited 59779 emit 7 new calls/rej/leaf/stages/giveups -
+native 9x9 112 1541 128 0 paidmatching seconds 41.973 visited 59774 emit 0 new calls/rej/leaf/stages/giveups 27164/13/7/146/567124
+PASS complete fragment 9x9 112 128 0 newly pruned leaves 7 all independently verified universally completable
+native 9x9 113 1541 128 1 exterior seconds 8.317 visited 22688 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 113 1541 128 1 paidmatching seconds 15.062 visited 22687 emit 0 new calls/rej/leaf/stages/giveups 8811/1/0/12/175332
+PASS complete fragment 9x9 113 128 1 newly pruned leaves 0 all independently verified universally completable
+native 9x9 718 537 64 3 exterior seconds 6.924 visited 39482 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 718 537 64 3 paidmatching seconds 9.917 visited 38514 emit 0 new calls/rej/leaf/stages/giveups 4608/484/0/140/60457
+PASS complete fragment 9x9 718 64 3 newly pruned leaves 0 all independently verified universally completable
+native 9x9 335 228 128 3 exterior seconds 13.052 visited 71057 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 335 228 128 3 paidmatching seconds 13.661 visited 68527 emit 0 new calls/rej/leaf/stages/giveups 7131/1650/0/93/76187
+PASS complete fragment 9x9 335 128 3 newly pruned leaves 0 all independently verified universally completable
+
+@NMF_END
+@NMF_TEXT	["qa_paid_pairs_z3.log",0,466]
+independent actual-value limit SMT 9x9_335_228_d4_m8 4
+independent actual-value limit SMT 9x9_327_737_d4_m8 4
+independent actual-value limit SMT 9x9_718_537_d4_m8 4
+independent actual-value limit SMT 9x9_534_537_d4_m8 4
+independent actual-value limit SMT 9x9_713_537_d4_m8 4
+independent actual-value limit SMT 9x9_477_1738_d4_m8 4
+independent actual-value limit SMT 9x9_112_1541_d4_m8 4
+independent actual-value limit SMT 9x9_113_1541_d4_m8 4
+PASS original masks 32
+
+@NMF_END
+@NMF_TEXT	["qa_paidstars_shear_current43.log",0,625]
+PASS true rank-nine fooling controls, full or partial 0 direct paid-stars/shear roots 160 impossible 0 explored 1250
+PASS true rank-nine fooling controls, full or partial 7 direct paid-stars/shear roots 160 impossible 0 explored 1448
+paid-stars direct no extremal row reduction direct paid-stars/shear roots 400 impossible 1 explored 6893
+paid-stars + nested positive shear direct paid-stars/shear roots 400 impossible 1 explored 6962
+purely new shear versus jointly priced stars in same nodes 0
+PASS completely independent all paid column subsets x all true physical rows/column pairs plus direct row shear 1 physical masks
+
+@NMF_END
+@NMF_TEXT	["qa_paired_tree_marking.log",0,152]
+PASS random tree markings and directly recomputed dual 1000 universal 542 counterinstances 458 plus all 729 3x2 patterns; exact rational LP solves 3715
+
+@NMF_END
+@NMF_TEXT	["qa_peakpack_real43.log",0,133]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 322797 180 7
+
+@NMF_END
+@NMF_TEXT	["qa_pivot_witness43.log",0,201]
+PASS random signed full completions 100000, all high pivots blocked 29281 all retained; unblocked pivots 283480 exact integer-scaled residual cells 9875301; prefix exclusions 431 inference passes 4802
+
+@NMF_END
+@NMF_TEXT	["qa_pivw_real43.log",0,133]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 293523 484 7
+
+@NMF_END
+@NMF_TEXT	["qa_positive_binary_rank2_ring.log",0,1900]
+observed alphabet 2 1 degree 2 observations 14 full matrix 20 corner polynomial w**2 - 3*w + 3/2
+observed alphabet 2 1 degree 3 observations 18 full matrix 30 corner polynomial w**3 - 10*w**2/3 + 3*w - 5/6
+observed alphabet 2 1 degree 4 observations 22 full matrix 42 corner polynomial exact
+observed alphabet 2 1 degree 5 observations 26 full matrix 56 corner polynomial exact
+observed alphabet 2 1 degree 6 observations 30 full matrix 72 corner polynomial exact
+observed alphabet 2 1 degree 7 observations 34 full matrix 90 corner polynomial exact
+observed alphabet 2 1 degree 8 observations 38 full matrix 110 corner polynomial exact
+observed alphabet 2 1 degree 9 observations 42 full matrix 132 corner polynomial exact
+observed alphabet 2 1 degree 10 observations 46 full matrix 156 corner polynomial exact
+observed alphabet 2 1 degree 11 observations 50 full matrix 182 corner polynomial exact
+observed alphabet 2 1 degree 12 observations 54 full matrix 210 corner polynomial exact
+observed alphabet 2 1 degree 13 observations 58 full matrix 240 corner polynomial exact
+observed alphabet 2 1 degree 14 observations 62 full matrix 272 corner polynomial exact
+observed alphabet 2 1 degree 15 observations 66 full matrix 306 corner polynomial exact
+observed alphabet 2 1 degree 16 observations 70 full matrix 342 corner polynomial exact
+observed alphabet 11/10 1 degree 3 observations 18 full matrix 30 corner polynomial w**3 - 631*w**2/210 + 3*w - 230/231
+observed alphabet 11/10 1 degree 5 observations 26 full matrix 56 corner polynomial exact
+observed alphabet 11/10 1 degree 7 observations 34 full matrix 90 corner polynomial exact
+observed alphabet 11/10 1 degree 9 observations 42 full matrix 132 corner polynomial exact
+PASS complete exact quotient fields; original two-letter observations 750 full-cell rank-two identities 2568 independent corner minimal polynomials and guard equalities
+
+@NMF_END
+@NMF_TEXT	["qa_positive_dictionary_chromatic.log",0,117]
+PASS 500 row dictionaries, EUP and sharp core budget; 771 connected labeled graphs chi-1/chi; exact rational LPs 521
+
+@NMF_END
+@NMF_TEXT	["qa_posmatch_real43.log",0,131]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 298917 6 7
+
+@NMF_END
+@NMF_TEXT	["qa_prefix_atlas_export43.log",0,312]
+true universal template bank 4 142 79 3
+true universal template bank 5 2360 1710 10
+true universal template bank 6 0 0 0
+true universal template bank 7 222072 190898 13
+PASS exact compact table from signed proofs; records 104 bytes 1541768 SHA256 86bf409ea975c92ce4fd44621e1993b2937f57a0782f5e310e34ee38967484e7
+
+@NMF_END
+@NMF_TEXT	["qa_prefix_atlas_original43.log",0,1933]
+actual 43 original 9x9 123 1541 128 4 exterior nodes 66831 survivors 0 seconds 12.34 prefix calls/lookups/kills -
+actual 43 original 9x9 123 1541 128 4 prefixatlas nodes 66831 survivors 0 seconds 9.763 prefix calls/lookups/kills 66005/1380/0
+PASS previously independently hard leaves lost to universal-prefix proof 0
+actual 43 original 9x9 335 228 128 3 exterior nodes 71057 survivors 0 seconds 14.16 prefix calls/lookups/kills -
+actual 43 original 9x9 335 228 128 3 prefixatlas nodes 70365 survivors 0 seconds 14.544 prefix calls/lookups/kills 68347/138446/216
+PASS previously independently hard leaves lost to universal-prefix proof 0
+actual 43 original 9x9 112 1541 128 0 exterior nodes 59779 survivors 7 seconds 30.004 prefix calls/lookups/kills -
+actual 43 original 9x9 112 1541 128 0 prefixatlas nodes 59776 survivors 7 seconds 28.408 prefix calls/lookups/kills 58804/27052/28
+PASS previously independently hard leaves lost to universal-prefix proof 0
+actual 43 original 9x9 108 1541 128 3 exterior nodes 140984 survivors 1 seconds 68.332 prefix calls/lookups/kills -
+actual 43 original 9x9 108 1541 128 3 prefixatlas nodes 140984 survivors 1 seconds 63.596 prefix calls/lookups/kills 140158/149195/12
+PASS previously independently hard leaves lost to universal-prefix proof 0
+actual 43 original 9x9 18 737 320 25 exterior nodes 70237 survivors 266 seconds 27.244 prefix calls/lookups/kills -
+actual 43 original 9x9 18 737 320 25 prefixatlas nodes 70237 survivors 247 seconds 23.448 prefix calls/lookups/kills 68819/45264/60
+PASS previously independently hard leaves lost to universal-prefix proof 19
+actual 43 original 9x9 21 1541 128 7 exterior nodes 348455 survivors 16 seconds 178.42 prefix calls/lookups/kills -
+actual 43 original 9x9 21 1541 128 7 prefixatlas nodes 348455 survivors 16 seconds 181.964 prefix calls/lookups/kills 348070/93972/336
+PASS previously independently hard leaves lost to universal-prefix proof 0
+
+@NMF_END
+@NMF_TEXT	["qa_private_fan43.log",0,168]
+PASS 18372 complete designated-pivot/marked-positive geometries, 7988 two three-leaves, 248499 true shuffled partial centered-neighbor hypotheses in both orientations.
+
+@NMF_END
+@NMF_TEXT	["qa_private_path43_smt.log",0,992]
+seed [11, 9, 14, 12, 15, 1, 14, 12, 6, 0, 0, 1, 3, 3, 1] status unknown secs 32.3
+seed [11, 15, 10, 11, 12, 3, 10, 11, 4, 0, 0, 1, 3, 3, 2] status unknown secs 32.1
+seed [12, 7, 11, 13, 14, 5, 3, 12, 10, 0, 0, 1, 1, 2, 3] status unknown secs 32.2
+seed [12, 10, 13, 14, 15, 2, 13, 12, 5, 0, 1, 1, 3, 3, 0] status unknown secs 32.1
+seed [12, 10, 13, 14, 15, 2, 13, 14, 5, 0, 1, 1, 3, 3, 0] status unknown secs 32.1
+seed [12, 10, 13, 15, 14, 2, 13, 13, 4, 0, 1, 1, 3, 3, 2] status unknown secs 32.1
+seed [12, 10, 15, 12, 15, 2, 15, 12, 5, 0, 1, 1, 3, 3, 0] status unknown secs 32.2
+seed [12, 11, 14, 12, 15, 1, 14, 12, 6, 0, 0, 1, 3, 3, 1] status unknown secs 32.1
+seed [12, 11, 14, 12, 15, 3, 14, 12, 6, 0, 0, 1, 3, 3, 1] status unknown secs 32.1
+seed [12, 13, 14, 12, 15, 5, 14, 12, 6, 0, 0, 1, 3, 3, 1] status unknown secs 32.1
+seed [12, 14, 15, 11, 12, 2, 11, 11, 4, 0, 1, 1, 3, 3, 2] status unknown secs 32.1
+seed [12, 15, 9, 13, 14, 5, 9, 13, 6, 0, 0, 1, 3, 3, 1] status unknown secs 32.2
+
+@NMF_END
+@NMF_TEXT	["qa_private_payers_cone43.log",0,208]
+PASS exact signed criterion vs native UF relaxation under fully specified signs, all physical prefixes 1308 old-only sufficient filter 1300 newly eliminated 2 remaining 6 ever detected prior to terminal 1301
+
+@NMF_END
+@NMF_TEXT	["qa_projected_critical43.log",0,201]
+PASS true concrete obstruction data all prefixes both orientations 7700 known saturated cols 23474 real partial or child stages 67280 actual clauses 2048566 transported singleton opposite signs 177600
+
+@NMF_END
+@NMF_TEXT	["qa_projected_critical43_native.log",0,1691]
+native 10x9 3565 227 0 0 exterior seconds 0.206 visited 11722 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3565 227 0 0 projectedcrit seconds 0.192 visited 11722 emit 0 new calls/rej/leaf/stages/giveups 0/0/0/0/0
+PASS complete fragment 10x9 3565 0 0 newly pruned leaves 0 all independently verified universally completable
+native 10x9 3854 227 0 0 exterior seconds 0.391 visited 19586 emit 0 new calls/rej/leaf/stages/giveups -
+native 10x9 3854 227 0 0 projectedcrit seconds 0.369 visited 19071 emit 0 new calls/rej/leaf/stages/giveups 168/86/0/336/0
+PASS complete fragment 10x9 3854 0 0 newly pruned leaves 0 all independently verified universally completable
+native 9x9 718 537 64 3 exterior seconds 4.288 visited 39482 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 718 537 64 3 projectedcrit seconds 4.099 visited 39482 emit 0 new calls/rej/leaf/stages/giveups 6484/0/0/6484/0
+PASS complete fragment 9x9 718 64 3 newly pruned leaves 0 all independently verified universally completable
+native 9x9 335 228 128 3 exterior seconds 6.78 visited 71057 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 335 228 128 3 projectedcrit seconds 8.999 visited 71057 emit 0 new calls/rej/leaf/stages/giveups 10262/0/0/20845/1
+PASS complete fragment 9x9 335 128 3 newly pruned leaves 0 all independently verified universally completable
+native 9x9 477 1738 64 2 exterior seconds 10.852 visited 106426 emit 0 new calls/rej/leaf/stages/giveups -
+native 9x9 477 1738 64 2 projectedcrit seconds 12.544 visited 106416 emit 0 new calls/rej/leaf/stages/giveups 11108/1/0/22402/0
+PASS complete fragment 9x9 477 64 2 newly pruned leaves 0 all independently verified universally completable
+
+@NMF_END
+@NMF_TEXT	["qa_q49_four_leaf_ratios_1657.log",0,310]
+four true leaf ratios old 264 5 unsat 7.5
+four true leaf ratios old 380 10 unsat 6.1
+four true leaf ratios finite 333 6 unsat 26.6
+four true leaf ratios finite 333 7 unsat 48.8
+four true leaf ratios old 383 5 unsat 41.6
+four true leaf ratios old 383 13 unsat 7.8
+four true leaf ratios finite 383 16 unsat 12.0
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1717.log",0,676]
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 390 single global existential scaffold 1 2
+certified margin-pair 391 single global existential scaffold 1 2
+certified margin-pair 392 single global existential scaffold 1 2
+certified margin-pair 440 fully unsplit all-three 3 2
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 488 sorted-global role profiles 2 3
+PASS physical word union from 494 independent extra 8 surviving 486 {(11, 11): 134, (10, 11): 249, (10, 10): 103} full word bank 57cfe292980422d69e6eee86fd3a310051502e48c2e444be6c73a74f3ca3c2f6
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1727.log",0,853]
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 376 sorted-global role profiles 7 10
+certified margin-pair 379 sorted-global role profiles 10 12
+certified margin-pair 390 single global existential scaffold 1 2
+certified margin-pair 391 single global existential scaffold 1 2
+certified margin-pair 392 single global existential scaffold 1 2
+certified margin-pair 440 fully unsplit all-three 3 2
+certified margin-pair 445 sorted-global role profiles 3 3
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 488 sorted-global role profiles 2 3
+PASS physical word union from 492 independent extra 11 surviving 481 {(11, 11): 134, (10, 11): 248, (10, 10): 99} full word bank ca1a13dda4bb6c849ea65a0e1e39e842260ec661f268593409660a810eb1376d
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1757.log",0,1379]
+certified margin-pair 264 sorted-global role profiles 6 8
+certified margin-pair 268 sorted-global role profiles 6 8
+certified margin-pair 333 sorted-global role profiles 6 8
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 375 sorted-global role profiles 7 9
+certified margin-pair 376 sorted-global role profiles 7 10
+certified margin-pair 379 sorted-global role profiles 10 12
+certified margin-pair 380 sorted-global role profiles 14 19
+certified margin-pair 383 sorted-global role profiles 14 19
+certified margin-pair 384 sorted-global role profiles 10 12
+certified margin-pair 391 single global existential scaffold 1 2
+certified margin-pair 392 single global existential scaffold 1 2
+certified margin-pair 440 fully unsplit all-three 3 2
+certified margin-pair 445 sorted-global role profiles 3 3
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 459 sorted-global role profiles 12 15
+certified margin-pair 460 sorted-global role profiles 12 15
+certified margin-pair 488 sorted-global role profiles 2 3
+certified margin-pair 489 sorted-global role profiles 8 11
+PASS physical word union from 489 independent extra 20 surviving 469 {(11, 11): 134, (10, 11): 247, (10, 10): 88} full word bank 4de79a05b20d7edb1b602b1b4fea3a7b9719fd2e426187ba9527a11e21756a08
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1827.log",0,1208]
+certified margin-pair 264 sorted-global role profiles 6 8
+certified margin-pair 268 sorted-global role profiles 6 8
+certified margin-pair 333 sorted-global role profiles 6 8
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 375 sorted-global role profiles 7 9
+certified margin-pair 379 sorted-global role profiles 10 12
+certified margin-pair 380 sorted-global role profiles 14 19
+certified margin-pair 383 sorted-global role profiles 14 19
+certified margin-pair 384 sorted-global role profiles 10 12
+certified margin-pair 391 single global existential scaffold 1 2
+certified margin-pair 392 single global existential scaffold 1 2
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 459 sorted-global role profiles 12 15
+certified margin-pair 460 sorted-global role profiles 12 15
+certified margin-pair 488 sorted-global role profiles 2 3
+certified margin-pair 489 sorted-global role profiles 8 11
+PASS physical word union from 485 independent extra 17 surviving 468 {(11, 11): 134, (10, 11): 246, (10, 10): 88} full word bank 06790b57389d60ed06078149dd227f5fd78115ffc2ee0c4c19eae868ecb45604
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1857.log",0,960]
+certified margin-pair 264 sorted-global role profiles 6 8
+certified margin-pair 268 sorted-global role profiles 6 8
+certified margin-pair 333 sorted-global role profiles 6 8
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 375 sorted-global role profiles 7 9
+certified margin-pair 380 sorted-global role profiles 14 19
+certified margin-pair 383 sorted-global role profiles 14 19
+certified margin-pair 384 sorted-global role profiles 10 12
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 459 sorted-global role profiles 12 15
+certified margin-pair 460 sorted-global role profiles 12 15
+certified margin-pair 489 sorted-global role profiles 8 11
+PASS physical word union from 480 independent extra 13 surviving 467 {(11, 11): 134, (10, 11): 245, (10, 10): 88} full word bank 70af836b9e0e5113f5cd765c7427951311d74fe74d2d8f0d7a01ba6330304e09
+
+@NMF_END
+@NMF_TEXT	["qa_q49_proper_union_1927.log",0,960]
+certified margin-pair 264 sorted-global role profiles 6 8
+certified margin-pair 268 sorted-global role profiles 6 8
+certified margin-pair 333 sorted-global role profiles 6 8
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 375 sorted-global role profiles 7 9
+certified margin-pair 380 sorted-global role profiles 14 19
+certified margin-pair 383 sorted-global role profiles 14 19
+certified margin-pair 384 sorted-global role profiles 10 12
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 459 sorted-global role profiles 12 15
+certified margin-pair 460 sorted-global role profiles 12 15
+certified margin-pair 489 sorted-global role profiles 8 11
+PASS physical word union from 478 independent extra 13 surviving 465 {(11, 11): 134, (10, 11): 244, (10, 10): 87} full word bank b8dced3a994234c68bcbaa09b51375f6ef1e384a0f1606863734f5785ea29e05
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_1827_old_1757.log",0,415]
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 469 - 5 = 464 dimensions {(11, 11): 134, (10, 11): 242, (10, 10): 88} actual remaining thin 35 hash 525dcdf88027727eeeb6c1e29c82252c92353dce2f5472e2057c004a4ee1bd1e
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_old1857.log",0,415]
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 468 - 5 = 463 dimensions {(11, 11): 134, (10, 11): 241, (10, 10): 88} actual remaining thin 34 hash 80fd32ed0abb2bfc6a11e6a9222da9ecdb891244f1d4fb64e1dc145f9a67acaf
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_old1927.log",0,780]
+dual fully covered rectangular word 0 2
+dual fully covered rectangular word 1 6
+dual fully covered rectangular word 2 12
+dual fully covered rectangular word 3 2
+dual fully covered rectangular word 6 4
+dual fully covered rectangular word 8 6
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 10 8
+dual fully covered rectangular word 12 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 24 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 467 - 14 = 453 dimensions {(11, 11): 134, (10, 11): 231, (10, 10): 88} actual remaining thin 24 hash a74a742fbb6b0994c2437addaca4ba77f5a4d78a300d8902ffa018e2fd84b3d0
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_preview1823.log",0,374]
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 469 - 4 = 465 dimensions {(11, 11): 134, (10, 11): 243, (10, 10): 88} actual remaining thin 36 hash 980df71e3ea5854294a98cdb4a9f21b0947e55c4efb196fb9d75a581a09fe6de
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_union_1827.log",0,415]
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 468 - 5 = 463 dimensions {(11, 11): 134, (10, 11): 241, (10, 10): 88} actual remaining thin 34 hash 6f5b7ee15df9b13aaba07c1f6ac5d35951a8f3ec690aaf8605124914b2bbcf16
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_union_1857.log",0,415]
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 19 4
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 467 - 5 = 462 dimensions {(11, 11): 134, (10, 11): 240, (10, 10): 88} actual remaining thin 33 hash 7b9cdf3c40ceccccd01abb39ae65f98ccfdc1d322b117ab79d80ebbc63888c0c
+
+@NMF_END
+@NMF_TEXT	["qa_q49_rectangular_union_1927.log",0,739]
+dual fully covered rectangular word 0 2
+dual fully covered rectangular word 1 6
+dual fully covered rectangular word 2 12
+dual fully covered rectangular word 3 2
+dual fully covered rectangular word 6 4
+dual fully covered rectangular word 8 6
+dual fully covered rectangular word 9 2
+dual fully covered rectangular word 10 8
+dual fully covered rectangular word 12 2
+dual fully covered rectangular word 18 3
+dual fully covered rectangular word 22 4
+dual fully covered rectangular word 24 4
+dual fully covered rectangular word 33 4
+PASS frozen full two-stream rectangular union 465 - 13 = 452 dimensions {(11, 11): 134, (10, 11): 231, (10, 10): 87} actual remaining thin 24 hash 4273e05dc3e4d418eb2ffe17feb6518007a1fd38671762847ad5bc1149fbf1d7
+
+@NMF_END
+@NMF_TEXT	["qa_q49_union_1757_old_1727.log",0,1502]
+certified margin-pair 264 sorted-global role profiles 6 8
+certified margin-pair 268 sorted-global role profiles 6 8
+certified margin-pair 333 sorted-global role profiles 6 8
+certified margin-pair 363 single global existential scaffold 1 2
+certified margin-pair 375 sorted-global role profiles 7 9
+certified margin-pair 376 sorted-global role profiles 7 10
+certified margin-pair 379 sorted-global role profiles 10 12
+certified margin-pair 380 sorted-global role profiles 14 19
+certified margin-pair 383 sorted-global role profiles 14 19
+certified margin-pair 384 sorted-global role profiles 10 12
+certified margin-pair 390 single global existential scaffold 1 2
+certified margin-pair 391 single global existential scaffold 1 2
+certified margin-pair 392 single global existential scaffold 1 2
+certified margin-pair 440 fully unsplit all-three 3 2
+certified margin-pair 445 sorted-global role profiles 3 3
+certified margin-pair 454 fully unsplit all-three 3 13
+certified margin-pair 457 fully unsplit all-three 3 15
+certified margin-pair 459 sorted-global role profiles 12 15
+certified margin-pair 460 sorted-global role profiles 12 15
+certified margin-pair 487 sorted-global role profiles 2 3
+certified margin-pair 488 sorted-global role profiles 2 3
+certified margin-pair 489 sorted-global role profiles 8 11
+PASS physical word union from 492 independent extra 22 surviving 470 {(11, 11): 134, (10, 11): 248, (10, 10): 88} full word bank 7628304ff484b75943e3aa3d9d74cd3494a9fbd36ad2442385e21dc1eb63cd5f
+
+@NMF_END
+@NMF_TEXT	["qa_q49_whole11_fresh.log",0,43]
+1757 1927 11 15 atom prefix root unknown 9
+
+@NMF_END
+@NMF_TEXT	["qa_q49_whole4_fresh.log",0,263]
+1757 1927 4 13 global prefix root unknown 9
+1757 1927 4 13 global prefix 0 unsat 16
+1757 1927 4 13 global prefix 1 unsat 17
+END independent split global_1757_1927_4_13_1_6500_4_311 unsat 3 sha tree 278cc4d07acbbbb87f753bb1e8d0b751a76b4752c7358888adfe58c206eac29d
+
+@NMF_END
+@NMF_TEXT	["qa_rank9_maximal_unique.log",0,84]
+PASS 1630 all mixed local graphs and terminal contraction schedules in degrees3/4/5
+
+@NMF_END
+@NMF_TEXT	["qa_ratio_cycle_all_signs43.log",0,742]
+physical ground 803 3 sat ratio guard essential False
+physical ground 1273 3 sat ratio guard essential False
+physical ground 1923 2 sat ratio guard essential False
+physical ground 2909 2 sat ratio guard essential False
+physical ground 2956 2 sat ratio guard essential False
+physical ground 3039 2 sat ratio guard essential False
+physical ground 5104 1 sat ratio guard essential False
+physical ground 5462 1 unsat ratio guard essential False
+physical ground 5617 1 sat ratio guard essential False
+physical ground 7115 1 sat ratio guard essential False
+physical ground 7758 1 unsat ratio guard essential False
+physical ground 7866 1 sat ratio guard essential False
+PASS actual full physical signed-atlas census Counter({'sat': 10, 'unsat': 2})
+
+@NMF_END
+@NMF_TEXT	["qa_ratio_cycle_shear43_exact.log",0,186]
+PASS independent physical signed cycles and rational four-cell rescaling {'exact_cells': 2576, 'positive_interior_repair': 95, 'physical_signed_sources': 12} not whole unsigned patterns
+
+@NMF_END
+@NMF_TEXT	["qa_ratio_cycle_shear43_h6_11000.log",0,1054]
+true original signed source blocked only after ratio comparison 803 3 1
+true original signed source blocked only after ratio comparison 1273 3 1
+true original signed source blocked only after ratio comparison 1923 2 1
+true original signed source blocked only after ratio comparison 2909 2 1
+true original signed source blocked only after ratio comparison 2956 2 1
+true original signed source blocked only after ratio comparison 3039 2 1
+true original signed source blocked only after ratio comparison 5104 1 1
+true original signed source blocked only after ratio comparison 5462 1 1
+true original signed source blocked only after ratio comparison 5617 1 1
+true original signed source blocked only after ratio comparison 7115 1 1
+true original signed source blocked only after ratio comparison 7758 1 1
+true original signed source blocked only after ratio comparison 7866 1 1
+actual old-survivor sign sample (comparison cycle, previous zero-target construction) 7837 {(False, True): 4200, (False, False): 3600, (True, True): 25, (True, False): 12} new 12
+
+@NMF_END
+@NMF_TEXT	["qa_ratio_cycle_shear43_h6_500.log",0,155]
+actual old-survivor sign sample (comparison cycle, previous zero-target construction) 500 {(False, True): 259, (False, False): 240, (True, True): 1} new 0
+
+@NMF_END
+@NMF_TEXT	["qa_ratio_real43.log",0,131]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 293523 0 7
+
+@NMF_END
+@NMF_TEXT	["qa_real_source_rectcone43_1757.log",0,1022]
+true masks 890 1 scaffold43 40883 0 121933  12
+true masks 890 1 rectcone43 40883 0 119021 24581/14947/4243/505 13
+PASS old full physical prefix census + monotonicity 890 1
+true masks 910 2 scaffold43 13680 0 25520  4
+true masks 910 2 rectcone43 13680 0 23661 3941/3618/995/144 4
+PASS old full physical prefix census + monotonicity 910 2
+true masks 988 2 scaffold43 29507 0 390745  44
+true masks 988 2 rectcone43 29507 0 373929 67285/65846/16433/2306 42
+PASS old full physical prefix census + monotonicity 988 2
+true masks 304 1 scaffold43 10678 0 318037  54
+true masks 304 1 rectcone43 10678 0 307882 86599/172648/18273/2319 54
+PASS old full physical prefix census + monotonicity 304 1
+true masks 309 3 scaffold43 9871 0 115107  15
+true masks 309 3 rectcone43 9871 0 113608 26812/62479/5247/642 18
+PASS old full physical prefix census + monotonicity 309 3
+true masks 496 7 scaffold43 8141 0 64287  9
+true masks 496 7 rectcone43 8141 0 58900 17458/11770/2582/497 9
+PASS old full physical prefix census + monotonicity 496 7
+
+@NMF_END
+@NMF_TEXT	["qa_rect49_hot_bool_1757.log",0,1058]
+hot global 0 1 1 unknown 1.6
+hot atom 0 1 1 unknown 1.6
+hot global 3 0 1 unknown 1.7
+hot atom 3 0 1 unknown 2.6
+hot atom 19 3 1 unknown 2.9
+hot global 12 1 1 unknown 3.0
+hot atom 12 0 1 unknown 3.7
+hot atom 12 1 1 unknown 2.5
+hot global 18 0 1 unknown 2.1
+hot atom 18 0 1 unknown 2.9
+hot global 18 1 1 unknown 2.1
+hot global 18 2 1 unknown 2.4
+hot atom 18 1 1 unknown 3.1
+hot atom 18 2 1 unknown 3.3
+hot global 22 0 1 unknown 2.1
+hot atom 22 0 1 unknown 3.2
+hot global 22 1 1 unknown 2.4
+hot global 22 3 1 unknown 2.4
+hot atom 22 1 1 unknown 3.3
+hot atom 22 2 1 unknown 3.3
+hot atom 22 3 1 unknown 3.7
+hot global 24 0 1 unknown 2.6
+hot atom 24 0 1 unknown 4.0
+hot global 24 1 1 unknown 2.6
+hot global 24 2 1 unknown 2.7
+hot atom 24 1 1 unknown 4.0
+hot global 24 3 1 unknown 2.7
+hot atom 24 2 1 unknown 3.0
+hot atom 24 3 1 unknown 3.7
+hot global 6 0 1 unknown 2.2
+hot atom 6 0 1 unknown 2.6
+hot global 6 1 1 unknown 2.2
+hot global 6 2 1 unknown 1.9
+hot atom 6 1 1 unknown 2.5
+hot global 6 3 1 unknown 1.8
+hot atom 6 2 1 unknown 2.5
+hot atom 6 3 1 unknown 2.5
+
+@NMF_END
+@NMF_TEXT	["qa_rect49_hot_major_1757.log",0,1059]
+hot atom 19 3 0 unsat 9.6
+hot global 33 0 0 unsat 6.7
+hot atom 33 1 0 unsat 11.8
+hot global 33 1 0 unsat 10.3
+hot global 33 2 0 unsat 6.9
+hot global 33 3 0 unsat 6.7
+hot atom 0 1 0 unsat 42.6
+hot global 0 1 0 unknown 92.8
+hot global 3 0 0 unknown 93.4
+hot atom 3 0 0 unknown 94.0
+hot global 12 1 0 unsat 20.1
+hot atom 12 0 0 unsat 34.3
+hot atom 12 1 0 unknown 94.6
+hot global 18 0 0 unsat 5.8
+hot atom 18 0 0 unsat 11.5
+hot global 18 1 0 unsat 9.1
+hot global 18 2 0 unsat 9.6
+hot atom 18 1 0 unsat 10.5
+hot atom 18 2 0 unsat 9.8
+hot global 22 0 0 unsat 23.3
+hot atom 22 0 0 unsat 32.9
+hot global 22 1 0 unsat 39.6
+hot atom 22 1 0 unsat 36.3
+hot atom 22 2 0 unsat 58.6
+hot atom 22 3 0 unsat 52.1
+hot global 24 2 0 unsat 32.5
+hot atom 24 0 0 unsat 41.1
+hot global 24 3 0 unsat 22.4
+hot atom 24 1 0 unsat 18.7
+hot atom 24 2 0 unknown 94.7
+hot atom 24 3 0 unsat 74.3
+hot global 6 0 0 unsat 65.0
+hot atom 6 0 0 unknown 94.2
+hot atom 6 1 0 unsat 36.2
+hot global 6 2 0 unknown 92.9
+hot atom 6 2 0 unsat 58.9
+hot global 6 3 0 unknown 92.9
+hot atom 6 3 0 unknown 93.8
+
+@NMF_END
+@NMF_TEXT	["qa_rect49_tree_current.log",0,2220]
+doublehub real global 0 1 5 unsat 21.5
+doublehub real global 3 0 5 unsat 29.8
+doublehub real atom 3 0 5 unsat 32.6
+doublehub real atom 12 1 5 unsat 14.6
+doublehub real atom 24 2 5 unsat 28.4
+doublehub real atom 1 2 5 unsat 14.5
+doublehub real atom 1 4 5 unsat 11.9
+doublehub real global 8 4 5 unsat 32.2
+doublehub real global 6 2 5 unsat 17.1
+doublehub real atom 6 0 5 unsat 18.2
+doublehub real atom 6 3 5 unsat 7.3
+doublehub real global 6 3 5 unsat 11.8
+doublehub real atom 10 0 5 unsat 23.1
+doublehub real global 10 5 5 unsat 30.0
+doublehub real atom 10 5 5 unsat 30.6
+doublehub real atom 4 11 5 unsat 6.9
+doublehub real global 4 2 5 unsat 12.0
+doublehub real atom 4 12 5 unknown 67.0
+doublehub real global 4 13 5 unknown 66.3
+doublehub real global 4 14 5 unsat 21.3
+doublehub real atom 4 14 5 unsat 26.9
+doublehub real global 4 16 5 unsat 27.3
+doublehub real global 4 18 5 unsat 19.1
+doublehub real atom 4 15 5 unsat 52.6
+doublehub real atom 4 16 5 unsat 32.5
+doublehub real atom 4 17 5 unsat 39.4
+doublehub real atom 4 18 5 unsat 25.3
+doublehub real atom 4 19 5 unknown 67.4
+doublehub real global 2 0 5 unsat 24.2
+doublehub real atom 2 0 5 unsat 27.5
+doublehub real global 2 1 5 unsat 12.7
+doublehub real atom 2 1 5 unsat 15.5
+doublehub real global 2 2 5 unsat 17.2
+doublehub real global 2 3 5 unsat 6.1
+doublehub real atom 2 2 5 unsat 24.7
+doublehub real global 2 4 5 unsat 21.9
+doublehub real atom 2 3 5 unsat 9.5
+doublehub real global 2 5 5 unsat 15.5
+doublehub real atom 2 4 5 unsat 28.8
+doublehub real global 2 6 5 unsat 26.1
+doublehub real atom 2 5 5 unsat 12.3
+doublehub real global 2 7 5 unsat 7.1
+doublehub real atom 2 6 5 unsat 21.7
+doublehub real global 2 8 5 unsat 28.6
+doublehub real atom 2 7 5 unsat 10.2
+doublehub real global 2 9 5 unsat 10.8
+doublehub real global 2 10 5 unsat 22.6
+doublehub real global 2 11 5 unsat 7.2
+doublehub real atom 2 8 5 unsat 40.6
+doublehub real atom 2 9 5 unsat 13.8
+doublehub real atom 2 10 5 unsat 21.2
+doublehub real atom 2 11 5 unsat 10.2
+doublehub real global 7 8 5 unsat 11.8
+doublehub real atom 7 8 5 unsat 26.5
+doublehub real global 7 10 5 unsat 26.6
+doublehub real atom 7 9 5 unsat 57.7
+doublehub real atom 7 10 5 unsat 48.2
+doublehub real atom 7 11 5 unsat 10.4
+
+@NMF_END
+@NMF_TEXT	["qa_rect49_tree_near2.log",0,4428]
+doublehub real atom 8 4 17 unsat 27.7
+doublehub real atom 8 5 17 unsat 6.9
+doublehub real atom 4 12 17 unsat 27.3
+doublehub real atom 4 19 17 unsat 32.3
+doublehub real global 4 13 17 unknown 111.1
+doublehub real global 2 7 17 unsat 7.8
+doublehub real atom 2 6 17 unsat 21.3
+doublehub real atom 2 7 17 unsat 8.8
+doublehub real global 2 8 17 unsat 27.7
+doublehub real global 2 9 17 unsat 9.2
+doublehub real atom 2 8 17 unsat 41.3
+doublehub real atom 2 9 17 unsat 16.0
+doublehub real global 2 10 17 unsat 53.2
+doublehub real atom 2 10 17 unsat 20.3
+doublehub real atom 2 11 17 unsat 9.0
+doublehub real global 7 8 17 unsat 16.1
+doublehub real atom 7 8 17 unsat 31.5
+doublehub real global 7 10 17 unsat 20.5
+doublehub real atom 7 9 17 unsat 17.8
+doublehub real atom 7 10 17 unsat 80.7
+doublehub real atom 7 11 17 unsat 40.8
+doublehub real global 5 0 17 unsat 9.5
+doublehub real global 5 1 17 unsat 12.0
+doublehub real atom 5 0 17 unsat 26.8
+doublehub real global 5 2 17 unsat 11.9
+doublehub real atom 5 1 17 unsat 9.7
+doublehub real global 5 3 17 unsat 8.4
+doublehub real global 5 4 17 unsat 7.9
+doublehub real atom 5 2 17 unsat 12.2
+doublehub real global 5 5 17 unsat 10.8
+doublehub real atom 5 3 17 unsat 10.3
+doublehub real global 5 6 17 unsat 10.1
+doublehub real atom 5 4 17 unsat 12.7
+doublehub real global 5 7 17 unsat 15.8
+doublehub real atom 5 5 17 unsat 9.7
+doublehub real global 5 8 17 unsat 7.3
+doublehub real atom 5 6 17 unsat 6.9
+doublehub real atom 5 7 17 unsat 20.9
+doublehub real global 5 9 17 unsat 26.1
+doublehub real global 5 10 17 unsat 6.9
+doublehub real atom 5 8 17 unsat 8.2
+doublehub real global 5 11 17 unsat 12.5
+doublehub real global 5 12 17 unsat 6.0
+doublehub real atom 5 9 17 unsat 19.2
+doublehub real global 5 13 17 unsat 6.4
+doublehub real atom 5 10 17 unsat 17.3
+doublehub real global 5 14 17 unsat 35.1
+doublehub real atom 5 11 17 unsat 20.8
+doublehub real global 5 15 17 unsat 10.4
+doublehub real atom 5 12 17 unsat 7.1
+doublehub real atom 5 13 17 unsat 11.9
+doublehub real global 5 16 17 unsat 21.0
+doublehub real atom 5 14 17 unsat 10.2
+doublehub real global 5 17 17 unsat 11.4
+doublehub real atom 5 15 17 unsat 8.4
+doublehub real global 5 18 17 unsat 19.5
+doublehub real global 5 19 17 unsat 9.1
+doublehub real atom 5 16 17 unsat 37.9
+doublehub real global 5 20 17 unsat 27.0
+doublehub real global 5 21 17 unsat 7.6
+doublehub real atom 5 17 17 unsat 17.9
+doublehub real global 5 22 17 unsat 25.0
+doublehub real global 5 23 17 unsat 8.3
+doublehub real atom 5 18 17 unsat 36.4
+doublehub real global 5 24 17 unsat 45.8
+doublehub real atom 5 19 17 unsat 64.7
+doublehub real global 5 25 17 unsat 26.5
+doublehub real global 5 26 17 unsat 9.3
+doublehub real global 5 27 17 unsat 7.0
+doublehub real atom 5 20 17 unsat 37.8
+doublehub real atom 5 21 17 unsat 45.7
+doublehub real atom 5 22 17 unsat 21.7
+doublehub real atom 5 23 17 unsat 40.5
+doublehub real atom 5 24 17 unsat 28.7
+doublehub real atom 5 25 17 unsat 37.1
+doublehub real atom 5 26 17 unsat 33.8
+doublehub real atom 5 27 17 unsat 14.0
+doublehub real global 11 0 17 unsat 26.2
+doublehub real atom 11 0 17 unsat 30.5
+doublehub real global 11 1 17 unsat 18.4
+doublehub real global 11 2 17 unsat 5.3
+doublehub real atom 11 1 17 unsat 21.7
+doublehub real global 11 3 17 unsat 31.6
+doublehub real atom 11 2 17 unsat 28.3
+doublehub real global 11 4 17 unsat 6.4
+doublehub real global 11 5 17 unsat 9.7
+doublehub real atom 11 3 17 unsat 29.4
+doublehub real atom 11 4 17 unsat 13.4
+doublehub real global 11 6 17 unsat 63.8
+doublehub real atom 11 5 17 unsat 34.4
+doublehub real global 11 7 17 unsat 7.6
+doublehub real atom 11 6 17 unsat 27.7
+doublehub real global 11 8 17 unsat 26.9
+doublehub real global 11 9 17 unsat 8.3
+doublehub real atom 11 7 17 unsat 10.0
+doublehub real global 11 10 17 unsat 7.4
+doublehub real global 11 11 17 unsat 11.6
+doublehub real global 11 12 17 unsat 7.7
+doublehub real atom 11 8 17 unsat 41.0
+doublehub real atom 11 9 17 unsat 18.2
+doublehub real global 11 13 17 unsat 37.3
+doublehub real global 11 14 17 unsat 8.3
+doublehub real atom 11 10 17 unsat 16.0
+doublehub real global 11 15 17 unsat 10.9
+doublehub real global 11 16 17 unsat 13.4
+doublehub real atom 11 11 17 unsat 19.5
+doublehub real global 11 17 17 unsat 8.6
+doublehub real atom 11 12 17 unsat 10.2
+doublehub real atom 11 13 17 unsat 30.7
+doublehub real atom 11 14 17 unsat 11.6
+doublehub real atom 11 16 17 unsat 16.8
+doublehub real atom 11 17 17 unsat 14.3
+
+@NMF_END
+@NMF_TEXT	["qa_rect_cone_minor43.log",0,219]
+PASS 770 signed physical+random full masks and every prefix, two complete independent actual children; exclusions 680 before final 490 {'heldout physical': 400, 'random': 280, 'positive common-coordinate controls': 90}
+
+@NMF_END
+@NMF_TEXT	["qa_rectangular_global_1757.log",0,1592]
+separate labelled orbit lists agree 9 2
+ind real degree 9 0 / 2 unsat 2132099 7.3
+ind real degree 9 1 / 2 unsat 2122181 10.1
+separate labelled orbit lists agree 0 2
+ind real degree 0 0 / 2 unsat 1895066 4.8
+ind real degree 0 1 / 2 unknown 1885148 18.3
+separate labelled orbit lists agree 3 2
+ind real degree 3 0 / 2 unknown 2066383 18.1
+ind real degree 3 1 / 2 unsat 2076301 5.5
+separate labelled orbit lists agree 19 4
+ind real degree 19 0 / 4 unsat 2382906 5.1
+ind real degree 19 1 / 4 unsat 2382416 5.8
+ind real degree 19 2 / 4 unsat 2382779 5.9
+ind real degree 19 3 / 4 unsat 2306449 7.6
+separate labelled orbit lists agree 12 2
+ind real degree 12 0 / 2 unsat 2401184 7.4
+ind real degree 12 1 / 2 unknown 2391266 18.4
+separate labelled orbit lists agree 22 4
+ind real degree 22 0 / 4 unknown 2838059 18.4
+ind real degree 22 1 / 4 unknown 2827516 18.4
+ind real degree 22 2 / 4 unsat 2817598 16.8
+ind real degree 22 3 / 4 unsat 2828141 17.0
+separate labelled orbit lists agree 33 4
+ind real degree 33 0 / 4 unsat 2617675 7.8
+ind real degree 33 1 / 4 unsat 2610258 9.8
+ind real degree 33 2 / 4 unsat 2605400 7.5
+ind real degree 33 3 / 4 unsat 2599689 7.7
+separate labelled orbit lists agree 24 4
+ind real degree 24 0 / 4 unsat 2808353 8.8
+ind real degree 24 1 / 4 unsat 2808353 8.7
+ind real degree 24 2 / 4 unknown 2798435 18.3
+ind real degree 24 3 / 4 unknown 2798435 18.3
+separate labelled orbit lists agree 6 4
+ind real degree 6 0 / 4 unknown 2120611 18.2
+ind real degree 6 1 / 4 unsat 2130529 7.0
+ind real degree 6 2 / 4 unknown 2069406 18.1
+ind real degree 6 3 / 4 unknown 2069406 18.4
+
+@NMF_END
+@NMF_TEXT	["qa_rectangular_substitution_rational.log",0,170]
+PASS rational two-donor thin-minor supplementation 544 instances, 24456 original observations vs 24444 charged; includes both-donor-free 28 and both-donors-known rows 39
+
+@NMF_END
+@NMF_TEXT	["qa_rectangular_thin49_roles_1757.log",0,2269]
+word 0 true roles 2 without/with extra common leaf 2 0
+word 1 true roles 6 without/with extra common leaf 6 0
+word 2 true roles 12 without/with extra common leaf 12 0
+word 3 true roles 2 without/with extra common leaf 2 0
+word 4 true roles 20 without/with extra common leaf 12 8
+word 5 true roles 28 without/with extra common leaf 14 14
+word 6 true roles 4 without/with extra common leaf 2 2
+word 7 true roles 12 without/with extra common leaf 6 6
+word 8 true roles 6 without/with extra common leaf 4 2
+word 9 true roles 2 without/with extra common leaf 2 0
+word 10 true roles 8 without/with extra common leaf 8 0
+word 11 true roles 18 without/with extra common leaf 18 0
+word 12 true roles 2 without/with extra common leaf 2 0
+word 13 true roles 41 without/with extra common leaf 18 23
+word 14 true roles 49 without/with extra common leaf 22 27
+word 15 true roles 11 without/with extra common leaf 6 5
+word 16 true roles 31 without/with extra common leaf 14 17
+word 17 true roles 9 without/with extra common leaf 6 3
+word 18 true roles 3 without/with extra common leaf 0 3
+word 19 true roles 4 without/with extra common leaf 3 1
+word 20 true roles 8 without/with extra common leaf 4 4
+word 21 true roles 8 without/with extra common leaf 4 4
+word 22 true roles 4 without/with extra common leaf 4 0
+word 23 true roles 12 without/with extra common leaf 12 0
+word 24 true roles 4 without/with extra common leaf 4 0
+word 25 true roles 20 without/with extra common leaf 12 8
+word 26 true roles 34 without/with extra common leaf 16 18
+word 27 true roles 16 without/with extra common leaf 8 8
+word 28 true roles 20 without/with extra common leaf 12 8
+word 29 true roles 28 without/with extra common leaf 14 14
+word 30 true roles 6 without/with extra common leaf 0 6
+word 31 true roles 8 without/with extra common leaf 7 1
+word 32 true roles 20 without/with extra common leaf 10 10
+word 33 true roles 4 without/with extra common leaf 4 0
+word 34 true roles 20 without/with extra common leaf 10 10
+word 35 true roles 7 without/with extra common leaf 4 3
+word 36 true roles 9 without/with extra common leaf 5 4
+word 37 true roles 4 without/with extra common leaf 3 1
+word 38 true roles 6 without/with extra common leaf 4 2
+word 39 true roles 9 without/with extra common leaf 5 4
+
+@NMF_END
+@NMF_TEXT	["qa_rectangular_thin49_signed_1757.log",0,4342]
+rect physical 0 0 / 2 mode 1 unknown 1708005 12.9
+rect physical 0 1 / 2 mode 1 unknown 1710833 12.7
+rect physical full degree 0 {'unknown': 2}
+rect physical 3 0 / 2 mode 1 unknown 1855026 13.2
+rect physical 3 1 / 2 mode 1 unknown 1852198 12.6
+rect physical full degree 3 {'unknown': 2}
+rect physical 9 0 / 2 mode 1 unknown 1895040 13.2
+rect physical 9 1 / 2 mode 1 unknown 1897870 13.2
+rect physical full degree 9 {'unknown': 2}
+rect physical 12 0 / 2 mode 1 unknown 2106691 13.2
+rect physical 12 1 / 2 mode 1 unknown 2109521 12.8
+rect physical full degree 12 {'unknown': 2}
+rect physical 18 0 / 3 mode 1 unknown 2213434 13.5
+rect physical 18 1 / 3 mode 1 unknown 2213436 12.9
+rect physical 18 2 / 3 mode 1 unknown 2212577 13.0
+rect physical full degree 18 {'unknown': 3}
+rect physical 6 0 / 4 mode 1 unknown 1905919 12.7
+rect physical 6 1 / 4 mode 1 unknown 1903195 13.1
+rect physical 6 2 / 4 mode 1 unknown 1870702 13.0
+rect physical 6 3 / 4 mode 1 unknown 1870702 12.9
+rect physical full degree 6 {'unknown': 4}
+rect physical 19 0 / 4 mode 1 unsat 2091504 11.8
+rect physical 19 1 / 4 mode 1 unsat 2094699 11.5
+rect physical 19 2 / 4 mode 1 unsat 2098753 10.4
+rect physical 19 3 / 4 mode 1 unknown 2048783 13.2
+rect physical full degree 19 {'unsat': 3, 'unknown': 1}
+rect physical 22 0 / 4 mode 1 unknown 2445688 13.5
+rect physical 22 1 / 4 mode 1 unknown 2436416 13.0
+rect physical 22 2 / 4 mode 1 unknown 2439246 13.8
+rect physical 22 3 / 4 mode 1 unknown 2448520 14.0
+rect physical full degree 22 {'unknown': 4}
+rect physical 24 0 / 4 mode 1 unknown 2425302 13.1
+rect physical 24 1 / 4 mode 1 unknown 2425300 13.6
+rect physical 24 2 / 4 mode 1 unknown 2428132 13.5
+rect physical 24 3 / 4 mode 1 unknown 2428130 13.2
+rect physical full degree 24 {'unknown': 4}
+rect physical 33 0 / 4 mode 1 unsat 2322526 11.0
+rect physical 33 1 / 4 mode 1 unknown 2317537 13.3
+rect physical 33 2 / 4 mode 1 unsat 2315123 10.7
+rect physical 33 3 / 4 mode 1 unsat 2311852 11.4
+rect physical full degree 33 {'unsat': 3, 'unknown': 1}
+rect physical 37 0 / 4 mode 1 unknown 2757549 14.0
+rect physical 37 1 / 4 mode 1 unknown 2755527 13.9
+rect physical 37 2 / 4 mode 1 unknown 2755201 14.3
+rect physical 37 3 / 4 mode 1 unknown 2729413 14.0
+rect physical full degree 37 {'unknown': 4}
+rect physical 8 0 / 6 mode 1 unknown 1954030 13.3
+rect physical 8 1 / 6 mode 1 unknown 1953934 12.5
+rect physical 8 2 / 6 mode 1 unknown 1951266 13.3
+rect physical 8 3 / 6 mode 1 unknown 1956462 13.2
+rect physical 8 4 / 6 mode 1 unknown 1919771 12.9
+rect physical 8 5 / 6 mode 1 unknown 1919743 12.6
+rect physical full degree 8 {'unknown': 6}
+rect physical 4 0 / 20 mode 1 unknown 1851337 12.6
+rect physical 4 1 / 20 mode 1 unknown 1852196 12.8
+rect physical 4 2 / 20 mode 1 unknown 1875496 12.6
+rect physical 4 3 / 20 mode 1 unknown 1875490 13.2
+rect physical 4 4 / 20 mode 1 unknown 1864328 13.0
+rect physical 4 5 / 20 mode 1 unknown 1864330 12.5
+rect physical 4 6 / 20 mode 1 unknown 1861642 12.7
+rect physical 4 7 / 20 mode 1 unknown 1861632 13.0
+rect physical 4 8 / 20 mode 1 unknown 1878178 13.3
+rect physical 4 9 / 20 mode 1 unknown 1878180 13.5
+rect physical 4 10 / 20 mode 1 unknown 1849504 13.2
+rect physical 4 11 / 20 mode 1 unknown 1848631 12.9
+rect physical 4 12 / 20 mode 1 unknown 1820167 12.9
+rect physical 4 13 / 20 mode 1 unknown 1820167 12.6
+rect physical 4 14 / 20 mode 1 unknown 1819308 12.6
+rect physical 4 15 / 20 mode 1 unknown 1819310 13.0
+rect physical 4 16 / 20 mode 1 unknown 1819308 13.3
+rect physical 4 17 / 20 mode 1 unknown 1819310 12.2
+rect physical 4 18 / 20 mode 1 unknown 1827130 12.3
+rect physical 4 19 / 20 mode 1 unknown 1827132 12.7
+rect physical full degree 4 {'unknown': 20}
+rect physical 2 0 / 12 mode 1 unknown 1810366 13.1
+rect physical 2 1 / 12 mode 1 unknown 1811225 12.3
+rect physical 2 2 / 12 mode 1 unknown 1847327 12.0
+rect physical 2 3 / 12 mode 1 unknown 1847329 13.1
+rect physical 2 4 / 12 mode 1 unknown 1829832 12.6
+rect physical 2 5 / 12 mode 1 unknown 1829834 13.1
+rect physical 2 6 / 12 mode 1 unknown 1827002 12.9
+rect physical 2 7 / 12 mode 1 unknown 1827004 12.8
+rect physical 2 8 / 12 mode 1 unknown 1850157 12.9
+rect physical 2 9 / 12 mode 1 unknown 1850159 12.3
+rect physical 2 10 / 12 mode 1 unknown 1808393 12.6
+rect physical 2 11 / 12 mode 1 unknown 1807536 13.5
+rect physical full degree 2 {'unknown': 12}
+
+@NMF_END
+@NMF_TEXT	["qa_rectangular_thin49_signed_light_1757.log",0,1315]
+rect physical 0 0 / 2 mode 0 unsat 1249921 10.5
+rect physical 0 1 / 2 mode 0 unknown 1252327 30.0
+rect physical full degree 0 {'unsat': 1, 'unknown': 1}
+rect physical 3 0 / 2 mode 0 unknown 1394412 29.5
+rect physical 3 1 / 2 mode 0 unsat 1392006 24.1
+rect physical full degree 3 {'unknown': 1, 'unsat': 1}
+rect physical 12 0 / 2 mode 0 unknown 1642300 30.0
+rect physical 12 1 / 2 mode 0 unknown 1644708 30.3
+rect physical full degree 12 {'unknown': 2}
+rect physical 9 0 / 2 mode 0 unsat 1433491 9.4
+rect physical 9 1 / 2 mode 0 unsat 1435899 28.4
+rect physical full degree 9 {'unsat': 2}
+rect physical 6 0 / 4 mode 0 unknown 1446115 30.1
+rect physical 6 1 / 4 mode 0 unknown 1443849 29.9
+rect physical 6 2 / 4 mode 0 unknown 1404879 29.7
+rect physical 6 3 / 4 mode 0 unknown 1404879 29.7
+rect physical full degree 6 {'unknown': 4}
+rect physical 22 0 / 4 mode 0 unknown 1976271 31.0
+rect physical 22 1 / 4 mode 0 unknown 1967068 31.0
+rect physical 22 2 / 4 mode 0 unknown 1969476 30.7
+rect physical 22 3 / 4 mode 0 unknown 1978681 31.1
+rect physical full degree 22 {'unknown': 4}
+rect physical 33 0 / 4 mode 0 unsat 1856084 8.2
+rect physical 33 1 / 4 mode 0 unsat 1851072 13.0
+rect physical 33 2 / 4 mode 0 unsat 1848645 12.5
+rect physical 33 3 / 4 mode 0 unsat 1845361 9.1
+rect physical full degree 33 {'unsat': 4}
+
+@NMF_END
+@NMF_TEXT	["qa_recursive_boundary49_1557.log",0,279]
+replayed original 511 initial coarse new degree eliminations [] internal Counter({'true49_paid5_children_rescanned': 61688, 'candidate_terminals_lost_in_this_initial_profile': 0}) distinct memoized equality branches CacheInfo(hits=3410, misses=6375, maxsize=None, currsize=6375)
+
+@NMF_END
+@NMF_TEXT	["qa_retry_49_scaffold_1657_24s.log",0,2435]
+old global geometric classes 375 6 7 unsat 10.0
+true only retry 375 unknown by independent encoding [0, 0]
+renewed finite 487 2 24000 unsat
+true only retry 487 unknown by independent encoding [0, 0]
+old global geometric classes 264 5 6 unknown 26.0
+renewed finite 264 7 24000 unsat
+true only retry 264 unknown by independent encoding [1, 0]
+renewed finite 268 5 24000 unsat
+renewed finite 268 6 24000 unsat
+renewed finite 268 7 24000 unsat
+true only retry 268 unknown by independent encoding [0, 0]
+renewed finite 459 6 24000 unsat
+renewed finite 459 10 24000 unsat
+renewed finite 459 11 24000 unsat
+renewed finite 459 12 24000 unsat
+true only retry 459 unknown by independent encoding [0, 0]
+renewed finite 460 3 24000 unsat
+renewed finite 460 8 24000 unsat
+renewed finite 460 9 24000 unsat
+renewed finite 460 10 24000 unsat
+renewed finite 460 12 24000 unsat
+renewed finite 460 13 24000 unsat
+renewed finite 460 14 24000 unsat
+true only retry 460 unknown by independent encoding [0, 0]
+renewed finite 384 6 24000 unsat
+renewed finite 384 11 24000 unsat
+true only retry 384 unknown by independent encoding [0, 0]
+old global geometric classes 333 0 6 unsat 20.3
+old global geometric classes 333 1 6 unsat 19.6
+renewed finite 333 6 24000 unknown
+renewed finite 333 7 24000 unknown
+true only retry 333 unknown by independent encoding [0, 2]
+old global geometric classes 380 5 14 unsat 16.1
+old global geometric classes 380 10 14 unknown 26.4
+renewed finite 380 6 24000 unsat
+renewed finite 380 9 24000 unsat
+true only retry 380 unknown by independent encoding [1, 0]
+old global geometric classes 383 2 14 unsat 19.8
+old global geometric classes 383 3 14 unsat 21.6
+old global geometric classes 383 4 14 unsat 25.5
+old global geometric classes 383 5 14 unknown 25.9
+old global geometric classes 383 11 14 unsat 11.5
+old global geometric classes 383 13 14 unknown 25.9
+renewed finite 383 3 24000 unsat
+renewed finite 383 12 24000 unsat
+renewed finite 383 13 24000 unsat
+renewed finite 383 14 24000 unsat
+renewed finite 383 15 24000 unsat
+renewed finite 383 16 24000 unknown
+renewed finite 383 17 24000 unsat
+renewed finite 383 18 24000 unsat
+true only retry 383 unknown by independent encoding [2, 1]
+old global geometric classes 489 1 8 unsat 17.3
+renewed finite 489 0 24000 unsat
+renewed finite 489 7 24000 unsat
+renewed finite 489 8 24000 unsat
+renewed finite 489 9 24000 unsat
+true only retry 489 unknown by independent encoding [0, 0]
+
+@NMF_END
+@NMF_TEXT	["qa_scaffold43_native.log",0,345]
+PASS: independent row-set full predicate vs native bit-coded prefixes; no viable full geometry rejected at any prefix. 6524 {'actual entirely non-training': 1458, 'random normalized': 2183, 'random normalized transposed': 2183, 'independent physical reorder': 700} {'possible': 4266, 'detected before full': 2212, 'full theorem excludes': 2258}
+
+@NMF_END
+@NMF_TEXT	["qa_scaffold_signed_front49_1657.log",0,6401]
+original 363 arm roles 1 2 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 363 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 390 arm roles 1 2 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 390 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 391 arm roles 1 2 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 391 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 392 arm roles 1 2 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 392 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 440 arm roles 1 2 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 440 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 487 arm roles 1 3 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 487 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 488 arm roles 1 3 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 488 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 445 arm roles 1 3 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 445 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 264 arm roles 1 8 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 264 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 265 arm roles 1 8 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 265 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 268 arm roles 1 8 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 268 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 375 arm roles 1 9 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 375 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 376 arm roles 1 10 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 376 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 379 arm roles 1 12 boundary statistics {'boundaries': 80, 'seven_rows_nonempty': 80} left 0
+original 379 arm roles 2 12 boundary statistics {'boundaries': 80, 'seven_rows_nonempty': 80} left 0
+original 379 arm roles 3 12 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 379 OPEN {'boundaries': 162, 'seven_rows_nonempty': 162, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 380 arm roles 1 19 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 380 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 383 arm roles 1 19 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 383 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 384 arm roles 1 12 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 384 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 333 arm roles 1 8 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 333 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 454 arm roles 1 13 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 454 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 457 arm roles 1 15 boundary statistics {'boundaries': 80, 'seven_rows_nonempty': 80} left 0
+original 457 arm roles 2 15 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 457 OPEN {'boundaries': 82, 'seven_rows_nonempty': 82, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 459 arm roles 1 15 boundary statistics {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 459 OPEN {'boundaries': 3, 'seven_rows_nonempty': 3, 'all_columns_nonempty': 3, 'physical_cell_AC': 1}
+original 460 arm roles 1 15 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 460 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+original 489 arm roles 1 11 boundary statistics {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1} left 1
+SIGNED FRONT 489 OPEN {'boundaries': 2, 'seven_rows_nonempty': 2, 'all_columns_nonempty': 2, 'physical_cell_AC': 1}
+strict []
+
+@NMF_END
+@NMF_TEXT	["qa_search_normal5.log",0,55]
+FOUND 5 16546 3 (7, 13, 22, 28) (6, 12, 16) (5, 8, 20)
+
+@NMF_END
+@NMF_TEXT	["qa_selfscaled_shear43_h6_130.log",0,698]
+self-scaled restored row+col 6 83 7 joint guards 2
+self-scaled restored row+col 6 255 6 joint guards 4
+self-scaled restored row+col 6 258 5 joint guards 2
+self-scaled restored row+col 6 263 5 joint guards 1
+self-scaled restored row+col 6 283 5 joint guards 1
+self-scaled restored row+col 6 284 5 joint guards 1
+self-scaled restored row+col 6 289 5 joint guards 1
+self-scaled restored row+col 6 295 5 joint guards 4
+self-scaled restored row+col 6 311 5 joint guards 2
+self-scaled restored row+col 6 323 5 joint guards 1
+self-scaled restored row+col 6 331 5 joint guards 1
+frozen physical CEGAR sources 6 130 Counter({('sat', True): 82, ('sat', False): 34, ('unsat', True): 11, ('unsat', False): 3})
+
+@NMF_END
+@NMF_TEXT	["qa_selfscaled_shear43_independent.log",0,520]
+PASS full independent all-sign source checker plus direct rational nonnegative products {'all_sources': 11, 'strict_sources': 1, 'strict_occurrences': 6, 'all_recipes': 20, 'actual_observed_cells': 1566, 'strict_rescalings_0<theta<1': 45, 'recursive_zero_donors': 0, 'multiple_non_target_positive_corrections': 0} physical source ids [(83, 7, False), (255, 6, True), (258, 5, False), (263, 5, False), (283, 5, False), (284, 5, False), (289, 5, False), (295, 5, False), (311, 5, False), (323, 5, False), (331, 5, False)]
+
+@NMF_END
+@NMF_TEXT	["qa_shared_axis43.log",0,128]
+PASS 22283 ternary masks/value choices and 169677 observed exact rational entries after shared columns plus private coordinates
+
+@NMF_END
+@NMF_TEXT	["qa_shared_basis_one.log",0,462]
+strict positive target closure gap cascade 1 2
+strict positive target closure gap cascade 2 3
+strict positive target closure gap cascade 3 4
+strict positive target closure gap cascade 4 5
+strict positive target closure gap cascade 5 6
+strict positive target closure gap cascade 6 7
+PASS exact rational-linear closure reduction vs independent simultaneous bilinear solver, random [NO,YES]= [144, 117] + 6 unbounded depth examples and fixed positive/omitted cases
+
+@NMF_END
+@NMF_TEXT	["qa_shared_color_real43.log",0,135]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 330415 30732 5
+
+@NMF_END
+@NMF_TEXT	["qa_shared_critical43.log",0,298]
+PASS each clause before and after compression against one concrete signed assignment on all critical descendants and all shared star paths: 4848 actual shapes 4848 universally proved 0 critical stages 18116 bounded SAT nodes 57191 giveup-as-possible 0 reduced clauses 611852 transported XORs 69129
+
+@NMF_END
+@NMF_TEXT	["qa_shared_critical_z3.log",0,2395]
+9x9_335_228_d4_m8 (True, True, True, 3) [178, 356, 424, 464, 59, 481, 334, 220, 471]
+9x9_335_228_d4_m8 (True, True, True, 3) [202, 300, 464, 480, 339, 185, 422, 124, 471]
+9x9_335_228_d4_m8 (True, True, False, 3) [202, 300, 464, 480, 355, 185, 310, 220, 471]
+9x9_335_228_d4_m8 (True, True, False, 3) [210, 340, 432, 480, 107, 409, 302, 236, 471]
+9x9_335_228_d4_m8 (True, True, False, 3) [270, 308, 464, 480, 355, 185, 218, 236, 471]
+9x9_335_228_d4_m8 (True, False, False, 4) [353, 420, 456, 240, 403, 174, 370, 348, 223]
+9x9_335_228_d4_m8 (True, True, False, 4) [387, 300, 452, 456, 241, 158, 370, 496, 127]
+9x9_335_228_d4_m8 (True, True, True, 4) [387, 452, 456, 368, 241, 158, 370, 428, 127]
+9x9_335_228_d4_m8 (True, False, False, 3) [402, 172, 368, 480, 355, 185, 94, 460, 471]
+9x9_335_228_d4_m8 (True, True, True, 3) [402, 204, 308, 480, 171, 465, 110, 376, 471]
+9x9_335_228_d4_m8 (True, False, False, 4) [417, 356, 456, 432, 339, 302, 242, 220, 223]
+9x9_335_228_d4_m8 (True, False, False, 4) [449, 356, 424, 240, 307, 110, 466, 412, 223]
+9x9_335_228_d4_m8 (True, False, False, 4) [449, 356, 424, 464, 307, 334, 242, 188, 223]
+9x9_335_228_d4_m8 (True, True, True, 3) [450, 108, 408, 480, 155, 361, 310, 244, 471]
+9x9_335_228_d4_m8 (True, True, True, 3) [60, 396, 464, 480, 91, 425, 230, 370, 471]
+9x9_718_537_d4_m8 (True, True, True, 3) [336, 448, 420, 184, 482, 119, 489, 350, 414]
+9x9_718_537_d4_m8 (True, False, False, 3) [392, 352, 180, 464, 314, 467, 237, 350, 486]
+9x9_718_537_d4_m8 (True, True, False, 4) [416, 448, 180, 344, 370, 343, 235, 462, 444]
+9x9_534_537_d4_m8 (True, True, True, 3) [392, 344, 480, 110, 342, 434, 436, 411, 237]
+9x9_534_537_d4_m8 (True, True, False, 3) [448, 360, 432, 241, 230, 410, 412, 303, 350]
+9x9_477_1738_d4_m8 (True, True, False, 2) [224, 344, 424, 464, 309, 206, 310, 235, 478]
+9x9_477_1738_d4_m8 (True, False, False, 2) [392, 212, 120, 480, 433, 302, 370, 207, 478]
+9x9_477_1738_d4_m8 (True, False, False, 2) [392, 212, 368, 480, 185, 302, 122, 455, 478]
+9x9_477_1738_d4_m8 (True, False, False, 2) [400, 216, 360, 480, 61, 398, 118, 483, 478]
+9x9_477_1738_d4_m8 (True, True, False, 2) [416, 452, 216, 360, 369, 62, 434, 207, 478]
+9x9_477_1738_d4_m8 (True, False, False, 2) [448, 408, 232, 368, 91, 421, 422, 350, 254]
+PASS independent all-state physical-label SMT 26 Counter({(True, False, False): 10, (True, True, True): 8, (True, True, False): 8})
+
+@NMF_END
+@NMF_TEXT	["qa_shared_real43.log",0,135]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 449056 18636 2
+
+@NMF_END
+@NMF_TEXT	["qa_shared_zero_forest_rational.log",0,496]
+physical 4x5 mixed nonproportional pair; determinant -7 T 7/2 basis [[Fraction(1, 1), Fraction(0, 1), Fraction(17, 7), Fraction(20, 7), Fraction(34, 21)], [Fraction(0, 1), Fraction(7, 2), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)]] row multipliers [[Fraction(1, 1), Fraction(4, 7)], [Fraction(18, 17), Fraction(10, 7)]]
+PASS exact rationals random shared-zero forests 992 positive/zero target observations 19889 and cyclic countertest: all pairs pass, joint cross-products 1 and 2 disagree.
+
+@NMF_END
+@NMF_TEXT	["qa_shear_original43_active.log",0,603]
+true residue 18 0
+true residue 18 1
+true residue 18 2
+true residue 18 3
+true residue 18 4
+true residue 18 5
+true residue 18 6
+true residue 18 7
+TRUE WORD 9x9 18 [35967688, 77041, 7947, 6534, 0, 15075]
+true residue 442 0
+true residue 442 1
+true residue 442 2
+true residue 442 3
+true residue 442 4
+true residue 442 5
+true residue 442 6
+true residue 442 7
+TRUE WORD 9x9 442 [3496953, 67, 10, 6, 0, 15788]
+true residue 538 0
+true residue 538 1
+true residue 538 2
+true residue 538 3
+true residue 538 4
+true residue 538 5
+true residue 538 6
+true residue 538 7
+TRUE WORD 9x9 538 [5024068, 78, 10, 8, 0, 43492]
+
+@NMF_END
+@NMF_TEXT	["qa_shortened_crossed_thin49_1627.log",0,542]
+actual labelled common-row index,degree,left-only,right-only,neither [[1, 6, 10, 10, 50], [2, 6, 10, 10, 50], [3, 6, 10, 10, 50], [4, 6, 10, 10, 50], [5, 6, 10, 10, 50], [6, 5, 35, 35, 0], [7, 5, 35, 35, 0], [8, 4, 0, 0, 70], [9, 3, 10, 10, 50]]
+PASS: 9*70=630 signed-independent labelled double-six partitions, no admissible complementary pair; both mixed-degree arms then undo one row by the crossed singleton/free-source proof
+baseline 509 distinct crossed words excluded here 1 surviving 508 {(11, 11): 134, (10, 11): 261, (10, 10): 113}
+
+@NMF_END
+@NMF_TEXT	["qa_sign_mark_family43.log",0,157]
+tournament planted 4448 thin-pairs 2279
+count 40 thin-pair 14 sub 52 probes 6328
+PASS independent actual hard-marker data vs every tested labelled subfamily
+
+@NMF_END
+@NMF_TEXT	["qa_signbudget_real43.log",0,134]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 311468 1468 7
+
+@NMF_END
+@NMF_TEXT	["qa_signed_cube_profiles.log",0,805]
+PASS degree 2 xor graphs 2 (bipartite 2), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 3 xor graphs 8 (bipartite 7), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 4 xor graphs 64 (bipartite 41), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 5 xor graphs 1024 (bipartite 376), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 6 xor graphs 32768 (bipartite 5177), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 7 xor graphs 2097152 (bipartite 103237), all degree/per-vertex score entries identical to exhaustive signage
+PASS degree 8 xor graphs 250000 (bipartite 126386), all degree/per-vertex score entries identical to exhaustive signage
+
+@NMF_END
+@NMF_TEXT	["qa_signed_scaffold_terminal49_1657.log",0,8970]
+440 0 2 unsat bytes 1111745 sec 5.8
+440 1 2 unsat bytes 1112491 sec 4.2
+AUDIT complete degree word 440 EXCLUDED {'unsat': 2}
+454 0 13 unsat bytes 1042907 sec 5.6
+454 1 13 unsat bytes 1042832 sec 5.5
+454 2 13 unsat bytes 1046161 sec 5.4
+454 3 13 unsat bytes 1045307 sec 5.8
+454 4 13 unsat bytes 1045232 sec 5.1
+454 5 13 unsat bytes 1046717 sec 5.0
+454 6 13 unsat bytes 1046161 sec 4.4
+454 7 13 unsat bytes 1045382 sec 5.1
+454 8 13 unsat bytes 1044526 sec 5.0
+454 9 13 unsat bytes 1044528 sec 5.1
+454 10 13 unsat bytes 1044451 sec 5.6
+454 11 13 unsat bytes 1045232 sec 5.2
+454 12 13 unsat bytes 1045936 sec 4.8
+AUDIT complete degree word 454 EXCLUDED {'unsat': 13}
+457 0 15 unsat bytes 1037950 sec 4.8
+457 1 15 unsat bytes 1037132 sec 5.6
+457 2 15 unsat bytes 1037093 sec 5.0
+457 3 15 unsat bytes 1038614 sec 4.8
+457 4 15 unsat bytes 1036745 sec 4.5
+457 5 15 unsat bytes 1035929 sec 6.0
+457 6 15 unsat bytes 1035892 sec 4.7
+457 7 15 unsat bytes 1037415 sec 5.8
+457 8 15 unsat bytes 1036787 sec 4.4
+457 9 15 unsat bytes 1036020 sec 4.3
+457 10 15 unsat bytes 1035188 sec 4.7
+457 11 15 unsat bytes 1035202 sec 4.9
+457 12 15 unsat bytes 1035149 sec 4.2
+457 13 15 unsat bytes 1035942 sec 4.7
+457 14 15 unsat bytes 1036670 sec 5.3
+AUDIT complete degree word 457 EXCLUDED {'unsat': 15}
+363 0 2 unsat bytes 1143608 sec 6.1
+363 1 2 unsat bytes 1144304 sec 6.9
+AUDIT complete degree word 363 EXCLUDED {'unsat': 2}
+390 0 2 unsat bytes 1143576 sec 5.6
+390 1 2 unsat bytes 1144478 sec 5.7
+AUDIT complete degree word 390 EXCLUDED {'unsat': 2}
+391 0 2 unsat bytes 1110257 sec 4.6
+391 1 2 unsat bytes 1111094 sec 6.6
+AUDIT complete degree word 391 EXCLUDED {'unsat': 2}
+392 0 2 unsat bytes 1154016 sec 4.8
+392 1 2 unsat bytes 1153907 sec 5.2
+AUDIT complete degree word 392 EXCLUDED {'unsat': 2}
+487 0 3 unsat bytes 1133288 sec 5.9
+487 1 3 unsat bytes 1133285 sec 6.1
+487 2 3 unknown bytes 1134055 sec 6.9
+AUDIT complete degree word 487 STILL OPEN {'unsat': 2, 'unknown': 1}
+488 0 3 unsat bytes 1108216 sec 5.7
+488 1 3 unsat bytes 1108180 sec 6.2
+488 2 3 unsat bytes 1108939 sec 7.2
+AUDIT complete degree word 488 EXCLUDED {'unsat': 3}
+445 0 3 unsat bytes 1076759 sec 4.7
+445 1 3 unsat bytes 1075925 sec 5.1
+445 2 3 unsat bytes 1077430 sec 5.0
+AUDIT complete degree word 445 EXCLUDED {'unsat': 3}
+265 0 8 unsat bytes 1181843 sec 5.1
+265 1 8 unsat bytes 1181635 sec 5.2
+265 2 8 unsat bytes 1182622 sec 4.4
+265 3 8 unsat bytes 1182414 sec 4.6
+265 4 8 unsat bytes 1172573 sec 5.4
+265 5 8 unsat bytes 1172575 sec 5.4
+265 6 8 unsat bytes 1172932 sec 5.5
+265 7 8 unsat bytes 1172724 sec 6.2
+AUDIT complete degree word 265 EXCLUDED {'unsat': 8}
+264 0 8 unsat bytes 1151997 sec 5.5
+264 1 8 unsat bytes 1151824 sec 5.1
+264 2 8 unsat bytes 1152776 sec 5.3
+264 3 8 unsat bytes 1152603 sec 5.3
+264 4 8 unsat bytes 1140331 sec 6.1
+264 5 8 unsat bytes 1140333 sec 5.0
+264 6 8 unsat bytes 1140760 sec 5.1
+264 7 8 unknown bytes 1140587 sec 6.7
+AUDIT complete degree word 264 STILL OPEN {'unsat': 7, 'unknown': 1}
+268 0 8 unsat bytes 1135938 sec 4.8
+268 1 8 unsat bytes 1135807 sec 6.4
+268 2 8 unsat bytes 1136715 sec 5.8
+268 3 8 unsat bytes 1136584 sec 5.7
+268 4 8 unsat bytes 1132865 sec 6.2
+268 5 8 unknown bytes 1132869 sec 7.3
+268 6 8 unknown bytes 1133363 sec 7.1
+268 7 8 unknown bytes 1133232 sec 7.0
+AUDIT complete degree word 268 STILL OPEN {'unsat': 5, 'unknown': 3}
+375 0 9 unsat bytes 1111414 sec 5.2
+375 1 9 unsat bytes 1112195 sec 5.9
+375 2 9 unsat bytes 1110510 sec 5.7
+375 3 9 unsat bytes 1111945 sec 5.6
+375 4 9 unsat bytes 1111945 sec 5.2
+375 5 9 unsat bytes 1105967 sec 4.2
+375 6 9 unsat bytes 1105063 sec 4.9
+375 7 9 unsat bytes 1104938 sec 5.3
+375 8 9 unsat bytes 1105717 sec 3.9
+AUDIT complete degree word 375 EXCLUDED {'unsat': 9}
+376 0 10 unsat bytes 1143765 sec 6.4
+376 1 10 unsat bytes 1142986 sec 5.1
+376 2 10 unsat bytes 1144546 sec 5.1
+376 3 10 unsat bytes 1137887 sec 4.8
+376 4 10 unsat bytes 1138668 sec 5.0
+376 5 10 unsat bytes 1136958 sec 5.4
+376 6 10 unsat bytes 1136808 sec 4.7
+376 7 10 unsat bytes 1138068 sec 5.3
+376 8 10 unsat bytes 1139447 sec 5.1
+376 9 10 unsat bytes 1137587 sec 5.3
+AUDIT complete degree word 376 EXCLUDED {'unsat': 10}
+379 0 12 unsat bytes 1075561 sec 5.8
+379 1 12 unsat bytes 1074004 sec 4.9
+379 2 12 unsat bytes 1073932 sec 4.7
+379 3 12 unsat bytes 1074788 sec 5.6
+379 4 12 unsat bytes 1073156 sec 5.8
+379 5 12 unsat bytes 1074644 sec 5.3
+379 6 12 unsat bytes 1074719 sec 4.5
+379 7 12 unsat bytes 1074647 sec 5.6
+379 8 12 unsat bytes 1072267 sec 5.2
+379 9 12 unsat bytes 1071413 sec 5.1
+379 10 12 unsat bytes 1071344 sec 6.5
+379 11 12 unsat bytes 1072126 sec 5.9
+AUDIT complete degree word 379 EXCLUDED {'unsat': 12}
+380 0 19 unsat bytes 1104991 sec 4.5
+380 1 19 unsat bytes 1103428 sec 4.5
+380 2 19 unsat bytes 1103332 sec 4.6
+380 3 19 unsat bytes 1104206 sec 4.7
+380 4 19 unsat bytes 1102550 sec 5.2
+380 5 19 unsat bytes 1104014 sec 4.4
+380 6 19 unknown bytes 1104107 sec 6.9
+380 7 19 unsat bytes 1104011 sec 4.4
+380 8 19 unsat bytes 1100667 sec 4.9
+380 9 19 unknown bytes 1100665 sec 7.0
+380 10 19 unsat bytes 1101349 sec 4.8
+380 11 19 unsat bytes 1099787 sec 5.4
+380 12 19 unsat bytes 1101345 sec 6.4
+380 13 19 unsat bytes 1100551 sec 5.1
+380 14 19 unsat bytes 1099676 sec 6.0
+380 15 19 unsat bytes 1101140 sec 5.0
+380 16 19 unsat bytes 1102108 sec 4.8
+380 17 19 unsat bytes 1100452 sec 4.9
+380 18 19 unsat bytes 1101137 sec 5.1
+AUDIT complete degree word 380 STILL OPEN {'unsat': 17, 'unknown': 2}
+383 0 19 unsat bytes 1087219 sec 5.7
+383 1 19 unsat bytes 1085653 sec 5.0
+383 2 19 unsat bytes 1085595 sec 6.4
+383 3 19 unknown bytes 1086428 sec 6.9
+383 4 19 unsat bytes 1084810 sec 5.3
+383 5 19 unsat bytes 1086312 sec 6.1
+383 6 19 unsat bytes 1086364 sec 5.5
+383 7 19 unsat bytes 1086306 sec 5.7
+383 8 19 unsat bytes 1084354 sec 5.4
+383 9 19 unsat bytes 1084318 sec 4.0
+383 10 19 unsat bytes 1085079 sec 5.6
+383 11 19 unsat bytes 1083483 sec 6.0
+383 12 19 unknown bytes 1085007 sec 6.9
+383 13 19 unknown bytes 1084224 sec 6.9
+383 14 19 unknown bytes 1083387 sec 6.7
+383 15 19 unknown bytes 1084889 sec 7.0
+383 16 19 unknown bytes 1085778 sec 6.9
+383 17 19 unknown bytes 1084160 sec 6.9
+383 18 19 unknown bytes 1084883 sec 7.1
+AUDIT complete degree word 383 STILL OPEN {'unsat': 11, 'unknown': 8}
+384 0 12 unsat bytes 1122138 sec 6.7
+384 1 12 unsat bytes 1120582 sec 5.6
+384 2 12 unsat bytes 1120509 sec 6.4
+384 3 12 unsat bytes 1121367 sec 6.5
+384 4 12 unsat bytes 1119734 sec 6.2
+384 5 12 unsat bytes 1121221 sec 6.8
+384 6 12 unknown bytes 1121298 sec 7.2
+384 7 12 unsat bytes 1121225 sec 6.4
+384 8 12 unsat bytes 1118436 sec 6.2
+384 9 12 unsat bytes 1119056 sec 5.5
+384 10 12 unsat bytes 1118279 sec 6.5
+384 11 12 unknown bytes 1118918 sec 7.0
+AUDIT complete degree word 384 STILL OPEN {'unsat': 10, 'unknown': 2}
+333 0 8 unsat bytes 1115309 sec 7.0
+333 1 8 unsat bytes 1115243 sec 5.9
+333 2 8 unsat bytes 1116086 sec 4.5
+333 3 8 unsat bytes 1116020 sec 4.6
+333 4 8 unsat bytes 1116677 sec 6.1
+333 5 8 unsat bytes 1116641 sec 4.4
+333 6 8 unknown bytes 1117256 sec 7.5
+333 7 8 unknown bytes 1117190 sec 6.7
+AUDIT complete degree word 333 STILL OPEN {'unsat': 6, 'unknown': 2}
+459 0 15 unsat bytes 1055508 sec 3.9
+459 1 15 unsat bytes 1054687 sec 4.2
+459 2 15 unsat bytes 1054645 sec 3.5
+459 3 15 unsat bytes 1056163 sec 4.9
+459 4 15 unsat bytes 1056113 sec 4.7
+459 5 15 unsat bytes 1055290 sec 4.5
+459 6 15 unknown bytes 1055246 sec 6.8
+459 7 15 unsat bytes 1056762 sec 4.3
+459 8 15 unsat bytes 1056071 sec 5.9
+459 9 15 unsat bytes 1055280 sec 5.5
+459 10 15 unknown bytes 1054469 sec 6.8
+459 11 15 unknown bytes 1054459 sec 6.9
+459 12 15 unknown bytes 1054427 sec 6.5
+459 13 15 unsat bytes 1055196 sec 6.7
+459 14 15 unsat bytes 1055945 sec 6.3
+AUDIT complete degree word 459 STILL OPEN {'unsat': 11, 'unknown': 4}
+460 0 15 unsat bytes 1078596 sec 4.6
+460 1 15 unsat bytes 1077768 sec 4.0
+460 2 15 unsat bytes 1077719 sec 5.2
+460 3 15 unknown bytes 1079230 sec 6.9
+460 4 15 unsat bytes 1079102 sec 4.7
+460 5 15 unsat bytes 1078222 sec 5.3
+460 6 15 unsat bytes 1078121 sec 6.6
+460 7 15 unsat bytes 1079580 sec 4.4
+460 8 15 unknown bytes 1078928 sec 6.6
+460 9 15 unknown bytes 1078143 sec 6.8
+460 10 15 unknown bytes 1077319 sec 6.7
+460 11 15 unsat bytes 1077315 sec 6.8
+460 12 15 unknown bytes 1077270 sec 6.6
+460 13 15 unknown bytes 1078045 sec 7.2
+460 14 15 unknown bytes 1078781 sec 7.2
+AUDIT complete degree word 460 STILL OPEN {'unsat': 8, 'unknown': 7}
+489 0 11 unknown bytes 1151089 sec 6.8
+489 1 11 unsat bytes 1151091 sec 5.2
+489 2 11 unsat bytes 1151093 sec 6.5
+489 3 11 unsat bytes 1151095 sec 5.3
+489 4 11 unsat bytes 1152994 sec 5.4
+489 5 11 unsat bytes 1152966 sec 5.5
+489 6 11 unsat bytes 1152976 sec 5.9
+489 7 11 unknown bytes 1152954 sec 6.8
+489 8 11 unknown bytes 1152098 sec 6.9
+489 9 11 unknown bytes 1152100 sec 7.2
+489 10 11 unsat bytes 1152804 sec 6.9
+AUDIT complete degree word 489 STILL OPEN {'unknown': 4, 'unsat': 7}
+all direct physical exclusions [440, 454, 457, 363, 390, 391, 392, 488, 445, 265, 375, 376, 379]
+
+@NMF_END
+@NMF_TEXT	["qa_small_joint43.log",0,238]
+PASS complete signed numeric instances 140000; no good qualified pivot 54104 all retained; numerical instances satisfying two-good class 17483 (each >=min(2,positives)); actual closures 20611 inferences 4063 shape-prefix exclusions 16434
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1627.log",0,337]
+TWO separate fresh implementations, input 1627 509 true complete new exclusions 15 IDs [193, 199, 222, 269, 322, 346, 351, 353, 381, 400, 404, 424, 428, 430, 490]
+remaining 494 size Counter({(10, 11): 249, (11, 11): 134, (10, 10): 111}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 3}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1657.log",0,337]
+TWO separate fresh implementations, input 1657 509 true complete new exclusions 15 IDs [193, 199, 222, 269, 322, 346, 351, 353, 381, 400, 404, 424, 428, 430, 490]
+remaining 494 size Counter({(10, 11): 249, (11, 11): 134, (10, 10): 111}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 3}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1727.log",0,342]
+TWO separate fresh implementations, input 1727 508 true complete new exclusions 16 IDs [193, 199, 222, 265, 269, 322, 346, 351, 353, 381, 399, 403, 423, 427, 429, 489]
+remaining 492 size Counter({(10, 11): 248, (11, 11): 134, (10, 10): 110}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 4}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1757.log",0,347]
+TWO separate fresh implementations, input 1757 506 true complete new exclusions 17 IDs [193, 199, 222, 265, 269, 322, 346, 351, 353, 381, 397, 401, 421, 425, 427, 484, 487]
+remaining 489 size Counter({(10, 11): 247, (11, 11): 134, (10, 10): 108}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 5}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1827.log",0,357]
+TWO separate fresh implementations, input 1827 504 true complete new exclusions 19 IDs [193, 199, 222, 265, 269, 322, 346, 351, 353, 376, 381, 396, 400, 420, 424, 426, 440, 482, 485]
+remaining 485 size Counter({(10, 11): 246, (11, 11): 134, (10, 10): 105}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 7}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1857.log",0,362]
+TWO separate fresh implementations, input 1857 500 true complete new exclusions 20 IDs [193, 199, 222, 265, 269, 322, 346, 351, 353, 379, 385, 393, 397, 417, 421, 423, 437, 478, 479, 481]
+remaining 480 size Counter({(10, 11): 245, (11, 11): 134, (10, 10): 101}) normal-profile exclusions Counter({(10, 11): 12, (10, 10): 8}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_sole_zero_scaffold49_1927.log",0,357]
+TWO separate fresh implementations, input 1927 497 true complete new exclusions 19 IDs [193, 199, 222, 265, 269, 322, 345, 350, 352, 378, 383, 391, 395, 415, 419, 434, 475, 476, 478]
+remaining 478 size Counter({(10, 11): 244, (11, 11): 134, (10, 10): 100}) normal-profile exclusions Counter({(10, 11): 11, (10, 10): 8}) one with both thin counted only ONCE
+
+@NMF_END
+@NMF_TEXT	["qa_source_allocation_dp.log",0,132]
+PASS all 1042 three-uniform explicit hypergraphs through five vertices and 380 signed partial tables vs brute disjoint allocations.
+
+@NMF_END
+@NMF_TEXT	["qa_suffixjoint_real43.log",0,133]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 330415 359 5
+
+@NMF_END
+@NMF_TEXT	["qa_thin_residual_pressure43.log",0,149]
+PASS 11930 independent genuine full arm-cover geometries including 9x10; 77788 true-orientation shuffled prefixes pass all joint future/column caps.
+
+@NMF_END
+@NMF_TEXT	["qa_three_local_uf.log",0,183]
+PASS native partial-UF rows 840 explicit complete sign lifts 10600 actual adverse 474 native fail-open 134 exact-active universal equivalences 213 independent filtered cone checks 90
+
+@NMF_END
+@NMF_TEXT	["qa_three_sparse_gap_supplement.log",0,236]
+PASS all graphs size<=5 with nonempty edge sets 1094 exact observed extreme ratios [Fraction(21, 20), Fraction(11, 10), Fraction(21, 20)] strict-positive analytic intersection threshold checked all; explicit per-cell scaled shear 11588
+
+@NMF_END
+@NMF_TEXT	["qa_tied_anchor_all_sign43.log",0,3457]
+true unsigned initial order-only misses, add tied 4 21 70 sat False joint recipes 16 rational cells 0
+true unsigned initial order-only misses, add tied 4 23 56 sat False joint recipes 1 rational cells 0
+true unsigned initial order-only misses, add tied 4 24 56 unsat True joint recipes 4 rational cells 68
+true unsigned initial order-only misses, add tied 4 31 43 sat False joint recipes 17 rational cells 0
+true unsigned initial order-only misses, add tied 4 35 36 sat False joint recipes 16 rational cells 0
+true unsigned initial order-only misses, add tied 4 36 35 sat False joint recipes 1 rational cells 0
+true unsigned initial order-only misses, add tied 4 39 23 sat False joint recipes 15 rational cells 0
+true unsigned initial order-only misses, add tied 4 44 18 sat False joint recipes 17 rational cells 0
+true unsigned initial order-only misses, add tied 4 46 15 unsat True joint recipes 11 rational cells 165
+true unsigned initial order-only misses, add tied 4 50 9 sat False joint recipes 11 rational cells 0
+true unsigned initial order-only misses, add tied 4 51 8 unsat True joint recipes 7 rational cells 119
+true unsigned initial order-only misses, add tied 4 62 3 sat False joint recipes 16 rational cells 0
+true unsigned initial order-only misses, add tied 4 64 2 sat False joint recipes 3 rational cells 0
+true unsigned initial order-only misses, add tied 4 65 2 sat False joint recipes 8 rational cells 0
+true unsigned initial order-only misses, add tied 4 66 2 sat False joint recipes 3 rational cells 0
+true unsigned initial order-only misses, add tied 4 76 1 sat False joint recipes 12 rational cells 0
+true unsigned initial order-only misses, add tied 4 88 1 sat False joint recipes 3 rational cells 0
+true unsigned initial order-only misses, add tied 4 90 1 sat False joint recipes 4 rational cells 0
+true unsigned initial order-only misses, add tied 4 94 1 sat False joint recipes 1 rational cells 0
+true unsigned initial order-only misses, add tied 5 28 28 sat False joint recipes 112 rational cells 0
+true unsigned initial order-only misses, add tied 5 31 27 unsat True joint recipes 3 rational cells 66
+true unsigned initial order-only misses, add tied 5 58 21 unsat True joint recipes 8 rational cells 176
+true unsigned initial order-only misses, add tied 5 68 20 unsat True joint recipes 67 rational cells 1474
+true unsigned initial order-only misses, add tied 5 77 18 unsat True joint recipes 1 rational cells 22
+true unsigned initial order-only misses, add tied 5 96 16 unsat True joint recipes 34 rational cells 748
+true unsigned initial order-only misses, add tied 5 110 15 unsat True joint recipes 13 rational cells 286
+true unsigned initial order-only misses, add tied 5 151 13 unsat True joint recipes 5 rational cells 110
+true unsigned initial order-only misses, add tied 5 152 13 unsat True joint recipes 5 rational cells 110
+true unsigned initial order-only misses, add tied 5 159 12 sat False joint recipes 74 rational cells 0
+true unsigned initial order-only misses, add tied 5 160 12 unsat True joint recipes 1 rational cells 22
+true unsigned initial order-only misses, add tied 5 173 11 unsat True joint recipes 3 rational cells 66
+true unsigned initial order-only misses, add tied 5 176 11 unsat True joint recipes 56 rational cells 1120
+true unsigned initial order-only misses, add tied 5 177 11 unsat True joint recipes 1 rational cells 22
+PASS true physical all-sign census Counter({'sat': 18, 'unsat': 15})
+
+@NMF_END
+@NMF_TEXT	["qa_tied_anchor_exact43.log",0,254]
+PASS independent actual sign/incidence and rational anchor residual plus all other column systems Counter({(5, True): 72, (4, True): 23, (4, False): 19, (5, False): 14, (6, True): 3}) Counter({'cells': 8022, 'actually_not_equal_anchor_amplitudes': 390})
+
+@NMF_END
+@NMF_TEXT	["qa_tied_anchor_hard43.log",0,10086]
+ground survivor 4 0 sat ordered True anchored False
+ground survivor 4 1 sat ordered False anchored False
+ground survivor 4 2 sat ordered True anchored False
+ground survivor 4 3 sat ordered False anchored False
+ground survivor 4 4 sat ordered True anchored True
+ground survivor 4 5 sat ordered True anchored True
+ground survivor 4 6 sat ordered True anchored False
+ground survivor 4 7 sat ordered True anchored False
+ground survivor 4 8 sat ordered True anchored True
+ground survivor 4 9 sat ordered True anchored True
+ground survivor 4 10 sat ordered True anchored False
+ground survivor 4 11 sat ordered False anchored False
+ground survivor 4 12 sat ordered True anchored True
+ground survivor 4 13 sat ordered True anchored True
+ground survivor 4 14 sat ordered True anchored True
+ground survivor 4 15 sat ordered True anchored True
+ground survivor 4 16 sat ordered True anchored True
+ground survivor 4 17 sat ordered False anchored False
+ground survivor 4 18 sat ordered True anchored False
+ground survivor 4 19 sat ordered True anchored False
+ground survivor 4 20 sat ordered True anchored True
+ground survivor 4 21 sat ordered False anchored True
+ground survivor 4 22 sat ordered True anchored False
+ground survivor 4 23 sat ordered False anchored True
+ground survivor 4 24 sat ordered False anchored True
+ground survivor 4 25 sat ordered False anchored False
+ground survivor 4 26 sat ordered True anchored False
+ground survivor 4 27 sat ordered True anchored False
+ground survivor 4 28 sat ordered True anchored False
+ground survivor 4 29 sat ordered True anchored False
+ground survivor 4 30 sat ordered True anchored False
+ground survivor 4 31 sat ordered False anchored True
+ground survivor 4 32 sat ordered True anchored False
+ground survivor 4 33 sat ordered False anchored False
+ground survivor 4 34 sat ordered False anchored False
+ground survivor 4 35 sat ordered False anchored True
+ground survivor 4 36 sat ordered False anchored True
+ground survivor 4 37 sat ordered False anchored False
+ground survivor 4 38 sat ordered True anchored True
+ground survivor 4 39 sat ordered False anchored True
+ground survivor 4 40 sat ordered True anchored True
+ground survivor 4 41 sat ordered True anchored False
+ground survivor 4 42 sat ordered True anchored True
+ground survivor 4 43 sat ordered False anchored False
+ground survivor 4 44 sat ordered False anchored True
+ground survivor 4 45 sat ordered False anchored False
+ground survivor 4 46 sat ordered False anchored True
+ground survivor 4 47 sat ordered False anchored False
+ground survivor 4 48 sat ordered False anchored False
+ground survivor 4 49 sat ordered False anchored False
+ground survivor 4 50 sat ordered False anchored True
+ground survivor 4 51 sat ordered False anchored True
+ground survivor 4 52 sat ordered True anchored True
+ground survivor 4 53 sat ordered True anchored False
+ground survivor 4 54 sat ordered True anchored False
+ground survivor 4 55 sat ordered True anchored False
+ground survivor 4 56 sat ordered False anchored False
+ground survivor 4 57 sat ordered False anchored False
+ground survivor 4 58 sat ordered False anchored False
+ground survivor 4 59 sat ordered True anchored True
+ground survivor 4 60 sat ordered False anchored False
+ground survivor 4 61 sat ordered False anchored False
+ground survivor 4 62 sat ordered False anchored True
+ground survivor 4 64 sat ordered False anchored True
+ground survivor 4 65 sat ordered False anchored True
+ground survivor 4 66 sat ordered False anchored True
+ground survivor 4 67 sat ordered False anchored False
+ground survivor 4 68 sat ordered True anchored True
+ground survivor 4 69 sat ordered True anchored True
+ground survivor 4 70 sat ordered False anchored False
+ground survivor 4 71 sat ordered True anchored True
+ground survivor 4 72 sat ordered True anchored False
+ground survivor 4 75 sat ordered True anchored False
+ground survivor 4 76 sat ordered False anchored True
+ground survivor 4 77 sat ordered False anchored False
+ground survivor 4 78 sat ordered False anchored False
+ground survivor 4 79 sat ordered False anchored False
+ground survivor 4 81 sat ordered False anchored False
+ground survivor 4 82 sat ordered False anchored False
+ground survivor 4 85 sat ordered True anchored False
+ground survivor 4 86 sat ordered True anchored True
+ground survivor 4 87 sat ordered True anchored False
+ground survivor 4 88 sat ordered False anchored True
+ground survivor 4 89 sat ordered True anchored True
+ground survivor 4 90 sat ordered False anchored True
+ground survivor 4 91 sat ordered True anchored True
+ground survivor 4 92 sat ordered True anchored True
+ground survivor 4 93 sat ordered True anchored True
+ground survivor 4 94 sat ordered False anchored True
+ground survivor 5 0 sat ordered True anchored True
+ground survivor 5 5 sat ordered False anchored False
+ground survivor 5 7 sat ordered True anchored False
+ground survivor 5 8 sat ordered True anchored True
+ground survivor 5 9 sat ordered True anchored False
+ground survivor 5 11 sat ordered True anchored True
+ground survivor 5 12 sat ordered True anchored True
+ground survivor 5 13 sat ordered True anchored True
+ground survivor 5 14 sat ordered True anchored True
+ground survivor 5 19 sat ordered True anchored True
+ground survivor 5 20 sat ordered True anchored True
+ground survivor 5 21 sat ordered True anchored True
+ground survivor 5 23 sat ordered False anchored False
+ground survivor 5 24 sat ordered False anchored False
+ground survivor 5 28 sat ordered False anchored True
+ground survivor 5 31 sat ordered False anchored True
+ground survivor 5 33 sat ordered True anchored False
+ground survivor 5 34 sat ordered True anchored True
+ground survivor 5 35 sat ordered True anchored True
+ground survivor 5 37 sat ordered True anchored True
+ground survivor 5 39 sat ordered True anchored True
+ground survivor 5 43 sat ordered True anchored True
+ground survivor 5 44 sat ordered False anchored False
+ground survivor 5 45 sat ordered True anchored True
+ground survivor 5 47 sat ordered True anchored True
+ground survivor 5 49 sat ordered True anchored True
+ground survivor 5 50 sat ordered True anchored True
+ground survivor 5 51 sat ordered True anchored True
+ground survivor 5 52 sat ordered True anchored True
+ground survivor 5 54 sat ordered True anchored True
+ground survivor 5 55 sat ordered True anchored True
+ground survivor 5 56 sat ordered True anchored True
+ground survivor 5 57 sat ordered True anchored True
+ground survivor 5 58 sat ordered False anchored True
+ground survivor 5 59 sat ordered True anchored True
+ground survivor 5 62 sat ordered True anchored True
+ground survivor 5 65 sat ordered True anchored True
+ground survivor 5 67 sat ordered True anchored True
+ground survivor 5 68 sat ordered False anchored True
+ground survivor 5 69 sat ordered True anchored True
+ground survivor 5 77 sat ordered False anchored True
+ground survivor 5 79 sat ordered True anchored True
+ground survivor 5 80 sat ordered True anchored True
+ground survivor 5 82 sat ordered True anchored True
+ground survivor 5 83 sat ordered True anchored True
+ground survivor 5 85 sat ordered True anchored True
+ground survivor 5 87 sat ordered True anchored False
+ground survivor 5 88 sat ordered True anchored True
+ground survivor 5 90 sat ordered True anchored True
+ground survivor 5 91 sat ordered True anchored True
+ground survivor 5 93 sat ordered True anchored True
+ground survivor 5 94 sat ordered True anchored True
+ground survivor 5 96 sat ordered False anchored True
+ground survivor 5 97 sat ordered True anchored False
+ground survivor 5 99 sat ordered True anchored True
+ground survivor 5 100 sat ordered True anchored True
+ground survivor 5 104 sat ordered True anchored True
+ground survivor 5 105 sat ordered True anchored True
+ground survivor 5 106 sat ordered True anchored True
+ground survivor 5 108 sat ordered True anchored True
+ground survivor 5 110 sat ordered False anchored True
+ground survivor 5 111 sat ordered True anchored True
+ground survivor 5 112 sat ordered True anchored True
+ground survivor 5 116 sat ordered True anchored True
+ground survivor 5 118 sat ordered True anchored True
+ground survivor 5 120 sat ordered True anchored True
+ground survivor 5 123 sat ordered True anchored True
+ground survivor 5 124 sat ordered True anchored True
+ground survivor 5 125 sat ordered True anchored True
+ground survivor 5 126 sat ordered True anchored False
+ground survivor 5 127 sat ordered True anchored True
+ground survivor 5 128 sat ordered False anchored False
+ground survivor 5 131 sat ordered True anchored True
+ground survivor 5 134 sat ordered False anchored False
+ground survivor 5 140 sat ordered True anchored True
+ground survivor 5 142 sat ordered True anchored True
+ground survivor 5 143 sat ordered True anchored True
+ground survivor 5 145 sat ordered True anchored True
+ground survivor 5 148 sat ordered True anchored True
+ground survivor 5 151 sat ordered False anchored True
+ground survivor 5 152 sat ordered False anchored True
+ground survivor 5 153 sat ordered True anchored True
+ground survivor 5 155 sat ordered True anchored True
+ground survivor 5 156 sat ordered True anchored True
+ground survivor 5 159 sat ordered False anchored True
+ground survivor 5 160 sat ordered False anchored True
+ground survivor 5 161 sat ordered True anchored True
+ground survivor 5 164 sat ordered True anchored True
+ground survivor 5 165 sat ordered True anchored True
+ground survivor 5 167 sat ordered True anchored True
+ground survivor 5 168 sat ordered True anchored True
+ground survivor 5 169 sat ordered True anchored True
+ground survivor 5 170 sat ordered False anchored False
+ground survivor 5 171 sat ordered True anchored True
+ground survivor 5 173 sat ordered False anchored True
+ground survivor 5 175 sat ordered True anchored True
+ground survivor 5 176 sat ordered False anchored True
+ground survivor 5 177 sat ordered False anchored True
+ground survivor 5 178 sat ordered True anchored True
+ground survivor 6 16 sat ordered True anchored True
+ground survivor 6 77 sat ordered True anchored True
+ground survivor 6 88 sat ordered True anchored True
+
+@NMF_END
+@NMF_TEXT	["qa_tightsign_full.log",0,125]
+PASS complete local sign valuations (zero fixed), systems 30000 raw 10200000 surviving 2075782 impossible 151 propagated 998
+
+@NMF_END
+@NMF_TEXT	["qa_tightsign_real43.log",0,134]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 298917 1164 7
+
+@NMF_END
+@NMF_TEXT	["qa_tree_not_star.log",0,227]
+PASS 4-side path but no one-hub tree of ANY order on EITHER shore; 3-cell fooling set proves exact nnrank3 for ALL numerical values 4 [15, 11, 11, 14] [12, 10, 11, 12] fool ((0, 2), (1, 1), (2, 0)) known 13
+00++
+0+.+
+++.+
+.0++
+
+@NMF_END
+@NMF_TEXT	["qa_triple_arm_external_1227.log",0,303]
+523 [(False, {'full_seven_type': 3460}), (False, {'full_seven_type': 1735})]
+524 [(True, {'full_seven_type': 111}), (False, {'full_seven_type': 12461})]
+529 [(True, {'full_seven_type': 64}), (False, {'full_seven_type': 10958})]
+530 [(True, {'full_seven_type': 43}), (False, {'full_seven_type': 19528})]
+
+@NMF_END
+@NMF_TEXT	["qa_true_private_path43_1857.log",0,241]
+PASS symbolic sharp rank 8 for exterior tournament extension. Sorted ext roles all six types constraints, qualifying role multisets 0 actual distinct labeled examples in truly open degrees 0 number of these open canonical degrees 0 cut 1857
+
+@NMF_END
+@NMF_TEXT	["qa_true_private_payer_family.log",0,505]
+9x9, 43 observations, margins (7, 7, 5, 4, 4, 4, 4, 4, 4) (7, 6, 5, 5, 5, 4, 4, 4, 3) max<=7: True in 17:57 canonical OPEN count? False directions new private test accepts 2 all old sign tests reject elimination
+characters: . missing, 0 known zero, + arbitrary known positive
+++..00000
++0+.0....
+0++.0....
+000+000..
+....+000.
+..0..+000
+..0...+00
+..00...+0
+..000...+
+PASS all r 4..15 symbolic support, every row/col pair incompatible, no old candidate, r-pair conflict set, explicit Q rational full matrix
+
+@NMF_END
+@NMF_TEXT	["qa_two_arm_external43.log",0,202]
+NUMERIC 50000 active 11915 tight 14366 prefixes 425849
+PASS independently constructed positive/zero matrices with literal strict inequalities, original and transposed partially generated configurations
+
+@NMF_END
+@NMF_TEXT	["qa_two_arm_external43_native.log",0,709]
+native 10x9 3565 fanwindow FAN-WINDOW 0/0
+native 10x9 3565 exterior EXTERNAL-BUDGET 0/0/0/0
+FULL 10x9 3565 [11722, 11722] 0 0 removed separately verified 0
+native 10x9 3854 fanwindow FAN-WINDOW 0/0
+native 10x9 3854 exterior EXTERNAL-BUDGET 9/0/0/0
+FULL 10x9 3854 [19586, 19586] 0 0 removed separately verified 0
+native 9x9 40 fanwindow FAN-WINDOW 0/0
+native 9x9 40 exterior EXTERNAL-BUDGET 78900/11981/2458/0
+FULL 9x9 40 [81653, 81653] 62 62 removed separately verified 0
+native 9x9 723 fanwindow FAN-WINDOW 93802/41275
+native 9x9 723 exterior EXTERNAL-BUDGET 204687/9782/3315/0
+FULL 9x9 723 [211722, 211722] 0 0 removed separately verified 0
+PASS complete four original mask trees with immediate predecessor
+
+@NMF_END
+@NMF_TEXT	["qa_two_arm_external_1157.log",0,2232]
+reject 0 273 {'arm': 18, 'arm_pass': 2}
+reject 0 400 {'arm': 39, 'arm_pass': 3}
+reject 0 402 {'arm': 39, 'arm_pass': 3}
+reject 0 403 {'arm': 39, 'arm_pass': 4}
+reject 0 428 {'arm': 18, 'arm_pass': 8}
+reject 0 433 {'arm': 27, 'arm_pass': 11}
+reject 0 479 {'arm': 34, 'arm_pass': 6}
+reject 0 484 {'arm': 18, 'arm_pass': 2}
+reject 0 500 {'arm': 34, 'arm_pass': 6}
+reject 0 505 {'arm': 49, 'arm_pass': 11}
+reject 0 506 {'arm': 39, 'arm_pass': 4}
+reject 0 509 {'arm': 34, 'arm_pass': 12}
+reject 0 521 {'arm': 56, 'arm_pass': 5}
+reject 0 522 {'arm': 56, 'arm_pass': 2}
+reject 0 523 {'arm': 56, 'arm_pass': 8}
+reject 0 528 {'arm': 56, 'arm_pass': 11}
+reject 0 545 {'arm': 27, 'arm_pass': 1}
+reject 0 553 {'arm': 25, 'arm_pass': 3}
+reject 0 556 {'arm': 25, 'arm_pass': 6}
+RESULT 0 tested 110 dedup 19 by size [((10, 10), 18), ((10, 11), 1)] ids [273, 400, 402, 403, 428, 433, 479, 484, 500, 505, 506, 509, 521, 522, 523, 528, 545, 553, 556]
+reject 1 273 {'arm': 18, 'arm_pass': 2}
+reject 1 400 {'arm': 39, 'arm_pass': 3}
+reject 1 402 {'arm': 39, 'arm_pass': 3}
+reject 1 403 {'arm': 39, 'arm_pass': 4}
+reject 1 428 {'arm': 18, 'arm_pass': 8}
+reject 1 433 {'arm': 27, 'arm_pass': 11}
+reject 1 479 {'arm': 34, 'arm_pass': 6}
+reject 1 484 {'arm': 18, 'arm_pass': 2}
+reject 1 500 {'arm': 34, 'arm_pass': 6}
+reject 1 505 {'arm': 49, 'arm_pass': 11}
+reject 1 506 {'arm': 39, 'arm_pass': 4}
+reject 1 509 {'arm': 34, 'arm_pass': 12}
+reject 1 511 {'arm': 24, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 512 {'arm': 24, 'arm_pass': 6, 'flow_pass': 6}
+reject 1 513 {'arm': 24, 'arm_pass': 5, 'flow_pass': 5}
+reject 1 521 {'arm': 56, 'arm_pass': 5}
+reject 1 522 {'arm': 56, 'arm_pass': 2}
+reject 1 523 {'arm': 56, 'arm_pass': 8}
+reject 1 528 {'arm': 56, 'arm_pass': 11}
+reject 1 545 {'arm': 27, 'arm_pass': 1}
+reject 1 553 {'arm': 25, 'arm_pass': 3}
+reject 1 556 {'arm': 25, 'arm_pass': 6}
+reject 1 557 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 558 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 559 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+RESULT 1 tested 110 dedup 25 by size [((10, 10), 18), ((10, 11), 7)] ids [273, 400, 402, 403, 428, 433, 479, 484, 500, 505, 506, 509, 511, 512, 513, 521, 522, 523, 528, 545, 553, 556, 557, 558, 559]
+
+@NMF_END
+@NMF_TEXT	["qa_two_hub_thin49.log",0,127]
+PASS true double-hub anchored capacity vs all dual marking states 1800 universal 1657 where old critical target u survived 139
+
+@NMF_END
+@NMF_TEXT	["qa_two_possible_intervals.log",0,153]
+PASS mixed-two-support unit patterns exact full fill / signed rank / independent pairs 336 arbitrary interval instances including infinite endpoints 600
+
+@NMF_END
+@NMF_TEXT	["qa_two_three43.log",0,170]
+PASS 38518 independent genuine full arm-cover geometries including 9x10; 820 three-involved; 250245 true-orientation shuffled prefixes pass all joint future/column caps.
+
+@NMF_END
+@NMF_TEXT	["qa_universal_private_donor_cone.log",0,168]
+PASS exhaustive 3x2 fixed signs 5832 universally yes 1392 explicit bad values 4440 new YES missed by tiny-coefficient-only test 663 exact linear solver cross-check 192
+
+@NMF_END
+@NMF_TEXT	["qa_weighted_private_payers_1827.log",0,849]
+PASS 1000 exact minimizations DP vs all donor subsets 1000
+real individually witnessed signed masks in open degree types, at least three positive payers necessary under this protocol 18012 36 of those no disjoint support pair 18012 36
+all canonical true degree IDs with no disjoint pair [350, 376, 377, 464, 490, 491, 494, 495, 522, 526, 527, 558, 559, 560, 592, 655, 656, 660, 661, 662, 692, 695, 696, 697, 698, 811, 812, 815, 816, 819, 1462, 1467, 1511, 1516, 1684, 1856]
+square critical shore dimension automatically reduces to eight after deletion; charged planting cost may exceed sparse reduction budget. Role example 1684 ((7, 7, 5, 5, 5, 5, 4, 3, 2), (7, 6, 5, 5, 5, 5, 4, 3, 3)) 4 2 12 (0, 1, 2) coverage [(0, 4, 1), (1, 4, 2), (2, 4, 4), (3, 1, 0)]
++++..0000
++00+0....
+0+0+0....
+00++.....
+000.+0.00
+...0.+000
+...00.+00
+...0...+0
+...0....+
+
+@NMF_END
+@NMF_TEXT	["qa_width3_vc_gadget5.log",0,34]
+FOUND 5 162 3 (8, 19, 21, 22, 28)
+
+@NMF_END
+@NMF_TEXT	["qa_width3_vc_gadget6.log",0,31]
+FOUND 6 181 3 (11, 25, 26, 52)
+
+@NMF_END
+@NMF_TEXT	["qa_width3_vertex_cover.log",0,387]
+local mask candidates [3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 24] compulsory (6, 9, 10, 24) endpoint 00,x,y,xy [4, 3, 3, 3]
+local mask candidates [3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 24] compulsory (7, 9, 14, 24) endpoint 00,x,y,xy [4, 3, 3, 3]
+PASS global optimal-cover constructions: 448 checked full matrix entries: 217512 independent exact Boolean rectangle lower checks: 104
+
+@NMF_END
+@NMF_TEXT	["qa_witness_coupled43.log",0,219]
+PASS 6500 sparse signed fixed/completion trials; compatible point-pinned 3285, partially free certified witness assignments 3285, vacuous negatives 3215, actually rejected pinned 3206; budgets return undecided as safe.
+
+@NMF_END
+@NMF_TEXT	["quadonly_case9.log",0,62]
+162 all input 116 after no star 51 after optional single star
+
+@NMF_END
+@NMF_TEXT	["quadonly_hard.log",0,63]
+410 all input 410 after no star 392 after optional single star
+
+@NMF_END
+@NMF_TEXT	["r42_10_10_COMPLETE.log",0,36616]
+baseline 10 10 0/128 10 10 visits 12595868 leaves 14187 paritysurvivorleaves 972 parityorbits 610 degcases 1431 all-shape conflict coloring: 610/610 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 1/128 10 10 visits 223428078 leaves 12490 paritysurvivorleaves 708 parityorbits 437 degcases 1431 all-shape conflict coloring: 437/437 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 2/128 10 10 visits 38260965 leaves 79868 paritysurvivorleaves 2650 parityorbits 2162 degcases 1431 all-shape conflict coloring: 2162/2162 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 3/128 10 10 visits 15276027 leaves 3000 paritysurvivorleaves 365 parityorbits 237 degcases 1431 all-shape conflict coloring: 237/237 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 4/128 10 10 visits 51290904 leaves 36079 paritysurvivorleaves 2012 parityorbits 1527 degcases 1431 all-shape conflict coloring: 1527/1527 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 5/128 10 10 visits 167532552 leaves 101941 paritysurvivorleaves 4359 parityorbits 3701 degcases 1431 all-shape conflict coloring: 3701/3701 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 6/128 10 10 visits 13847414 leaves 103 paritysurvivorleaves 7 parityorbits 7 degcases 1431 all-shape conflict coloring: 7/7 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 7/128 10 10 visits 12942382 leaves 1170 paritysurvivorleaves 530 parityorbits 450 degcases 1431 all-shape conflict coloring: 450/450 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 8/128 10 10 visits 76339306 leaves 2784 paritysurvivorleaves 1149 parityorbits 1045 degcases 1431 all-shape conflict coloring: 1045/1045 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 9/128 10 10 visits 637198781 leaves 3579 paritysurvivorleaves 415 parityorbits 357 degcases 1431 all-shape conflict coloring: 357/357 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 10/128 10 10 visits 38534544 leaves 7864 paritysurvivorleaves 2789 parityorbits 2530 degcases 1431 all-shape conflict coloring: 2530/2530 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 11/128 10 10 visits 1374127756 leaves 11113 paritysurvivorleaves 932 parityorbits 815 degcases 1431 all-shape conflict coloring: 815/815 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 12/128 10 10 visits 150503081 leaves 24209 paritysurvivorleaves 2162 parityorbits 1790 degcases 1431 all-shape conflict coloring: 1790/1790 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 13/128 10 10 visits 49682709 leaves 2436 paritysurvivorleaves 164 parityorbits 140 degcases 1431 all-shape conflict coloring: 140/140 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 14/128 10 10 visits 177192234 leaves 17448 paritysurvivorleaves 1127 parityorbits 925 degcases 1431 all-shape conflict coloring: 925/925 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 15/128 10 10 visits 38714542 leaves 978 paritysurvivorleaves 294 parityorbits 202 degcases 1431 all-shape conflict coloring: 202/202 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 16/128 10 10 visits 16603930 leaves 457 paritysurvivorleaves 93 parityorbits 85 degcases 1431 all-shape conflict coloring: 85/85 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 17/128 10 10 visits 20325029 leaves 65 paritysurvivorleaves 6 parityorbits 4 degcases 1431 all-shape conflict coloring: 4/4 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 18/128 10 10 visits 22813079 leaves 1401 paritysurvivorleaves 409 parityorbits 383 degcases 1431 all-shape conflict coloring: 383/383 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 19/128 10 10 visits 135840133 leaves 1485 paritysurvivorleaves 151 parityorbits 110 degcases 1431 all-shape conflict coloring: 110/110 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 20/128 10 10 visits 94484161 leaves 14170 paritysurvivorleaves 2576 parityorbits 2149 degcases 1431 all-shape conflict coloring: 2149/2149 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 21/128 10 10 visits 56361268 leaves 2295 paritysurvivorleaves 89 parityorbits 86 degcases 1431 all-shape conflict coloring: 86/86 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 22/128 10 10 visits 205787881 leaves 25866 paritysurvivorleaves 3967 parityorbits 3604 degcases 1431 all-shape conflict coloring: 3604/3604 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 23/128 10 10 visits 128159986 leaves 4144 paritysurvivorleaves 95 parityorbits 64 degcases 1431 all-shape conflict coloring: 64/64 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 24/128 10 10 visits 115962520 leaves 12574 paritysurvivorleaves 1942 parityorbits 1689 degcases 1431 all-shape conflict coloring: 1689/1689 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 25/128 10 10 visits 7652299 leaves 502 paritysurvivorleaves 59 parityorbits 44 degcases 1431 all-shape conflict coloring: 44/44 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 26/128 10 10 visits 25415 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 27/128 10 10 visits 607371 leaves 185 paritysurvivorleaves 49 parityorbits 13 degcases 1431 all-shape conflict coloring: 13/13 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 28/128 10 10 visits 20602 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 29/128 10 10 visits 11632 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 30/128 10 10 visits 11775 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 31/128 10 10 visits 511126 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 32/128 10 10 visits 7146367 leaves 3 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 33/128 10 10 visits 98888 leaves 6 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 34/128 10 10 visits 17993442 leaves 32 paritysurvivorleaves 2 parityorbits 2 degcases 1431 all-shape conflict coloring: 2/2 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 35/128 10 10 visits 1108516 leaves 2 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 36/128 10 10 visits 3272983 leaves 315 paritysurvivorleaves 165 parityorbits 146 degcases 1431 all-shape conflict coloring: 146/146 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 37/128 10 10 visits 3400184 leaves 103 paritysurvivorleaves 41 parityorbits 37 degcases 1431 all-shape conflict coloring: 37/37 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 38/128 10 10 visits 2397397 leaves 1662 paritysurvivorleaves 818 parityorbits 734 degcases 1431 all-shape conflict coloring: 734/734 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 39/128 10 10 visits 7736171 leaves 756 paritysurvivorleaves 149 parityorbits 127 degcases 1431 all-shape conflict coloring: 127/127 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 40/128 10 10 visits 4593565 leaves 227 paritysurvivorleaves 141 parityorbits 114 degcases 1431 all-shape conflict coloring: 114/114 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 41/128 10 10 visits 6137254 leaves 274 paritysurvivorleaves 104 parityorbits 84 degcases 1431 all-shape conflict coloring: 84/84 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 42/128 10 10 visits 16854212 leaves 587 paritysurvivorleaves 229 parityorbits 205 degcases 1431 all-shape conflict coloring: 205/205 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 43/128 10 10 visits 4449498 leaves 234 paritysurvivorleaves 68 parityorbits 52 degcases 1431 all-shape conflict coloring: 52/52 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 44/128 10 10 visits 1956570 leaves 1038 paritysurvivorleaves 406 parityorbits 232 degcases 1431 all-shape conflict coloring: 232/232 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 45/128 10 10 visits 11488545 leaves 803 paritysurvivorleaves 236 parityorbits 140 degcases 1431 all-shape conflict coloring: 140/140 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 46/128 10 10 visits 67651089 leaves 8356 paritysurvivorleaves 2263 parityorbits 1887 degcases 1431 all-shape conflict coloring: 1887/1887 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 47/128 10 10 visits 20176352 leaves 999 paritysurvivorleaves 134 parityorbits 101 degcases 1431 all-shape conflict coloring: 101/101 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 48/128 10 10 visits 74072466 leaves 10683 paritysurvivorleaves 2062 parityorbits 1849 degcases 1431 all-shape conflict coloring: 1849/1849 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 49/128 10 10 visits 85825334 leaves 3616 paritysurvivorleaves 579 parityorbits 523 degcases 1431 all-shape conflict coloring: 523/523 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 50/128 10 10 visits 15451767 leaves 2187 paritysurvivorleaves 542 parityorbits 350 degcases 1431 all-shape conflict coloring: 350/350 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 51/128 10 10 visits 11322186 leaves 1185 paritysurvivorleaves 55 parityorbits 45 degcases 1431 all-shape conflict coloring: 45/45 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 52/128 10 10 visits 6080444 leaves 991 paritysurvivorleaves 512 parityorbits 324 degcases 1431 all-shape conflict coloring: 324/324 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 53/128 10 10 visits 2800509 leaves 438 paritysurvivorleaves 134 parityorbits 62 degcases 1431 all-shape conflict coloring: 62/62 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 54/128 10 10 visits 1012624 leaves 32 paritysurvivorleaves 27 parityorbits 15 degcases 1431 all-shape conflict coloring: 15/15 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 55/128 10 10 visits 23314480 leaves 1517 paritysurvivorleaves 242 parityorbits 135 degcases 1431 all-shape conflict coloring: 135/135 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 56/128 10 10 visits 277262994 leaves 12122 paritysurvivorleaves 1137 parityorbits 1070 degcases 1431 all-shape conflict coloring: 1070/1070 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 57/128 10 10 visits 244282878 leaves 912 paritysurvivorleaves 167 parityorbits 56 degcases 1431 all-shape conflict coloring: 56/56 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 58/128 10 10 visits 503561216 leaves 33783 paritysurvivorleaves 3914 parityorbits 3734 degcases 1431 all-shape conflict coloring: 3734/3734 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 59/128 10 10 visits 506591317 leaves 3694 paritysurvivorleaves 60 parityorbits 57 degcases 1431 all-shape conflict coloring: 57/57 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 60/128 10 10 visits 45099849 leaves 19030 paritysurvivorleaves 2215 parityorbits 1967 degcases 1431 all-shape conflict coloring: 1967/1967 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 61/128 10 10 visits 121559441 leaves 6798 paritysurvivorleaves 99 parityorbits 93 degcases 1431 all-shape conflict coloring: 93/93 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 62/128 10 10 visits 34226194 leaves 1487 paritysurvivorleaves 908 parityorbits 694 degcases 1431 all-shape conflict coloring: 694/694 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 63/128 10 10 visits 26289234 leaves 1352 paritysurvivorleaves 160 parityorbits 76 degcases 1431 all-shape conflict coloring: 76/76 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 64/128 10 10 visits 41332654 leaves 188 paritysurvivorleaves 65 parityorbits 56 degcases 1431 all-shape conflict coloring: 56/56 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 65/128 10 10 visits 14969461 leaves 2131 paritysurvivorleaves 390 parityorbits 307 degcases 1431 all-shape conflict coloring: 307/307 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 66/128 10 10 visits 60300295 leaves 3856 paritysurvivorleaves 500 parityorbits 303 degcases 1431 all-shape conflict coloring: 303/303 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 67/128 10 10 visits 87143928 leaves 11743 paritysurvivorleaves 1477 parityorbits 1109 degcases 1431 all-shape conflict coloring: 1109/1109 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 68/128 10 10 visits 770896711 leaves 37168 paritysurvivorleaves 2924 parityorbits 2530 degcases 1431 all-shape conflict coloring: 2530/2530 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 69/128 10 10 visits 64769877 leaves 1570 paritysurvivorleaves 141 parityorbits 69 degcases 1431 all-shape conflict coloring: 69/69 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 70/128 10 10 visits 212828594 leaves 4550 paritysurvivorleaves 103 parityorbits 92 degcases 1431 all-shape conflict coloring: 92/92 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 71/128 10 10 visits 216348559 leaves 931 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 72/128 10 10 visits 3127073 leaves 145 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 73/128 10 10 visits 10999347 leaves 226 paritysurvivorleaves 23 parityorbits 4 degcases 1431 all-shape conflict coloring: 4/4 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 74/128 10 10 visits 2982508 leaves 21 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 75/128 10 10 visits 22250534 leaves 3413 paritysurvivorleaves 1078 parityorbits 574 degcases 1431 all-shape conflict coloring: 574/574 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 76/128 10 10 visits 17611082 leaves 853 paritysurvivorleaves 78 parityorbits 32 degcases 1431 all-shape conflict coloring: 32/32 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 77/128 10 10 visits 100864752 leaves 12951 paritysurvivorleaves 3084 parityorbits 2418 degcases 1431 all-shape conflict coloring: 2418/2418 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 78/128 10 10 visits 73776736 leaves 4056 paritysurvivorleaves 270 parityorbits 126 degcases 1431 all-shape conflict coloring: 126/126 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 79/128 10 10 visits 40062315 leaves 16503 paritysurvivorleaves 1924 parityorbits 1452 degcases 1431 all-shape conflict coloring: 1452/1452 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 80/128 10 10 visits 125000498 leaves 53564 paritysurvivorleaves 3866 parityorbits 3279 degcases 1431 all-shape conflict coloring: 3279/3279 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 81/128 10 10 visits 33407568 leaves 2300 paritysurvivorleaves 51 parityorbits 36 degcases 1431 all-shape conflict coloring: 36/36 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 82/128 10 10 visits 112800521 leaves 29684 paritysurvivorleaves 1398 parityorbits 1255 degcases 1431 all-shape conflict coloring: 1255/1255 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 83/128 10 10 visits 141569883 leaves 5640 paritysurvivorleaves 57 parityorbits 48 degcases 1431 all-shape conflict coloring: 48/48 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 84/128 10 10 visits 18416032 leaves 2198 paritysurvivorleaves 96 parityorbits 65 degcases 1431 all-shape conflict coloring: 65/65 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 85/128 10 10 visits 43762238 leaves 2023 paritysurvivorleaves 48 parityorbits 26 degcases 1431 all-shape conflict coloring: 26/26 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 86/128 10 10 visits 20030403 leaves 251 paritysurvivorleaves 123 parityorbits 99 degcases 1431 all-shape conflict coloring: 99/99 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 87/128 10 10 visits 23116134 leaves 4312 paritysurvivorleaves 1154 parityorbits 701 degcases 1431 all-shape conflict coloring: 701/701 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 88/128 10 10 visits 13355713 leaves 1072 paritysurvivorleaves 141 parityorbits 49 degcases 1431 all-shape conflict coloring: 49/49 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 89/128 10 10 visits 41686536 leaves 17977 paritysurvivorleaves 3752 parityorbits 3104 degcases 1431 all-shape conflict coloring: 3104/3104 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 90/128 10 10 visits 327722393 leaves 71945 paritysurvivorleaves 4159 parityorbits 3658 degcases 1431 all-shape conflict coloring: 3658/3658 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 91/128 10 10 visits 14238199 leaves 639 paritysurvivorleaves 320 parityorbits 230 degcases 1431 all-shape conflict coloring: 230/230 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 92/128 10 10 visits 6521479 leaves 2235 paritysurvivorleaves 936 parityorbits 727 degcases 1431 all-shape conflict coloring: 727/727 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 93/128 10 10 visits 76705551 leaves 2600 paritysurvivorleaves 178 parityorbits 152 degcases 1431 all-shape conflict coloring: 152/152 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 94/128 10 10 visits 56608007 leaves 505 paritysurvivorleaves 228 parityorbits 192 degcases 1431 all-shape conflict coloring: 192/192 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 95/128 10 10 visits 34030257 leaves 946 paritysurvivorleaves 95 parityorbits 87 degcases 1431 all-shape conflict coloring: 87/87 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 96/128 10 10 visits 9996470 leaves 184 paritysurvivorleaves 66 parityorbits 48 degcases 1431 all-shape conflict coloring: 48/48 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 97/128 10 10 visits 79808741 leaves 8054 paritysurvivorleaves 2129 parityorbits 1611 degcases 1431 all-shape conflict coloring: 1611/1611 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 98/128 10 10 visits 34418921 leaves 816 paritysurvivorleaves 29 parityorbits 20 degcases 1431 all-shape conflict coloring: 20/20 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 99/128 10 10 visits 20930779 leaves 5289 paritysurvivorleaves 829 parityorbits 653 degcases 1431 all-shape conflict coloring: 653/653 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 100/128 10 10 visits 38213965 leaves 5459 paritysurvivorleaves 1702 parityorbits 1506 degcases 1431 all-shape conflict coloring: 1506/1506 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 101/128 10 10 visits 7490551 leaves 1586 paritysurvivorleaves 511 parityorbits 249 degcases 1431 all-shape conflict coloring: 249/249 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 102/128 10 10 visits 13696733 leaves 1341 paritysurvivorleaves 26 parityorbits 13 degcases 1431 all-shape conflict coloring: 13/13 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 103/128 10 10 visits 14188121 leaves 539 paritysurvivorleaves 158 parityorbits 86 degcases 1431 all-shape conflict coloring: 86/86 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 104/128 10 10 visits 2465314 leaves 25 paritysurvivorleaves 5 parityorbits 3 degcases 1431 all-shape conflict coloring: 3/3 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 105/128 10 10 visits 16405784 leaves 561 paritysurvivorleaves 154 parityorbits 111 degcases 1431 all-shape conflict coloring: 111/111 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 106/128 10 10 visits 16648603 leaves 4130 paritysurvivorleaves 572 parityorbits 472 degcases 1431 all-shape conflict coloring: 472/472 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 107/128 10 10 visits 188410357 leaves 41656 paritysurvivorleaves 5085 parityorbits 4498 degcases 1431 all-shape conflict coloring: 4498/4498 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 108/128 10 10 visits 69170155 leaves 2048 paritysurvivorleaves 45 parityorbits 43 degcases 1431 all-shape conflict coloring: 43/43 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 109/128 10 10 visits 224851902 leaves 66679 paritysurvivorleaves 9315 parityorbits 8385 degcases 1431 all-shape conflict coloring: 8385/8385 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+baseline 10 10 110/128 10 10 visits 220052207 leaves 10903 paritysurvivorleaves 268 parityorbits 226 degcases 1431 all-shape conflict coloring: 226/226 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 111/128 10 10 visits 17973089 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 112/128 10 10 visits 44047537 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 113/128 10 10 visits 16205334 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 114/128 10 10 visits 11122093 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 115/128 10 10 visits 10995781 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 116/128 10 10 visits 2261564 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 117/128 10 10 visits 35644968 leaves 2 paritysurvivorleaves 2 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 118/128 10 10 visits 4279880 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 119/128 10 10 visits 126965249 leaves 3 paritysurvivorleaves 3 parityorbits 3 degcases 1431 all-shape conflict coloring: 3/3 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 120/128 10 10 visits 2760379 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 121/128 10 10 visits 5924165 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 122/128 10 10 visits 10998 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 123/128 10 10 visits 3901 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 124/128 10 10 visits 28188 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 125/128 10 10 visits 1864163 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 126/128 10 10 visits 47154024 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+reverse 10 10 127/128 10 10 visits 204766488 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 0 all input 0 after no star 0 after optional single star shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+COMPLETE full 128/128, 1431 degree classes; baseline=111, reverse=17; visits=10355851558, leaves=945088, parity_orbits=80788, shape_star_colored=80788, initially_uncolored=0, final_failed=0
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1016_pack.log",0,117]
+PACK published exact full degree classes 11 [1731, 1736, 1744, 1747, 1751, 1753, 1757, 1758, 1761, 1767, 1768] 13139
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1016_part0.log",0,260]
+OK 1731 remaining signatures 1 distributions {'6-row': 1}
+OK 1747 remaining signatures 0 distributions {}
+OK 1757 remaining signatures 1 distributions {'integer': 1}
+OK 1767 remaining signatures 0 distributions {}
+PASS every anchor all-usage class 0 3 4 of 11
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1016_part1.log",0,260]
+OK 1736 remaining signatures 0 distributions {}
+OK 1751 remaining signatures 0 distributions {}
+OK 1758 remaining signatures 1 distributions {'6-row': 1}
+OK 1768 remaining signatures 1 distributions {'integer': 1}
+PASS every anchor all-usage class 1 3 4 of 11
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1016_part2.log",0,200]
+OK 1744 remaining signatures 0 distributions {}
+OK 1753 remaining signatures 2 distributions {'6-row': 6}
+OK 1761 remaining signatures 0 distributions {}
+PASS every anchor all-usage class 2 3 3 of 11
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1018_pack.log",0,120]
+PACK frozen exact full degree classes 12 [1730, 1731, 1736, 1744, 1747, 1751, 1753, 1757, 1758, 1761, 1767, 1768] 15416
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1018_part0.log",0,267]
+OK 1730 remaining signatures 1 distributions {'two-six parity': 1}
+OK 1744 remaining signatures 0 distributions {}
+OK 1753 remaining signatures 2 distributions {'6-row': 6}
+OK 1761 remaining signatures 0 distributions {}
+PASS every anchor all-usage class 0 3 4 of 12
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1018_part1.log",0,248]
+OK 1731 remaining signatures 1 distributions {'6-row': 1}
+OK 1747 remaining signatures 0 distributions {}
+OK 1757 remaining signatures 0 distributions {}
+OK 1767 remaining signatures 0 distributions {}
+PASS every anchor all-usage class 1 3 4 of 12
+
+@NMF_END
+@NMF_TEXT	["r949_all_thin_1018_part2.log",0,260]
+OK 1736 remaining signatures 0 distributions {}
+OK 1751 remaining signatures 0 distributions {}
+OK 1758 remaining signatures 1 distributions {'6-row': 1}
+OK 1768 remaining signatures 1 distributions {'integer': 1}
+PASS every anchor all-usage class 2 3 4 of 12
+
+@NMF_END
+@NMF_TEXT	["r949_anchor_join_1014_pack.log",0,178]
+fully covered 1736 15
+fully covered 1744 11
+fully covered 1747 11
+fully covered 1761 4
+fully covered 1767 7
+packed entire classes 5 ['1736', '1744', '1747', '1761', '1767'] 3819
+
+@NMF_END
+@NMF_TEXT	["r949_anchor_join_1014_part0.log",0,70]
+PASS complete branch trees 0 2 classes 2 integer leaves 26 of total 5
+
+@NMF_END
+@NMF_TEXT	["r949_anchor_join_1014_part1.log",0,70]
+PASS complete branch trees 1 2 classes 3 integer leaves 22 of total 5
+
+@NMF_END
+@NMF_TEXT	["r949_eleven_twos_1052.log",0,188]
+eleven-eleven with thin2 52 of 226 degrees [((6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 3), (6, 5, 5, 5, 5, 5, 5, 4, 4, 3, 2)), ((6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3), (6, 5, 5, 5, 5, 5, 5, 4, 4, 3, 2))]
+
+@NMF_END
+@NMF_TEXT	["r949_joint_freeze_1014_pack.log",0,17]
+packed 406 29524
+
+@NMF_END
+@NMF_TEXT	["r949_joint_freeze_1014_part0.log",0,108]
+PASS integer joint bank 0957 1014 0 2 [((10, 10), 23), ((10, 11), 113), ((11, 11), 67)] min margin 1 of 406
+
+@NMF_END
+@NMF_TEXT	["r949_joint_freeze_1014_part1.log",0,108]
+PASS integer joint bank 0957 1014 1 2 [((10, 10), 23), ((10, 11), 112), ((11, 11), 68)] min margin 1 of 406
+
+@NMF_END
+@NMF_TEXT	["r949_small_extra_1049_p0.log",0,78]
+PASS new small-area independent integer proofs 0 2 13 of 25 min finite gap 32
+
+@NMF_END
+@NMF_TEXT	["r949_small_extra_1049_p1.log",0,78]
+PASS new small-area independent integer proofs 1 2 12 of 25 min finite gap 24
+
+@NMF_END
+@NMF_TEXT	["r949_small_extra_1049_pack.log",0,48]
+PACK 25 new, not credited to old406. Bytes 3517
+
+@NMF_END
+@NMF_TEXT	["r9_two_saturated_budget.log",0,1263]
+survives (5, 5, 5, 5, 5, 5, 5, 5, 4, 4) (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4) case 19 inventory (((4, 1), 1), ((4, 2), 6), ((5, 2), 1), ((5, 3), 3)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 4, 4) (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3) case 32 inventory (((3, 1), 1), ((4, 1), 1), ((4, 2), 4), ((5, 2), 3), ((5, 3), 2)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 4, 4) (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3) case 55 inventory (((3, 1), 2), ((4, 1), 1), ((4, 2), 2), ((5, 2), 4), ((5, 3), 2)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 4, 4) (5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3) case 52 inventory (((3, 1), 3), ((4, 1), 1), ((5, 2), 3), ((5, 3), 4)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 5, 3) (5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4) case 22 inventory (((4, 1), 1), ((4, 2), 6), ((5, 3), 4)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 5, 3) (5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3) case 49 inventory (((3, 1), 1), ((4, 1), 1), ((4, 2), 4), ((5, 2), 2), ((5, 3), 3)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 5, 3) (5, 5, 5, 5, 5, 5, 4, 4, 4, 3, 3) case 55 inventory (((3, 1), 2), ((4, 1), 1), ((4, 2), 2), ((5, 2), 4), ((5, 3), 2)) slack 0
+survives (5, 5, 5, 5, 5, 5, 5, 5, 5, 3) (5, 5, 5, 5, 5, 5, 5, 4, 3, 3, 3) case 52 inventory (((3, 1), 3), ((4, 1), 1), ((5, 2), 3), ((5, 3), 4)) slack 0
+
+@NMF_END
+@NMF_TEXT	["rank10_54_raw_0857_replay.log",0,372]
+strict54 0_0 [1, 1] 6 2508 2574
+strict54 1_0 [1, 1] 17 4488 4680
+strict54 1_1 [1, 1] 11 11811 12214
+strict54 2_0 [0, 1] 22 4320 4680
+strict54 2_1 [0, 1] 26 3080 3232
+strict54 2_2 [0, 0] 13 9674 9966
+strict54 3_0 [0, 1] 16 6600 7200
+strict54 3_1 [0, 1] 20 2940 3232
+strict54 3_2 [0, 0] 18 2310 2442
+strict54 3_3 [0, 0] 5 5922 6000
+PASS r10 54 raw shape exclusions 10 of 10
+
+@NMF_END
+@NMF_TEXT	["rank10_55_1051_initial.log",0,221]
+55 degree-only after raw49 1108 [((11, 11), 239), ((11, 12), 388), ((11, 13), 84), ((12, 12), 253), ((12, 13), 144)]
+55 after known strict49 948 [((11, 11), 235), ((11, 12), 388), ((12, 12), 253), ((12, 13), 72)] only5 7
+
+@NMF_END
+@NMF_TEXT	["rank11_60_raw_0857_replay.log",0,235]
+strict60 0_0 [1, 1] 4 6268 6968
+strict60 1_0 [1, 1] 11 5800 6800
+strict60 1_1 [1, 1] 7 3738 4908
+strict60 2_0 [1, 1] 8 5500 6800
+strict60 2_1 [1, 1] 11 3360 4908
+strict60 2_2 [1, 1] 4 4000 5500
+PASS rank11 / 60 strict exclusions 6 of6
+
+@NMF_END
+@NMF_TEXT	["rank12_66_raw_0857_replay.log",0,48]
+PASS rank12 66 only degree type 3 1 -8000 -4800
+
+@NMF_END
+@NMF_TEXT	["rank13_73_full_0857_replay.log",0,241]
+PACK 401 7592
+reverified 0
+reverified 50
+reverified 100
+reverified 150
+reverified 200
+reverified 250
+reverified 300
+reverified 350
+reverified 400
+PASS all 401/401 strict r=13,m=73 degrees; nonempty-bank cases 401 smallest integer margin 662
+
+@NMF_END
+@NMF_TEXT	["rank14_80_full_0857_replay.log",0,8539]
+frontier 14 80 [(16, 16)] raw 381 transfer 372 partition 0 1
+PACKED all cases 372 15340
+frontier 14 80 [(16, 16)] raw 381 transfer 372 partition 0 1
+hand-lemma 0 16 pairs not divisible by3
+strict 1 7063 7460
+strict 2 8384 8606
+strict 3 12981 13584
+strict 4 8720 9054
+strict 5 12498 13122
+strict 6 5544 5664
+strict 7 7242 7524
+strict 8 10803 11218
+strict 9 15420 16192
+strict 10 12176 12588
+strict 11 14639 15420
+strict 12 6561 6606
+strict 13 14701 15152
+strict 14 54232 55140
+strict 15 8534 8750
+strict 16 12844 13356
+strict 17 13544 13716
+strict 18 11263 11428
+strict 19 15296 15904
+strict 20 15267 16244
+strict 21 14706 15272
+strict 22 17975 18606
+strict 23 15218 16244
+strict 24 19600 21000
+strict 25 15080 15460
+strict 26 19600 21000
+strict 27 6256 6306
+strict 28 14701 15070
+strict 29 46947 47406
+strict 30 13486 13600
+strict 31 14706 15200
+strict 32 25750 26000
+strict 33 12871 13056
+strict 34 13787 14298
+strict 35 5819 5880
+strict 36 12005 12276
+strict 37 13230 13842
+strict 38 44059 44614
+strict 39 6909 6978
+strict 40 16611 17154
+strict 41 16746 17756
+strict 42 14674 14968
+strict 43 14320 14898
+strict 44 16464 17448
+strict 45 15864 16100
+strict 46 12862 13214
+strict 47 13598 14146
+strict 48 18400 21000
+strict 49 8930 9092
+strict 50 18400 21000
+strict 51 48311 49008
+strict 52 10890 11034
+strict 53 25622 26012
+strict 54 52225 53050
+strict 55 12606 12842
+strict 56 21865 22312
+strict 57 27142 27536
+strict 58 6524 6542
+strict 59 40966 41886
+strict 60 57633 58642
+strict 61 13892 14218
+strict 62 40687 41216
+strict 63 7087 7146
+strict 64 12449 12818
+strict 65 38753 39094
+strict 66 35265 35770
+strict 67 10141 10206
+strict 68 26157 26622
+strict 69 17681 17930
+strict 70 15216 15642
+strict 71 15198 16020
+strict 72 7862 7960
+strict 73 14528 14964
+strict 74 14870 15636
+strict 75 4972 4982
+strict 76 8806 8870
+strict 77 14110 14520
+strict 78 38872 39514
+strict 79 36389 37080
+strict 80 10626 10718
+strict 81 17164 18186
+strict 82 16746 18186
+strict 83 17028 17586
+strict 84 17182 18186
+strict 85 16764 18186
+strict 86 16033 16400
+strict 87 14976 15558
+strict 88 17200 18186
+strict 89 9937 10068
+strict 90 12973 13234
+strict 91 14980 15558
+strict 92 17218 18186
+strict 93 17200 21000
+strict 94 17200 18200
+strict 95 17200 21000
+strict 96 12217 12336
+strict 97 17200 18200
+strict 98 36659 37420
+strict 99 7278 7314
+strict 100 17200 18200
+strict 101 5886 5940
+strict 102 3667 3686
+strict 103 7087 7144
+strict 104 18970 19260
+strict 105 8665 8818
+strict 106 7996 8126
+strict 107 7916 8010
+strict 108 19254 20088
+strict 109 79192 80276
+strict 110 17300 18200
+strict 111 50140 50594
+strict 112 45949 46722
+strict 113 17300 18200
+strict 114 47330 47888
+strict 115 26607 26962
+strict 116 49281 50280
+strict 117 6560 6684
+strict 118 15713 16108
+strict 119 19274 19660
+strict 120 72956 74502
+strict 121 19422 20088
+strict 122 4624 4650
+strict 123 10086 10172
+strict 124 17400 18200
+strict 125 58212 59174
+strict 126 7363 7468
+strict 127 17400 18200
+strict 128 51908 52584
+strict 129 61014 61760
+strict 130 8970 9076
+strict 131 8051 8130
+strict 132 28417 28788
+strict 133 47694 48424
+strict 134 12602 12882
+strict 135 19590 20088
+strict 136 37430 38006
+strict 137 14933 15318
+strict 138 15441 16132
+strict 139 15235 16280
+strict 140 12954 13212
+strict 141 15475 16132
+strict 142 13771 14834
+strict 143 16273 16470
+strict 144 13621 13900
+strict 145 15240 15850
+strict 146 61711 63002
+strict 147 11734 11796
+strict 148 13472 13676
+strict 149 15089 15692
+strict 150 20107 20450
+strict 151 3828 3854
+strict 152 61896 62792
+strict 153 13293 13544
+strict 154 16000 21000
+strict 155 16000 18200
+strict 156 16000 21000
+strict 157 18992 19692
+strict 158 16000 18200
+strict 159 17540 17824
+strict 160 20000 20600
+strict 161 16000 18200
+strict 162 17420 17952
+strict 163 11366 11744
+strict 164 13408 13620
+strict 165 17000 17952
+strict 166 19163 19840
+strict 167 16680 17160
+strict 168 13045 13448
+strict 169 18457 19840
+strict 170 19422 20664
+strict 171 19841 20904
+strict 172 20750 21688
+strict 173 18936 20904
+strict 174 18926 19542
+strict 175 16100 18200
+strict 176 18301 18564
+strict 177 20100 20600
+strict 178 16100 18200
+strict 179 12779 13008
+strict 180 12155 12262
+strict 181 11203 11384
+strict 182 18856 19470
+strict 183 8388 8402
+strict 184 4407 4410
+strict 185 4991 5040
+strict 186 20081 21336
+strict 187 16647 17088
+strict 188 16792 17088
+strict 189 12370 12508
+strict 190 20026 21872
+strict 191 20081 21036
+strict 192 19020 19542
+strict 193 16200 18200
+strict 194 12010 12192
+strict 195 17710 18104
+strict 196 16200 18200
+strict 197 11956 12070
+strict 198 106638 107686
+strict 199 13716 13904
+strict 200 19622 20076
+strict 201 54326 55166
+strict 202 35630 36086
+strict 203 7100 7236
+strict 204 19984 21096
+strict 205 13246 13498
+strict 206 18566 18962
+strict 207 21941 22462
+strict 208 20164 21872
+strict 209 20374 21204
+strict 210 10360 10464
+strict 211 18543 18984
+strict 212 16300 18200
+strict 213 13163 13320
+strict 214 17752 18106
+strict 215 16300 18200
+strict 216 10178 10320
+strict 217 11581 11716
+strict 218 11053 11304
+strict 219 19493 19866
+strict 220 47262 48016
+strict 221 11736 11838
+strict 222 8304 8694
+strict 223 20513 21504
+strict 224 14776 14982
+strict 225 17793 18236
+strict 226 59016 59946
+strict 227 20120 21688
+strict 228 17875 18568
+strict 229 24109 24672
+strict 230 13631 14064
+strict 231 14939 15808
+strict 232 16400 18200
+strict 233 15356 15876
+strict 234 15244 16076
+strict 235 16400 18200
+strict 236 15194 15446
+strict 237 15621 16076
+strict 238 15277 16076
+strict 239 14860 15054
+strict 240 10634 10848
+strict 241 15654 16076
+strict 242 15310 16076
+strict 243 20440 21264
+strict 244 9941 10052
+strict 245 10356 10480
+strict 246 15687 16076
+strict 247 20440 21872
+strict 248 17996 18568
+strict 249 34602 35592
+strict 250 8014 8106
+strict 251 15880 16240
+strict 252 18366 19542
+strict 253 15000 18200
+strict 254 18585 19312
+strict 255 19500 20600
+strict 256 15000 18200
+strict 257 17442 18160
+strict 258 17594 18182
+strict 259 19500 20300
+strict 260 19245 20328
+strict 261 16975 17540
+strict 262 16539 16834
+strict 263 7500 8100
+strict 264 19354 21096
+strict 265 18249 19014
+strict 266 15989 16252
+strict 267 5684 5758
+strict 268 19354 21688
+strict 269 19526 20964
+strict 270 16840 17354
+strict 271 15228 15522
+strict 272 13864 14044
+strict 273 17193 18150
+strict 274 18460 19542
+strict 275 15100 18200
+strict 276 18174 18872
+strict 277 19600 20600
+strict 278 15100 18200
+strict 279 18129 18780
+strict 280 17235 17720
+strict 281 19600 20300
+strict 282 19186 20136
+strict 283 16919 17344
+strict 284 15673 15966
+strict 285 7550 8100
+strict 286 19664 21264
+strict 287 17395 18074
+strict 288 16034 16220
+strict 289 11001 11088
+strict 290 19490 21688
+strict 291 19664 20964
+strict 292 16128 16538
+strict 293 23513 24184
+strict 294 21979 22838
+strict 295 17314 18150
+strict 296 8608 8766
+strict 297 18554 19542
+strict 298 15200 18200
+strict 299 18146 18784
+strict 300 19700 20600
+strict 301 15200 18200
+strict 302 18137 18690
+strict 303 17657 18098
+strict 304 19700 20300
+strict 305 19297 20148
+strict 306 16476 16908
+strict 307 14286 14610
+strict 308 7558 8142
+strict 309 19802 21264
+strict 310 17504 18116
+strict 311 14242 14446
+strict 312 11015 11246
+strict 313 19626 21688
+strict 314 19802 20964
+strict 315 16516 16834
+strict 316 3118 3126
+strict 317 73126 74294
+strict 318 17435 18150
+strict 319 6399 6422
+strict 320 1250 1288
+strict 321 19000 20700
+strict 322 14000 18200
+strict 323 18240 19464
+strict 324 14000 15600
+strict 325 14000 18200
+strict 326 17860 18990
+strict 327 19000 20100
+strict 328 14000 15600
+strict 329 18690 20136
+strict 330 17678 18588
+strict 331 19000 19800
+strict 332 14000 15600
+strict 333 18996 21096
+strict 334 17756 18914
+strict 335 16004 16666
+strict 336 10400 10840
+strict 337 18996 21688
+strict 338 19364 21204
+strict 339 17616 18454
+strict 340 11892 12136
+strict 341 5300 5496
+strict 342 19364 20696
+strict 343 12650 13158
+strict 344 2013 2084
+strict 345 6766 6964
+strict 346 19100 20700
+strict 347 14100 18200
+strict 348 18589 19744
+strict 349 14100 15600
+strict 350 14100 18200
+strict 351 17658 18690
+strict 352 18334 19340
+strict 353 14100 15600
+strict 354 18791 20136
+strict 355 16645 17496
+strict 356 16844 17540
+strict 357 14100 15600
+strict 358 19302 21264
+strict 359 17818 18896
+strict 360 16038 16644
+strict 361 10844 11280
+strict 362 19302 21872
+strict 363 19302 20964
+strict 364 17096 17880
+strict 365 12233 12528
+strict 366 6943 7260
+strict 367 19302 20456
+strict 368 12741 13158
+strict 369 4105 4226
+strict 370 3613 3718
+strict 371 385 510
+DONE branch 0 1 mode check
+
+@NMF_END
+@NMF_TEXT	["rank15_87_full_0857_replay.log",0,489]
+frontier 15 87 [(17, 17)] raw 15 transfer 15 partition 0 1
+PACKED all cases 15 540
+frontier 15 87 [(17, 17)] raw 15 transfer 15 partition 0 1
+strict 0 18617 20234
+strict 1 18617 20146
+strict 2 19682 21024
+strict 3 18792 20042
+strict 4 19886 21024
+strict 5 19860 20800
+strict 6 22764 24224
+strict 7 23037 24244
+strict 8 20911 22176
+strict 9 21263 23112
+strict 10 22100 24200
+strict 11 21649 23430
+strict 12 20911 22784
+strict 13 22242 24736
+strict 14 21817 24856
+DONE branch 0 1 mode check
+
+@NMF_END
+@NMF_TEXT	["rank2_chain_kernel_smt.log",0,212]
+PASS exact uncompressed vs compressed QF_NRA 240 {('positive-compressed', 'sat'): 62, ('positive-compressed', 'unsat'): 68, ('positive-switch', 'sat'): 23, ('zero-table', 'sat'): 44, ('zero-table', 'unsat'): 43}
+
+@NMF_END
+@NMF_TEXT	["rank2_column_kernel.log",0,327]
+PASS 160 input tables, 2560 probe factor sets incl zero and collinear rows; independent 3-row exact feasibility where applicable. Columns 4377 → 1361 max removed 43 basis equations 1047
+PASS explicit 7--11-row all-one/three dense irreducible column families; exact rational factors verified after 167 single-column deletions
+
+@NMF_END
+@NMF_TEXT	["rank2_etr_selftest.log",0,303]
+exact rational forward replay 0 (832, 1676, 5018, 10, 3)
+exact rational forward replay 1 (621, 1250, 3743, 10, 3)
+exact rational forward replay 2 (285, 573, 1714, 10, 3)
+exact rational forward replay 3 (285, 573, 1714, 10, 3)
+inconsistent test source (symbolically impossible): (504, 1015, 3039, 10, 3)
+
+@NMF_END
+@NMF_TEXT	["rank3_fixed5_interval.log",0,215]
+PASS fully rational 5-row / 6-calibration table for ten sizes up to N=57; all 149 one-test deletions multiply back at rank3; every complete input fits rank4; interval cover/endpoints checked without floating point.
+
+@NMF_END
+@NMF_TEXT	["rank3_robust_column_coreset.log",0,264]
+planar hull 950 retained 13 m 4
+planar hull 950 retained 23 m 8
+planar hull 950 retained 45 m 16
+planar hull 950 retained 95 m 32
+PASS: four exact rational polygon convex-hull inclusions, six-row positive-family projection, isolated ordinary rank-four certificate
+
+@NMF_END
+@NMF_TEXT	["rank3_width3_interval.log",0,166]
+PASS 10 rows; 30 permanent plus N test columns; every column <=3 observations; all 83 rank3 one-test deletion witnesses plus seven full rank4 witnesses multiply back
+
+@NMF_END
+@NMF_TEXT	["rank7_cross35_replay.log",0,1137]
+8_8_0 26590 SMT 19 Python forests 3
+8_8_1 118376 SMT 19 Python forests 3
+8_8_10 75945 SMT 19 Python forests 3
+8_8_11 529 SMT 17 Python forests 1
+8_8_12 14416 SMT 19 Python forests 3
+8_8_13 70294 SMT 19 Python forests 3
+8_8_14 33888 SMT 19 Python forests 3
+8_8_15 48319 SMT 19 Python forests 3
+8_8_16 82137 SMT 19 Python forests 3
+8_8_17 15173 SMT 19 Python forests 3
+8_8_18 1911 SMT 19 Python forests 3
+8_8_19 4687 SMT 18 Python forests 3
+8_8_2 52759 SMT 19 Python forests 3
+8_8_20 6827 SMT 19 Python forests 3
+8_8_21 1746 SMT 16 Python forests 0
+8_8_22 7488 SMT 18 Python forests 3
+8_8_23 647 SMT 19 Python forests 3
+8_8_3 38099 SMT 19 Python forests 3
+8_8_4 7821 SMT 19 Python forests 3
+8_8_5 18085 SMT 19 Python forests 3
+8_8_6 151520 SMT 19 Python forests 3
+8_8_7 193328 SMT 19 Python forests 3
+8_8_8 100043 SMT 19 Python forests 3
+8_8_9 28833 SMT 19 Python forests 3
+8_9_0 1 SMT 1 Python forests 0
+8_9_1 4 SMT 4 Python forests 0
+8_9_2 1 SMT 1 Python forests 0
+TOTAL distinct sign-relevant unsigned orbits 1099467 SMT shape complements 455 incl nonempty 66 independent Python forests 67 exhaustive row-permutation canonical audit 27
+
+@NMF_END
+@NMF_TEXT	["rank7_lower_replay.log",0,339]
+8 8 visits 698514 leaves 17380 paritysurvivorleaves 8309 parityorbits 178
+8 9 visits 384755 leaves 397 paritysurvivorleaves 0 parityorbits 0
+8 10 visits 1064 leaves 0 paritysurvivorleaves 0 parityorbits 0
+9 9 visits 66074 leaves 0 paritysurvivorleaves 0 parityorbits 0
+COMPLETE: 178/178 exact reconstructed rectangle partitions; K(7)>=32.
+
+@NMF_END
+@NMF_TEXT	["rank7_m34_smt_sample76.log",0,95]
+Independent SMT complement unsatisfiable for 76 shape orbits including 1 with surviving masks.
+
+@NMF_END
+@NMF_TEXT	["rank7_small35_replay.log",0,744]
+8_8_8 1129 121 121 0
+8_8_6 3049 195 195 0
+8_8_1 1104 59 59 0
+8_8_16 3747 266 266 0
+8_8_10 1290 87 87 0
+8_8_7 4278 366 366 0
+8_8_13 1466 111 111 0
+8_8_3 136 17 17 0
+8_8_14 1006 48 48 0
+8_8_2 366 40 40 0
+8_8_9 749 90 90 0
+8_8_15 1673 160 160 0
+8_8_5 802 29 29 0
+8_8_12 381 9 9 0
+8_8_17 118 46 46 0
+8_8_0 1938 22 22 0
+8_8_19 73 14 14 0
+8_8_22 179 83 83 0
+8_8_4 25 1 1 0
+8_8_18 22 0 0 0
+8_8_23 5 2 2 0
+8_9_1 0 0 0 0
+8_9_0 0 0 0 0
+8_9_2 0 0 0 0
+9_10_0 0 0 0 0
+8_10_0 0 0 0 0
+9_11_0 0 0 0 0
+8_12_0 0 0 0 0
+8_8_11 1 0 0 0
+9_12_0 0 0 0 0
+9_9_0 0 0 0 0
+10_12_0 0 0 0 0
+8_13_0 0 0 0 0
+11_11_0 0 0 0 0
+10_10_0 0 0 0 0
+8_11_0 0 0 0 0
+8_9_3 0 0 0 0
+10_11_0 0 0 0 0
+8_8_21 2 2 2 0
+8_8_20 112 2 2 0
+TOTAL complete low forest unresolved [23651, 1770, 1770, 0]
+
+@NMF_END
+@NMF_TEXT	["rank7fresh35_progress.log",0,1854]
+11x11 0/1 0 0 0 0 0 0 0
+10x12 0/1 0 0 0 0 0 0 0
+9x12 0/1 0 0 0 0 0 0 0
+10x11 0/1 0 0 0 0 0 0 0
+9x11 0/1 0 0 0 0 0 0 0
+8x13 0/1 0 0 0 0 0 0 0
+8x12 0/1 0 0 0 0 0 0 0
+10x10 0/1 17 0 0 0 0 0 0
+8x11 0/1 0 0 0 0 0 0 0
+9x10 0/1 3750 0 0 0 0 0 0
+8x10 0/1 250294 0 0 0 0 0 0
+8x9 0/4 5690509 1 16384 1 0 0 0
+9x9 0/1 761741 0 0 0 0 0 0
+8x9 1/4 7005735 4 212992 8 0 0 0
+8x9 2/4 7880443 1 4096 1 0 0 0
+8x8 0/24 1274680 26590 1906875400192 80416 1938 1916 1916
+8x8 3/24 405444 38099 689827037184 86001 136 119 119
+8x9 3/4 6881578 0 0 0 0 0 0
+8x8 2/24 1169502 52759 1544161501184 127793 366 326 326
+8x8 4/24 372305 7821 102466027520 16683 25 24 24
+8x8 5/24 2358090 18085 626665914368 46735 802 773 773
+8x8 8/24 3511588 100043 1684020682752 230707 1129 1008 1008
+8x8 1/24 2940462 118376 5238421716992 309122 1104 1045 1045
+8x8 9/24 2411193 28833 490846072832 74787 749 659 659
+8x8 11/24 120663 529 1489829888 1041 1 1 1
+8x8 10/24 1863738 75945 1009959886848 178915 1290 1203 1203
+8x8 12/24 2462584 14416 422096707584 38106 381 372 372
+8x8 13/24 5912325 70294 1792788979712 185126 1466 1355 1355
+8x8 6/24 10805232 151520 4856335847424 375252 3049 2854 2854
+8x8 14/24 4106142 33888 633765429248 89262 1006 958 958
+8x8 16/24 3659820 82137 1141613682688 219711 3747 3481 3481
+8x8 17/24 2229382 15173 167522881536 38185 118 72 72
+8x8 7/24 8926225 193328 4892390518784 477768 4278 3912 3912
+8x8 18/24 533447 1911 7755300864 4325 22 22 22
+8x8 20/24 782823 6827 92007845888 18787 112 110 110
+8x8 21/24 756897 1746 24596316160 5372 2 0 0
+8x8 19/24 893096 4687 79398371328 12463 73 59 59
+8x8 23/24 364230 647 3594502144 1559 5 3 3
+8x8 22/24 907971 7488 72582754304 18708 179 96 96
+8x8 15/24 5331703 48319 979625965568 144875 1673 1513 1513
+COMPLETE: m= 35 TOTAL orbit/remaining/xor-sign/node/complete/resid/forest [92573609, 1099467, 28460809406464, 2781709, 23651, 21881, 21881]
+
+@NMF_END
+@NMF_TEXT	["rank7stream34_progress.log",0,223]
+10 11 0 1 0 0 0 0 0 0
+9 11 0 1 0 0 0 0 0 0
+8 12 0 1 0 0 0 0 0 0
+10 10 0 1 0 0 0 0 0 0
+8 11 0 1 0 0 0 0 0 0
+9 10 0 1 0 0 0 0 0 0
+8 10 0 1 98 0 0 0 0 0
+9 9 0 1 3431 0 0 0 0 0
+8 9 0 2 629422 0 0 0 0 0
+8 9 1 2 969985 0 0 0 0 0
+
+@NMF_END
+@NMF_TEXT	["rank8_42_10x10_old_all128.log",0,22862]
+10 10 0/128 10 10 visits 12595868 leaves 14187 paritysurvivorleaves 972 parityorbits 610 degcases 1431 all-shape conflict coloring: 610/610 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 1/128 10 10 visits 223428078 leaves 12490 paritysurvivorleaves 708 parityorbits 437 degcases 1431 all-shape conflict coloring: 437/437 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 2/128 10 10 visits 38260965 leaves 79868 paritysurvivorleaves 2650 parityorbits 2162 degcases 1431 all-shape conflict coloring: 2162/2162 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 3/128 10 10 visits 15276027 leaves 3000 paritysurvivorleaves 365 parityorbits 237 degcases 1431 all-shape conflict coloring: 237/237 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 4/128 10 10 visits 51290904 leaves 36079 paritysurvivorleaves 2012 parityorbits 1527 degcases 1431 all-shape conflict coloring: 1527/1527 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 5/128 10 10 visits 167532552 leaves 101941 paritysurvivorleaves 4359 parityorbits 3701 degcases 1431 all-shape conflict coloring: 3701/3701 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 6/128 10 10 visits 13847414 leaves 103 paritysurvivorleaves 7 parityorbits 7 degcases 1431 all-shape conflict coloring: 7/7 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 7/128 10 10 visits 12942382 leaves 1170 paritysurvivorleaves 530 parityorbits 450 degcases 1431 all-shape conflict coloring: 450/450 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 8/128 10 10 visits 76339306 leaves 2784 paritysurvivorleaves 1149 parityorbits 1045 degcases 1431 all-shape conflict coloring: 1045/1045 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 9/128 10 10 visits 637198781 leaves 3579 paritysurvivorleaves 415 parityorbits 357 degcases 1431 all-shape conflict coloring: 357/357 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 10/128 10 10 visits 38534544 leaves 7864 paritysurvivorleaves 2789 parityorbits 2530 degcases 1431 all-shape conflict coloring: 2530/2530 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 11/128 10 10 visits 1374127756 leaves 11113 paritysurvivorleaves 932 parityorbits 815 degcases 1431 all-shape conflict coloring: 815/815 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 12/128 10 10 visits 150503081 leaves 24209 paritysurvivorleaves 2162 parityorbits 1790 degcases 1431 all-shape conflict coloring: 1790/1790 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 13/128 10 10 visits 49682709 leaves 2436 paritysurvivorleaves 164 parityorbits 140 degcases 1431 all-shape conflict coloring: 140/140 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 14/128 10 10 visits 177192234 leaves 17448 paritysurvivorleaves 1127 parityorbits 925 degcases 1431 all-shape conflict coloring: 925/925 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 15/128 10 10 visits 38714542 leaves 978 paritysurvivorleaves 294 parityorbits 202 degcases 1431 all-shape conflict coloring: 202/202 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 16/128 10 10 visits 16603930 leaves 457 paritysurvivorleaves 93 parityorbits 85 degcases 1431 all-shape conflict coloring: 85/85 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 17/128 10 10 visits 20325029 leaves 65 paritysurvivorleaves 6 parityorbits 4 degcases 1431 all-shape conflict coloring: 4/4 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 18/128 10 10 visits 22813079 leaves 1401 paritysurvivorleaves 409 parityorbits 383 degcases 1431 all-shape conflict coloring: 383/383 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 19/128 10 10 visits 135840133 leaves 1485 paritysurvivorleaves 151 parityorbits 110 degcases 1431 all-shape conflict coloring: 110/110 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 20/128 10 10 visits 94484161 leaves 14170 paritysurvivorleaves 2576 parityorbits 2149 degcases 1431 all-shape conflict coloring: 2149/2149 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 21/128 10 10 visits 56361268 leaves 2295 paritysurvivorleaves 89 parityorbits 86 degcases 1431 all-shape conflict coloring: 86/86 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 22/128 10 10 visits 205787881 leaves 25866 paritysurvivorleaves 3967 parityorbits 3604 degcases 1431 all-shape conflict coloring: 3604/3604 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 23/128 10 10 visits 128159986 leaves 4144 paritysurvivorleaves 95 parityorbits 64 degcases 1431 all-shape conflict coloring: 64/64 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 24/128 10 10 visits 115962520 leaves 12574 paritysurvivorleaves 1942 parityorbits 1689 degcases 1431 all-shape conflict coloring: 1689/1689 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 25/128 10 10 visits 7652299 leaves 502 paritysurvivorleaves 59 parityorbits 44 degcases 1431 all-shape conflict coloring: 44/44 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 26/128 10 10 visits 25415 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 27/128 10 10 visits 607371 leaves 185 paritysurvivorleaves 49 parityorbits 13 degcases 1431 all-shape conflict coloring: 13/13 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 28/128 10 10 visits 20602 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 29/128 10 10 visits 11632 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 30/128 10 10 visits 11775 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 31/128 10 10 visits 511126 leaves 0 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 32/128 10 10 visits 7146367 leaves 3 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 33/128 10 10 visits 98888 leaves 6 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 34/128 10 10 visits 17993442 leaves 32 paritysurvivorleaves 2 parityorbits 2 degcases 1431 all-shape conflict coloring: 2/2 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 35/128 10 10 visits 1108516 leaves 2 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 36/128 10 10 visits 3272983 leaves 315 paritysurvivorleaves 165 parityorbits 146 degcases 1431 all-shape conflict coloring: 146/146 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 37/128 10 10 visits 3400184 leaves 103 paritysurvivorleaves 41 parityorbits 37 degcases 1431 all-shape conflict coloring: 37/37 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 38/128 10 10 visits 2397397 leaves 1662 paritysurvivorleaves 818 parityorbits 734 degcases 1431 all-shape conflict coloring: 734/734 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 39/128 10 10 visits 7736171 leaves 756 paritysurvivorleaves 149 parityorbits 127 degcases 1431 all-shape conflict coloring: 127/127 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 40/128 10 10 visits 4593565 leaves 227 paritysurvivorleaves 141 parityorbits 114 degcases 1431 all-shape conflict coloring: 114/114 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 41/128 10 10 visits 6137254 leaves 274 paritysurvivorleaves 104 parityorbits 84 degcases 1431 all-shape conflict coloring: 84/84 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 42/128 10 10 visits 16854212 leaves 587 paritysurvivorleaves 229 parityorbits 205 degcases 1431 all-shape conflict coloring: 205/205 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 43/128 10 10 visits 4449498 leaves 234 paritysurvivorleaves 68 parityorbits 52 degcases 1431 all-shape conflict coloring: 52/52 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 44/128 10 10 visits 1956570 leaves 1038 paritysurvivorleaves 406 parityorbits 232 degcases 1431 all-shape conflict coloring: 232/232 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 45/128 10 10 visits 11488545 leaves 803 paritysurvivorleaves 236 parityorbits 140 degcases 1431 all-shape conflict coloring: 140/140 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 46/128 10 10 visits 67651089 leaves 8356 paritysurvivorleaves 2263 parityorbits 1887 degcases 1431 all-shape conflict coloring: 1887/1887 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 47/128 10 10 visits 20176352 leaves 999 paritysurvivorleaves 134 parityorbits 101 degcases 1431 all-shape conflict coloring: 101/101 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 48/128 10 10 visits 74072466 leaves 10683 paritysurvivorleaves 2062 parityorbits 1849 degcases 1431 all-shape conflict coloring: 1849/1849 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 49/128 10 10 visits 85825334 leaves 3616 paritysurvivorleaves 579 parityorbits 523 degcases 1431 all-shape conflict coloring: 523/523 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 50/128 10 10 visits 15451767 leaves 2187 paritysurvivorleaves 542 parityorbits 350 degcases 1431 all-shape conflict coloring: 350/350 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 51/128 10 10 visits 11322186 leaves 1185 paritysurvivorleaves 55 parityorbits 45 degcases 1431 all-shape conflict coloring: 45/45 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 52/128 10 10 visits 6080444 leaves 991 paritysurvivorleaves 512 parityorbits 324 degcases 1431 all-shape conflict coloring: 324/324 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 53/128 10 10 visits 2800509 leaves 438 paritysurvivorleaves 134 parityorbits 62 degcases 1431 all-shape conflict coloring: 62/62 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 54/128 10 10 visits 1012624 leaves 32 paritysurvivorleaves 27 parityorbits 15 degcases 1431 all-shape conflict coloring: 15/15 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 55/128 10 10 visits 23314480 leaves 1517 paritysurvivorleaves 242 parityorbits 135 degcases 1431 all-shape conflict coloring: 135/135 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 56/128 10 10 visits 277262994 leaves 12122 paritysurvivorleaves 1137 parityorbits 1070 degcases 1431 all-shape conflict coloring: 1070/1070 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 57/128 10 10 visits 244282878 leaves 912 paritysurvivorleaves 167 parityorbits 56 degcases 1431 all-shape conflict coloring: 56/56 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 58/128 10 10 visits 503561216 leaves 33783 paritysurvivorleaves 3914 parityorbits 3734 degcases 1431 all-shape conflict coloring: 3734/3734 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 59/128 10 10 visits 506591317 leaves 3694 paritysurvivorleaves 60 parityorbits 57 degcases 1431 all-shape conflict coloring: 57/57 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 60/128 10 10 visits 45099849 leaves 19030 paritysurvivorleaves 2215 parityorbits 1967 degcases 1431 all-shape conflict coloring: 1967/1967 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 61/128 10 10 visits 121559441 leaves 6798 paritysurvivorleaves 99 parityorbits 93 degcases 1431 all-shape conflict coloring: 93/93 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 62/128 10 10 visits 34226194 leaves 1487 paritysurvivorleaves 908 parityorbits 694 degcases 1431 all-shape conflict coloring: 694/694 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 63/128 10 10 visits 26289234 leaves 1352 paritysurvivorleaves 160 parityorbits 76 degcases 1431 all-shape conflict coloring: 76/76 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 64/128 10 10 visits 41332654 leaves 188 paritysurvivorleaves 65 parityorbits 56 degcases 1431 all-shape conflict coloring: 56/56 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 65/128 10 10 visits 14969461 leaves 2131 paritysurvivorleaves 390 parityorbits 307 degcases 1431 all-shape conflict coloring: 307/307 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 66/128 10 10 visits 60300295 leaves 3856 paritysurvivorleaves 500 parityorbits 303 degcases 1431 all-shape conflict coloring: 303/303 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 67/128 10 10 visits 87143928 leaves 11743 paritysurvivorleaves 1477 parityorbits 1109 degcases 1431 all-shape conflict coloring: 1109/1109 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 68/128 10 10 visits 770896711 leaves 37168 paritysurvivorleaves 2924 parityorbits 2530 degcases 1431 all-shape conflict coloring: 2530/2530 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 69/128 10 10 visits 64769877 leaves 1570 paritysurvivorleaves 141 parityorbits 69 degcases 1431 all-shape conflict coloring: 69/69 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 70/128 10 10 visits 212828594 leaves 4550 paritysurvivorleaves 103 parityorbits 92 degcases 1431 all-shape conflict coloring: 92/92 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 71/128 10 10 visits 216348559 leaves 931 paritysurvivorleaves 0 parityorbits 0 degcases 1431 all-shape conflict coloring: 0/0 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 72/128 10 10 visits 3127073 leaves 145 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 73/128 10 10 visits 10999347 leaves 226 paritysurvivorleaves 23 parityorbits 4 degcases 1431 all-shape conflict coloring: 4/4 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 74/128 10 10 visits 2982508 leaves 21 paritysurvivorleaves 1 parityorbits 1 degcases 1431 all-shape conflict coloring: 1/1 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 75/128 10 10 visits 22250534 leaves 3413 paritysurvivorleaves 1078 parityorbits 574 degcases 1431 all-shape conflict coloring: 574/574 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 76/128 10 10 visits 17611082 leaves 853 paritysurvivorleaves 78 parityorbits 32 degcases 1431 all-shape conflict coloring: 32/32 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 77/128 10 10 visits 100864752 leaves 12951 paritysurvivorleaves 3084 parityorbits 2418 degcases 1431 all-shape conflict coloring: 2418/2418 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 78/128 10 10 visits 73776736 leaves 4056 paritysurvivorleaves 270 parityorbits 126 degcases 1431 all-shape conflict coloring: 126/126 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 79/128 10 10 visits 40062315 leaves 16503 paritysurvivorleaves 1924 parityorbits 1452 degcases 1431 all-shape conflict coloring: 1452/1452 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 80/128 10 10 visits 125000498 leaves 53564 paritysurvivorleaves 3866 parityorbits 3279 degcases 1431 all-shape conflict coloring: 3279/3279 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 81/128 10 10 visits 33407568 leaves 2300 paritysurvivorleaves 51 parityorbits 36 degcases 1431 all-shape conflict coloring: 36/36 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 82/128 10 10 visits 112800521 leaves 29684 paritysurvivorleaves 1398 parityorbits 1255 degcases 1431 all-shape conflict coloring: 1255/1255 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 83/128 10 10 visits 141569883 leaves 5640 paritysurvivorleaves 57 parityorbits 48 degcases 1431 all-shape conflict coloring: 48/48 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+10 10 84/128 10 10 visits 18416032 leaves 2198 paritysurvivorleaves 96 parityorbits 65 degcases 1431 all-shape conflict coloring: 65/65 remainder 0 shapes 0 xor-signs 0 tree nodes 0 propagated complete 0 terminal 0 shapes 0 parity 0 merge 0 elbow 0 forest 0 failed 0
+
+@NMF_END

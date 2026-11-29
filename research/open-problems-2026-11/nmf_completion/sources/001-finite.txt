@@ -1,0 +1,3780 @@
+NMF plain-text source / data volume: finite
+@NMF_TEXT	["archive_rank7_fresh.py",0,2245]
+#!/usr/bin/env python3
+"""Validate and checksum every stage of an exact 34/35 uniform fresh replay."""
+from pathlib import Path
+from hashlib import sha256
+from math import comb
+import argparse,re,json
+from verify_threshold6 import bounds
+D=Path(__file__).resolve().parent;ap=argparse.ArgumentParser();ap.add_argument('m',type=int,choices=(34,35));ap.add_argument('source',type=Path);o=ap.parse_args();S=o.source.resolve();m=o.m;F={};out=[]
+def data(p,load=False):
+ h=sha256(); n=0;txt=[]
+ with p.open('rb') as f:
+  for a in iter(lambda:f.read(1024*1024),b''):
+   h.update(a);n+=a.count(b'\n')
+   if load:txt.append(a)
+ F[str(p.relative_to(D))]=h.hexdigest()
+ return (b''.join(txt).decode() if load else n)
+def vals(p,x):return tuple(map(int,re.search(x,data(p,True)).groups()))
+dim=[(p,q) for p in range(8,m//2+1) for q in range(p,m//2+1) if comb(p,2)<=bounds(q,m,m-28) and comb(q,2)<=bounds(p,m,m-28)]
+for p,q in dim:
+ div=(6 if m==34 else 24) if(p,q)==(8,8) else (2 if m==34 else 4) if(p,q)==(8,9) else 1
+ for i in range(div):
+  f=lambda e:S/f'{p}_{q}_{i}.{e}'
+  n,=vals(f('genlog'),r'parityorbits (\d+)'); g,tot,u=vals(f('collog'),r'coloring: (\d+)/(\d+) remainder (\d+)')
+  l,raw,nodes,cm,rr=vals(f('symlog'),r'shapes (\d+) xor-signs (\d+) tree nodes (\d+) propagated complete (\d+) terminal (\d+)')
+  sh,na,a,b,fc,fail=vals(f('signlog'),r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)')
+  assert n==tot==g+u and l==u==data(f('sign')) and cm>=rr==sh==na==a+b+fc==data(f('residual')) and fail==data(f('fail'))==0
+  out.append([p,q,i,div,n,u,raw,nodes,cm,rr,fc])
+for n in ['enumerate_rank7stream.cpp','universal_colors7.cpp','symbolic7.cpp','explicit7.cpp','run_rank7verified.py','verify_threshold6.py']:data(D/n)
+sums=list(map(sum,zip(*[x[4:] for x in out])))
+expected=[92573609,1099467,28460809406464,2781709,23651,21881,21881] if m==35 else [20024257,13892,43779616768,24224,1,1,1];assert sums==expected
+print(json.dumps(dict(stage=f'exactly {m} observations, rank seven, fresh generation',fields=['rows','columns','shard','modulus','parity_orbits','after_unsigned','represented_XOR_signs','search_nodes','full_masks','high_masks','explicit_forests'],shards=out,totals=sums,sha256=F),indent=2,sort_keys=True))
+
+@NMF_END
+@NMF_TEXT	["archive_rank7_m34.py",0,2499]
+#!/usr/bin/env python3
+"""Generate a provenance manifest from the first 34-cell proof run's raw integer logs.
+This summarizes actual completed generator/color/sign processes and does not replace
+the independent fresh replay (run_rank7verified.py)."""
+from pathlib import Path
+from hashlib import sha256
+import re,json
+from math import comb
+from verify_threshold6 import bounds
+D=Path(__file__).resolve().parent; S=D/'rank7stream34'
+files=set(); output=[]
+def read(p):
+ files.add(p);return p.read_text()
+def vals(p,exp):return tuple(map(int,re.search(exp,read(p)).groups()))
+for p in range(8,18):
+ for q in range(p,18):
+  if not(comb(q,2)<=bounds(p,34,6) and comb(p,2)<=bounds(q,34,6)):continue
+  div=6 if (p,q)==(8,8) else 2 if (p,q)==(8,9) else 1
+  for i in range(div):
+   prefix=S/(f'sup_{i}' if (p,q)==(8,8) and i>=4 else f'{p}_{q}_{i}')
+   f=lambda ext:Path(str(prefix)+'.'+ext)
+   h,=vals(f('genlog'),r'parityorbits (\d+)')
+   g,n,u=vals(f('collog'),r'coloring: (\d+)/(\d+) remainder (\d+)');assert h==n==g+u
+   if u:
+    s,raw,nodes,cm,rr=vals(f('symlog'),r'shapes (\d+) xor-signs (\d+) tree nodes (\d+) propagated complete (\d+) terminal (\d+)')
+    n0,n1,a,b,c,z=vals(f('explog'),r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)')
+    assert s==u and cm==rr==n0==n1==c and a==b==z==0
+    assert len(read(f('sign')).splitlines())==u and len(read(f('symfail')).splitlines())==rr and not read(f('forestfail'))
+   else:
+    z0=vals(f('signlog'),r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)');assert z0==(0,)*6
+    assert not read(f('sign')) and not read(f('fail'))
+    raw=nodes=cm=rr=c=0
+   output.append([p,q,i,div,h,u,raw,nodes,cm,rr,c])
+keys=['p','q','shard','num_shards','unsigned_orbits','after_injective_coloring','XOR_signs','DPLL_nodes','full_before_positive_filter','explicit_in','private_forests']
+sums=list(map(sum,zip(*(a[4:] for a in output)))); assert sums==[20024257,13892,43779616768,24224,1,1,1]
+files.update(D/n for n in ['enumerate_rank7stream.cpp','universal_colors7.cpp','symbolic7.cpp','explicit7.cpp','run_rank7verified.py','verify_threshold6.py','inspect_rank7_forest.py','audit_symbolic7_smt.py'])
+hashes={str(f.relative_to(D)):sha256(f.read_bytes()).hexdigest() for f in sorted(files)}
+print(json.dumps({'stage':'exactly 34 observations, rank 7, first completed sharded replay','fields':keys,'shards':output,'totals':dict(zip(keys[4:],sums)),'sha256_raw_outputs_and_code':hashes},indent=2,sort_keys=True))
+
+@NMF_END
+@NMF_TEXT	["audit_rank2_chain_kernel.py",0,3635]
+"""Independent QF_NRA original-vs-kernel audit on finite rational paths (libz3 via ctypes).
+No timeout is accepted as an SAT/UNSAT conclusion. Use --cases for more samples.
+"""
+import ctypes as C,ctypes.util,sys,random
+from fractions import Fraction as F
+from collections import Counter
+from pathlib import Path
+def quant(z):
+ z=F(z);return str(z.numerator)if z.denominator==1 else f'(/ {z.numerator} {z.denominator})'
+def opr(k,*vs):return '('+k+' '+' '.join(vs)+')'
+def OR(*x):return opr('or',*x)if x else'false'
+def AND(*x):return opr('and',*x)if x else'true'
+def dot(A,B):return opr('+',*[opr('*',a,b)for a,b in zip(A,B)])
+def eq(a,b):return opr('=',a,b)
+def pos(a):return opr('>',a,'0')
+def smtlib(u,v,m,proper,kernel):
+ L=len(m);A={0:list(map(quant,u)),L:list(map(quant,v))};d=[];f=[]
+ def reg(t):
+  if t in A:return
+  X=A[t]=[f'x{t}_{q}'for q in range(2)]
+  for x in X:d.append(f'(declare-const {x} Real)');f.append(opr('>=',x,'0'))
+  f.append(OR(*map(pos,X)))
+  if proper[t]:f.append(OR(*[eq(x,'0')for x in X]))
+ zc=m.count(0);kind='raw'
+ if not kernel:
+  for t in range(1,L):reg(t)
+  for t,x in enumerate(m):f.append(eq(dot(A[t],A[t+1]),quant(x)))
+ elif zc:
+  kind='zero-table';dom={sum(1<<i for i in range(2)if u[i])}
+  for t,x in enumerate(m,1):
+   sets=([sum(1<<i for i in range(2)if v[i])]if t==L else ([1,2]if proper[t]else[1,2,3]))
+   dom={b for b in sets if any(bool(b&a)==bool(x)for a in dom)}
+  f.append('true'if dom else'false')
+ else:
+  inner=[i for i in range(2,L-1)if not proper[i]]
+  if inner and inner[-1]-inner[0]>=2:kind='positive-switch';f.append('true')
+  else:
+   kind='positive-compressed';anc=[0]+[i for i in range(1,L)if not proper[i]]+[L]
+   for i in anc:reg(i)
+   for a,b in zip(anc,anc[1:]):
+    if b==a+1:f.append(eq(dot(A[a],A[b]),quant(m[a])));continue
+    c=F(1)
+    for t in range(a,b):c=c*m[t] if (t-a)%2==0 else c/m[t]
+    rhs=[]
+    for x,y in zip(A[a],A[b]):
+     cond=eq(opr('*',x,y),quant(c))if (b-a)%2 else eq(x,opr('*',quant(c),y))
+     rhs.append(AND(pos(x),pos(y),cond))
+    f.append(OR(*rhs))
+ return '(reset)\n(set-logic QF_NRA)\n(set-option :timeout 4500)\n'+'\n'.join(d+['(assert '+e+')'for e in f]+['(check-sat-using qfnra-nlsat)']),kind
+class Z3:
+ def __init__(self):
+  z=self.z=C.CDLL(C.util.find_library('z3')or'libz3.so.4')
+  for n,args,ret in [('Z3_mk_config',[],C.c_void_p),('Z3_mk_context',[C.c_void_p],C.c_void_p),('Z3_del_config',[C.c_void_p],None),('Z3_eval_smtlib2_string',[C.c_void_p,C.c_char_p],C.c_char_p)]:
+   f=getattr(z,n);f.argtypes=args;f.restype=ret
+  cfg=z.Z3_mk_config();self.ctx=z.Z3_mk_context(cfg);z.Z3_del_config(cfg)
+ def decision(self,s):return self.z.Z3_eval_smtlib2_string(self.ctx,s.encode()).decode().strip()
+def sample(N):
+ rng=random.Random(202611280218);z=Z3();ct=Counter()
+ for t in range(N):
+  L=2+t%7;offs=t%5;a=rng.randrange(1,4);b=rng.randrange(1,4)
+  u=[F(rng.randint(1,6),rng.randint(1,4))if a>>i&1 else 0 for i in range(2)]
+  v=[F(rng.randint(1,6),rng.randint(1,4))if b>>i&1 else 0 for i in range(2)]
+  # About one third of runs come from known admissible pure rays.
+  m=[F(rng.randint(1,9),rng.randint(1,3))if offs<3 or rng.random()<.57 else 0 for _ in range(L)]
+  proper=[False]+[rng.random()<([.95,.65,.12,.5,.7][offs])for _ in range(L-1)]+[False]
+  Q,kind=smtlib(u,v,m,proper,True);p=z.decision(Q);R,_=smtlib(u,v,m,proper,False);q=z.decision(R)
+  assert p in ('sat','unsat')and q in ('sat','unsat')and p==q,(t,kind,p,q,u,v,m,proper)
+  ct[kind,p]+=1
+ print('PASS exact uncompressed vs compressed QF_NRA',sum(ct.values()),dict(sorted(ct.items())),flush=True)
+if __name__=='__main__':sample(int(sys.argv[1])if len(sys.argv)>1 else 240)
+
+@NMF_END
+@NMF_TEXT	["audit_symbolic7_smt.py",0,3702]
+#!/usr/bin/env python3
+"""Optional independent direct SMT encoding for an archived sign-residual shape (libz3 via ctypes).
+No DSU, no component mask operations, no shared propagation code. For each selected
+shape, exclude all the elementary-prune survivors supplied on its witness line(s);
+UNSAT certifies the symbolic branch did not drop any counterexample candidate.
+Usage: python3 audit_symbolic7_smt.py p q shape_file residual_file --sample 100
+"""
+import argparse,ctypes as C,ctypes.util
+from itertools import combinations
+from pathlib import Path
+def form(op,x,neutral):
+    x=list(x)
+    return f"({op} {' '.join(x)})" if len(x)>1 else (x[0] if x else neutral)
+def AND(x):return form('and',x,'true')
+def OR(x):return form('or',x,'false')
+def NOT(x):return '(not '+x+')'
+def formula(p,cols,survivors):
+    q=len(cols);E=[(i,j) for j,z in enumerate(cols) for i in range(p) if z>>i&1];V={e:'x'+str(t) for t,e in enumerate(E)}
+    clauses=[]
+    def go(A,B,entries):
+        for i in range(A):
+            for h in range(i):
+                common=[k for k in range(B) if (i,k) in entries and (h,k) in entries]
+                diff=[f'(xor {entries[i,k]} {entries[h,k]})' for k in common]
+                many=[AND((entries[i,j],entries[h,j],entries[i,k],entries[h,k])) for j,k in combinations(common,2)]
+                clauses.append(OR(diff+many))
+        if A==8:
+            for i in range(A):
+                def jhard(j):
+                    for h in range(A):
+                        if h==i or (h,j) in entries:continue
+                        yield OR(AND((NOT(entries[i,k]),entries[h,k])) for k in range(B) if (i,k) in entries and (h,k) in entries)
+                clauses.append(OR(AND([entries[i,j],*jhard(j)]) for j in range(B) if (i,j) in entries))
+    go(p,q,V);go(q,p,{(j,i):v for (i,j),v in V.items()})
+    for i in range(p):
+        for j in range(q):
+            if (i,j) in V:continue
+            if len(E)-sum(a==i or b==j for a,b in E)>27:continue
+            clauses.append(OR(AND((V[i,k],V[h,j],NOT(V[h,k]))) for h,k in E if (i,k) in V and (h,j) in V))
+    clauses.append('((_ at-least 15) '+' '.join(V.values())+')')
+    for w in survivors:clauses.append(OR(NOT(V[e]) if w>>a&1 else V[e] for a,e in enumerate(E)))
+    return '(reset)\n'+''.join('(declare-const '+x+' Bool)\n' for x in V.values())+''.join('(assert '+x+')\n' for x in clauses)+'(check-sat)\n'
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('p',type=int);ap.add_argument('q',type=int);ap.add_argument('shapes',type=Path);ap.add_argument('residuals',type=Path);ap.add_argument('--sample',type=int,default=0);o=ap.parse_args()
+ z=C.CDLL(C.util.find_library('z3') or 'libz3.so.4')
+ for n,args,rest in [('Z3_mk_config',[],C.c_void_p),('Z3_mk_context',[C.c_void_p],C.c_void_p),('Z3_del_config',[C.c_void_p],None),('Z3_del_context',[C.c_void_p],None),('Z3_eval_smtlib2_string',[C.c_void_p,C.c_char_p],C.c_char_p)]:
+  fn=getattr(z,n);fn.argtypes=args;fn.restype=rest
+ cfg=z.Z3_mk_config();ctx=z.Z3_mk_context(cfg);z.Z3_del_config(cfg)
+ shapes=[tuple(map(int,l.split())) for l in o.shapes.read_text().splitlines() if l];R={}
+ for l in o.residuals.read_text().splitlines():
+  a,b=l.split(':');R.setdefault(tuple(map(int,a.split())),[]).append(int(b))
+ if o.sample and len(shapes)>o.sample:
+  shapes=sorted({shapes[i*len(shapes)//o.sample] for i in range(o.sample)}|R.keys())
+ for c in shapes:
+    s=formula(o.p,c,R.get(c,[]));v=z.Z3_eval_smtlib2_string(ctx,s.encode()).decode().strip();assert v=='unsat',(c,v)
+ z.Z3_del_context(ctx);print('Independent SMT complement unsatisfiable for',len(shapes),'shape orbits including',sum(c in R for c in shapes),'with surviving masks.')
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["audit_symbolic8_smt.py",0,3701]
+#!/usr/bin/env python3
+"""Optional independent direct SMT encoding for an archived sign-residual shape (libz3 via ctypes).
+No DSU, no component mask operations, no shared propagation code. For each selected
+shape, exclude all the elementary-prune survivors supplied on its witness line(s);
+UNSAT certifies the symbolic branch did not drop any counterexample candidate.
+Usage: python3 audit_symbolic7_smt.py p q shape_file residual_file --sample 100
+"""
+import argparse,ctypes as C,ctypes.util
+from itertools import combinations
+from pathlib import Path
+def form(op,x,neutral):
+    x=list(x)
+    return f"({op} {' '.join(x)})" if len(x)>1 else (x[0] if x else neutral)
+def AND(x):return form('and',x,'true')
+def OR(x):return form('or',x,'false')
+def NOT(x):return '(not '+x+')'
+def formula(p,cols,survivors):
+    q=len(cols);E=[(i,j) for j,z in enumerate(cols) for i in range(p) if z>>i&1];V={e:'x'+str(t) for t,e in enumerate(E)}
+    clauses=[]
+    def go(A,B,entries):
+        for i in range(A):
+            for h in range(i):
+                common=[k for k in range(B) if (i,k) in entries and (h,k) in entries]
+                diff=[f'(xor {entries[i,k]} {entries[h,k]})' for k in common]
+                many=[AND((entries[i,j],entries[h,j],entries[i,k],entries[h,k])) for j,k in combinations(common,2)]
+                clauses.append(OR(diff+many))
+        if A==9:
+            for i in range(A):
+                def jhard(j):
+                    for h in range(A):
+                        if h==i or (h,j) in entries:continue
+                        yield OR(AND((NOT(entries[i,k]),entries[h,k])) for k in range(B) if (i,k) in entries and (h,k) in entries)
+                clauses.append(OR(AND([entries[i,j],*jhard(j)]) for j in range(B) if (i,j) in entries))
+    go(p,q,V);go(q,p,{(j,i):v for (i,j),v in V.items()})
+    for i in range(p):
+        for j in range(q):
+            if (i,j) in V:continue
+            if len(E)-sum(a==i or b==j for a,b in E)>35:continue
+            clauses.append(OR(AND((V[i,k],V[h,j],NOT(V[h,k]))) for h,k in E if (i,k) in V and (h,j) in V))
+    # Explicitly include ALL signs, no positive-count shortcut.
+    for w in survivors:clauses.append(OR(NOT(V[e]) if w>>a&1 else V[e] for a,e in enumerate(E)))
+    return '(reset)\n'+''.join('(declare-const '+x+' Bool)\n' for x in V.values())+''.join('(assert '+x+')\n' for x in clauses)+'(check-sat)\n'
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('p',type=int);ap.add_argument('q',type=int);ap.add_argument('shapes',type=Path);ap.add_argument('residuals',type=Path);ap.add_argument('--sample',type=int,default=0);o=ap.parse_args()
+ z=C.CDLL(C.util.find_library('z3') or 'libz3.so.4')
+ for n,args,rest in [('Z3_mk_config',[],C.c_void_p),('Z3_mk_context',[C.c_void_p],C.c_void_p),('Z3_del_config',[C.c_void_p],None),('Z3_del_context',[C.c_void_p],None),('Z3_eval_smtlib2_string',[C.c_void_p,C.c_char_p],C.c_char_p)]:
+  fn=getattr(z,n);fn.argtypes=args;fn.restype=rest
+ cfg=z.Z3_mk_config();ctx=z.Z3_mk_context(cfg);z.Z3_del_config(cfg)
+ shapes=[tuple(map(int,l.split())) for l in o.shapes.read_text().splitlines() if l];R={}
+ for l in o.residuals.read_text().splitlines():
+  a,b=l.split(':');R.setdefault(tuple(map(int,a.split())),[]).append(int(b))
+ if o.sample and len(shapes)>o.sample:
+  shapes=sorted({shapes[i*len(shapes)//o.sample] for i in range(o.sample)}|R.keys())
+ for c in shapes:
+    s=formula(o.p,c,R.get(c,[]));v=z.Z3_eval_smtlib2_string(ctx,s.encode()).decode().strip();assert v=='unsat',(c,v)
+ z.Z3_del_context(ctx);print('Independent SMT complement unsatisfiable for',len(shapes),'shape orbits including',sum(c in R for c in shapes),'with surviving masks.')
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["bordered_rank2_closed_cost.py",0,2747]
+"""Compare the closed minimax formula to independent sign enumeration + all cross constraints."""
+from fractions import Fraction as F
+from itertools import product
+from math import isqrt
+from random import Random
+from bordered_rank2_fixed_anchor import brute_components, positive_anchor
+
+def certificate(cs):
+    q0=h=l=0
+    for A,B in cs:
+        a=max([0]+A); aa=max([0]+[-v for v in A]); b=max([0]+B); bb=max([0]+[-v for v in B])
+        q0=max(q0,a*bb,aa*b);v,w=sorted((a*b,aa*bb));l=max(l,v);h=max(h,w)
+    return map(F,(q0,h,l))
+
+def zero_feas(cs):
+    return all(all(a*b>=0 for a in A for b in B) for A,B in cs)
+
+def main():
+    r=Random(202611291742);tests=rat=irr=0
+    for _ in range(750):
+        cs=[([F(r.choice((-1,1))*r.randint(1,5),r.randint(1,3)) for i in range(r.randint(1,3))],
+             [F(r.choice((-1,1))*r.randint(1,6),r.randint(1,3)) for i in range(r.randint(1,3))]) for c in range(r.randint(1,5))]
+        q,h,l=certificate(cs);cost2=max(q*q,h*l)
+        # No floating arithmetic: classify the rational thresholds independently bracketing sqrt(cost2).
+        scale=1000;a=isqrt(cost2.numerator*scale**2//cost2.denominator)
+        for cap in set([F(1),F(2),F(a,scale),F(a+1,scale),F(max(0,a-1),scale),q]):
+            if cap==0:assert zero_feas(cs)==(cost2==0)
+            else:assert brute_components(cap,cs)==(cap*cap>=cost2),(cs,cost2,cap)
+            tests+=1
+        an=isqrt(cost2.numerator);ad=isqrt(cost2.denominator)
+        if an**2==cost2.numerator and ad**2==cost2.denominator:
+            if an:assert brute_components(F(an,ad),cs)
+            rat+=1
+        else:irr+=1
+    eta=F(9,10);cs=[([F(1),-F(t)],[eta/t,-eta]) for t in (2,3)]
+    q,h,l=certificate(cs);assert (q,h,l,h*l)==(eta,3*eta,eta/2,F(243,200))
+    D={}
+    for k,(A,B) in enumerate(cs):
+        for i,a in enumerate(A):
+            for j,b in enumerate(B):D[2*k+i,2*k+j]=1+a*b
+    assert min(D.values())==F(1,10) and positive_anchor(4,4,D,1) is None
+    # R0,R1,R2 generator rows in the proof, normalized. Exact three-term rational witness.
+    V=[[F(1)]*5,[F(1)],[F(1)]]
+    for A,B in cs:
+        for k,t in enumerate((min(A),max(A)),1):V[k]+= [1+t*b for b in B]
+    U=[[1,0,0],[0,0,1],[0,1,0],[0,0,1],[0,1,0]]
+    M=[[sum(U[i][k]*V[k][j] for k in range(3)) for j in range(5)] for i in range(5)]
+    assert min(x for row in M for x in row)>0 and M[0]==[1]*5 and all(row[0]==1 for row in M)
+    assert all(M[i+1][j+1]==d for (i,j),d in D.items())
+    print('PASS exact minimax capacity',tests,'branch-threshold independent checks, rational optima',rat,'irrational optima',irr)
+    print('sharp two-block 5x5: Q,H,L,HL =',q,h,l,h*l,'; all 25 strictly positive cells generated with 3 terms, <=2 impossible')
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["bordered_rank2_fixed_anchor.py",0,5425]
+"""Exact rational fixed-positive-anchor decision + witness. Run directly for independent QA."""
+from fractions import Fraction as Q
+from itertools import product
+from collections import deque
+import random
+ZERO=Q(0); ONE=Q(1)
+
+def positive_anchor(p,q,obs,z):
+    """p,q count INTERIOR rows,cols.  Unit borders and missing corner 1/z."""
+    z=Q(z); assert z>0
+    E={(i,j):Q(v)-z for (i,j),v in obs.items()}; adj=[[] for _ in range(p+q)]
+    for (i,j),v in E.items():
+        if v: adj[i].append((p+j,v));adj[p+j].append((i,v))
+    c=[-1]*(p+q); val=[ZERO]*(p+q); comps=[]
+    for h in range(p):
+        if not adj[h] or c[h]>=0: continue
+        cc=len(comps);c[h]=cc;val[h]=ONE;nodes=[h];qq=deque([h])
+        while qq:
+            i=qq.popleft()
+            for j,v in adj[i]:
+                if c[j]<0:
+                    c[j]=cc; val[j]=v/val[i];nodes.append(j);qq.append(j)
+                elif val[i]*val[j]!=v:return None
+        comps.append(nodes)
+    if any(not v and c[i]>=0 and c[p+j]>=0 for (i,j),v in E.items()):return None
+    planes=[];tlow=ONE;thi=None
+    def upper(x,y):return y if x is None else x if y is None else min(x,y)
+    for nodes in comps:
+        A=[val[i] for i in nodes if i<p];B=[val[i] for i in nodes if i>=p]
+        ap=max([ZERO]+A);am=max([ZERO]+[-f for f in A]);bp=max([ZERO]+B);bm=max([ZERO]+[-f for f in B])
+        if ap*bm>z or am*bp>z:return None
+        l=am*bm/z;u=None if not ap*bp else z/(ap*bp)
+        invl=None if not l else ONE/l;invu=ZERO if u is None else ONE/u
+        if l>1:P=(l,u)
+        elif u is not None and u<1:P=(invu,invl)
+        else:P=(ONE,None if u is None or invl is None else max(u,invl))
+        tlow=max(tlow,P[0]);thi=upper(thi,P[1]);planes.append((ap,am,bp,bm,l,u))
+    if thi is not None and tlow>thi:return None
+    t=tlow
+    for nodes,(ap,am,bp,bm,l,u) in zip(comps,planes):
+        sign=1
+        if not(l<=t and (u is None or t<=u)):
+            sign=-1; ap,am,bp,bm=am,ap,bm,bp
+        s=max(t*bp,bm)/z
+        assert s>0 and s*ap<=1 and s*am<=t
+        for h in nodes:val[h]*=sign*(s if h<p else ONE/s)
+    full=[[ONE/z]+[ONE]*q]+[[ONE]+[z+val[i]*val[p+j] for j in range(q)] for i in range(p)]
+    assert all(x>=0 for row in full for x in row) and all(full[i+1][j+1]==v for (i,j),v in obs.items())
+    return full
+
+def brute_components(z,components):
+    """Independent: enumerate signs; recompute every cross-cell inequality, test difference-cycle products."""
+    n=len(components)
+    for signs0 in product((-1,1),repeat=max(0,n-1)):
+        signs=(1,)+signs0; adj=[]
+        for i,(A,_) in enumerate(components):
+            for j,(_,B) in enumerate(components):
+                bad=[abs(a*b) for a in A for b in B if a*b*signs[i]*signs[j]<0]
+                if bad: adj.append((j,i,z/max(bad)))
+        d=[ONE]*n
+        for _ in range(n):
+            e=d[:]
+            for j,i,ub in adj:e[i]=min(e[i],d[j]*ub)
+            if e==d:break
+            d=e
+        else:continue
+        return True
+    return n==0
+
+def obs_for(z,components,rng):
+    p=sum(len(A) for A,_ in components);q=sum(len(B) for _,B in components);a=b=0;E={}
+    for A,B in components:
+        for i,u in enumerate(A):
+            for j,v in enumerate(B):
+                if not i or not j or rng.randrange(3)==0:E[a+i,b+j]=z+u*v
+        a+=len(A);b+=len(B)
+    return p,q,E
+
+def qa():
+    r=random.Random(29091737);total=ok=notok=nonneg=fullcells=glued=0
+    for _ in range(4800):
+        z=Q(r.randint(1,11),r.randint(1,3));cs=[]
+        for k in range(r.randint(1,5)):
+            ms=Q(r.randint(1,6),r.randint(1,6)); t=r.choice([0,1,2])
+            A=[r.choice((-1,1))*ms*Q(r.randint(1,7),r.randint(1,5)) for i in range(r.randint(1,4))]
+            B=[r.choice((-1,1))/ms*Q(r.randint(1,7),r.randint(1,5)) for i in range(r.randint(1,4))]
+            if t==1: A=list(map(abs,A))
+            elif t==2:B=list(map(abs,B))
+            cs.append((A,B))
+        p,q,E=obs_for(z,cs,r)
+        if min(E.values())<0:continue
+        # Also append inactive row/col with observed zero residuals, never an unobserved restriction.
+        E[p,q]=z; E[p,0]=z; E[0,q]=z
+        got=positive_anchor(p+1,q+1,E,z)
+        assert (got is not None)==brute_components(z,cs)
+        total+=1;nonneg+=1
+        if got is None:
+            notok+=1
+            if all(brute_components(z,[c]) for c in cs):glued+=1
+        else:ok+=1;fullcells+=len(got)*len(got[0])
+    # Deliberately generate a rich collection of joint-only obstructions and equality cases.
+    for t,s,eta in product(range(1,10),range(1,10),[Q(1),Q(9,10),Q(2,3),Q(1,2)]):
+        z=ONE;cs=[([ONE,-Q(u)],[eta/u,-eta]) for u in (t,s)];p,q,E=obs_for(z,cs,r)
+        got=positive_anchor(p,q,E,z);ref=brute_components(z,cs)
+        assert (got is not None)==ref
+        if not ref:glued+=1;notok+=1
+        else:ok+=1;fullcells+=len(got)*len(got[0])
+        total+=1
+    assert positive_anchor(2,2,{(0,0):2,(1,1):3,(0,1):1},1) is None # cross residual zero, active both sides
+    assert positive_anchor(2,2,{(0,0):2,(0,1):2,(1,0):2,(1,1):3},1) is None # inconsistent circuit
+    assert positive_anchor(1,1,{(0,0):1},1) is not None
+    assert glued>50 and notok>100 and ok>100 and total==ok+notok
+    print('PASS exact rational folded intervals vs independent signed Bellman–Ford; tests',total,'feasible',ok,'infeasible',notok,'joint-only failures',glued,'completed cells checked',fullcells)
+if __name__=='__main__':qa()
+
+@NMF_END
+@NMF_TEXT	["crosscheck_rank7_35.py",0,3818]
+#!/usr/bin/env python3
+"""Independent check: cross-shard ordinals and distinct representations, no canonicalFull,
+SMT directly on signed cells, plus deterministic Python forest-finding on signed samples.
+No random seed; input to the optional checks is hash-min selection within EACH shard.
+"""
+import argparse,contextlib,io,subprocess as sp,hashlib,heapq,struct
+from pathlib import Path
+from itertools import permutations
+from inspect_rank7_forest import solve
+H=Path(__file__).resolve().parent
+def digest(a):return hashlib.sha256(a.encode()).digest()
+def degs(p,q,m,D):
+ def rec(X,k,h):
+  if len(X)==p:
+   if sum(X)==m and sum(d*(d-1)//2 for d in X)>=q*(q-1)//2 and m>=2*q:yield tuple(X)
+   return
+  for d in range(2,k+1):
+   if h+d+2*(p-1-len(X))<=m:yield from rec(X+[d],d,h+d)
+ return dict((xx,k) for k,xx in enumerate(rec([],min(q,D),0)))
+def canon_brute(p,cc):
+ RR=[sum(1<<j for j,c in enumerate(cc) if c>>i&1) for i in range(p)]
+ deg=list(map(int.bit_count,RR));assert deg==sorted(deg,reverse=True)
+ # All permutations of columns are not needed: in a fixed row order the unique
+ # optimal column words are simply the words sorted descending.
+ def maxword(perm):
+  L=sorted(([c>>i&1 for i in perm] for c in cc),reverse=True)
+  return tuple(tuple(z) for z in zip(*L))
+ orig=tuple(tuple(c>>i&1 for c in cc) for i in range(p))
+ assert orig==maxword(range(p))
+ for perm in permutations(range(p)):
+  if any(deg[k]!=deg[i] for k,i in enumerate(perm)):continue
+  assert maxword(perm)<=orig
+def main():
+ a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('out',type=Path);a.add_argument('--smt-per',type=int,default=16);a.add_argument('--forest-per',type=int,default=3);o=a.parse_args();o.out.mkdir(parents=True,exist_ok=True)
+ cases=forests=nsh=canon=withres=0; allrows={}
+ for f in sorted(o.source.glob('*.sign')):
+  p,q,i=map(int,f.stem.split('_'));div=24 if (p,q)==(8,8) else 4 if(p,q)==(8,9) else 1
+  if not f.stat().st_size:continue
+  degord=degs(p,q,35,7); perms=[];acc=allrows.setdefault((p,q),set())
+  # Store fixed-width unsigned data; raw digests are independently checked by manifest.
+  S=[];R={}
+  for l in f.with_suffix('.residual').read_text().splitlines():
+   l0,w=l.split(':');R.setdefault(l0.strip(),[]).append(int(w))
+  with f.open() as fd:
+   for line in fd:
+    line=line.strip();cc=tuple(map(int,line.split()));key=struct.pack('>'+'H'*q,*cc);assert key not in acc;acc.add(key)
+    d=tuple(sum(c>>h&1 for c in cc) for h in range(p));assert degord[d]%div==i
+    S.append(line)
+  chosen=set(heapq.nsmallest(o.smt_per,S,key=digest));sel=heapq.nsmallest(o.forest_per,[(s,w) for s,ws in R.items() for w in ws],key=lambda x:digest(str(x)));chosen.update(s for s,w in sel)
+  ss=o.out/(f.stem+'.selected');res=o.out/(f.stem+'.witnesses');ss.write_text('\n'.join(sorted(chosen))+'\n');res.write_text(''.join(s+' : '+str(w)+'\n' for s in sorted(chosen) for w in R.get(s,[])))
+  z=sp.run(['python3',str(H/'audit_symbolic7_smt.py'),str(p),str(q),str(ss),str(res)],capture_output=True,text=True);assert z.returncode==0,z.stdout+z.stderr
+  witnesslines=[]
+  for s,w in sel:
+   buf=io.StringIO()
+   with contextlib.redirect_stdout(buf):ts=solve(p,tuple(map(int,s.split())),w)
+   witnesslines.append(f'{s} : {w}\n'+buf.getvalue())
+  (o.out/(f.stem+'.forests')).write_text('\n'.join(witnesslines))
+  if p==8:
+   canon_brute(p,tuple(map(int,min(chosen,key=digest).split())));canon+=1
+  print(f.stem,len(S),'SMT',len(chosen),'Python forests',len(sel),flush=True);cases+=len(chosen);forests+=len(sel);nsh+=len(S);withres+=sum(s in R for s in chosen)
+ print('TOTAL distinct sign-relevant unsigned orbits',nsh,'SMT shape complements',cases,'incl nonempty',withres,'independent Python forests',forests,'exhaustive row-permutation canonical audit',canon,flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["fixed_alphabet_rank2_field.py",0,1843]
+"""Two independent exact polynomial eliminations and actual quotient-ring entry reconstruction, no float or precomputed roots. Polynomial variable t denotes the nonnegative completion's forced multinacci reciprocal."""
+from sympy import symbols,Poly,QQ,ZZ,invert
+import sys
+t,x=symbols('t x')
+def test(d):
+ h=Poly(sum(t**k for k in range(1,d+1))-1,t,domain=QQ)
+ def Q(f):return Poly(f,t,domain=QQ).rem(h)
+ def I(v):return invert(v,h)
+ one=Q(1);th=Q(t);z=(Q(2-3*t)*I(Q(1-t))).rem(h);xb=I(z)
+ # Source rows 0 and 1; all completions in the explicitly constructed field.
+ m=d+1;rows=[[one,Q(0)]+[Q(t**k)for k in range(m)],[Q(0),xb]+[one]*m];lams=[]
+ for i in range(m):
+  a=3 if i<d else 1;lam=((Q(a)-z)*I(rows[0][i+2])).rem(h);lams.append(lam);r=[(lam*w+z*v).rem(h)for w,v in zip(*rows[:2])];rows.append(r);assert r[1]==one and r[2+i]==Q(a)and r[2+(i+1)%m]==Q(2)
+ # Independent variable x denotes x_b, obtained by directly eliminating z from the two marked cycle matchings. Remove only the spurious x=0 after clearing denominators.
+ p=Poly((3*x-1)**d*(x-1)-(2*x-1)**(d+1),x,domain=ZZ).exquo(Poly(x,x,domain=ZZ));assert p.degree()==d and p.is_irreducible
+ w=Q(0)
+ for c in p.all_coeffs():w=(w*xb+Q(c)).rem(h)
+ assert w.is_zero and h.is_irreducible
+ # dyadic-positive root bracket [1/2,2/3] exactly and monotone uniqueness.
+ assert h.eval(QQ(1,2))<0<h.eval(QQ(2,3))
+ assert rows[d+1][2]==(z+(Q(3)-z)*I(Q(t**(d-1)))).rem(h)
+ return 4*m+3,str(p.as_expr())if d<=3 else 'irreducible finite field generator'
+n=0
+for d in list(range(2,15)) if len(sys.argv)==1 else list(map(int,sys.argv[1:])):
+ v,f=test(d);n+=v;print('degree',d,'true observed entries',v,'independent forced cell polynomial',f,flush=True)
+print('PASS exact field',n,'known-cell checks plus independently derived forced cell irreducibility and exact reciprocal root magnitude',flush=True)
+
+@NMF_END
+@NMF_TEXT	["inspect_rank7_forest.py",0,2468]
+#!/usr/bin/env python3
+"""Recover exact forest rectangles and a readable mask from a rank-seven signed case.
+No C++ search and no precomputed rectangle witnesses; run with no arguments for
+the sole 34-cell terminal. Supplied rectangle masks are then independently checked.
+"""
+from itertools import combinations
+from functools import lru_cache
+import argparse
+def solve(p,cols,pos):
+ q=len(cols); E=[(i,j) for j,cm in enumerate(cols) for i in range(p) if cm>>i&1]
+ I={e:t for t,e in enumerate(E)}; G={e for t,e in enumerate(E) if pos>>t&1}; Z=set(E)-G
+ def forest(a):
+  parent=list(range(p+q))
+  def root(i):
+   while i!=parent[i]:i=parent[i]
+   return i
+  for i,j in a:
+   i,j=root(i),root(j+p)
+   if i==j:return False
+   parent[i]=j
+  return True
+ rect={}
+ for rm in range(1,1<<p):
+  rows=[i for i in range(p) if rm>>i&1]
+  for cm in range(1,1<<q):
+   if any((cm>>j&1) for i in rows for j in range(q) if (i,j) in Z):continue
+   es={e for e in G if rm>>e[0]&1 and cm>>e[1]&1}
+   if not es or not forest(es):continue
+   v=sum(1<<I[e] for e in es); rc=(sum(1<<i for i in {i for i,j in es}),sum(1<<j for j in {j for i,j in es}));rect[v]=min(rc,rect.get(v,rc))
+ by={t:sorted((v for v in rect if v>>t&1),key=int.bit_count,reverse=True) for t in range(len(E)) if pos>>t&1}
+ @lru_cache(None)
+ def dfs(rem,k):
+  if not rem:return ()
+  if k==0:return
+  opts=min(([v for v in by[t] if v&rem==v] for t in by if rem>>t&1),key=len)
+  for v in opts:
+   vtail=dfs(rem^v,k-1)
+   if vtail is not None:return (v,)+vtail
+ cls=dfs(pos,7);assert cls is not None
+ taken=set();w=[]
+ for v in cls:
+  rm,cm=rect[v];A={i for i in range(p) if rm>>i&1}; B={j for j in range(q) if cm>>j&1}
+  D={(i,j) for i in A for j in B if (i,j) in I}; assert D.isdisjoint(taken) and D<=G and forest(D) and sum(1<<I[e] for e in D)==v
+  taken |= D;w.append(([i+1 for i in sorted(A)],[j+1 for j in sorted(B)],len(D)))
+ assert taken==G and len(w)<=7
+ print('signed rows (+=strict positive, 0=observed zero, .=free):')
+ for i in range(p):print(''.join('+' if (i,j) in G else '0' if (i,j) in Z else '.' for j in range(q)))
+ print('one-based row-set, column-set, number of private observations:')
+ for t in w:print(t)
+ return w
+if __name__=='__main__':
+ a=argparse.ArgumentParser();a.add_argument('--p',default=8,type=int);a.add_argument('--cols',nargs='+',default=[7,219,43,3,29,245,110,54],type=int);a.add_argument('--positive-mask',default=12196392899,type=int);z=a.parse_args();solve(z.p,z.cols,z.positive_mask)
+
+@NMF_END
+@NMF_TEXT	["one_wide_column_verify.py",0,2103]
+"""Exact constructive checker of one_wide_column theorem. Stdlib, finite security-free combinatorics."""
+from math import comb
+from itertools import combinations
+from fractions import Fraction as F
+from random import Random
+rgen=Random(269876)
+def W(r):return comb(r,r//2)
+def output(r,n,z,p,case):
+ t=r//2;S=list(combinations(range(r),t));S=[sum(1<<i for i in x)for x in S]
+ s=next(s for s in range(r+1)if (comb(s,t)if s>=t else 0)>=z);inside=(1<<s)-1
+ ze=[k for k in S if not(k&~inside)];po=[k for k in S if k&~inside]
+ assert len(ze)>=z and len(po)>=p
+ rows=ze[:z]+po[:p];used=set(rows);rows+=([a for a in S if a not in used][:n-len(rows)])
+ assert len(set(rows))==len(rows)==n
+ vals=[F(0)]*z+[F(1+rgen.randrange(19),1+rgen.randrange(7))for i in range(p)]
+ scale=[vals[i]/(rows[i]&~inside).bit_count()if z<=i<z+p else F(1)for i in range(n)]
+ for i,x in enumerate(vals):assert scale[i]*(rows[i]&~inside).bit_count()==x
+ # For all pairs at n<=9, or finitely sampled pairs otherwise, check complete independent coordinates.
+ I=list(combinations(range(n),2))if n<=9 else[tuple(rgen.sample(range(n),2))for _ in range(12)]
+ for i,j in I:
+  a=rows[i]&~rows[j];b=rows[j]&~rows[i];assert a and b
+  a=a&-a;b=b&-b;vi=F(rgen.randrange(7),rgen.randint(1,5));vj=F(rgen.randrange(7),rgen.randint(1,5))
+  gx=vi/scale[i];gy=vj/scale[j]
+  for k,target in ((i,vi),(j,vj)):
+   got=scale[k]*((gx if rows[k]&a else 0)+(gy if rows[k]&b else 0));assert got==target
+ return len(I)
+N=E=0
+for r in range(2,13):
+ t=r//2;d=min(W(r),W(r-1)+1)
+ # Check every z,p for maximal allowed width by the three binomial capacities, independently of sampled factorizations.
+ for z in range(d+1):
+  ss=next(s for s in range(r+1)if (comb(s,t)if s>=t else 0)>=z)
+  a=comb(ss,t)if ss>=t else 0;assert z<=a<=W(r)-(d-z)
+ for n in sorted({min(W(r),k)for k in (2,5,6,12,36,110)}):
+  D=min(n,d)
+  for z in sorted({0,1,D//2,D-1,D}):
+   for p in {0,D-z}:
+    N+=1;E+=output(r,n,z,p,N)
+print('PASS universal integer layer placement for r=2..12; explicit rational row+column fits',N,'cases and',E,'pairs, including all-zero and sparse special columns.')
+
+@NMF_END
+@NMF_TEXT	["rank10_54_model.py",0,4403]
+"""Exact local uniqueness graph refinement. Every MAXIMAL matching after peeling must project to a still non-excluded r8 shape; classify all unique edges (not merely two paid ones). Float only proposes dual weights."""
+from collections import Counter
+from itertools import combinations,product
+from math import comb
+from functools import cache
+from pathlib import Path
+from rank9_signed_joint_traffic import search,verify,openpatterns
+from rank9_48_focus import targets
+import sys,json
+W=Path(__file__).resolve().parent
+def model(a,b,OP,need):
+ rhs=Counter();banks=[]
+ for tr,(left,right) in enumerate(((a,b),(b,a))):
+  E=sorted(set(left));F=sorted(set(right));C=Counter(right);p,q=len(left),len(right);required=need[1-tr]
+  def hi(u,v):return min(u,v,5-required if 5 in(u,v)else 16)
+  for u in F:
+   for v in F:
+    if u<=v:
+     N=comb(C[u],2)if u==v else C[u]*C[v]
+     rhs['numeric',tr,u,v]=2*N;rhs['low_sum_unique',tr,u,v]=2*N;rhs['up_sum_unique',tr,u,v]=-hi(u,v)*N;rhs['max_unique',tr,u,v]=-N
+     rhs['up_numeric',tr,u,v]=-2*hi(u,v)*N
+     if q==10:rhs['joint2',tr,u,v]=2*N
+    if q==10:rhs['free',tr,u,v]=C[u]*(C[v]-(u==v));rhs['other+',tr,u,v]=0
+  for d in E:
+   At=[]
+   for x in product(*(range(min(d,C[u])+1)for u in F)):
+    if sum(x)!=d:continue
+    fixed=[u for u,m in zip(F,x)for _ in range(C[u]-m)]
+    for t in product(*(range(y+1)for y in x)):
+     if not sum(t)or p==10 and d-sum(t)<2:continue
+     for m in product(*(range(z+1)if q==10 else[0]for z in t)):
+      states=tuple((u,ss)for u,xx,tt,mm in zip(F,x,t,m)for ss in[2]*mm+[1]*(tt-mm)+[0]*(xx-tt))
+      candidates=tuple((i,h)for i,h in combinations(range(d),2)if (states[i][1]>0)!=(states[h][1]>0)and(q!=10 or max(states[i][1],states[h][1])==2))
+      # Encode graph on at most five endpoints by a bitset of allowed mixed edges.
+      edges=[(1<<i)|(1<<j)for i,j in candidates];pairtypes=[tuple(sorted((states[i][0],states[j][0])))for i,j in candidates];M=len(edges)
+      if d==5:
+       allow=tuple(sorted(left[:left.index(d)]+left[left.index(d)+1:],reverse=True));mergeok={}
+       for u in range(1<<M):
+        occ=0;merged=[];is_mat=True
+        for j,ed in enumerate(edges):
+         if not u>>j&1:continue
+         if occ&ed:is_mat=False;break
+         occ|=ed;merged.append(sum(pairtypes[j])-2)
+        if is_mat:
+         new=tuple(sorted(fixed+merged+[v-1 for i,(v,_)in enumerate(states)if not(occ>>i&1)],reverse=True))
+         mergeok[u]=(occ,(allow,new)in OP)
+      allowed=set()
+      for G in range(1<<M):
+       if d==5:
+        # True unique graph is bipartite. No new 3-way disjoint merges can ever appear.
+        # Any maximal matching is reachable. One forbidden terminal type already contradicts the obstruction.
+        good=True;V=G
+        while True:
+         if V in mergeok:
+          used,ok=mergeok[V]
+          if not ok and all(used&edges[k] for k in range(M) if (G^V)>>k&1):good=False;break
+         if not V:break
+         V=(V-1)&G
+        if not good:continue
+       allowed.add(tuple(sorted(pairtypes[j]for j in range(M)if G>>j&1)))
+      if not allowed:continue
+      base=Counter()
+      for i,u in enumerate(F):
+       ti,ki,mi=t[i],x[i]-t[i],m[i];key=(d,u) if tr==0 else(u,d)
+       for tag,vv in [('E',x[i]),('P',ti)]:
+        base[tag+'+',*key]+=(1 if not tr else-1)*vv;base[tag+'-',*key]-=(1 if not tr else-1)*vv
+       if q==10:
+        base['M+',tr,u]+=mi;base['M-',tr,u]-=mi;rhs['M+',tr,u]=C[u];rhs['M-',tr,u]=-C[u]
+       for j,v in enumerate(F):
+        tj,kj,mj=t[j],x[j]-t[j],m[j]
+        if u<=v:
+         mixed=ti*kj+ki*tj if i!=j else ti*ki;pp=ti*tj if i!=j else comb(ti,2);sc=2*mixed+pp;I=x[i]*x[j]if i!=j else comb(x[i],2)
+         base['numeric',tr,u,v]+=sc;base['up_numeric',tr,u,v]-=sc;base['low_sum_unique',tr,u,v]+=I;base['up_sum_unique',tr,u,v]-=I
+         if q==10:
+          F2=ti*(x[i]-1)+mi*(x[i]-2*ti+1)if i==j else mixed+mi*kj+ki*mj+2*(ti-mi)*(tj-mj)+mi*(tj-mj)+(ti-mi)*mj
+          base['joint2',tr,u,v]+=F2
+        if q==10:
+         base['free',tr,u,v]+=ki*tj+mi*(x[j]-(i==j));base['other+',tr,u,v]+=x[i]*tj-(i==j)*tj-2*(mi*tj-(i==j)*mi)
+      for uni in allowed:
+       z=base.copy()
+       for u,v in uni:
+        z['low_sum_unique',tr,u,v]+=1;z['up_sum_unique',tr,u,v]-=hi(u,v)-1;z['up_numeric',tr,u,v]-=2*(hi(u,v)-1);z['max_unique',tr,u,v]-=1
+       At.append({k:v for k,v in z.items()if v})
+   banks.append((tr,d,left.count(d),At))
+ return rhs,banks
+
+@NMF_END
+@NMF_TEXT	["rank10_54_transfer.py",0,3106]
+"""Conditional on the separately archived K9≥48 proof. Build all r=9,m=49 degree lists that could arise from deleting one 5-star at r10,m54. Does NOT decide arbitrary r9/49."""
+from itertools import combinations,product
+from math import comb
+from functools import cache
+from rank9_signed_joint_traffic import openpatterns
+from rank9_full_unique_traffic import search,verify
+from m44_preliminary_dimensions import sc,higher_individual
+from collections import Counter
+import sys,json
+from pathlib import Path
+W=Path(__file__).resolve().parent
+@cache
+def possible_terminals(B,H):
+ V=Counter(B);T=sorted(V);G={}
+ for xs in product(*(range(min(V[u],H)+1)for u in T)):
+  if sum(xs)!=H:continue
+  cols=tuple(sorted(v for v,x in zip(T,xs)for _ in range(x)));out=tuple(v for v,x in zip(T,xs)for _ in range(V[v]-x))
+  def choose(L,kept,me):
+   if not L:
+    k=tuple(sorted(kept+out,reverse=True));G[k]=min(G.get(k,999),me);return
+   a,*t=L;tt=tuple(t);choose(tt,kept+(a-1,),me)
+   for i,b in enumerate(tt):
+    if i and tt[i-1]==b:continue
+    if a+b-2<=8:choose(tt[:i]+tt[i+1:],kept+(a+b-2,),me+1)
+  choose(cols,(),0)
+ return G
+OP43=set()
+def xfer6(L,R):
+ if 6 not in L:return True
+ c=list(L);c.remove(6);cc=tuple(c)
+ return any((cc,z)in OP43 for z in possible_terminals(R,6))
+@cache
+def valid49(a,b):
+ p,q=len(a),len(b); assert sum(a)==sum(b)==49
+ if min(p,q)<10 or max(a+b)>6 or min(a+b)<2:return False
+ if sum(map(sc,a))<q*(q-1)or sum(map(sc,b))<p*(p-1)or not higher_individual(a,b):return False
+ # each side inherits presence of a positive. If side has r+1 candidates use mark budget; outward complement is free or has a mixed sign.
+ if (p==10 and sum(d*d//4 for d in b)+p*max(b)<p*p) or(q==10 and sum(d*d//4 for d in a)+q*max(a)<q*q):return False
+ return xfer6(a,b)and xfer6(b,a)
+def F(a):return tuple(sorted((3,)*a+(4,)*(6-2*a)+(5,)*(6+a),reverse=True))
+def build(a,b):
+ op=set();mins=[]
+ for A,B in ((a,b),(b,a)):
+  C=A[1:];gen=possible_terminals(B,5);okay=[(q,m)for q,m in gen.items()if valid49(C,q)]
+  for q,m in okay:op.add((C,q))
+  if not okay:return set(),[]
+  mins.append(min(m for q,m in okay))
+ return op,mins
+def run(cut,cfg):
+ global OP43;OP43=openpatterns(cut);fn=W/f'rank10_54_raw_{cut}.json';CK=cfg=='check';doc=json.loads(fn.read_bytes())if CK else{};n=0
+ for x in range(4):
+  for y in range(x+1):
+   a,b=F(x),F(y);op,mi=build(a,b);k=f'{x}_{y}'
+   if not op:print('EMPTY transfer',k,flush=True);continue
+   from rank10_54_model import model
+   r,G=model(a,b,op,mi);
+   if CK and k not in doc:continue
+   w={tuple(z):v for z,v in doc[k]['w']}if CK else search(r,G)
+   if w is None:print('OPEN54',k,'required',mi,'types',len(op),flush=True);continue
+   u,v,_=verify(r,G,w);assert u is None or u<v
+   if CK:assert [u,v]==doc[k]['bounds']
+   else:doc[k]={'w':[[z,v]for z,v in sorted(w.items())],'bounds':[u,v]}
+   n+=1;print('strict54',k,mi,len(op),u,v,flush=True)
+ if not CK:fn.write_text(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n')
+ print('PASS r10 54 raw shape exclusions',n,'of 10',flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2]if len(sys.argv)>2 else'search')
+
+@NMF_END
+@NMF_TEXT	["rank11_60_transfer.py",0,2309]
+"""Fourth-level 60→55→49→43 exact-degree transfer, concluding only when every dual passes. No assumption that all 43 are r8-completable."""
+from rank10_54_transfer import possible_terminals,valid49
+import rank10_54_transfer as old
+from rank9_signed_joint_traffic import search,verify,openpatterns
+from m44_preliminary_dimensions import sc,higher_individual
+from rank10_54_model import model
+from functools import cache
+from pathlib import Path
+import sys,json
+W=Path(__file__).resolve().parent
+def coarse(a,b,r,M,D):
+ p,q=len(a),len(b);assert sum(a)==sum(b)==M
+ if min(p,q)<r+1 or max(a+b)>D or min(a+b)<2:return False
+ if sum(map(sc,a))<q*(q-1)or sum(map(sc,b))<p*(p-1)or not higher_individual(a,b):return False
+ return not((p==r+1 and sum(d*d//4 for d in b)+p*max(b)<p*p)or(q==r+1 and sum(d*d//4 for d in a)+q*max(a)<q*q))
+@cache
+def valid55(a,b):
+ if not coarse(a,b,10,55,6):return False
+ for x,y in ((a,b),(b,a)):
+  if 6 in x and not any(valid49(x[1:],z)for z in possible_terminals(y,6)):return False
+ return True
+def F(a):return tuple(sorted((3,)*a+(4,)*(5-2*a)+(5,)*(8+a),reverse=True))
+def build(a,b):
+ op=set();mins=[]
+ for x,y in((a,b),(b,a)):
+  q=x[1:];gen=possible_terminals(y,5);ok=[(v,m)for v,m in gen.items()if valid55(q,v)]
+  for v,m in ok:op.add((q,v))
+  if not ok:return set(),[]
+  mins.append(min(m for v,m in ok))
+ return op,mins
+def run(cut,cfg):
+ old.OP43=openpatterns(cut);fn=W/f'rank11_60_raw_{cut}.json';ck=cfg=='check';doc=json.loads(fn.read_bytes())if ck else{};n=0
+ for i in range(3):
+  for j in range(i+1):
+   a,b=F(i),F(j);key=f'{i}_{j}';op,mi=build(a,b)
+   if not op:print('empty 60',key,flush=True);continue
+   r,g=model(a,b,op,mi)
+   if ck and key not in doc:continue
+   w={tuple(k):v for k,v in doc[key]['w']}if ck else search(r,g)
+   if w is None:print('OPEN60',key,'required',mi,'targets',len(op),flush=True);continue
+   u,v,_=verify(r,g,w);assert u is None or u<v
+   if ck:assert [u,v]==doc[key]['bounds']
+   else:doc[key]={'w':[[k,v]for k,v in sorted(w.items())],'bounds':[u,v]}
+   n+=1;print('strict60',key,mi,len(op),u,v,flush=True)
+ if not ck:fn.write_text(json.dumps(doc,sort_keys=True,separators=(',',':'))+'\n')
+ print('PASS rank11 / 60 strict exclusions',n,'of6',flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2]if len(sys.argv)>2 else'search')
+
+@NMF_END
+@NMF_TEXT	["rank12_66_transfer.py",0,1190]
+"""Fifth-level 66→61→55→49→43. At r12,m66 exact 14×14 profile from both-shore simple capacity and known r11 lower60."""
+from rank11_60_transfer import *
+from rank11_60_transfer import F as F11
+@cache
+def valid61(a,b):
+ if not coarse(a,b,11,61,6):return False
+ for x,y in ((a,b),(b,a)):
+  if 6 in x and not any(valid55(x[1:],z)for z in possible_terminals(y,6)):return False
+ return True
+def go(cut,ck):
+ old.OP43=openpatterns(cut);d=(5,)*10+(4,)*4
+ f=W/f'rank12_66_raw_{cut}.json';hyp=possible_terminals(d,5);ns=[(z,m)for z,m in hyp.items()if valid61(d[1:],z)]
+ if not ns:print('PASS rank12 66 empty higher transfer');return
+ op={(d[1:],z)for z,m in ns};mi=min(m for z,m in ns);r,g=model(d,d,op,[mi,mi]);doc=json.loads(f.read_bytes())if ck else{};w={tuple(k):v for k,v in doc['w']}if ck else search(r,g)
+ if w is None:print('OPEN66',len(ns),mi);return
+ u,v,_=verify(r,g,w);assert u is None or u<v
+ if ck:assert [u,v]==doc['bounds']
+ else:f.write_text(json.dumps({'w':[[k,v]for k,v in sorted(w.items())],'bounds':[u,v]},sort_keys=True,separators=(',',':'))+'\n')
+ print('PASS rank12 66 only degree type',len(ns),mi,u,v)
+if __name__=='__main__':go(sys.argv[1],'check'in sys.argv[2:])
+
+@NMF_END
+@NMF_TEXT	["rank13_73_frontier.py",0,1105]
+"""Next higher target, only degree frontier, at r13,m73. Deep transfer cutoff is the original 08:57 frozen partial 43 list."""
+from rank12_66_transfer import *
+from collections import Counter
+from m44_preliminary_dimensions import seq
+@cache
+def valid67(a,b):
+ if not coarse(a,b,12,67,6):return False
+ for x,y in((a,b),(b,a)):
+  if x[0]==6 and not any(valid61(x[1:],z)for z in possible_terminals(y,6)):return False
+ return True
+def targets(cut):
+ old.OP43=openpatterns(cut);a=[d for d in seq(15,73,6)if sum(map(sc,d))>=210 and min(d)>=3];L=[]
+ for x in a:
+  for y in a:
+   if x<y or not coarse(x,y,13,73,6):continue
+   op=set();ms=[];active=True
+   for A,B in((x,y),(y,x)):
+    if A[0]!=6:ms.append(0);continue
+    gen=possible_terminals(B,6);v=[(z,m)for z,m in gen.items()if valid67(A[1:],z)]
+    if not v:active=False;break
+    ms.append(min(m for z,m in v));op|={(A[1:],z)for z,m in v}
+   if active:L.append((x,y,op,ms))
+ return a,L
+if __name__=='__main__':
+ cut=sys.argv[1];a,L=targets(cut);print('raw shore words',len(a),'after both transfers',len(L));print(Counter((ms[0],ms[1])for x,y,op,ms in L))
+
+@NMF_END
+@NMF_TEXT	["rank2_column_kernel.py",0,3822]
+"""Stdlib exact rank-2 partial NMF lossless column preprocessor. None means unknown. Solver is not needed. For JSON --kernel rows, use '?'/'null' for missing."""
+from fractions import Fraction as F
+from itertools import combinations
+import random,json,sys
+from pathlib import Path
+
+def kernel(M):
+ n=len(M);q=len(M[0]);P=list(combinations(range(n),2));idx={v:j for j,v in enumerate(P)};active={};pairedactive=set();lo={};hi={};basis={}
+ for j in range(q):
+  I=[i for i in range(n)if M[i][j] is not None]
+  for i in I:
+   if M[i][j]>0:
+    active.setdefault(i,j)
+    if len(I)>=2:pairedactive.add(i)
+  for i,k in combinations(I,2):
+   a,b=M[i][j],M[k][j]
+   if a+b==0:continue
+   t=F(a,a+b);v=(i,k)
+   if v not in lo or t<lo[v][0]:lo[v]=(t,j)
+   if v not in hi or t>hi[v][0]:hi[v]=(t,j)
+  for i,k,l in combinations(I,3):
+   c={idx[k,l]:F(M[i][j]),idx[i,l]:-F(M[k][j]),idx[i,k]:F(M[l][j])};c={a:b for a,b in c.items()if b}
+   while c:
+    v=min(c);w=c[v]
+    if v not in basis:basis[v]=(j,{a:b/w for a,b in c.items()});break
+    for a,b in basis[v][1].items():
+     s=c.get(a,0)-w*b
+     if s:c[a]=s
+     elif a in c:del c[a]
+ active={i:j for i,j in active.items()if i not in pairedactive}
+ S=set(active.values())|{s[1]for D in(lo,hi)for s in D.values()}|{a for a,b in basis.values()}
+ assert len(S)<=(3*len(P)if n>=2 else n)
+ return sorted(S),dict(single_positive_witness_rows=active,extreme_pairs=len(lo),independent_triples=len(basis))
+def fit(U,col):
+ I=[i for i,v in enumerate(col)if v is not None]
+ for i,k in combinations(I,2):
+  a,b=U[i];c,d=U[k];p=a*d-b*c
+  if p:
+   V=(F(col[i]*d-b*col[k],p),F(a*col[k]-col[i]*c,p));break
+ else:
+  H=next(((i,k)for i in I for k in range(2)if U[i][k]),None)
+  if H is None:V=(F(0),F(0))
+  else:
+   i,k=H;r=F(col[i],U[i][k]);V=(0,r)if k else(r,0)
+ return V if min(V)>=0 and all(U[i][0]*V[0]+U[i][1]*V[1]==col[i]for i in I)else None
+
+def dense(a,b):
+ U=list(range(1,a+1));V=list(range(a+1,a+b+1));arc=[(u,U[(i+1)%a])for i,u in enumerate(U)]+[(v,V[(j+1)%b])for j,v in enumerate(V)]+[(0,u)for u in U]+[(v,0)for v in V]+[(u,v)for u in U for v in V]
+ return arc
+def dense_demo():
+ from anchored_single_compare import orders,factors,noanchor
+ count=0
+ for a,b in [(3,3),(3,4),(4,4),(4,5),(5,5)]:
+  D=dense(a,b);n=1+a+b;M=[(i,j,3,1)for i,j in D];assert len(D)==a*b+2*(a+b) and orders(n,D)is None
+  for k in range(len(D)):assert factors(n,M[:k]+M[k+1:]) is not None;count+=1
+  noanchor(n,M);count+=1
+ print('PASS explicit 7--11-row all-one/three dense irreducible column families; exact rational factors verified after',count,'single-column deletions')
+def demo():
+ from three_row_helly import dec
+ R=random.Random(980321);s=write=mx=span=0
+ for h in range(160):
+  n=R.randrange(2,7);q=R.randrange(10,46)
+  U=[(R.randrange(7),R.randrange(7))for i in range(n)];V=[(R.randrange(7),R.randrange(7))for j in range(q)]
+  M=[[(a*c+b*d if h%3 else R.randrange(9))if R.random()<.47 else None for c,d in V]for a,b in U]
+  J,info=kernel(M);s+=q;write+=len(J);mx=max(mx,q-len(J));span+=info['independent_triples']
+  cols=list(zip(*M))
+  for T in [U]+[[(R.randrange(5),R.randrange(5))for _ in range(n)]for _ in range(15)]:
+   assert all(fit(T,c)is not None for c in cols)==all(fit(T,cols[j])is not None for j in J)
+  if n==3:
+   X=[[v if v is not None else -1 for v in z]for z in M];assert (dec(X)is None)==(dec(X,J)is None)
+ print('PASS 160 input tables, 2560 probe factor sets incl zero and collinear rows; independent 3-row exact feasibility where applicable. Columns',s,'→',write,'max removed',mx,'basis equations',span)
+ dense_demo()
+if __name__=='__main__':
+ if len(sys.argv)>2 and sys.argv[1]=='--kernel':
+  M=[[None if d in(None,'?') else F(str(d)) for d in v]for v in json.loads(Path(sys.argv[2]).read_text())];S,st=kernel(M);print(json.dumps({'kept_zero_based':S,'summary':st}))
+ else:demo()
+
+@NMF_END
+@NMF_TEXT	["rank2_etr_matrix.py",0,6096]
+#!/usr/bin/env python3
+"""Reduce ETR-INV to positive-factor rank-2 partial matrix completion.
+Usage: python3 rank2_etr_matrix.py --self-test
+       python3 rank2_etr_matrix.py source.json > incomplete.json
+Source: {"variables":["x","y","z"],"constraints":[["one","x"],["sum","x","y","z"],["inv","x","z"]]}.
+Coordinates in output triples are zero based. All ordinary cells not listed are free.
+Optional rational factors in the internal self-test never influence observation choices.
+"""
+from fractions import Fraction as F
+from collections import Counter
+from itertools import chain
+import json,sys
+DIMS={0,1,2,4,8,9}
+def vec(a,b):return None if a is None or b is None else (F(a),F(b))
+def inv(x):return None if x is None else 1/F(x)
+def sub(a,b):return None if a is None or b is None else F(a)-F(b)
+def ratio(a,b):return None if a is None or b is None else F(a)/F(b)
+class Gadget:
+ def __init__(self):
+  self.R=[];self.C=[];self.E={};self.scal=[];self.values={}
+  self.row(vec(1,0));self.row(vec(0,1));self.col(vec(1,0));self.col(vec(0,1))
+  for i in range(2):
+   for j in range(2):self.obs(i,j,int(i==j))
+ def row(self,v):i=len(self.R);self.R.append(v);return i
+ def col(self,v):j=len(self.C);self.C.append(v);return j
+ def obs(self,i,j,c):
+  assert (i,j)not in self.E and c in DIMS;self.E[i,j]=c
+ def basis(self,j):
+  v=vec(int(j==0),int(j==1));c=self.col(v)
+  for i in range(2):self.obs(i,c,int(i==j))
+  return c
+ def rset(self,r,j,val):self.obs(r,self.basis(j),val)
+ def cset(self,c,i,val):self.obs(i,c,val)
+ def canon(self,x,B):
+  P=self.row(vec(x,0));self.rset(P,1,0);self.scal.append(P);self.values[P]=x
+  D=self.col(vec(inv(x),0));self.cset(D,1,0)
+  X=self.row(vec(x,sub(B,x)));Z=self.col(vec(inv(x),sub(B,inv(x))))
+  rsum=self.row(vec(1,1));self.rset(rsum,0,1);self.rset(rsum,1,1)
+  csum=self.col(vec(1,1));self.cset(csum,0,1);self.cset(csum,1,1)
+  self.obs(X,csum,B);self.obs(rsum,Z,B);self.obs(P,D,1);self.obs(X,D,1);self.obs(P,Z,1)
+  return P
+ def rc(self,r,x):
+  d=self.col(vec(inv(self.values[x]),0));self.cset(d,1,0);self.obs(x,d,1);self.obs(r,d,1)
+ def useinv(self,x):
+  G=self.col(vec(inv(self.values[x]),1));self.cset(G,1,1);self.obs(x,G,1);return G
+ def div(self,x,y,z):
+  a,b=self.values[x],self.values[y];c=sub(8,ratio(b,a))
+  R=self.row(vec(b,c));self.rc(R,y);G=self.useinv(x);self.obs(R,G,8)
+  RR=self.row(vec(1,c));self.rset(RR,0,1)
+  E=self.col(vec(0,inv(c)));self.cset(E,0,0);self.obs(R,E,1);self.obs(RR,E,1)
+  H=self.useinv(z);self.obs(RR,H,8)
+ def plusone(self,t,w):
+  T=self.row(vec(self.values[t],1));W=self.row(vec(self.values[w],1))
+  self.rc(T,t);self.rc(W,w);self.rset(T,1,1);self.rset(W,1,1)
+  H=self.col(vec(1,sub(8,self.values[t])));self.cset(H,0,1)
+  self.obs(T,H,8);self.obs(W,H,9)
+ def bounded_rows(self):
+  # First fan out occurrence rows (x,0); every node has its own purity witness.
+  for P in self.scal:
+   x=self.values[P];uses=[(j,k)for (i,j),k in self.E.items()if i==P]
+   for j,k in uses:del self.E[P,j]
+   def scalar_tree(cur,ls):
+    self.rset(cur,1,0)
+    if len(ls)==1:
+     j,k=ls[0];self.obs(cur,j,k);return
+    h=len(ls)//2
+    for zz in [ls[:h],ls[h:]]:
+     child=self.row(vec(x,0));D=self.col(vec(inv(x),0));self.cset(D,1,0)
+     self.obs(cur,D,1);self.obs(child,D,1);scalar_tree(child,zz)
+   scalar_tree(P,uses)
+  # Now all anchor emissions other than the initial 2x2 are replaced by leaves.
+  jobs={}
+  for (i,j),k in list(self.E.items()):
+   if i<2 and j>=2:
+    jobs.setdefault(j,[]).append((i,k));del self.E[i,j]
+  def copy_pair(rr):
+   new=[self.row(vec(1,0)),self.row(vec(0,1))]
+   for k in range(2):
+    for j in range(2):
+     c=self.col(vec(int(j==0),int(j==1)))
+     self.obs(rr[0],c,int(j==0));self.obs(rr[1],c,int(j==1));self.obs(new[k],c,int(j==k))
+   return new
+  def anchor_tree(rr,ls):
+   if len(ls)==1:
+    j=ls[0]
+    for i,k in jobs[j]:self.obs(rr[i],j,k)
+   else:
+    h=len(ls)//2
+    anchor_tree(copy_pair(rr),ls[:h]);anchor_tree(copy_pair(rr),ls[h:])
+  if jobs:anchor_tree([0,1],list(jobs))
+ def output(self):
+  return {'rows':len(self.R),'columns':len(self.C),'budget':2,'observations':[[i,j,m]for (i,j),m in sorted(self.E.items())]}
+ def verify(self,do_values):
+  A=Counter(i for i,j in self.E);B=Counter(j for i,j in self.E)
+  assert max(A.values())<=10 and max(B.values())<=3
+  if do_values:
+   assert all(min(v)>=0 for v in chain(self.R,self.C))
+   assert all(sum(a*b for a,b in zip(self.R[i],self.C[j]))==m for (i,j),m in self.E.items())
+  return len(self.R),len(self.C),len(self.E),max(A.values()),max(B.values())
+def make(src,vals=None):
+ g=Gadget();vs=src['variables'];assert len(vs)==len(set(vs))
+ d={x:g.canon(None if vals is None else F(vals[x]),2)for x in vs}
+ unit=g.canon(F(1)if vals is not None else None,2);g.rset(unit,0,1)
+ for op,*xs in src['constraints']:
+  X=[d[x] for x in xs]
+  if op=='one':assert len(X)==1;g.rset(X[0],0,1)
+  elif op=='inv':assert len(X)==2;g.div(unit,X[0],X[1])
+  elif op=='sum':
+   x,y,z=X;t=g.canon(ratio(g.values[x],g.values[y]),4);w=g.canon(ratio(g.values[z],g.values[y]),4)
+   g.div(x,y,t);g.div(z,y,w);g.plusone(t,w)
+  else:raise ValueError(op)
+ g.bounded_rows();g.verify(vals is not None);return g
+def test():
+ cases=[
+ (dict(variables=['x','y','z','v','o'],constraints=[['sum','x','y','z'],['inv','x','v'],['one','o']]),dict(x=F(2,3),y=F(4,3),z=2,v=F(3,2),o=1)),
+ (dict(variables=['x','y'],constraints=[['sum','x','x','y'],['inv','x','x']]),dict(x=1,y=2)),
+ (dict(variables=['x','y'],constraints=[['inv','x','y']]),dict(x=F(1,2),y=2)),
+ (dict(variables=['x','y'],constraints=[['inv','x','y']]),dict(x=2,y=F(1,2)))]
+ for i,(s,v)in enumerate(cases):
+  g=make(s,v);assert g.output()==make(s).output()
+  print('exact rational forward replay',i,g.verify(True))
+ # A deliberately impossible source has a syntactically valid constructed mask.
+ bad=dict(variables=['x'],constraints=[['one','x'],['sum','x','x','x']])
+ print('inconsistent test source (symbolically impossible):',make(bad).verify(False))
+if __name__=='__main__':
+ if sys.argv[1]=='--self-test':test()
+ else:
+  with open(sys.argv[1])as f:json.dump(make(json.load(f)).output(),sys.stdout,separators=(',',':'))
+
+@NMF_END
+@NMF_TEXT	["rank3_fixed5_interval.py",0,1700]
+"""Five fixed rows; six calibration columns (rational, partial), every test column observes just 3 positive values."""
+from fractions import Fraction as F
+def build(N):
+ O=None;A,T,R,B,C=range(5)
+ c=[(1,0,1,O,0),(0,0,F(1,4),1,O),(0,1,0,0,1),(1,0,O,3,1),(O,0,F(1,4),O,F(1,2)),(1,O,O,2,O)]
+ E=F(3,5*N);ts=[1+F(2*j+1,2*N)for j in range(N)]
+ for t in ts:
+  z=F(7,4)-t/2;h=3-(t*t-E*E)/4;c.append((O,O,z,h,1))
+ return c,ts,E
+def witness(N,omit=None):
+ M,ts,E=build(N);x=ts[omit]if omit is not None else F(1);y=1/(3-x)
+ U=[(1,0,0),(0,0,1),(1,F(1,4),0),(x,1,0),(0,y,1)]
+ V=[(1,0,0),(0,1,0),(0,0,1),(1,3-x,0),((1-F(1,2)/y)/4,F(1,2)/y,0),(1,2-x,0)];add=[0]*len(V)
+ for j,t in enumerate(ts):
+  _,_,z,h,_=M[6+j]
+  D=(x-t)**2-E**2;u=(z-h/4)/(1-x/4);v=(h-x*z)/(1-x/4);w=1-y*v
+  assert w==D/(4*(1-x/4)*(3-x))
+  if omit is None:V.append((z,0,1));add.append(h-x*z)
+  else:V.append((u,v,w));add.append(0)
+ if omit is None:U=[(*r,int(i==3))for i,r in enumerate(U)];V=[(*r,w)for r,w in zip(V,add)]
+ for j,(m,v)in enumerate(zip(M,V)):
+  if omit is not None and j==6+omit:continue
+  assert min(v)>=0 and all(sum(a*b for a,b in zip(u,v))==z for u,z in zip(U,m)if z is not None)
+ return U,V
+def demo():
+ total=0
+ for N in [1,2,3,4,5,8,13,21,35,57]:
+  _,ts,e=build(N);assert ts[0]-e<1 and ts[-1]+e>2 and all(b-a<2*e for a,b in zip(ts,ts[1:]))
+  for i,x in enumerate(ts):
+   assert [j for j,t in enumerate(ts)if(x-t)**2<e**2]==[i];witness(N,i);total+=1
+  witness(N)
+ print('PASS fully rational 5-row / 6-calibration table for ten sizes up to N=57; all',total,'one-test deletions multiply back at rank3; every complete input fits rank4; interval cover/endpoints checked without floating point.')
+if __name__=='__main__':demo()
+
+@NMF_END
+@NMF_TEXT	["rank3_robust_column_coreset.py",0,3307]
+"""Exact rational original-column indices. m a positive integer; original cells in [0,1], guaranteed if retained exactly fit then full <=4/m^2 error."""
+from fractions import Fraction as F
+from itertools import combinations as C
+def span(items):
+ piv={};keep=[]
+ for j,v in items:
+  v=list(map(F,v))
+  for i in sorted(piv):
+   a=v[i]
+   if a:v=[x-a*y for x,y in zip(v,piv[i])]
+  if not any(v):continue
+  i=next(k for k,t in enumerate(v)if t);z=v[i];piv[i]=[x/z for x in v];keep.append(j)
+ return keep
+def hull(pts):
+ xy=sorted(set(pts))
+ if len(xy)<=1:return xy
+ def sub(L):
+  s=[]
+  for p in L:
+   while len(s)>=2 and cross(s[-2],s[-1],p)<=0:s.pop()
+   s.append(p)
+  return s[:-1]
+ return sub(xy)+sub(reversed(xy))
+def cross(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+def dist(p,a,b):
+ v=[k-j for j,k in zip(a,b)];L=[F(0),F(1)]
+ for i,u in enumerate(v):
+  if u:L.append(max(F(0),min(F(1),(p[i]-a[i])/u)))
+ return min(sum(abs(p[i]-a[i]-w*v[i])for i in (0,1))for w in L)
+def project(ys,m,qa=False):
+ if not ys:return set(),False
+ qs={j:tuple(F(x,sum(v))for x in v)for j,v in ys.items()if sum(v)}
+ if not qs:return set(),False
+ base=span(qs.items())
+ if len(base)>=4:return set(base[:4]),True
+ q0=qs[base[0]];xs=list(qs);dims=range(len(q0));basis=[tuple(a-b for a,b in zip(qs[j],q0))for j in base[1:]]
+ if not basis:return {base[0]},False
+ if len(basis)==1:
+  k=max(dims,key=lambda j:abs(basis[0][j]));return {min(xs,key=lambda j:qs[j][k]),max(xs,key=lambda j:qs[j][k])},False
+ V,W=basis;a,b=max(C(dims,2),key=lambda ij:abs(V[ij[0]]*W[ij[1]]-W[ij[0]]*V[ij[1]]))
+ pt={(p[a],p[b]):j for j,p in qs.items()};H=hull(pt);n=len(H);assert n>=3
+ unit=[];s=[F(0)];turn=[F(0)]
+ for i,P in enumerate(H):
+  Q=H[(i+1)%n];d=(Q[0]-P[0],Q[1]-P[1]);l=sum(map(abs,d));s.append(s[-1]+l);unit.append(tuple(z/l for z in d))
+ for i in range(n):
+  u,v=unit[i],unit[(i+1)%n];turn.append(turn[-1]+sum(abs(x-y)for x,y in zip(u,v)))
+ assert s[-1]<=4 and turn[-1]<=8;marks={0,n}
+ for arr in [s,turn]:
+  for i in range(1,n+1):
+   if (arr[i-1]*m)//1!=(arr[i]*m)//1:marks.update([i-1,i])
+ ret={H[i%n]for i in marks};assert len(ret)<=24*m+4
+ if qa:
+  pol=hull(ret)
+  assert all(all(cross(pol[i],pol[(i+1)%len(pol)],p)>=0 for i in range(len(pol)))or min(dist(p,pol[i],pol[(i+1)%len(pol)])for i in range(len(pol)))<=F(1,m*m) for p in pt)
+ return {pt[p]for p in ret},False
+def coreset(M,n,m,qa=False):
+ retained=set()
+ for s in range(1,min(4,n)+1):
+  for I in C(range(n),s):
+   pts={j:tuple(q[i]for i in I)for j,q in enumerate(M)if all(i in q for i in I)}
+   z,impossible=project(pts,m,qa);retained|=z
+   if impossible:return z,True
+ return retained,False
+if __name__=='__main__':
+ from positive_six_row_rank3_witness import fill
+ for m in [4,8,16,32]:
+  pts={j:(t,t*t,1-t-t*t)for j in range(950)for t in [F(1,10)+F(j,2000)]};ids,b=project(pts,m,True);assert not b and len(ids)<len(pts);print('planar hull',len(pts),'retained',len(ids),'m',m)
+ M,U,V=fill(11,F(1,10**11),0);mc=[{i:p for i,p in enumerate(a)if p is not None}for a in zip(*M)];K,ord4=coreset(mc,6,8,True);assert not ord4
+ T=[{i:F(i==j)for i in range(4)}for j in range(4)];v,b=coreset(T,4,3,True);assert b and len(v)==4
+ print('PASS: four exact rational polygon convex-hull inclusions, six-row positive-family projection, isolated ordinary rank-four certificate')
+
+@NMF_END
+@NMF_TEXT	["rank3_width3_interval.py",0,2063]
+"""Only 10 rows and <=3 observations PER COLUMN, including every calibration. Stdlib rational certificates."""
+from rank3_fixed5_interval import build
+from fractions import Fraction as F
+E=(0,1,2);H=(3,4,5);A=0;T=2;R=6;B=7;C=8;X=9;s=3
+def unit(i):return tuple(int(j==i)for j in range(3))
+def fill(N,omit=None):
+ _,ts,e=build(N);x=ts[omit]if omit is not None else F(1);y=1/(3-x);z=s*y
+ U=[*map(unit,E),(0,1,1),(1,0,1),(1,2,0),(1,F(1,4),0),(x,1,0),(0,y,1),(1,z,0)]
+ M=[];V=[];extra=[]
+ def col(data,v,more=0):
+  assert 1<=len(data)<=3 and min(data.values())>=0;M.append(data);V.append(v);extra.append(more)
+ for i in E:col({j:int(i==j)for j in E},unit(i))
+ for j in E:
+  col({E[j]:1,H[j]:0},unit(j))
+  for k in E:
+   if k==j:continue
+   col({**{E[i]:0 for i in E if i!=k},H[j]:1},tuple(F(d,U[H[j]][k])if d else 0 for d in unit(k)))
+ for a,l in [(H[2],[0,1]),(R,[0,1,2]),(B,[1,2]),(C,[0,2]),(X,[0,2])]:
+  for j in l:col({E[j]:1,H[j]:0,a:U[a][j]},unit(j))
+ col({B:1,H[2]:1},(1/(2*x-1),(x-1)/(2*x-1),0))
+ col({A:1,B:2},(1,2-x,0))
+ col({T:0,R:F(1,4),C:F(1,2)},((1-F(1,2)/y)/4,F(1,2)/y,0))
+ col({T:0,C:1,X:s},(0,1/y,0));col({A:0,C:1,X:s},(0,1/y,0))
+ col({A:1,B:3,C:1},(1,3-x,0));col({X:1+s,B:3,C:1},(1,3-x,0))
+ ng=len(M);assert ng==30
+ for j,t in enumerate(ts):
+  zz=F(7,4)-t/2;h=3-(t*t-e*e)/4
+  if omit is None:v=(zz,0,1);w=h-x*zz
+  else:
+   v0=(zz-h/4)/(1-x/4);v1=(h-x*zz)/(1-x/4);v=(v0,v1,1-y*v1);w=0
+  col({R:zz,B:h,C:1},v,w)
+ if omit is None:U=[(*u,int(i==B))for i,u in enumerate(U)];V=[(*v,w)for v,w in zip(V,extra)]
+ for j,(d,v)in enumerate(zip(M,V)):
+  if omit is not None and j==ng+omit:continue
+  assert min(v)>=0 and all(sum(a*b for a,b in zip(U[i],v))==value for i,value in d.items()),(j,d,v,U)
+ return U,V,M
+if __name__=='__main__':
+ dd=0
+ for N in [1,2,4,7,12,21,36]:
+  U,V,M=fill(N);assert len(M)==N+30 and len(U)==10 and max(map(len,M))==3
+  for j in range(N):fill(N,j);dd+=1
+ print('PASS 10 rows; 30 permanent plus N test columns; every column <=3 observations; all',dd,'rank3 one-test deletion witnesses plus seven full rank4 witnesses multiply back')
+
+@NMF_END
+@NMF_TEXT	["row_color_finite.py",0,1643]
+from fractions import Fraction as F
+from math import comb
+from random import Random
+from simultaneous_source_quarter import replay
+def finite(n,d,k,rowbound=None):
+ b=d*d//4;a=n*b//(n-k+1);f=n-a-d-k+1
+ return f, bool(f>=0 and k*min(rowbound or n,n)*F(k-1,k)**f<1)
+def color(rows,k):
+ n=len(rows);q=max((max(r,default=-1)for r in rows),default=-1)+1
+ safe=[set(i for i,t in enumerate(rows)if all(t.get(j,0)==0 for j,v in row.items() if not v))for row in rows]
+ ids=sorted(range(n),key=lambda x:-len(safe[x]))[:k];T=set(ids);R=set(range(n))-T;events=[]
+ for g,i in enumerate(ids):
+  for j,x in rows[i].items():
+   if x>0:events.append((g,(safe[i]-T)-{v for v in R if j in rows[v]}))
+ def prob(Z,rem):
+  out=F()
+  for g,L in events:
+   if Z[g].isdisjoint(L):out+=F(k-1,k)**len(rem&L)
+  return out
+ Z=[set()for _ in ids];last=prob(Z,R);assert last<1
+ for i in sorted(R):
+  R.remove(i);cand=[]
+  for g in range(k):
+   Z[g].add(i);cand.append(prob(Z,R));Z[g].remove(i)
+  assert sum(cand)==last*k;g=min(range(k),key=cand.__getitem__);last=cand[g];Z[g].add(i)
+ assert not last
+ groups=[[i,*sorted(Z[g])] for g,i in enumerate(ids)];assert replay(rows,q,groups)==k
+ return len(events),ids
+if __name__=='__main__':
+ for n,d,k in [(50,10,2),(100,16,2),(101,16,3),(150,20,3),(1000,60,2)]:
+  print(n,d,k,finite(n,d,k))
+ rng=Random(473)
+ for n,d,k in ((25,5,2),(45,6,3),(61,8,4)):
+  rows=[{} for i in range(n)]
+  for j in range(n):
+   for i in rng.sample(range(n),d):rows[i][j]=rng.choice([0,0,1,3,5])
+  L,ids=color(rows,k);print('selected',ids,'events',L,'all exact',k)
+ print('PASS exact weighted conditional probabilities and whole-matrix factor checks')
+
+@NMF_END
+@NMF_TEXT	["run_rank13_critical.py",0,686]
+from structured_critical_capacity import model,search,verify
+from rank13_73_frontier import targets
+from pathlib import Path
+import json,sys
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');p,M=map(int,sys.argv[1:3]);ls=targets('0857')[1];K={10:54,11:60,12:66}
+for j,(a,b,op,req)in enumerate(ls):
+ if j%M!=p:continue
+ nm=D/f'r13_73prop_{j}.json'
+ if nm.exists():continue
+ rr,g=model(13,73,a,b,op,req,K,6);w=search(rr,g)
+ if w is None:print('OPEN',j,flush=True);continue
+ u,v,_=verify(rr,g,w);assert u is None or u<v;nm.write_text(json.dumps({'a':a,'b':b,'bounds':[u,v],'w':[[k,z]for k,z in sorted(w.items())]},separators=(',',':'))+'\n');print('strict',j,u,v,flush=True)
+
+@NMF_END
+@NMF_TEXT	["run_rank7stream.py",0,2408]
+#!/usr/bin/env python3
+"""Generate exactly m labelled-cell-count terminal orbits; stream them through a verified 7-colorer; then test signs of remaining shapes."""
+import subprocess as sp,sys,os,concurrent.futures,re
+from pathlib import Path
+from math import comb
+from verify_threshold6 import bounds
+ROOT=Path(__file__).resolve().parent
+def run(m,workers=4):
+ cap=m-28
+ dims=[(p,q) for p in range(8,m//2+1) for q in range(p,m//2+1) if comb(q,2)<=bounds(p,m,cap) and comb(p,2)<=bounds(q,m,cap)]
+ out=ROOT/('rank7stream'+str(m));out.mkdir(exist_ok=True)
+ prog=[]
+ for n in ['enumerate_rank7stream','universal_colors7','sign7low']:
+    x=out/(n+'.bin');sp.run([os.environ.get('CXX','g++'),'-O3','-std=c++17',str(ROOT/(n+'.cpp')),'-o',str(x)],check=True);prog.append(str(x))
+ jobs=[]
+ for p,q in reversed(dims):
+    div=6 if (p,q)==(8,8) else 2 if (p,q)==(8,9) else 1
+    for i in range(div):jobs.append((p,q,i,div))
+ def job(t):
+  p,q,i,div=t;prefix=out/f'{p}_{q}_{i}'
+  with open(str(prefix)+'.genlog','w') as ag,open(str(prefix)+'.collog','w') as ac,open(str(prefix)+'.sign','wb') as f:
+    g=sp.Popen([prog[0],str(p),str(q),str(cap),str(m),str(i),str(div)],stdout=sp.PIPE,stderr=ag)
+    c=sp.Popen([prog[1],str(p),str(q),'7'],stdin=g.stdout,stdout=f,stderr=ac);g.stdout.close()
+    assert c.wait()==0 and g.wait()==0
+  with open(str(prefix)+'.sign','rb') as a,open(str(prefix)+'.signlog','w') as al,open(str(prefix)+'.fail','wb') as f:
+    z=sp.run([prog[2],str(p),str(q)],stdin=a,stderr=al,stdout=f);assert z.returncode==0
+  counts=[]
+  for tag in ('genlog','collog','signlog'):
+    counts.append(Path(str(prefix)+'.'+tag).read_text().strip())
+  gn=int(re.search(r'parityorbits (\d+)',counts[0])[1]);co,total,rem=map(int,re.search(r'coloring: (\d+)/(\d+) remainder (\d+)',counts[1]).groups())
+  sh,N,G,E,F,B=map(int,re.search(r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)',counts[2]).groups())
+  assert gn==total==co+rem and rem==sh and N==G+E+F and B==0
+  print(p,q,i,div,gn,rem,N,G,E,F,flush=True)
+  return gn,rem,N,G,E,F
+ with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+    tests=[pool.submit(job,t) for t in jobs]
+    result=[f.result() for f in tests]
+ print('COMPLETE: m=',m,'orbit/remaining/sign/merge/pivot/forest counts=',list(map(sum,zip(*result))))
+if __name__=='__main__':run(int(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 4)
+
+@NMF_END
+@NMF_TEXT	["run_rank7verified.py",0,3292]
+#!/usr/bin/env python3
+"""Self-contained replay for exactly m=34 or 35: streaming generation, 7-color
+search, symbolic impossibility of all elementary reductions, private forests.
+Python stdlib / standard C++17 and the source files in this directory.
+Usage: python3 run_rank7verified.py 34 --workers 4 [--out NEW-DIR]
+Use different output directories for independent fresh runs."""
+import argparse,concurrent.futures,re,subprocess as sp,tempfile,os
+from pathlib import Path
+from math import comb
+from verify_threshold6 import bounds
+ROOT=Path(__file__).resolve().parent
+def doit(m,nworkers,out):
+ cap=m-28
+ dims=[(p,q) for p in range(8,m//2+1) for q in range(p,m//2+1) if comb(q,2)<=bounds(p,m,cap) and comb(p,2)<=bounds(q,m,cap)]
+ assert max(q for p,q in dims)<=13
+ progs=[]
+ for name in ['enumerate_rank7stream','universal_colors7','symbolic7','explicit7']:
+    a=out/(name+'.bin');sp.run([os.environ.get('CXX','g++'),'-O3','-std=c++17',str(ROOT/(name+'.cpp')),'-o',str(a)],check=True);progs.append(str(a))
+ jobs=[]
+ for p,q in reversed(dims):
+    div=6 if (p,q)==(8,8) and m==34 else 24 if (p,q)==(8,8) else 4 if (p,q)==(8,9) and m==35 else 2 if (p,q)==(8,9) else 1
+    for i in range(div):jobs.append((p,q,i,div))
+ def job(t):
+  p,q,i,div=t;pref=out/f'{p}_{q}_{i}'
+  ext=lambda s:Path(str(pref)+'.'+s)
+  with ext('genlog').open('w') as a,ext('collog').open('w') as b,ext('sign').open('wb') as s:
+   g=sp.Popen([progs[0],str(p),str(q),str(cap),str(m),str(i),str(div)],stdout=sp.PIPE,stderr=a)
+   col=sp.Popen([progs[1],str(p),str(q),'7'],stdin=g.stdout,stdout=s,stderr=b);g.stdout.close()
+   assert col.wait()==0 and g.wait()==0
+  with ext('sign').open('rb') as s,ext('symlog').open('w') as l,ext('residual').open('wb') as b:
+   sp.run([progs[2],str(p),str(q)],stdin=s,stderr=l,stdout=b,check=True)
+  with ext('residual').open('rb') as s,ext('signlog').open('w') as l,ext('fail').open('wb') as b:
+   sp.run([progs[3],str(p),str(q)],stdin=s,stderr=l,stdout=b,check=True)
+  N=int(re.search(r'parityorbits (\d+)',ext('genlog').read_text())[1])
+  G,Tot,L=map(int,re.search(r'coloring: (\d+)/(\d+) remainder (\d+)',ext('collog').read_text()).groups())
+  LH,raw,nodes,cmpl,res=map(int,re.search(r'shapes (\d+) xor-signs (\d+) tree nodes (\d+) propagated complete (\d+) terminal (\d+)',ext('symlog').read_text()).groups())
+  sh,NA,MG,EL,FC,BAD=map(int,re.search(r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)',ext('signlog').read_text()).groups())
+  assert N==Tot==G+L and L==LH and res==NA==sh and NA==MG+EL+FC and BAD==0 and not ext('fail').stat().st_size
+  counts=(N,L,raw,nodes,cmpl,res,FC)
+  print(f'{p}x{q} {i}/{div}',*counts,flush=True)
+  return counts
+ with concurrent.futures.ThreadPoolExecutor(max_workers=nworkers) as pool:results=list(pool.map(job,jobs))
+ sums=list(map(sum,zip(*results)));print('COMPLETE: m=',m,'TOTAL orbit/remaining/xor-sign/node/complete/resid/forest',sums,flush=True)
+if __name__=='__main__':
+ ap=argparse.ArgumentParser();ap.add_argument('m',type=int,choices=(34,35));ap.add_argument('--workers',type=int,default=4);ap.add_argument('--out',type=Path);o=ap.parse_args()
+ if o.out:
+  o.out.mkdir(exist_ok=False,parents=True);doit(o.m,o.workers,o.out)
+ else:
+  with tempfile.TemporaryDirectory() as tmp:doit(o.m,o.workers,Path(tmp))
+
+@NMF_END
+@NMF_TEXT	["subdivided_interval_verify.py",0,4274]
+"""Independent exact rational check of the complete middle-edge interval and
+multiplicative certificates. Never infer feasibility from a floating objective."""
+from fractions import Fraction as F
+from itertools import product
+import random
+ds=lambda x,y:sum(a*b for a,b in zip(x,y))
+def basis(r,i,z):
+ u=[F(0)]*r;u[i]=z;return u
+def lin(x,y,t):return [a+t*(b-a)for a,b in zip(x,y)]
+def middle(A,B,a,b,c):
+ r=len(A);I=[i for i,x in enumerate(A)if x];J=[j for j,x in enumerate(B)if x]
+ assert I and J and a*b*c>0 and r>=2
+ if len(I)==len(J)==1 and I==J:
+  i,=I;j=(i+1)%r;x=basis(r,i,a/A[i]);y=basis(r,i,c/B[i]);gap=b-ds(x,y)
+  if gap<0:return None
+  x[j]=gap;y[j]=F(1);return x,y
+ i,j=next((i,j)for i in I for j in J if i!=j);X0=basis(r,i,a/A[i]);Y0=basis(r,j,c/B[j])
+ if len(I)==len(J)==r:
+  k=min(range(r),key=lambda k:A[k]*B[k]);X1=basis(r,k,a/A[k]);Y1=basis(r,k,c/B[k])
+  if ds(X1,Y1)<b:return None
+ elif len(I)<r:
+  k=next(k for k in range(r)if not A[k]);Y1=basis(r,(k if B[k] else J[0]),c/(B[k]if B[k]else B[J[0]]))
+  if not B[k]:Y1[k]=F(1)
+  X1=X0[:];X1[k]=(b+1)/Y1[k]
+ else:
+  pair=middle(B,A,c,b,a);return None if pair is None else pair[::-1]
+ z=ds(X1,Y0)
+ if z>=b:return lin(X0,X1,b/z),Y0
+ return X1,lin(Y0,Y1,(b-z)/(ds(X1,Y1)-z))
+def diff(nodes,arcs):
+ d={v:F(1)for v in nodes}
+ for _ in range(len(nodes)):
+  nd=d.copy()
+  for u,v,w in arcs:nd[v]=min(nd[v],d[u]*w)
+  if d==nd:return d
+  d=nd
+ return None if any(d[u]*w<d[v]for u,v,w in arcs)else d
+def diffcase(r,rng):
+ n=12;U=[[F(rng.randrange(1,9),rng.randrange(1,9))if rng.random()<.6 else F(0)for _ in range(r)]for v in range(n)]
+ for u in U:
+  if not any(u):u[rng.randrange(r)]=F(1)
+ nodes=[(v,k)for v in range(n)for k in range(r)if U[v][k]];arcs=[];saved=[];both=equal=0
+ for i in range(n):
+  for j in range(i):
+   A,B=U[i],U[j];x=[F(rng.randrange(1,8))for _ in A];y=[F(rng.randrange(1,8))for _ in A]
+   if i%2==j%2:
+    a,b=ds(A,x),ds(B,x);S=[k for k in range(r)if A[k]or B[k]]
+    lo=next(k for k in S if b*A[k]<=a*B[k]);hi=next(k for k in S if b*A[k]>=a*B[k])
+    for h,l,k,w in [(j,i,lo,a/b),(i,j,hi,b/a)]:
+     if not(U[h][k]and U[l][k]):continue
+     if h%2:h,l=l,h
+     arcs.append(((h,k),(l,k),w))
+    saved.append((2,i,j,(a,b)))
+   else:
+    a,b,c=ds(A,x),ds(x,y),ds(y,B);C=a*c/b
+    ri,ci=(i,j)if not i%2 else(j,i)
+    if all(A)and all(B):
+     k=next(k for k in range(r)if A[k]*B[k]<=C);arcs.append(((ci,k),(ri,k),C));both+=1
+    elif sum(t>0 for t in A)==sum(t>0 for t in B)==1 and any(u*v for u,v in zip(A,B)):
+     k=next(k for k in range(r)if A[k]*B[k]);arcs.append(((ri,k),(ci,k),1/C));equal+=1
+    saved.append((3,i,j,(a,b,c)))
+ d=diff(nodes,arcs);assert d is not None
+ D=[[F(0)if not u else(1/d[v,k]if v%2 else d[v,k])for k,u in enumerate(row)]for v,row in enumerate(U)]
+ for h,i,j,data in saved:
+  A,B=D[i],D[j]
+  if h==2:
+   a,b=data;s=[k for k in range(r)if A[k]or B[k]];z=[b*A[k]-a*B[k]for k in s];assert min(z)<=0<=max(z)
+   if 0 in z:
+    k=s[z.index(0)];x=basis(r,k,a/A[k])
+   else:
+    u=s[z.index(min(z))];v=s[z.index(max(z))];delta=A[u]*B[v]-A[v]*B[u]
+    x=basis(r,u,(a*B[v]-b*A[v])/delta);x[v]=(b*A[u]-a*B[u])/delta
+   assert min(x)>=0 and ds(A,x)==a and ds(B,x)==b
+  else:
+   a,b,c=data;X,Y=middle(A,B,a,b,c);assert min(X+Y)>=0 and(ds(A,X),ds(X,Y),ds(Y,B))==(a,b,c)
+ return both,equal,len(saved)
+def audit():
+ rng=random.Random(431);ok=no=0
+ for r in range(2,6):
+  for s in range(1,1<<r):
+   for t in range(1,1<<r):
+    A=[(F(k+1,2)if s>>k&1 else F(0))for k in range(r)];B=[(F(r+1-k,3)if t>>k&1 else F(0))for k in range(r)]
+    a=F(3,2);c=F(7,4)
+    for b in (F(1,100),F(1),F(9,7),F(50)):
+     v=middle(A,B,a,b,c)
+     if v is None:no+=1;continue
+     X,Y=v;assert min(X+Y)>=0 and(ds(A,X),ds(X,Y),ds(Y,B))==(a,b,c);ok+=1
+ count=[0,0,0]
+ for r in range(2,6):
+  for _ in range(40):
+   for i,v in enumerate(diffcase(r,rng)):count[i]+=v
+ assert diff([(0,0),(1,0)], [((0,0),(1,0),F(1,2)),((1,0),(0,0),F(1))])is None
+ print('PASS all anchor support pairs r=2..5 with four middle targets:',ok,'rational factorizations,',no,'out-of-interval')
+ print('PASS certified',count[2],'two/three-link constraints after rational difference-graph refit;',count[0],'both-full bounds and',count[1],'same-pure bounds; deliberately inconsistent weight cycle rejected')
+if __name__=='__main__':audit()
+
+@NMF_END
+@NMF_TEXT	["subdivision_rank2.py",0,5123]
+"""Exact rational rank-2 factors for any twice-subdivided bipartite graph,
+or a signed forced-axis contradiction. Internal path vertices may not repeat."""
+from fractions import Fraction as F
+from collections import defaultdict
+import math, random, itertools
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def mul(x,a):return tuple(t*a for t in x)
+unit=[(F(1),F(0)),(F(0),F(1))]
+def mix(i,x,y):return (x,y)if i==0 else(y,x)
+def solve(P,vals):
+ E=[];branch=set();inside=[];vertices=set()
+ for k,(p,m) in enumerate(zip(P,vals)):
+  assert len(p)>=4 and len(m)+1==len(p) and p[0]!=p[-1] and len(set(p))==len(p)
+  branch.update((p[0],p[-1]));inside+=p[1:-1];vertices.update(p)
+  E += list(zip(p,p[1:],map(F,m)))
+ assert len(set(inside))==len(inside) and not branch.intersection(inside)
+ active={v for i,j,a in E if a>0 for v in(i,j)}
+ forced={v for i,j,a in E if not a and i in active and j in active for v in(i,j)}
+ H=defaultdict(list)
+ for i,j,a in E:
+  if i in forced and j in forced:H[i].append((j,not a));H[j].append((i,not a))
+ co={}
+ for r in forced:
+  if r in co:continue
+  co[r]=0;st=[r]
+  while st:
+   i=st.pop()
+   for j,f in H[i]:
+    bit=co[i]^f
+    if j in co:
+     if co[j]!=bit:return None
+    else:co[j]=bit;st.append(j)
+ K=F(2)
+ for raw in vals:
+  m=list(map(F,raw))
+  if len(m)==3 and min(m)>0:
+   a,b,c=m;K=max(K,1+a*c/b,1+b/(a*c))
+ delta=1/K
+ def base(i):
+  if i not in active:return F(0),F(0)
+  if i in co:return unit[co[i]]
+  return F(1),F(1)
+ X={i:mul(base(i),K if i in co else delta)for i in branch}
+ for i in vertices-active:X[i]=(F(0),F(0))
+ def lp(p,m):
+  if len(m)>4:
+   while len(m)>4:
+    A=X[p[0]];i=next(k for k in(0,1)if A[k]);X[p[1]]=mul(unit[i],m[0]/A[i]);p=p[1:];m=m[1:]
+  A=X[p[0]];B=X[p[-1]];sa=[i for i in(0,1)if A[i]];sb=[i for i in(0,1)if B[i]]
+  if len(m)==4:
+   a,b,c,d=m;ij=next(((i,j)for i in sa for j in sb if i!=j),None)
+   if ij:
+    i,j=ij;x=a/A[i];z=d/B[j];X[p[1]]=mul(unit[i],x);X[p[3]]=mul(unit[j],z);X[p[2]]=mix(i,b/x,c/z)
+   else:
+    i,=sa;X[p[2]]=unit[1-i];X[p[1]]=mix(i,a/A[i],b);X[p[3]]=mix(i,d/B[i],c)
+  else:
+   assert len(m)==3;a,b,c=m
+   if len(sa)==len(sb)==2:
+    u=a/A[0];X[p[1]]=mul(unit[0],u);y=b/u;X[p[2]]=(y,(c-B[0]*y)/B[1])
+   elif sa==sb:
+    i,=sa;u=a/A[i];v=c/B[i];assert u*v<=b;X[p[1]]=mix(i,u,b-u*v);X[p[2]]=mix(i,v,F(1))
+   elif len(sa)==1:
+    i,=sa;j=next(t for t in sb if t!=i);v=c/B[j];X[p[1]]=mix(i,a/A[i],b/v);X[p[2]]=mul(unit[j],v)
+   else:lp(p[::-1],m[::-1])
+ for p,raw in zip(P,vals):
+  m=list(map(F,raw))
+  if min(m)>0:lp(p,m);continue
+  t=0
+  while t<len(m):
+   if m[t]==0:t+=1;continue
+   u=t+1
+   while u<len(m)and m[u]>0:u+=1
+   V=p[t:u+1];M=m[t:u]
+   assert not(V[0]in branch and V[-1]in branch)
+   if V[-1]in branch:V,M=V[::-1],M[::-1]
+   if V[0]not in X:X[V[0]]=base(V[0])
+   for i,j,v in zip(V,V[1:],M):
+    Z=base(j);assert dot(X[i],Z)>0;X[j]=mul(Z,v/dot(X[i],Z))
+   t=u
+ assert set(X)==vertices and min(a for v in X.values()for a in v)>=0
+ assert all(dot(X[i],X[j])==a for i,j,a in E)
+ return X
+def build(n,edges):
+ P=[];t=n
+ for a,b,d in edges:P.append([a,*range(t,t+d-1),b]);t+=d-1
+ return P
+def audit():
+ # A single even cycle, three original branches with length six each.
+ C=build(3,[(0,1,6),(1,2,6),(2,0,6)])
+ ok=no=0
+ for mask in range(1<<12):
+  # Exhaust all numerical sign patterns on a C12; corner case includes disconnected all-zero portions.
+  P=build(3,[(0,1,4),(1,2,4),(2,0,4)]);v=[[(0,1+i%5)[mask>>i&1]for i in range(k,k+4)]for k in(0,4,8)]
+  x=solve(P,v);ok+=x is not None;no+=x is None
+ assert solve(C,[[1,0,3,0,2,0]]*3)is None
+ rng=random.Random(2984);yes=bad=0
+ for z in range(400):
+  n=rng.randrange(4,15);s=[rng.randrange(2)for _ in range(n)];E=[(i,j,rng.choice((3,5,7))if s[i]!=s[j]else rng.choice((4,6,8)))for j in range(n)for i in range(j) if rng.random()<.45]
+  if not E:continue
+  P=build(n,E);w=[[F(rng.randrange(1,30),rng.randrange(1,19)) if rng.random()<.7 else F(0)for _ in range(k)]for _,_,k in E]
+  one=solve(P,w);two=solve(P,[[F(1+z%17)if a else F(0)for a in row]for row in w])
+  assert (one is None)==(two is None);yes+=one is not None;bad+=one is None
+ # A full base K4,4: 0,+,0 transmits equality; +,0,+ transmits inequality.
+ # Both kinds incident at every original branch, hence all branches must be pure.
+ E=[(i,4+j,3)for i in range(4)for j in range(4)];P=build(8,E)
+ for trial in range(100):
+  bits=[(i%2)^(j%2)for i in range(4)for j in range(4)];flip=trial%16
+  for corrupt in (False,True):
+   s=bits[:]
+   if corrupt:s[flip]^=1
+   w=[([F(rng.randrange(1,50),rng.randrange(1,40)),0,F(rng.randrange(1,50),rng.randrange(1,40))]if t else [0,F(rng.randrange(1,50),rng.randrange(1,40)),0])for t in s]
+   assert (solve(P,w)is None)==corrupt
+ print('PASS base K4,4 length-three links: 100 independently balanced systems and 100 cycles made inconsistent by a single parity flip')
+ print('PASS C12 all 4096 patterns:',ok,'constructive rational factors,',no,'forced-axis contradictions; C18 alternating rejected')
+ print('PASS arbitrary mixed subdivisions:',yes,'feasible,',bad,'axis-inconsistent; signs preserved under independent rational magnitude reassignment')
+if __name__=='__main__':audit()
+
+@NMF_END
+@NMF_TEXT	["two_column_general_certificate.py",0,4311]
+#!/usr/bin/env python3
+"""Exact NP witness verifier/build tool for arbitrary nonnegative rank, <=2 observed per column.
+Certificate: row support masks and a pair of bracketing coordinates for every positive pair.
+Difference inequalities are checked by multiplication of Fractions, not logarithms or LP tolerances."""
+from fractions import Fraction as F
+from itertools import combinations
+
+def construct(r,masks,columns,witnesses):
+    n=len(masks);D=[[(i,F(a)) for i,a in col] for col in columns]
+    if len(D)!=len(witnesses) or any(m<0 or m>>r for m in masks):return None
+    if any(len(c)>2 or len({i for i,a in c})!=len(c) or any(i<0 or i>=n or a<0 for i,a in c) for c in D):return None
+    E=[[] for _ in range(r)]
+    for j,c in enumerate(D):
+        pos=[(i,x) for i,x in c if x>0];zero=[i for i,x in c if not x]
+        if not pos:continue
+        if len(pos)==1:
+            i,x=pos[0]
+            if not (masks[i] & ~(masks[zero[0]] if zero else 0)):return None
+            continue
+        (i,x),(h,y)=pos
+        pair=witnesses[j]
+        if pair is None or len(pair)!=2:return None
+        for I,H,X,Y,k in [(i,h,x,y,pair[0]),(h,i,y,x,pair[1])]:
+            # Y*U_{I,k} <= X*U_{H,k}, with a nonzero projected ray.
+            if k not in range(r) or not(masks[H]>>k&1):return None
+            if masks[I]>>k&1:E[k].append((H,I,X/Y))
+    U=[[F(0)]*r for _ in masks]
+    for k,es in enumerate(E):
+        act=[i for i,s in enumerate(masks) if s>>k&1]
+        d={i:F(1) for i in act}
+        # Synchronous relaxations: products stay polynomial-size even on NO input.
+        for t in range(len(act)):
+            nd=d.copy()
+            for h,i,w in es:nd[i]=min(nd[i],d[h]*w)
+            if d==nd:break
+            d=nd
+            if t==len(act)-1:return None
+        for i,z in d.items():U[i][k]=z
+    V=[]
+    for j,c in enumerate(D):
+        v=[F(0)]*r;pos=[(i,x) for i,x in c if x>0];zero=[i for i,x in c if not x]
+        if len(pos)==1:
+            i,x=pos[0];s=masks[i] & ~(masks[zero[0]] if zero else 0);k=(s&-s).bit_length()-1;v[k]=x/U[i][k]
+        elif len(pos)==2:
+            (i,x),(h,y)=pos;k,l=witnesses[j]
+            a,b=U[i][k],U[i][l];d,e=U[h][k],U[h][l];det=a*e-b*d
+            if det:
+                v[k]=(x*e-b*y)/det;v[l]=(a*y-d*x)/det
+            else:
+                # Both rays have the target slope, so the low guard suffices.
+                if a*y!=d*x or a==0:return None
+                v[k]=x/a
+        if min(v,default=F(0))<0:return None
+        if any(sum(U[i][k]*v[k] for k in range(r))!=x for i,x in c):return None
+        V.append(v)
+    return U,V
+
+def witness_from_U(U,cols):
+    r=len(U[0]);M=[sum(1<<k for k,a in enumerate(row) if a>0) for row in U];ws=[]
+    for col in cols:
+        if len(col)<2 or any(a==0 for i,a in col):ws.append(None);continue
+        (i,x),(h,y)=col
+        lo=next(k for k in range(r) if U[h][k]>0 and y*U[i][k]<=x*U[h][k])
+        hi=next(k for k in range(r) if U[i][k]>0 and y*U[i][k]>=x*U[h][k])
+        ws.append((lo,hi))
+    return M,ws
+
+def tests():
+    from random import Random
+    rand=Random(20261128);checked=0
+    for r in range(1,7):
+        for trial in range(20):
+            n=9;U=[[F(rand.randint(0,4),rand.randint(1,7)) for _ in range(r)] for i in range(n)];cols=[]
+            for j in range(35):
+                v=[F(rand.randint(0,4),rand.randint(1,7)) for k in range(r)]
+                I=rand.sample(range(n),rand.choice([0,1,2,2,2]))
+                cols.append([(i,sum(a*b for a,b in zip(U[i],v))) for i in I])
+            S,W=witness_from_U(U,cols);assert construct(r,S,cols,W) is not None;checked+=1
+    # Inconsistent rank-one cycle: scale1=scale2=scale3 yet scale1=2*scale3.
+    c=[[(0,1),(1,1)],[(1,1),(2,1)],[(2,1),(0,2)]]
+    assert construct(1,[1,1,1],c,[(0,0)]*3) is None
+    # Explicit central antichain encodes the complete bidirected graph.
+    for r in range(2,7):
+        sub=[sum(1<<k for k in C) for C in combinations(range(r),r//2)];C=[]
+        for i in range(len(sub)):
+            for j in range(i):C.extend([[(i,0),(j,1)],[(j,0),(i,1)]])
+        assert construct(r,sub,C,[None]*len(C)) is not None
+    print(checked,'rational random feasible instances replayed exactly; inconsistent ratio cycle rejected; middle-layer cuts validated for ranks 2..6')
+if __name__=='__main__':tests()
+
+@NMF_END
+@NMF_TEXT	["verify_arm519_independent.py",0,5413]
+"""Original rank 9, 49 observations; 10-line shore with a 2-observation row. Coupled external private marks. Uses only complete rank-8 frozen receipts (49 after paid width-6 star -> 43) and structural necessary 44 filter after width 5. Read-only by default."""
+from itertools import combinations
+from collections import Counter
+from functools import cache
+import json,sys
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+from rank9_signed_joint_traffic import openpatterns
+W=Path.cwd()
+cut=sys.argv[1] if len(sys.argv)>1 else '1157'
+Z=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_coupled_1119.json').read_bytes())]
+E=Defect(cut)
+def execute(y,x):
+ if len(y)!=10 or 2 not in y:return (True,0,0)
+ q,p=len(y),len(x);T=list(y);T.remove(2);TT=(2,)+tuple(T);V=range(9);ALL=511;ss=Counter();done=set();degs=sorted(set(x));colrest={}
+ for d in degs:
+  L=list(x);L.remove(d);colrest[d]=tuple(L)
+ @cache
+ def terminal(d,deg):
+  t=tuple(sorted(deg,reverse=True))
+  if d==6:return (colrest[d],t)in E.O
+  if d==5:return E.valid44(colrest[d],t)
+  return True
+ def zres(d,marks,uv=()):
+  v=[f-int(pos in marks)for pos,f in enumerate(TT)]
+  if uv:
+   i,j=uv;lo,hi=sorted(uv);h=v[lo]+v[hi];v.pop(hi);v.pop(lo);v.append(h)
+  return terminal(d,tuple(sorted(v,reverse=True)))
+ @cache
+ def exterior(d,C):
+  # First residual flag = no unique pair at all. P contains all plausible maximum-matching endpoints.
+  Q=set(j+1 for j in V if C>>j&1);d0=zres(d,Q);ox=set()
+  if d>=5:
+   for i,j in combinations(Q,2):
+    if d+TT[i]+TT[j]-2>=14:continue
+    if zres(d,Q,(i,j)):ox.add((min(i,j)-1,max(i,j)-1))
+  return d0,ox
+ for da in degs:
+  for db in degs:
+   if (da==db and x.count(da)<2)or da+db<11:continue
+   ds=list(x);ds.remove(da);ds.remove(db);ni=da+db-11;nx=10-db;ny=10-da
+   for xu in combinations(V,nx):
+    X=set(xu);rx=tuple(sorted(T[i]for i in X));others=set(V)-X
+    for iu in combinations(sorted(others),ni):
+     I=set(iu);Y=others-I;ry=tuple(sorted(T[j]for j in Y));ri=tuple(sorted(T[j]for j in I));key=(da,db,rx,ry,ri)
+     if key in done:continue
+     done.add(key);ss['partition']+=1
+     if min(ry)<4:continue
+     A=X|I;B=Y|I
+     # Both arms type 5 AND 6 must test all star leaves, individually maximal singleton matchings.
+     if not all(zres(d,{0,*[j+1 for j in S]},(0,i+1))and d+2+T[i]-2<14 for d,S,U in ((da,A,X),(db,B,Y))for i in U):continue
+     ss['arms']+=1
+     low=[i for i in X if T[i]==3];k=len(low);ssy=len(Y);fast=False
+     for cc in combinations(range(len(ds)),k):
+      dsel=[ds[i]for i in cc];dr=[ds[i]for i in range(len(ds))if i not in cc]
+      if any(u<ssy+1 for u in dsel)or min(T[j]for j in Y)<k+3:continue
+      h=max(0,len(X)-sum(z-ssy for z in dsel));t=sum(T[j]==k+3 for j in Y)
+      if t and sum(d>=ssy+1 for d in dr)<2:continue
+      if h and(t>2 or sum(d>=ssy+h for d in dr)<t):continue
+      fast=True;break
+     if not fast:continue
+     need=[]; bad=False
+     for d in sorted(set(ds)):
+      if d<5:continue
+      xmask=0;opt=False
+      for C0 in combinations(V,d):
+       C=set(C0)
+       if not C&A or not C&B or sum(T[i]-1 for i in C)<p-1:continue
+       mask=sum(1<<i for i in C);a0,ep=exterior(d,mask)
+       if a0:opt=True;break
+       for i in C&X:
+        if any((min(i,j),max(i,j))in ep for j in C&Y):xmask|=1<<i
+      if not opt:
+       if xmask:need.extend([xmask]*ds.count(d))
+       else:bad=True;break
+     if bad:continue
+     v={0}
+     for z in need:
+      v={h|(1<<i)for h in v for i in X if z>>i&1 and not h>>i&1}
+      if not v:break
+     if v and len(low)==1:
+      l=low[0];xset=set(X);yset=set(Y);found=False
+      def admissible(d,rows,low_at,subsetonly=None):
+       z=set()
+       for c in (combinations(V,d)if subsetonly is None else [subsetonly]):
+        S=set(c)
+        if (l in S)!=low_at or not(S&A and S&B)or sum(T[i]-1 for i in S)<p-1:continue
+        Q={i+1 for i in S}
+        if zres(d,Q):z.add(-1)
+        for i in S&X:
+         if i==l and not low_at:continue
+         for j in S&Y:
+          if d+T[i]+T[j]-2<14 and zres(d,Q,(i+1,j+1)):z.add(i)
+       return z
+      for c in range(len(ds)):
+       for sec in range(len(ds)):
+        if c==sec:continue
+        for ss0 in combinations(V,ds[c]):
+         C=set(ss0)
+         if not(yset|{l})<=C:continue
+         for dd0 in combinations(V,ds[sec]):
+          D0=set(dd0)
+          if l not in D0 or not(xset-C)<=D0 or not(D0&A and D0&B):continue
+          forced=yset-D0
+          filt=True;Q={i+1 for i in C}
+          for y0 in forced:
+           if ds[c]+T[l]+T[y0]-2>=14 or not zres(ds[c],Q,(l+1,y0+1)):filt=False;break
+          if not filt:continue
+          opt=[];alright=True
+          for k0,dg in enumerate(ds):
+           if k0==c and forced:b0={l}
+           elif k0==c:b0=admissible(dg,V,True,ss0)
+           elif k0==sec:b0=admissible(dg,V,True,dd0)-{l}
+           else:b0=admissible(dg,V,False)-{l}
+           if not b0:alright=False;break
+           if -1 not in b0:opt.append(b0)
+          if not alright:continue
+          S0={frozenset()}
+          for ng in opt:S0={f|{g}for f in S0 for g in ng if g not in f}
+          if S0:found=True;break
+         if found:break
+        if found:break
+       if found:break
+      if not found:continue
+     if v:ss['pass']+=1;return True,ss,done
+ return False,ss,done
+
+a,b=Z[519];tt=execute(a,b);print('independent physical column53/secondary pairs for 519',tt[:2],flush=True);assert not tt[0]
+
+
+@NMF_END
+@NMF_TEXT	["verify_binary_three_sparse_rank_ladder.py",0,5665]
+"""Exact rank ladder for FULLY KNOWN, binary, exactly three positives per column. No numerical optimization."""
+from itertools import combinations
+from functools import cache
+from random import Random
+from fractions import Fraction as F
+from collections import deque
+def matching(n,E):
+    adj=[0]*n
+    for i,j in E:adj[i]|=1<<j;adj[j]|=1<<i
+    @cache
+    def f(V):
+        if not V:return ()
+        i=(V&-V).bit_length()-1;q=V^(1<<i)
+        return max([f(q)]+[((i,j),)+f(q^(1<<j))for j in range(n)if (q&adj[i])>>j&1],key=len)
+    return set(f((1<<n)-1))
+def cover(n,E):
+    return next(set(t)for k in range(n+1)for t in combinations(range(n),k)if all(x in t or y in t for x,y in E))
+def half(n,E): # Matching and covering in bipartite double graph, then symmetrize; exact primal and dual.
+    adj=[[]for _ in range(n)]
+    for i,j in E:adj[i].append(j);adj[j].append(i)
+    back={}
+    def augment(i,seen):
+        for j in adj[i]:
+            if j in seen:continue
+            seen.add(j)
+            if j not in back or augment(back[j],seen):back[j]=i;return True
+        return False
+    for i in range(n):augment(i,set())
+    left={i:j for j,i in back.items()};L=set(range(n))-left.keys();R=set()
+    Q=list(L)
+    for x in Q:
+        for j in adj[x]:
+            if left.get(x)==j or j in R:continue
+            R.add(j)
+            if j in back and back[j]not in L:L.add(back[j]);Q.append(back[j])
+    t=[int(i not in L)+int(i in R)for i in range(n)];y=[int(left.get(i)==j)+int(left.get(j)==i)for i,j in E]
+    assert sum(t)==sum(y)==len(back)and all(t[i]+t[j]>=2 for i,j in E)and all(sum(z for e,z in zip(E,y)if i in e)<=2 for i in range(n))
+    return t,y
+def gaussian(cols,N):
+    # integer cross-multiplication followed by gcd; no rank theorem reused
+    from math import gcd
+    piv={}
+    for col in cols:
+        v=[int(i in col)for i in range(N)]
+        for i in range(N):
+            if not v[i]:continue
+            if i not in piv:piv[i]=v;break
+            p=piv[i];a=v[i];b=p[i];v=[b*x-a*y for x,y in zip(v,p)]
+            g=0
+            for x in v:g=gcd(g,x)
+            if g>1:v=[x//g for x in v]
+    return len(piv)
+def getrects(cols):
+    R={}
+    for j,c in enumerate(cols):
+        for d in range(1,4):
+            for r in combinations(sorted(c),d):R.setdefault(r,set()).add(j)
+    return R
+def fullboolean(rects,cols):
+    cells=[(i,j)for j,c in enumerate(cols)for i in sorted(c)];rs=sorted({sum(1<<k for k,(i,j)in enumerate(cells)if i in r and j in J)for r,J in rects.items()},key=int.bit_count,reverse=True)
+    q=[]
+    for r in rs:
+        if not any(r&~a==0 for a in q):q.append(r)
+    slot=[[r for r in q if r>>k&1]for k in range(len(cells))]
+    @cache
+    def f(rem):
+        if not rem:return 0
+        cand=min((slot[k]for k in range(len(slot))if rem>>k&1),key=len);return 1+min(f(rem&~r)for r in cand)
+    return f((1<<len(cells))-1)
+def fool(cl,k):return [(cl[i],4*k+j) for i,j in [(2,0),(3,1),(4,2)]]
+def ring(cl,k):return [(cl[i],4*k+j) for i,j in [(0,0),(3,1),(1,2),(4,3)]]
+def witness(n,E,do_brute):
+    C=[];nodes=[]
+    for k,(x,y)in enumerate(E):
+        h,z,w=range(n+3*k,n+3*k+3);cl=(x,y,h,z,w);nodes.append(cl)
+        C.extend(map(frozenset,[(x,y,h),(x,z,h),(y,w,h),(z,w,h)]))
+    T=cover(n,E);M=matching(n,E);t,yf=half(n,E);P={};Z={};coeff={};Fool=[];rects=getrects(C)
+    def add(D,r,v):
+        if v:D[r]=D.get(r,0)+v
+    for i in range(n):
+        if t[i]:add(P,(i,),t[i])
+    for i in T:coeff[(i,)]=set()
+    for k,cl in enumerate(nodes):
+        x,y,h,z,w=cl;l=2-t[y];q=yf[k]
+        ax=[tuple(sorted(b))for b in [(y,h),(z,h),(w,)]]
+        ay=[tuple(sorted(b))for b in [(x,h),(z,),(w,h)]]
+        for r in ax:add(P,r,l)
+        for r in ay:add(P,r,2-l)
+        if x in T:
+            coeff[(x,)]|={4*k,4*k+1}
+            for r,js in zip(ax,[(0,2),(1,3),(2,3)]):coeff[r]={4*k+j for j in js}
+        else:
+            assert y in T;coeff[(y,)]|={4*k,4*k+2}
+            for r,js in zip(ay,[(0,1),(1,3),(2,3)]):coeff[r]={4*k+j for j in js}
+            # In the y-oriented scheme, Z supplies C2 and C4; HW supplies C3 and C4.
+        for cell in fool(cl,k):add(Z,cell,2-q)
+        for cell in ring(cl,k):add(Z,cell,q)
+        Fool.extend(ring(cl,k) if (x,y)in M else fool(cl,k))
+    N=n+3*len(E);m=len(E);fact_ok=0
+    for j,c in enumerate(C):
+        for i in range(N):
+            assert sum(i in r and j in J for r,J in coeff.items())==(i in c)
+            if i in c:assert sum(w for r,w in P.items()if i in r and j in rects[r])>=2
+            fact_ok+=1
+    assert len(coeff)==3*m+len(T)and sum(P.values())==sum(Z.values())==6*m+sum(t)
+    for r,J in rects.items():assert sum(Z.get((i,j),0)for i in r for j in J)<=2
+    assert all(i in C[j]for i,j in Fool) and all(i not in C[b]or a not in C[j]for (i,j),(a,b) in combinations(Fool,2))and len(Fool)==3*m+len(M)
+    assert gaussian(C,N)==3*m
+    if do_brute:assert fullboolean(rects,C)==3*m+len(T)
+    return fact_ok,len(rects),(3*m,3*m+len(M),F(6*m+sum(t),2),3*m+len(T))
+if __name__=='__main__':
+    R=Random(2911);count=rc=full=bc=0
+    for n in range(2,9):
+        edges=list(combinations(range(n),2));masks=range(1<<len(edges))if n<=4 else [R.getrandbits(len(edges))for i in range(25)]
+        for mask in masks:
+            E=[p for i,p in enumerate(edges)if mask>>i&1];check=n<=4 and len(E)<=3;total,rect,levels=witness(n,E,check);count+=1;full+=total;rc+=rect;bc+=check
+    z=witness(3,[(0,1),(0,2),(1,2)],True)[-1];assert z==(9,10,F(21,2),11)
+    print('PASS full graph matrices',count,'exact coefficient evaluations',full,'fractional dual constraints on all candidate row supports',rc,'independent global Boolean optima',bc,'triangle ladder',z)
+
+@NMF_END
+@NMF_TEXT	["verify_cactus14.py",0,975]
+"""Independent support exclusions + exact explicit completion; 6 rows, 6 cols."""
+from itertools import product
+P=[(0,0,1),(0,1,1),(1,0,1),(1,1,0),(0,2,0),(0,3,0),(2,2,0),(2,3,1),(3,2,1),(4,0,0),(5,0,0),(4,4,0),(5,4,1),(4,5,1)]
+assert len(P)==14 and len({(i,j)for i,j,b in P})==14
+U=[1,2,8,4,4,8];V=[3,1,4,8,8,4]
+assert all((U[i]&V[j]).bit_count()==b for i,j,b in P)
+# For any choice of three-coordinate NONEMPTY support masks on the 6 rows,
+# each observed column independently must have at least one compatible
+# nonempty mask (positive iff intersection, all actual numbers 0/1).
+def legal(row,i,S):
+ for a,j,b in P:
+  if j==i and bool(row[a]&S)!=bool(b):return False
+ return True
+count=0
+for row in product(range(1,8),repeat=6):
+ count+=1
+ assert not all(any(legal(row,i,S)for S in range(1,8))for i in range(6))
+assert count==117649
+print('PASS 14 binary original observations; explicit four-term factors; all 117649 three-coordinate nonempty row-support masks excluded')
+
+@NMF_END
+@NMF_TEXT	["verify_covered_star_pivot.py",0,3968]
+"""Exact optimal covered-star pivot solver (stdlib), with independent exhaustive checks.
+python3 -B verify_covered_star_pivot.py
+None = free entry; rational or nonnegative integer values legal."""
+from itertools import combinations
+from fractions import Fraction
+import random
+def blocking(M,i,j):
+ p,q=len(M),len(M[0]);v=M[i][j];assert v is None or v>0
+ return {(a,b) for a in range(p)if a!=i and M[a][j] is not None and M[a][j]>0 for b in range(q)if b!=j and M[i][b] is not None and M[i][b]>0 and M[a][b] is not None and ((M[a][b]==0)if v is None else v*M[a][b]<M[a][j]*M[i][b])}
+def gains(M,i,j):
+ """result[s]=(max number of eliminated observations, selected row tuple, selected column tuple)."""
+ p,q=len(M),len(M[0])
+ if p>q:
+  T=list(zip(*M));return {s:(g,Y,X)for s,(g,X,Y)in gains(T,j,i).items()}
+ W=blocking(M,i,j);I=[a for a in range(p)if a!=i];J=[b for b in range(q)if b!=j];S={(a,b)for a in range(p)for b in range(q)if M[a][b] is not None};ret={}
+ for mask in range(1<<len(I)):
+  X=tuple(x for k,x in enumerate(I)if mask>>k&1);outside=set(I)-set(X)
+  y={b for a,b in W if a in outside}
+  R=set(X)|{i};C=y|{j};base=sum(a in R or b in C for a,b in S)
+  cols=sorted(((sum((a,b)in S for a in outside),b)for b in J if b not in y),reverse=True)
+  l=len(X)+len(y);oy=tuple(sorted(y));g=base
+  for b in [None]+cols:
+   if b is not None:d,t=b;g+=d;oy=oy+(t,);l+=1
+   if l not in ret or g>ret[l][0]:ret[l]=(g,X,oy)
+ return ret
+def brute(M,i,j):
+ n,m=len(M),len(M[0]);p=[a for a in range(n)if a!=i];q=[b for b in range(m)if b!=j];W=blocking(M,i,j);ret={}
+ for s in range(n+m-1):
+  for l in range(max(0,s-len(q)),min(s,len(p))+1):
+   for x in combinations(p,l):
+    for y in combinations(q,s-l):
+     if any(a not in x and b not in y for a,b in W):continue
+     h=sum(M[a][b] is not None for a in range(n)for b in range(m)if a==i or a in x or b==j or b in y);ret[s]=max(ret.get(s,-1),h)
+ return ret
+def certify(M,i,j,X,Y):
+ P,Q=len(M),len(M[0]);I=set(range(P))-set(X)-{i};J=set(range(Q))-set(Y)-{j}
+ v=M[i][j]
+ if v is None:
+  vals=[M[a][j]*M[i][b]/M[a][b]for a in I for b in J if M[a][b] and M[a][j] and M[i][b]]
+  v=1+max(vals,default=0)
+ v=Fraction(v);u={i:Fraction(1)};w={j:v}
+ for a in I:u[a]=Fraction(M[a][j]or 0)/v
+ for b in J:w[b]=Fraction(M[i][b]or 0)
+ n=0
+ for a in I|{i}:
+  for b in J|{j}:
+   if M[a][b] is None:continue
+   r=M[a][b]-u[a]*w[b];assert r>=0
+   if a==i or b==j:assert r==0
+   elif M[i][j] is None and M[a][b]>0:assert r>0
+   n+=1
+ return n
+def sample():
+ M=[[None]*10 for _ in range(10)]
+ for j in range(1,7):M[0][j]=Fraction(2*j+1)
+ for i in range(1,6):M[i][0]=Fraction(3*i)
+ for j in [1,6,7,8,9]:M[1][j]=Fraction(0 if j==1 else 3*j+1)
+ # exactly 16 known on the union of rows 0,1 and column 0 before backfilling;
+ # 27 remainder, including a positive full matching on other shores.
+ allow=[(a,b)for a in range(2,10)for b in range(1,10)]
+ base=[(a,(a-1))for a in range(2,10)];pairs=base+[(a,b)for a,b in allow if(a,b)not in base][:19]
+ for a,b in pairs:M[a][b]=Fraction((a+3*b)%7+1)
+ assert sum(x is not None for row in M for x in row)==43 and blocking(M,0,0)=={(1,1)}
+ assert sum(M[1][j] is not None for j in range(10))==6
+ assert gains(M,0,0)[1][0]>=16;assert certify(M,0,0,(1,),())>0
+ return M
+if __name__=='__main__':
+ rng=random.Random(731467);ncomp=0;nval=0
+ for k in range(1800):
+  p,q=rng.randrange(3,7),rng.randrange(3,7)
+  M=[[rng.choice([None,None,Fraction(0),Fraction(0),Fraction(1,2),Fraction(5,7),Fraction(3),Fraction(8)])for b in range(q)]for a in range(p)]
+  i,j=rng.randrange(p),rng.randrange(q);M[i][j]=rng.choice([None,Fraction(1),Fraction(3,2)])
+  z=gains(M,i,j);bz=brute(M,i,j);assert {s:d for s,(d,X,Y)in z.items()}==bz
+  for s,(d,X,Y)in z.items():assert len(X)+len(Y)==s;nval+=certify(M,i,j,X,Y)
+  ncomp+=len(z)
+ sample();print('PASS',k+1,'independent signed rational shapes,',ncomp,'exact all-cardinality gains,',nval,'factor residual checks; 43-cell 10x10 single blocked but remove-six-star then double-star to 27.')
+
+@NMF_END
+@NMF_TEXT	["verify_diagonal_shuffle.py",0,1532]
+"""Exact nonnegative integer test; arbitrary denominators follow by global scaling. Includes zero knowns."""
+import random,itertools
+rnd=random.Random(112843);count=entries=0
+def check(n,q,S,mask):
+ global count,entries
+ k=len(S);A=[[[rnd.randrange(12)for j in range(q)]for i in range(n)]for a in S]
+ U=[];V=[]
+ def tag(rc,vc): U.append(rc);V.append(vc)
+ for a,b in itertools.combinations(range(k),2):
+  i,h=S[a],S[b];c={}
+  for j in range(q):
+   if (h,j)in mask and(i,j)not in mask:c[j,a]=A[a][h][j]
+   if (i,j)in mask and(h,j)not in mask:c[j,b]=A[b][i][j]
+  tag({(h,a):1,(i,b):1},c)
+ for a,i in enumerate(S):
+  for j in range(q):
+   if (i,j)in mask:tag({(h,a):A[a][h][j]for h in S if(h,j)in mask},{(j,a):1})
+  for h in range(n):
+   if h not in S:tag({(h,a):1},{(j,a):A[a][h][j]for j in range(q)if(h,j)in mask})
+ assert len(U)==k*(n-k)+k*(k-1)//2+sum(i in S for i,j in mask)
+ for i,j in mask:
+  for a,b in itertools.product(range(k),repeat=2):
+   x=sum(c.get((i,a),0)*d.get((j,b),0)for c,d in zip(U,V));assert x==(A[a][i][j]if a==b else 0);entries+=1
+ count+=1
+for n,q in [(2,3),(3,3)]:
+ for bits in range(1<<(n*q)):
+  mask={(i,j)for i in range(n)for j in range(q)if bits>>(i*q+j)&1};check(n,q,list(range(n)),mask)
+for _ in range(350):
+ n=rnd.randint(2,7);q=rnd.randint(1,8);S=rnd.sample(range(n),rnd.randint(1,n));density=rnd.random()
+ check(n,q,S,{(i,j)for i in range(n)for j in range(q)if rnd.random()<density})
+print('PASS',count,'independent masks/layer sets,',entries,'specified cross-layer and same-layer integer products')
+
+@NMF_END
+@NMF_TEXT	["verify_eight_binary_saving.py",0,1776]
+"""Direct scalar value and cross-layer replay; independent maximal legal rectangle bound."""
+from itertools import combinations
+from fractions import Fraction as F
+P=[(0,0),(1,2),(0,1),(2,3),(3,1)];Z={(0,2),(2,1),(3,0)}
+valid=[];bad=[]
+for m in range(1,32):
+ E=[(i,j)for e,(i,j)in enumerate(P)if m>>e&1];r={i for i,j in E};c={j for i,j in E}
+ if not any((i,j)in Z for i in r for j in c):valid.append(m)
+ elif m.bit_count()==2:bad.append(tuple(i for i in range(5)if m>>i&1))
+assert set(bad)=={(0,1),(1,2),(2,3),(3,4),(0,4)} and max(m.bit_count()for m in valid)==2
+# Bivariate observations: specified edges in multiple layers must have zero across distinct layers.
+for t in range(1,12):
+ groups=[]
+ for l in range(0,t-1,2):
+  groups += [[(0,l),(2,l)],[(2,l+1),(4,l+1)],[(0,l+1),(3,l)],[(1,l),(4,l)],[(1,l+1),(3,l+1)]]
+ if t%2:groups += [[(0,t-1),(2,t-1)],[(1,t-1),(3,t-1)],[(4,t-1)]]
+ v=[F(i+2,i+1)for i in range(5)];UV=[]
+ for G in groups:
+  # Every selected positive-cell trace is a single row, column or isolated edges. Solve by bipartite tree propagation.
+  adj={}
+  for e,l in G:
+   i,j=P[e];u=(0,i,l);w=(1,j,l);adj.setdefault(u,[]).append((w,v[e]));adj.setdefault(w,[]).append((u,v[e]))
+  phi={}
+  for root in adj:
+   if root in phi:continue
+   phi[root]=F(1);stk=[root]
+   while stk:
+    u=stk.pop()
+    for w,a in adj[u]:
+     if w not in phi:phi[w]=a/phi[u];stk.append(w)
+     else:assert phi[w]*phi[u]==a
+  UV.append(phi)
+ assert len(UV)==(5*t+1)//2
+ for i,j in set(P)|Z:
+  for a in range(t):
+   for b in range(t):
+    y=sum(u.get((0,i,a),0)*u.get((1,j,b),0)for u in UV)
+    assert y==(v[P.index((i,j))]if a==b and(i,j)in P else 0)
+print('PASS exact conflict C5, 1..11 layers, all specified diagonal and off-diagonal entries at nonconstant rational positive values.')
+
+@NMF_END
+@NMF_TEXT	["verify_elementary_range.py",0,1341]
+"""From K15>=87. Independent DP over degree multisets; all bounds use exact integers."""
+from functools import cache
+from math import comb,isqrt
+H=lambda d:d*(2*d-1)//3
+for d in range(102):
+ assert H(d)==max(2*t*(d-t)+comb(t,2)for t in range(d+1))
+@cache
+def upp(n,m,D,b):
+ lo=max(1,(n-1+D-2)//(D-1))
+ v=[None]*(m+1);v[0]=0
+ for _ in range(n):
+  w=[None]*(m+1)
+  for j,z in enumerate(v):
+   if z is None:continue
+   for d in range(lo,min(m-j,D)+1):
+    u=z+(d*d//4 if b else H(d));w[j+d]=max(u,w[j+d]if w[j+d]is not None else -1)
+  v=w
+ return v[m]if v[m]is not None else -1
+def cand(r,m,L):
+ D=m-L-1
+ if D<=1:return []
+ assert D<r+1
+ # q(q-1) <= m*(2D-1)/3 and q>=p; do not use rank_threshold_degrees or its 840 divisibility shortcut.
+ P=min((1+isqrt(1+4*(m*(2*D-1)//3)))//2,H(D)+1,m//2)
+ out=[]
+ for p in range(r+1,P+1):
+  for q in range(p,P+1):
+   if upp(p,m,D,False)<q*(q-1)or upp(q,m,D,False)<p*(p-1):continue
+   if (p==r+1 and upp(q,m,D,True)+p*D<p*p)or(q==r+1 and upp(p,m,D,True)+q*D<q*q):continue
+   out.append((p,q))
+ return out
+L=87
+for r,ans in enumerate([94,101,108,116,124,132,140,148,157,166,175,184,193,202,212],16):
+ m=L+1
+ while not cand(r,m,L):m+=1
+ assert m-1==ans;print('r',r,'K>=',m-1,'not excluded at next budget:',cand(r,m,L),flush=True);L=m-1
+print('PASS independent elementary exact-degree bound 16..30',flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_first_joint_pivot_obstruction.py",0,2256]
+"""First fully multiply blocked nonnegative pivot pattern, real proof in companion. Uses Python stdlib only."""
+from itertools import product,permutations,combinations
+from random import Random
+from collections import Counter
+from math import prod
+def good(M):
+ p,q=len(M),len(M[0]);return [(a,b)for a in range(p)for b in range(q)if M[a][b] and all(not (M[a][j] and M[i][b] and M[i][j] is not None and M[a][b]*M[i][j]<M[a][j]*M[i][b])for i in range(p)if i!=a for j in range(q)if j!=b)]
+PI=list(permutations(range(3)))
+par=[sum(p[i]>p[j]for i,j in combinations(range(3),2))%2 for p in PI]
+def evenodd(M):
+ L=[prod(M[i][p[i]]for i in range(3))for p in PI];e=sorted((x for x,q in zip(L,par)if not q),reverse=True);o=sorted((x for x,q in zip(L,par)if q),reverse=True);return e,o
+def candidate_shapes():
+ z=Counter()
+ for q in range(2,5):
+  for p in range(2,q+1):
+   for m in range(4,10):
+    if m<2*q or m>p*q:continue
+    for s in combinations(range(p*q),m):
+     G=set(divmod(i,q)for i in s);rows=[sum(a==i for a,b in G)for i in range(p)];cols=[sum(b==j for a,b in G)for j in range(q)]
+     if min(rows+cols)<2:continue
+     if any(not any((c,j)in G and(c,b)in G and(a,j)in G for c in range(p)if c!=a for j in range(q)if j!=b)for a,b in G):continue
+     if q==4:assert sum(d>2 for d in cols)<=1
+     if p==q==3 and m==7:assert sum(all((i,j)in G for i in I for j in J)for I in combinations(range(3),2)for J in combinations(range(3),2))==2
+     z[p,q,m]+=1
+ return z
+if __name__=='__main__':
+ n=0;partial=0;full=0;bad=0;atleast=0
+ for x in product((None,0,1,2),repeat=9):
+  p=sum(bool(a)for a in x)
+  if not p:continue
+  M=[x[:3],x[3:6],x[6:]];k=len(good(M))
+  if None in x:assert k>=min(2,p);partial+=1;atleast+=k
+  else:
+   e,o=evenodd(M);assert (not k)==(e[1]>o[0]or o[1]>e[0]);bad+=not k;full+=1
+ r=Random(57113);ct=0
+ for k in range(10000):
+  p=r.randrange(3,11);q=r.randrange(3,11);M=[[r.randrange(1,500)if i<2 or j<2 else None for j in range(q)]for i in range(p)];assert len(good(M))>=2;ct+=1
+ shapes=candidate_shapes();print('PASS partial 3x3',partial,'positive pivots admitted',atleast,'full 3x3 signed integer tables',full,'blocked',bad,'all equivalent to parity inequality. Cross shapes',ct,'pure rectangle cores',sum(shapes.values()),dict(shapes))
+
+@NMF_END
+@NMF_TEXT	["verify_five_wide_tails.py",0,1835]
+"""Check the residual suffix patterns with explicit numeric-factor construction instructions, NOT by assuming they are impossible."""
+from pathlib import Path
+from itertools import combinations as C
+import sys
+W=Path(__file__).resolve().parent;mov=0;verified=[]
+for s in (W/'five_wide_suffix.hard').read_text().splitlines():
+ S=list(map(int,s.split()));assert len(S)==11
+ # Dedicated row-star for each row outside the two bulk types {}, {pivot}. Bulk only depends on that one wide coordinate.
+ P=[i for i,x in enumerate(S)if x in (0,1)];k=9-(11-len(P));z=sum(S[i]==0 for i in P);p=len(P)-z
+ found=False
+ for t in range(1,k+1):
+  m=list(C(range(k),t))
+  for inner in range(k+1):
+   inside=[mask for mask in m if max(mask)<inner];outside=[mask for mask in m if max(mask)>=inner]
+   if len(inside)>=z and len(outside)>=p:found=True;break
+  if found:break
+ assert found
+ import fractions
+ F=fractions.Fraction;X=[[F((i+2)*(j+4)+7,2*i+j+3)if w>>j&1 else F(0)for j in range(5)]for i,w in enumerate(S)]
+ U=[[F(0)]*9 for i in range(11)];V=[[F(0)]*9 for j in range(5)];a=iter(inside);b=iter(outside)
+ for i in P:
+  mask=next(b)if S[i]else next(a)
+  scale=X[i][0]/sum(x>=inner for x in mask)if S[i]else F(1)
+  for x in mask:U[i][x]=scale
+ for x in range(inner,k):V[0][x]=F(1)
+ for u,i in enumerate(sorted(set(range(11))-set(P)),k):
+  U[i][u]=1
+  for j in range(5):V[j][u]=X[i][j]
+ assert all(sum(a*b for a,b in zip(U[i],V[j]))==X[i][j]for i in range(11)for j in range(5))
+ for i,j in C(range(11),2):
+  assert any(q and not w for q,w in zip(U[i],U[j]))and any(w and not q for q,w in zip(U[i],U[j]));mov+=1
+ verified.append((len(P),k,z,p,t,inner))
+assert len(verified)==4
+print('PASS all critical signatures:',verified,'(bulk,axes,zero,positive,layer,inner); checked all 220 wide entries and',mov,'independent binary row-pair private-axis tests')
+
+@NMF_END
+@NMF_TEXT	["verify_forest_compression_gap.py",0,3186]
+"""Exact rational cross-check. The FPT routine uses the physical column groups and rational propagation; the Bell rational test is separate. No third-party package."""
+from fractions import Fraction as F
+from itertools import combinations
+from functools import cache
+from random import Random
+import sys
+def parts(v):
+ if not v:yield ();return
+ x,*t=v
+ for P in parts(t):
+  yield ((x,),*P)
+  for i in range(len(P)):yield (*P[:i],(*P[i],x),*P[i+1:])
+def gainfit(A,G):
+ E=[];adj={i:[]for i in G}
+ for i,j in combinations(G,2):
+  w=None
+  for c in A[i].keys()&A[j].keys():
+   a,b=A[i][c],A[j][c]
+   if bool(a)!=bool(b):return False
+   if a:
+    k=a/b
+    if w is not None and w!=k:return False
+    w=k
+  if w is not None:adj[i].append((j,1/w));adj[j].append((i,w))
+ val={}
+ for i in G:
+  if i in val:continue
+  val[i]=F(1);stack=[i]
+  while stack:
+   u=stack.pop()
+   for j,k in adj[u]:
+    l=val[u]*k
+    if j in val:
+     if val[j]!=l:return False
+    else:val[j]=l;stack.append(j)
+ return True
+def match(L):
+ own={}
+ def aug(x,seen):
+  for v in L[x]:
+   if v in seen:continue
+   seen.add(v)
+   if v not in own or aug(own[v],seen):own[v]=x;return True
+  return False
+ return sum(aug(i,set())for i in range(len(L)))
+def fixed(A,h):
+ active=tuple(i for i,a in enumerate(A)if any(a.values()))
+ @cache
+ def good(g):return gainfit(A,g)
+ C=set()
+ for u,v in combinations(active,2):
+  if u in C or v in C or not good((u,v)):continue
+  C|={u,v}
+  if len(C)>=2*h:return True
+ B=[v for v in active if v not in C]
+ for P in parts(sorted(C)):
+  if not all(good(tuple(sorted(x)))for x in P):continue
+  L=[[j for j in B if good(tuple(sorted((*g,j))))]for g in P]
+  if len(C)-len(P)+match(L)>=h:return True
+ return False
+def brute(A):
+ from verify_forest_merge_protocol import group_by_numeric
+ V=[i for i,v in enumerate(A)if any(v.values())]
+ @cache
+ def fit(g):return group_by_numeric(A,g,set())
+ cost=lambda P:sum(len(set().union(*(A[i].keys()for i in g)))for g in P)
+ out=rg=0;m=sum(len(A[i])for i in V)
+ for P in parts(V):
+  if all(fit(tuple(sorted(g)))for g in P):out=max(out,m-cost(P));rg=max(rg,len(V)-len(P))
+ return rg,out
+def graph(G,n):
+ a=[{}for i in range(n+1)];c=0
+ for i in range(n):a[0][c]=a[i+1][c]=F(1);c+=1
+ for i,j in G:a[i+1][c]=a[j+1][c]=a[i+1][c+1]=F(1);a[j+1][c+1]=F(2);c+=2
+ return a
+if __name__=='__main__':
+ r=Random(161903);tests=checks=graphs=0
+ for t in range(320):
+  n=r.randrange(2,8);q=r.randrange(2,7);D=r.randrange(1<<q);A=[{j:F(r.randrange(4))for j in range(q)if not D>>j&1 and r.randrange(4)!=0}for i in range(n)];nr,sc=brute(A)
+  for h in range(n+1):assert fixed(A,h)==(nr>=h);checks+=1
+  tests+=1
+ for n in (2,3,4,5,6):
+  Ed=list(combinations(range(n),2))
+  for m in (range(1<<len(Ed))if n<=4 else[r.randrange(1<<len(Ed))for k in range(35)]):
+   G=[e for k,e in enumerate(Ed)if m>>k&1];A=graph(G,n);alpha=max(len(S)for k in range(n+1)for S in combinations(range(n),k)if not any(i in S and j in S for i,j in G));rg,sc=brute(A);assert sc==alpha;graphs+=1
+ print('PASS exact cover-kernel match vs independent rational Bell partition',tests,'mixed signed rational tables;',checks,'rank-saving thresholds;',graphs,'graph reductions tested with exact optimum alpha.')
+
+@NMF_END
+@NMF_TEXT	["verify_forest_joint_hall.py",0,2778]
+"""Independent exact circulation versus column Hall cuts, including specified-zero/free endpoints. Python stdlib."""
+from itertools import product
+from heapq import heapify,heappush,heappop
+import random
+def tree(n,code):
+ if n==1:return[]
+ d=[1]*n
+ for i in code:d[i]+=1
+ z=[i for i,t in enumerate(d)if t==1];heapify(z);E=[]
+ for u in code:
+  v=heappop(z);E.append((v,u));d[u]-=1
+  if d[u]==1:heappush(z,u)
+ E.append(tuple(z));return E
+def make(n,E):
+ adj=[set()for _ in range(n)]
+ for a,b in E:adj[a].add(b);adj[b].add(a)
+ col={}
+ for row in range(n):
+  if row in col:continue
+  col[row]=0;todo=[row]
+  while todo:
+   a=todo.pop()
+   for b in adj[a]:
+    if b in col:assert col[b]!=col[a]
+    else:col[b]=1-col[a];todo.append(b)
+ return adj,col
+def hall(n,E,w):
+ adj,c=make(n,E);obs={i for i in range(n)if w[i]is not None}
+ for side in (0,1):
+  L=sorted(i for i in obs if c[i]==side)
+  for mask in range(1,1<<len(L)):
+   S=[v for a,v in enumerate(L)if mask>>a&1];N=set().union(*(adj[i]for i in S))
+   if N<=obs and sum(w[i]for i in S)>sum(w[j]for j in N):return False
+ return True
+def flow(n,E,w):
+ adj,c=make(n,E);m=n+4;s,t,src,snk=range(n,n+4);C=[[0]*m for _ in range(m)];B=[0]*m;cap=sum(v for v in w if v is not None)+1
+ def edge(a,b,l,h):
+  assert 0<=l<=h;C[a][b]+=h-l;B[a]-=l;B[b]+=l
+ for i in range(n):
+  if c[i]:a,b=i,t
+  else:a,b=s,i
+  lo,hi=(0,cap)if w[i]is None else(w[i],w[i]);edge(a,b,lo,hi)
+ directed=[(b,a)if c[a]else(a,b)for a,b in E]
+ for a,b in directed:edge(a,b,0,cap)
+ edge(t,s,0,cap)
+ want=0
+ for a,z in enumerate(B):
+  if z>0:C[src][a]+=z;want+=z
+  if z<0:C[a][snk]-=z
+ sent=0
+ while sent<want:
+  pr={src:None};st=[src]
+  for a in st:
+   for b,x in enumerate(C[a]):
+    if x and b not in pr:pr[b]=a;st.append(b)
+   if snk in pr:break
+  if snk not in pr:return None
+  b=snk;path=[]
+  while pr[b]is not None:a=pr[b];path.append((a,b));b=a
+  d=min(C[a][b]for a,b in path)
+  for a,b in path:C[a][b]-=d;C[b][a]+=d
+  sent+=d
+ X={(a,b):cap-C[a][b]for a,b in directed}
+ assert all(x>=0 for x in X.values())and all(v is None or sum(X[e]for e in X if i in e)==v for i,v in enumerate(w))
+ return X
+if __name__=='__main__':
+ n0=n1=0
+ for n in range(1,6):
+  for code in product(range(n),repeat=max(0,n-2)):
+   E=tree(n,code)
+   for w in product([None,0,1],repeat=n):
+    b=hall(n,E,w);assert (flow(n,E,w)is not None)==b;n0+=1;n1+=b
+ print('PASS all labeled positive-edge trees n<=5, all ternary single-column demands',n0,'feasible',n1,flush=True)
+ R=random.Random(38971)
+ for _ in range(3500):
+  n=R.randrange(1,10);E=[e for e in tree(n,[R.randrange(n)for i in range(max(0,n-2))])if R.random()<.8];w=[R.choice([None,0,1,2,8,15])for i in range(n)]
+  assert hall(n,E,w)==(flow(n,E,w)is not None)
+ print('PASS independent integral circulations on 3500 weighted forests')
+
+@NMF_END
+@NMF_TEXT	["verify_forest_merge_protocol.py",0,3834]
+"""Exact finite oracle for one fixed 0/positive sign pattern: paid columns followed by arbitrary proportional row groups with the cell-count OR row-count finish. No SMT needed. Returns an explicit partition (bit masks of original rows)."""
+from itertools import combinations
+from functools import lru_cache
+from fractions import Fraction
+K=(0,2,5,9,14,20,27,35,42)
+def groups(E,P,D):
+ n=len(E);Q=0
+ for e in E:Q|=e
+ I=[i for i in range(n)if P[i]&~D];mask=sum(1<<i for i in I)
+ @lru_cache(None)
+ def group(G):
+  seenplus=seenzero=0;par={}
+  def root(x):
+   par.setdefault(x,x)
+   while par[x]!=x:x=par[x]
+   return x
+  for i in I:
+   if not(G>>i&1):continue
+   positive=P[i]&~D;zero=E[i]&~P[i]&~D
+   if zero&seenplus or positive&seenzero:return None
+   seenplus|=positive;seenzero|=zero
+   for j in range(Q.bit_length()):
+    if positive>>j&1:
+     a=root(('r',i));b=root(('c',j))
+     if a==b:return None
+     par[a]=b
+  return (seenplus|seenzero).bit_count()
+ @lru_cache(None)
+ def opt(S):
+  if not S:return ((0,()),(0,()))
+  f=h=(1<<30,());T=S;head=S&-S
+  while T:
+   if T&head:
+    w=group(T)
+    if w is not None:
+     (a,x),(b,y)=opt(S^T);f=min(f,(a+w,x+(T,)));h=min(h,(b+1,y+(T,)))
+   T=(T-1)&S
+  return f,h
+ return opt(mask)
+def solve(E,P,r,K=K):
+ assert len(E)==len(P)and all((p|e)==e for p,e in zip(P,E));u=0
+ for v in E:u|=v
+ J=[i for i in range(u.bit_length())if u>>i&1]
+ for k in range(min(len(J),r)+1):
+  for d in combinations(J,k):
+   D=sum(1<<i for i in d);(s,x),(h,y)=groups(E,P,D)
+   if s<=K[r-k]:return d,x,'cells',s
+   if h<=r-k:return d,y,'rows',h
+ return None
+def group_by_numeric(data,rows,D):
+ # Independent rational propagation, not graph-cycle counting. Accepts arbitrary prime or deliberately special balanced values.
+ lam={};val={};rels={}
+ for i in rows:
+  for j,z in data[i].items():
+   if j in D:continue
+   rels[i,j]=z
+ if any(not any(z>0 for(i0,j),z in rels.items()if i0==i)for i in rows):raise ValueError('remove zero-only rows before grouping')
+ for i in rows:
+  if i in lam:continue
+  lam[i]=Fraction(1)
+  while True:
+   changed=False
+   for(a,j),z in rels.items():
+    if a in lam:
+     x=z/lam[a]
+     if j in val and val[j]!=x:return False
+     if j not in val:val[j]=x;changed=True
+    elif j in val and val[j]:
+     x=z/val[j]
+     if x<=0:return False
+     lam[a]=x;changed=True
+    elif j in val and z:return False
+   if not changed:break
+ return all(lam[i]*val[j]==z for(i,j),z in rels.items())
+if __name__=='__main__':
+ import random
+ from itertools import product
+ random.seed(9626);pr=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]
+ for test in range(800):
+  p=random.randint(2,5);q=random.randint(2,5);E=[random.randrange(1,1<<q)for i in range(p)];P=[x&random.randrange(1<<q)for x in E];z=[];h=0
+  for i,m in enumerate(E):
+   row={}
+   for j in range(q):
+    if m>>j&1:row[j]=Fraction(pr[h]if P[i]>>j&1 else 0);h+=1
+   z.append(row)
+  D=random.randrange(1<<q);nodes=[i for i in range(p)if P[i]&~D];F,H=groups(E,P,D)
+  parts=[[]]
+  for i in nodes:
+   parts=[[g+[i]if a==b else g for a,g in enumerate(pt)]for pt in parts for b in range(len(pt))]+[pt+[[i]]for pt in parts]
+  fits=[pt for pt in parts if all(group_by_numeric(z,g,{j for j in range(q)if D>>j&1})for g in pt)]
+  costs=[sum(len(set.union(*[set(z[i])for i in g])-{j for j in range(q)if D>>j&1})for g in pt)for pt in fits]
+  assert min(costs)==F[0]and min(map(len,fits))==H[0]
+ E=(3,6,5);P=E
+ assert not group_by_numeric([{0:Fraction(2),1:Fraction(3)},{1:Fraction(5),2:Fraction(7)},{0:Fraction(11),2:Fraction(13)}],(0,1,2),set())
+ assert group_by_numeric([{0:Fraction(2),1:Fraction(3)},{1:Fraction(6),2:Fraction(10)},{0:Fraction(4),2:Fraction(10)}],(0,1,2),set())
+ print('PASS 800 prime-data exact rational Bell-partition optima vs forest DP, plus impossible and specially balanced positive 6-cycles.')
+
+
+@NMF_END
+@NMF_TEXT	["verify_joint_pivot_three.py",0,1537]
+from itertools import product
+from fractions import Fraction as F
+from random import Random
+from collections import Counter
+# Forward directed choices: each one has an integer exact Farkas circuit starting from 0.
+hist=Counter()
+for choices in product(*[[k for k in range(3)if k!=j]for j in range(3)]):
+ seen={};t=0;v=0
+ while v not in seen:seen[v]=t;t+=1;v=choices[v]
+ C=[];u=v
+ while not C or u!=v:C.append(u);u=choices[u]
+ d=[0]*6
+ for j in C:b=choices[j];d[j]-=1;d[3+j]+=1;d[b]+=1;d[3+b]-=1
+ assert not any(d);hist[len(C)]+=1
+assert hist=={2:6,3:2}
+R=Random(438);cells=[(a,b)for a in range(2,10)for b in range(3,10)]
+chosen={(2+k,3+k)for k in range(7)};tail=[e for e in cells if e not in chosen];R.shuffle(tail);chosen.update(tail[:26]);other=sorted(chosen);assert len(other)==33
+runs=0;checked=0
+for ratios in product(range(1,5), repeat=6):
+ M={(0,b):F(ratios[b],1+b)for b in range(3)};M.update({(1,b):F(ratios[3+b],4-b)for b in range(3)})
+ for b in range(3,7):M[0,b]=F(R.randrange(0,5),R.randrange(1,6))
+ for e in other:M[e]=F(R.randrange(0,6),R.randrange(1,5))
+ assert len(M)==43
+ J=max(range(3),key=lambda j:M[0,j]/M[1,j]);pivot=M[0,J];u={a:M[a,J]/pivot for a,c in M if c==J};v={b:x for(a,b),x in M.items()if a==0};rem=0
+ for (a,b),x in M.items():
+  y=x-u.get(a,0)*v.get(b,0);assert y>=0
+  if a==0 or b==J:assert y==0
+  else:rem+=1
+  checked+=1
+ assert rem==35;runs+=1
+print('PASS all 8 witness choices, integer-identity directed cycles:',dict(hist),'; embedded rational 43-cell cases',runs,'actual scalar inequalities',checked)
+
+@NMF_END
+@NMF_TEXT	["verify_last112_forest_independent.py",0,2959]
+"""Independent verifier of the extra one-star triple-row original 43 certificate. Seed via all unlabeled set partitions, class graph via explicit bipartite simple cycles (NOT prime-product, minimal column circuits, or pair expansion)."""
+from verify_shared_critical_z3 import solve,Or,And,Not
+from pathlib import Path
+import itertools,json
+W=Path.cwd();MASK=(7,11,115,179,205,206,316,349,430)
+def U(n):return [i for i in range(n.bit_length())if n>>i&1]
+def part(V):
+ if not V:yield ();return
+ h,*V=V
+ for P in part(V):
+  yield ((h,),*P)
+  for i in range(len(P)):yield (*P[:i],tuple(sorted((*P[i],h))),*P[i+1:])
+def cyclic(A,g,D):
+ # Each cycle is collected as its set of physical cell numbers via a simple undirected walk from each possible start. Distinct simple paths may duplicate a cycle; set deduplicates, no graph theory library used.
+ ne={};mark={}
+ for r in g:
+  for (i,j),v in A.items():
+   if i!=r or j in D:continue
+   x,y=(0,r),(1,j);ne.setdefault(x,[]).append(y);ne.setdefault(y,[]).append(x);mark[x,y]=mark[y,x]=v
+ out=set()
+ def go(path,edges):
+  for y in ne[path[-1]]:
+   e=mark[path[-1],y]
+   if y==path[0]:
+    if len(path)>=4:out.add(frozenset(edges+[e]))
+   elif y not in path and y>path[0]:go(path+[y],edges+[e])
+ for x in ne:go([x],[])
+ return out
+from functools import cache
+def check():
+ A={};
+ for i,s in enumerate(MASK):
+  for j in U(s):A[i,j]=len(A)
+ B=(A,{(j,i):v for(i,j),v in A.items()});K=(0,2,5,9,14,20,27,35,42);conditions=set()
+ @cache
+ def grp(side,D,g):
+  G=B[side];e=[k for k in G if k[0]in g and k[1]not in D];j={b for a,b in e};F=[]
+  for c in j:
+   pos=[G[a,b]for a,b in e if b==c]
+   for u,v in itertools.combinations(pos,2):F.append(f'(= x{u} x{v})')
+  for C in cyclic(G,g,D):F.append(Not(And([f'x{i}'for i in sorted(C)])))
+  return len(j),F
+ def cond(side,D,Z,P):
+  G=B[side];n=len(MASK);r=8-len(D);term=[f'(not x{v})'for(i,j),v in G.items()if i in Z and j not in D];m=0
+  for g in P:
+   sz,f=grp(side,tuple(D),tuple(sorted(g)));m+=sz;term+=f
+  if m>K[r]and len(P)>r:return None
+  return Not(And(sorted(set(term))))
+ NN=tuple(range(9));seeds=[((),P)for P in part(NN)if all(len(u)<=2 for u in P)and sum(len(u)==2 for u in P)<=2]
+ seeds+=[((i,),tuple((j,)for j in NN if j!=i))for i in NN]
+ for side in range(2):
+  for D in [()]+[(i,)for i in NN]:
+   for Z,P in seeds:
+    z=cond(side,D,Z,P)
+    if z is not None:conditions.add(z)
+ extras=[]
+ for side,d,z,g in json.load(open(W/'last112_43_forest_partitions.json')):
+  F=cond(side,tuple(U(d)),tuple(U(z)),tuple(tuple(U(v))for v in g));assert F is not None;extras.append(F)
+ root=solve(conditions,43);individual=[solve(conditions|{f},43)for f in extras];whole=solve(conditions|set(extras),43)
+ assert root and not whole;print('PASS immutable shape',MASK,'all Bell-generated seed partitions',len(seeds),'distinct sufficient strategy blockers',len(conditions),'root SAT',root,'seed+each triple SAT',individual,'both SAT',whole,flush=True)
+if __name__=='__main__':check()
+
+
+@NMF_END
+@NMF_TEXT	["verify_local_capacity_dual.py",0,2785]
+"""Stand-alone stdlib integer replay. Input numerical LP/solver state is neither read nor needed."""
+import json,sys
+from pathlib import Path
+from itertools import product,combinations
+def checkitem(r,q,ls):
+ p=len(r);D=max(sum(1 for row in r if row>>j&1) for j in range(q));assert p==9 and D<p
+ # identify unique intersections without using the searcher's reduced coordinate matrix
+ J=[{i for i,row in enumerate(r) if row>>j&1} for j in range(q)]
+ X={(j,k):next(iter(J[j]&J[k])) for j,k in combinations(range(q),2) if len(J[j]&J[k])==1}
+ # All input weights are nonnegative. Reject unknown terms even if harmless.
+ def bound(name):
+  kind,*ids=name
+  if kind in ('M+','M-','zeros'):assert len(ids)==1 and 0<=ids[0]<p
+  elif kind in ('free','other+','joint2','numeric'):
+   assert len(ids)==2 and 0<=ids[0]<p and 0<=ids[1]<p and ids[0]!=ids[1]
+  elif kind in ('X+','X-'):assert tuple(ids) in X
+  else:raise ValueError(kind)
+  if kind=='zeros':return -(-(p-D)//(D-1))
+  return {'M+':1,'M-':-1,'free':1,'other+':0,'joint2':2,'numeric':2,'X+':1,'X-':-1}[kind]
+ rhs=sum(w*bound(name) for name,w in ls);assert all(isinstance(w,int) and w>0 for _,w in ls)
+ maxima=[]
+ for j,I in enumerate(J):
+  rows=sorted(I);unique=[(i,h)for i,h in combinations(I,2)if(r[i]&r[h]).bit_count()==1]
+  colmark={i for x,i in X.items()if j in x}
+  def credit(name,states):
+   kind,*idx=name
+   if kind in ('M+','M-','zeros'):
+    i=idx[0]
+    if i not in states:return 0
+    return (states[i]==0) if kind=='zeros' else (1 if kind=='M+'else -1)*(states[i]==2)
+   if kind in ('X+','X-'):
+    z=tuple(idx);return (1 if kind=='X+'else -1)*int(j in z and states.get(X[z],0)>0)
+   i,h=idx
+   if i not in I or h not in I:return 0
+   a,b=states[i],states[h]
+   if kind=='free':return int(a==0 and b>0)+int(a==2)
+   if kind=='other+':return int(b>0)*(1-2*int(a==2))
+   if kind=='numeric':return 2*int((a==0)!=(b==0))+int(a>0 and b>0)
+   k=tuple(sorted((a,b)));return {(0,0):0,(0,1):1,(0,2):2,(1,1):2,(1,2):1,(2,2):0}[k]
+  M=None
+  for t in product(range(3),repeat=len(I)):
+   s=dict(zip(rows,t))
+   if any(not(s[i]==0 and s[h]==2 or s[h]==0 and s[i]==2)for i,h in unique):continue
+   if all(not v for v in t):continue
+   if q==9 and (all(t) or sum(s[i]>0 for i in colmark)>=2):continue
+   sc=sum(w*credit(name,s)for name,w in ls)
+   M=sc if M is None else max(M,sc)
+  maxima.append(M)
+ if any(m is None for m in maxima):return maxima,None,rhs
+ return maxima,sum(maxima),rhs
+if __name__=='__main__':
+ f=Path(sys.argv[1]);D=json.loads(f.read_bytes());n=0
+ for it in D['certificates']:
+  mx,a,b=checkitem(it['rowmasks'],D['q'],it['w'])
+  assert a is None or a<b
+  assert it['lower']==b and it['upper']==a
+  n+=1
+ print('PASS independent integer replay:',n,'of',D['tested'],'native unlabelled leaves, no optimizer imported')
+
+@NMF_END
+@NMF_TEXT	["verify_matching_deficit3.py",0,404]
+#!/usr/bin/env python3
+"""Exact finite cases for unrestricted positive count with positive-edge deficiency beta<=3."""
+from margin5_one import block,mm
+from verify_positive_margin5 import run2
+p=(1,3);q=(1,3,6)
+for cs in [(p,q),(p,p,p)]:
+    c=block(cs);t=mm(c)
+    for f in range(t):
+        n,z,m=run2(c,t,7-f,t-f)
+        print(f't={t} f={f} exterior={7-f} targets={m} blocker-types={z} passing={n}')
+
+@NMF_END
+@NMF_TEXT	["verify_matching_deficit4.py",0,873]
+#!/usr/bin/env python3
+"""All finite star-vs-matching checks in matching-deficit beta=4; about two CPU minutes."""
+from verify_positive_margin5 import *
+from collections import defaultdict
+res=defaultdict(lambda:[0,0])
+for cs in components():
+    G=block(cs);t=sum(mm(c) for c in cs)
+    if not 4<=t<=7:continue
+    if len(cs)==1 and min(sum(sum(c>>i&1 for c in G)>=2 for i in range(max(G).bit_length())),sum(c.bit_count()>=2 for c in G))<3:continue
+    res[t][0]+=1
+    for f in range(t):
+        z,_,_=run2(G,t,7-f,t-f);res[t][1]+=z
+for t in sorted(res):print('matching',t,'shape-combos/literal hardest-family audits',res[t],flush=True)
+assert sum(res[t][0] for t in (4,5,6))==116 and sum(res[t][1] for t in (4,5,6))==1851469+86
+assert res[7][0]==4
+G=block(((1,3),)*4)
+for f,cnt in ((5,30856),(6,406),(7,0)):
+    a=run2(G,8,8-f,8-f);assert a[0]==cnt;print('four Ls',f,a)
+
+@NMF_END
+@NMF_TEXT	["verify_nonnegative_vandermonde_threshold.py",0,1482]
+from fractions import Fraction as F
+from random import Random
+from math import prod
+def ord_rank(A):
+ if not A:return 0
+ A=[list(map(F,x))for x in A];m=len(A);k=0
+ for j in range(len(A[0])):
+  i=next((i for i in range(k,m)if A[i][j]),None)
+  if i is None:continue
+  A[k],A[i]=A[i],A[k];p=A[k][j]
+  for t in range(k+1,m):
+   if A[t][j]:
+    h=A[t][j]/p;A[t]=[a-h*b for a,b in zip(A[t],A[k])]
+  k+=1
+  if k==m:break
+ return k
+def completion(M,h,square):
+ n,m=len(M),len(M[0]);S=[[i for i in range(n)if M[i][j]is not None]for j in range(m)];idx=sorted(range(m),key=lambda j:-len(S[j]));X=[[None]*m for _ in range(n)]
+ for q,j in enumerate(idx):
+  for x in range(n):
+   if q<h:X[x][j]=F(M[x][j]or 0);continue
+   X[x][j]=sum((M[i][j]*prod(F(x-y,i-y)for y in S[j]if y!=i)**(2 if square else 1)for i in S[j]),F(0))
+ return X,len(S[idx[h]])if h<m else 0
+rr=Random(56519);cnt=0;cells=0
+for _ in range(1300):
+ n=rr.randrange(2,9);m=rr.randrange(2,9);M=[[rr.choice([None,None,None,F(0),F(2,7),F(7,4),F(1)])for j in range(m)]for i in range(n)];h=rr.randrange(m+1)
+ for s in(0,1):
+  X,d=completion(M,h,s);assert ord_rank(X)<=h+(max(0,2*d-1)if s else d)
+  for i in range(n):
+   for j in range(m):
+    assert M[i][j]is None or X[i][j]==M[i][j]
+    if s:assert X[i][j]>=0
+    cells+=1
+  cnt+=1
+for r in range(1,1000):assert sum(1+(s+1)//2 for s in range(r+1))==r+1+(r+1)**2//4
+print('PASS',cnt,'ordinary vs nonnegative exact rational interpolants,',cells,'checked entries, 999 integer thresholds')
+
+@NMF_END
+@NMF_TEXT	["verify_one_hole_ordinary.py",0,3695]
+"""Literally realize all physical rows/columns; rational full fills + independent alternative real-sign feasibility are checked."""
+from itertools import combinations,product
+from fractions import Fraction as F
+from random import Random
+from verify_shared_critical_z3 import L,ct
+def build(n,edges,double=False):
+ rows=[];C=[];val={};bar={};xv=['v'+str(i)for i in range(n)]
+ def pair(a,key):
+  b='~'+a;rows.extend([a,b]);bar[a]=b;bar[b]=a;val[a]=key;val[b]=[(-c,z)for c,z in key];C.append(([a,b],None))
+ pair('t',[(1,'t')]);
+ for i in range(n):
+  for a in ('v','w','y'):s=a+str(i);pair(s,[(1,s)])
+ def hole(obs,u):
+  k=len(C);h='H'+str(k);rows.append(h);val[h]=[(c*(1+double),z)for c,z in val[u]]
+  if double:
+   d='D'+str(k);rows.append(d);val[d]=[(-c,z)for c,z in val[u]];C.append(([d,u],None));C.append(([h,bar[u]],d))
+  else:C.append(([h,bar[u]],None))
+  C.append((obs,h))
+ def G(a,u,w):hole([a,w],u);hole([a,bar[w]],bar[u])
+ for i,v in enumerate(xv):
+  G('t',v,'w'+str(i));G(v,'t','y'+str(i))
+ for i,j,k in edges:hole([xv[i],xv[j]],xv[k])
+ assert len(set(rows))==len(rows);idx={a:k for k,a in enumerate(rows)};D=[(tuple(idx[a]for a in O),idx[h]if h else None)for O,h in C]
+ assert all(len(set(O))==len(O)<=2 and h not in O for O,h in D)
+ H=[h for O,h in D if h is not None];assert len(H)==len(set(H))
+ return rows,D,val
+def full(data,colors,bounded,signed=False):
+ R,C,V=data;v={'t':1}
+ for i,c in enumerate(colors):
+  v['v'+str(i)]=c;v['w'+str(i)]=-c;v['y'+str(i)]=-1
+ a=[sum(c*v[d]for c,d in V[u])for u in R];assert any(a)
+ count=0;allhole=set()
+ for O,h in C:
+  b=sum(a[i]for i in O)
+  if h is None:assert b==0;continue
+  assert a[h]!=0;z=F(-b,a[h]);allhole.add(z);assert b+z*a[h]==0
+  assert (signed or z>=0) and (signed or z<=(1 if bounded else 2))
+  assert z.denominator==1;count+=1
+ return count
+def smt(data,B=None):
+ R,C,V=data;s=['(set-logic QF_LRA)','(set-option :timeout 60000)']+[f'(declare-const a{i} Real)'for i in range(len(R))]
+ s.append('(assert (or '+' '.join(f'(>= a{i} 1) (<= a{i} (- 1))'for i in range(len(R)))+'))')
+ for O,h in C:
+  b='(+ '+' '.join(f'a{i}'for i in O)+')'if len(O)>1 else f'a{O[0]}'
+  if h is None:c=f'(= {b} 0)'
+  elif B is None:c=f'(or (= {b} 0) (and (< a{h} 0) (> {b} 0)) (and (> a{h} 0) (< {b} 0)))'
+  else:
+   t=f'(+ {b} (* {B} a{h}))';c=f'(or (and (<= {b} 0) (>= {t} 0)) (and (>= {b} 0) (<= {t} 0)))'
+  s.append('(assert '+c+')')
+ s.append('(check-sat)');cfg=L.Z3_mk_config();ctx=L.Z3_mk_context(cfg);L.Z3_del_config(cfg);ans=L.Z3_eval_smtlib2_string(ctx,'\n'.join(s).encode()).decode().strip();L.Z3_del_context(ctx);assert ans in('sat','unsat'),ans;return ans=='sat'
+def good(x,E):return all(x[i]!=x[j]or x[i]!=x[k]for i,j,k in E)
+def main():
+ q=Random(18482);cases=[(3,[(0,1,2)]),(4,list(combinations(range(4),3))),(5,list(combinations(range(5),3))),(7,[(i-1,j-1,(i^j)-1)for i in range(1,8)for j in range(i+1,8)if j<i^j])]
+ for n in (4,5,6,7):
+  all0=list(combinations(range(n),3))
+  for rep in range(3):cases.append((n,q.sample(all0,q.randrange(1,len(all0)+1))))
+ check=wit=cells=0
+ for z,(n,E)in enumerate(cases):
+  colors=[v for v in product((-1,1),repeat=n)if good(v,E)]
+  for double in(False,True):
+   d=build(n,E,double)
+   for x in colors:cells+=full(d,x,double);wit+=1
+   full(d,(1,)*n,double,True)
+   test=smt(d,None);assert test==bool(colors),(z,double,test)
+   test=smt(d,1 if double else 2);assert test==bool(colors),(z,double,test)
+   check+=2
+  print('physical matrices, unrestricted and bounded rank-drop',z+1,n,len(E),'colorings',len(colors),flush=True)
+ print('PASS actual real row/column feasibility decisions',check,'exact complete null-vector witnesses',wit,'checked unknown entries',cells)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["verify_one_pos_one_hole.py",0,3792]
+from itertools import combinations,product
+from fractions import Fraction as F
+from collections import defaultdict,deque
+from functools import cache
+from random import Random
+def exact(n,E,B=None):
+ active={i for i,h,m in E};I=sorted(active);ban={i for i,h,m in E if h not in active};D={i:set()for i in I}
+ for i,h,m in E:
+  if h in active:D[i].add(h)
+ def reach(x):
+  z={x};q=[x]
+  while q:
+   p=q.pop()
+   for h in D[p]-z:z.add(h);q.append(h)
+  return z
+ R={u:reach(u)for u in I};S={frozenset(v for v in R[u]if u in R[v])for u in I};gb=gt=0;ordinary={}
+ for C in S:
+  if C&ban or any(D[u]-C for u in C):continue
+  H=[(i,h,m)for i,h,m in E if i in C];edge={tuple(sorted((i,h)))for i,h,m in H};colors={min(C):1};q=[min(C)];ok=True;powers={v:F(1)for v in C}
+  while q:
+   u=q.pop();ng={h for i,h in edge if i==u}|{i for i,h in edge if h==u}
+   for v in ng:
+    if v not in colors:colors[v]=-colors[u];q.append(v)
+    elif colors[v]==colors[u]:ok=False
+  if not ok:continue
+  if B is not None:
+   for j in range(len(C)):
+    v=powers.copy()
+    for i,h,m in H:v[h]=max(v[h],powers[i]*F(m,B))
+    if v==powers:break
+    powers=v
+   else:continue
+  gb+=1;gt+=len(edge)==len(C)-1
+  for i in C:ordinary[i]=powers[i]*colors[i]
+ return len(I)-gb,len(I)-gt,ordinary
+def rank(A):
+ # All enumerated entries 0/1 and <=4 rows: Hadamard <101, so modular rank is exact.
+ if not A:return 0
+ t=0
+ for j in range(len(A[0])):
+  a=next((i for i in range(t,len(A))if A[i][j]%101),None)
+  if a is None:continue
+  A[t],A[a]=A[a],A[t];v=pow(A[t][j],-1,101);A[t]=[x*v%101 for x in A[t]]
+  for i in range(t+1,len(A)):
+   b=A[i][j];A[i]=[(a-b*c)%101 for a,c in zip(A[i],A[t])]
+  t+=1
+  if t==len(A):break
+ return t
+def brutelin(n,E):
+ H=[k for k,(_,h,m)in enumerate(E)if h is not None];M=[[int(i==u)for i,h,m in E]for u in range(n)];t=n
+ for mask in range(1<<len(H)):
+  for j,k in enumerate(H):M[E[k][1]][k]=mask>>j&1
+  t=min(t,rank([v.copy()for v in M]))
+ return t
+def covering(n,E,B):
+ U=(1<<len(E))-1;ds={sum(1<<k for k,(i,h,m)in enumerate(E)if i==u)for u in range(n)}
+ for a,b in combinations(range(n),2):
+  B0=None if B is None else F(B)
+  V={F(1)}if B is None else {F(B,m)if i==a else F(m,B)for i,h,m in E if {i,h}=={a,b}}
+  for y in V:
+   ds.add(sum(1<<k for k,(i,h,m)in enumerate(E)if {i,h}=={a,b}and(B is None or(m*y if i==a else m/y)<=B0)))
+ D=[s for s in ds if s and not any(s!=t and s&t==s for t in ds)]
+ @cache
+ def f(x):
+  if not x:return 0
+  i=x&-x;return 1+min(f(x&~y)for y in D if y&i)
+ return f(U)
+def run():
+ cnt=lin=weight=0;r=Random(513887)
+ for n in [1,2,3,4]:
+  ar=[(a,b)for a in range(n)for b in range(n)if a!=b]
+  cases=list(product(range(1<<len(ar)),range(1<<n)))if n<4 else[(sum(1<<i for i in r.sample(range(12),r.randrange(8))),r.randrange(16))for z in range(240)]
+  for A,Fg in cases:
+   D=[(i,h,1)for k,(i,h)in enumerate(ar)if A>>k&1]+[(i,None,1)for i in range(n)if Fg>>i&1];lin0,nn,x=exact(n,D);assert lin0==brutelin(n,D);assert nn==covering(n,D,None);cnt+=1
+   l2,n2,p=exact(n,D,1);assert(lin0,nn)==(l2,n2);lin+=1
+ for z in range(560):
+  n=r.randint(1,7);m=r.randint(1,14);B=r.randint(1,5);D=[];V=list(range(n))
+  for h in range(m):
+   i=r.randrange(n);D.append((i,r.choice([None]+[z for z in V if z!=i]),r.randint(1,7)))
+  a,b,p=exact(n,D,B);assert b==covering(n,D,B);assert a<=b
+  for i,h,m in D:
+   if i in p:assert h in p and p[i]*p[h]<0 and abs(m*p[i]/p[h])<=B
+  weight+=1
+ print('PASS unit-data complete graph cases',cnt,'ordinary rank by full 0/1 matrix enumeration',lin,'nonnegative rank by independent ray set cover; weighted/bounded cases',weight)
+ for n in range(2,11):
+  D=[(i,(i+1)%n,1)for i in range(n)];a,b,p=exact(n,D,1);assert(a,b)==(n-int(n%2==0),n-int(n==2))
+ print('PASS all directed cycle cases 2..10, C4 ordinary=3 and nonnegative=4')
+if __name__=='__main__':run()
+
+@NMF_END
+@NMF_TEXT	["verify_paid_pairs_z3.py",0,2164]
+"""Independent SMT encoding of paid-one+two-row pairs: explicit same values of positive indicators within each shared slot, and at most one common positive. Avoid the generative CNF Cartesian product from C++. Tries small deterministic samples instead of calling a timeout a proof."""
+from verify_shared_critical_z3 import *
+import ctypes as C
+from itertools import combinations
+def opts(G,r):
+ p=len(set(i for i,j in G));q=len(set(j for i,j in G));m=len(G);base,_=clauses(G,r);out=set(base)
+ for A in (G,{(j,i):v for(i,j),v in G.items()}):
+  pairs=[]
+  nn=sorted({i for i,j in A});other=sorted({j for i,j in A});R={i:{j:t for (i0,j),t in A.items()if i0==i}for i in nn}
+  for c in other:
+   nc=sum(c in R[i]for i in nn);delta=m-nc-K[r-1];ff=[]
+   for i,j in combinations(nn,2):
+    if c not in R[i]or c not in R[j]:continue
+    U=sorted((R[i].keys()&R[j].keys())-{c})
+    eq=[f'(= x{R[i][h]} x{R[j][h]})'for h in U]
+    ones=[f'(not (and x{R[i][h]} x{R[i][k]}))'for h,k in combinations(U,2)]
+    comp=And(eq+ones);t=len(U)
+    if t>=delta or len(nn)-1<=r-1:out.add(Not(comp))
+    else:ff.append(({i,j},t,comp))
+   for (a,w,x),(b,v,y)in combinations(ff,2):
+    if a.isdisjoint(b)and(w+v>=delta or len(nn)-2<=r-1):out.add(Not(And([x,y])))
+ return out
+def one(P):
+ g={}
+ for i,x in enumerate(P):
+  for j in range(x.bit_length()):
+   if x>>j&1:g[i,j]=len(g)
+ return solve(opts(g,8),len(g))
+if __name__=='__main__':
+ from pathlib import Path
+ names=['9x9_335_228_d4_m8','9x9_327_737_d4_m8','9x9_718_537_d4_m8','9x9_534_537_d4_m8','9x9_713_537_d4_m8','9x9_477_1738_d4_m8','9x9_112_1541_d4_m8','9x9_113_1541_d4_m8'];ct=0
+ for n in names:
+  F=W/'rank8_m43_word_partitions'/n;L=sorted(set(w for p in F.glob('*.gen')for w in p.read_text().splitlines()));Z=''.join('8 9 '+w+'\n'for w in L)
+  res=sp.run([W/'nmf_recovery_bin/paidmatch43','1','2','128'],input=Z,text=True,capture_output=True,check=True)
+  cert=[list(map(int,w.split()))for w,s in zip(L,res.stdout.split())if s=='1'];exam=cert[::max(1,len(cert)//4)][:4]
+  for q in exam:assert not one(q),(n,q)
+  ct+=len(exam);print('independent actual-value limit SMT',n,len(exam),flush=True)
+ print('PASS original masks',ct)
+
+
+@NMF_END
+@NMF_TEXT	["verify_pair_rank5_194.py",0,1226]
+"""Exact 194-observation / rank-five NO proof on 11 nonempty rows.
+Canonical witness graph has F directed triangles twice + final 5-node gadget.
+"""
+from itertools import combinations,permutations
+from functools import cache
+from collections import Counter
+ALL=sum(1<<k for k in range(1,32));F=(2,4,1,16,32,8,128,1280,512,1152,64)
+A={(i,j)for i in range(11)for j in range(11)if i!=j and not(F[j]>>i&1)}
+assert len(A)==97 and all(any(b==i for a,b in A)for i in range(11))
+B=[i for i in range(1,32)];comp={v:sum(1<<k for k in B if not(v&~k)or not(k&~v))for v in B}
+@cache
+def five(pool):
+ avail=[i for i in B if pool>>i&1]
+ return any(all(not (i+6,j+6)in A or a[j]&~a[i] for i in range(5)for j in range(5))for a in permutations(avail,5))
+H=Counter()
+for v in combinations(B,6):
+ H['trial']+=1;bits=0
+ for x in v:bits|=1<<x
+ zz=[(comp[x]&bits).bit_count()-1 for x in v]
+ if max(zz)>1 or sum(zz)>4:continue
+ H['triangle-pair-match']+=1
+ pool=ALL
+ for x in v:pool&=~comp[x]
+ if pool.bit_count()<5:continue
+ H['at-least-five-allowed']+=1
+ assert not five(pool),(v,pool)
+assert H['trial']==736281
+print('initial',dict(H),'; distinct remaining allowed pools',five.cache_info(),'; 0 embeddings of the 11 directed rows in nonempty B5')
+
+@NMF_END
+@NMF_TEXT	["verify_pair_threshold4.py",0,2654]
+"""Exact two-observations-per-column guarantee K_2col(4)=55.
+No external packages, static lists of obstructions, or floating point.
+"""
+from itertools import combinations,permutations
+from math import comb
+from collections import Counter
+# For each directed pair, source must have an entry 0 and target a 1.
+A={(i,(i+s)%7) for i in range(7) for s in (1,2,3,5)}
+assert len(A)==28
+def direct():
+ hist=[0]*8
+ def f(mask):
+  i=len(mask);hist[i]+=1
+  if i==7:return True
+  for x in range(1,16):
+   if x in mask:continue
+   if all(((j,i)not in A or (x&~y)) and ((i,j)not in A or(y&~x))
+           for j,y in enumerate(mask)):
+    if f(mask+[x]):return True
+  return False
+ assert not f([]);return hist
+
+def structural():
+ # CPU-independent second proof by inspecting unordered supports (15 choose 7).
+ S={(i,(i+d)%7)for i in range(7)for d in (1,3)}
+ def idx(F,pair):
+  return int(pair in F)
+ def canon(F):
+  E=[(a,b)for a,b in F]
+  return min(tuple(sorted((pi[a],pi[b]) for a,b in E)) for pi in permutations(range(7)))
+ def dual(F):return {(b,a)for a,b in F}
+ def sign(F):return min(canon(F),canon(dual(F)))
+ # All these comparability sets must sit inside S.
+ cin=[{i}|{j for j in range(7)if (j,i) in S} for i in range(7)]
+ cout=[{i}|{j for j in range(7)if (i,j) in S} for i in range(7)]
+ assert all(len(u&v)==1 for L in (cin,cout) for u,v in combinations(L,2))
+ h=Counter();tail=Counter();cache={}
+ pat0={(0,2),(0,4),(1,2),(1,5),(3,4),(3,5)}
+ pat1={(0,2),(0,4),(1,2),(1,5),(3,6)}
+ sigs={sign(f):t for t,f in [('alternating6',pat0),('alternating4+edge',pat1)]}
+ for v in combinations(range(1,16),7):
+  F=frozenset((i,j)for i in range(7)for j in range(7)if i!=j and not v[i]&~v[j])
+  si=[{j for j in range(7)if (j,i)in F}for i in range(7)]
+  so=[{j for j in range(7)if (i,j)in F}for i in range(7)]
+  if max(map(len,si+so))>2:h['too-many-comparabilities']+=1;continue
+  if any(any(not (u&w) for u,w in combinations([v|{i} for i,v in enumerate(ss)if len(v)==2],2)) for ss in (si,so)):
+   h['disjoint-same-stars']+=1;continue
+  if F not in cache:cache[F]=sign(F)
+  tail[sigs[cache[F]]]+=1
+ for P in (pat0,dual(pat0),pat1,dual(pat1)):
+  assert not any(all((pi[i],pi[j]) in S for i,j in P) for pi in permutations(range(7)))
+ assert sum(h.values())+sum(tail.values())==comb(15,7)==6435
+ assert tail=={'alternating4+edge':24,'alternating6':8},tail
+ return h,tail
+if __name__=='__main__':
+ print('Direct rank4 injection search prefix counts',direct());print('Independent all unordered support families',structural())
+ print('PASS: 28 binary pair columns cannot fit rank 4; all <=27 pair columns fit by 7-vertex Sperner-layer argument; threshold in observed cells 55.')
+
+@NMF_END
+@NMF_TEXT	["verify_parallel_stars_independent.py",0,1688]
+"""Independent frequency-of-degrees DP for parallel-star lower bounds. It never constructs the descending degree words of the first verifier; objectives are propagated along degree frequencies, not recursed along vertices."""
+from math import comb
+def table(n,M,D,K,r):
+ lo=max(2,(n-2)//(D-1)+1)
+ if not n*lo<=M<=n*D:return (-1,-1)
+ S={(0,0):(0,0)}
+ for d in range(D,lo-1,-1):
+  prev=S;S={};h=max(2*k*(d-k)+comb(k,2)for k in range(d+1));g=d*d//4
+  for (t,s),(a,b)in prev.items():
+   for k in range(n-t+1):
+    i=t+k;u=s+k*d
+    if k and i<=r and M-u<=K[r-i]:break
+    if M-u<(n-i)*lo:break
+    if M-u>(n-i)*(d-1):continue
+    if not n-i and u!=M:continue
+    k0=(i,u);aa,bb=S.get(k0,(-1,-1));S[k0]=(max(aa,a+k*h),max(bb,b+k*g))
+ return S.get((n,M),(-1,-1))
+def survivors(r,M,K):
+ D=M-K[-1]-1
+ if D<2:return []
+ assert r+1>D
+ h=max(2*k*(D-k)+k*(k-1)//2 for k in range(D+1));upper=min(h+1,M//2)
+ # A deliberately weaker global upper than the first checker; use H(d)/d <= 2D/3.
+ dims=[n for n in range(r+1,upper+1)if 3*n*(n-1)<=2*D*M]
+ A={n:table(n,M,D,K,r)for n in dims};res=[]
+ for n in dims:
+  for q in dims:
+   if n>q or A[n][0]<q*(q-1)or A[q][0]<n*(n-1):continue
+   if n==r+1 and A[q][1]+n*D<n*n or q==r+1 and A[n][1]+q*D<q*q:continue
+   res.append((n,q))
+ return res
+K=[0,2,5,9,14,20,27,35,42,48,54,60,66,73,80,87];expect=[94,101,109,117,125,133,142,151,160,169,178,187,197,207,217,227,237,247,258,269,280,291,302,313,325]
+for r,expected in enumerate(expect,16):
+ m=K[-1]+1
+ while not survivors(r,m,K):m+=1
+ assert m-1==expected;front=survivors(r,m,K);K.append(expected);print(r,expected,front,flush=True)
+print('PASS multiplicity DP for whole lower-bound sequence 16..40',flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_petersen_branch.py",0,2994]
+"""Independent exact matrix-product replay, KG(5,2) three special positive cells in one row."""
+from fractions import Fraction as F
+from itertools import combinations
+from collections import defaultdict
+E=[frozenset(x)for x in combinations(range(1,6),2)]
+T=[e for e in E if max(e)<=3];X=[e for e in E if min(e)<=3<max(e)];Y=frozenset((4,5));D=[e for e in E if e not in T]
+row={e:0 if e in T else D.index(e)+1 for e in E};col={e:i for i,e in enumerate(E)};p=8;q=10
+P={e:(row[e],col[e])for e in E};Z=set()
+for a,b in combinations(E,2):
+ if a&b:continue
+ if a in T:a,b=b,a
+ Z.add((row[a],col[b]))
+assert len(Z)==15 and len(P)==10 and not Z&set(P.values())and max(row.values())==7
+conf=lambda e,f:(row[e],col[f])in Z or(row[f],col[e])in Z
+assert all(conf(e,f)==(not e&f)for e,f in combinations(E,2))
+types=[]
+for m in range(1,1<<len(E)):
+ S={e for k,e in enumerate(E)if (m>>k)&1}
+ if any(conf(e,f)for e,f in combinations(S,2)):continue
+ # No unintended positive e in projected rectangle.
+ assert S=={e for e in E if row[e]in set(map(row.get,S))and col[e]in set(map(col.get,S))}
+ ts=set(T)&S;xs=set(X)&S
+ if len(ts)==3:assert S==set(T)
+ elif ts:assert len(xs)<=2 and Y not in S
+ else:assert len(xs)<=3
+ types.append(S)
+assert max(map(len,types))==4 and sum(len(S)==4 for S in types)==5
+print('matrix (zero-based rows,columns; missing=*)')
+for i in range(p):print(' '.join('1'if(i,j)in P.values()else'0'if(i,j)in Z else'*'for j in range(q)))
+print('labels',len(types),'maximal KG elemental stars',sum(len(S)==4 for S in types))
+def build(t):
+ gs=[]
+ def add(S):
+  gs.append(S);return len(gs)-1
+ for lo in range(0,t-t%4,4):
+  # groups maps nonempty assigned subset of original positive cells to layer ids (do not add other labels).
+  add({e:lo for e in T});internal={i:[]for i in (1,2,3)};outer={i:[]for i in (4,5)}
+  for j,(a,b)in enumerate(((1,2),(1,3),(2,3)),lo+1):
+   for i in(a,b):internal[i].append(add({e:j for e in T if i in e}))
+  for i in(4,5):
+   for h in range(2):outer[i].append(add({Y:lo+(i-4)*2+h}))
+  for e in X:
+   ii,jj=sorted(e);hits=internal[ii]+outer[jj]
+   for offset,k in enumerate(hits):gs[k][e]=lo+offset
+ for l in range(t-t%4,t):
+  for s in (1,2):add({e:l for e in E if min(e)==s})
+  add({e:l for e in E if min(e)>=3})
+ count=defaultdict(int)
+ for A in gs:
+  for e,l in A.items():count[e,l]+=1
+ v={e:F(2+k,1+k)for k,e in enumerate(E)}
+ UV=[]
+ for A in gs:
+  assert len({l for e,l in A.items()if e in T})<=1 and not any(conf(e,f)for e,f in combinations(A,2))
+  u={(row[e],l):1 for e,l in A.items()};w={(col[e],l):v[e]/count[e,l]for e,l in A.items()}
+  UV.append((u,w))
+ assert len(UV)==3*t-t//4
+ for i,j in set(P.values())|Z:
+  for a in range(t):
+   for b in range(t):
+    z=sum(u.get((i,a),0)*w.get((j,b),0)for u,w in UV)
+    assert z==(v[E[j]] if(i,j)in P.values()and a==b else 0)
+ return 25*t*t
+n=sum(build(t)for t in range(1,14))
+print('PASS KG(5,2) conflict graph, 25 cells, all legal labelled sets by enumeration, t=1..13,',n,'exact rational fully checked layer pairs')
+
+@NMF_END
+@NMF_TEXT	["verify_prefix_star_degree_range.py",0,1495]
+"""Exact two-shore DP with simultaneous deletion of any j distinct parallel stars. Checks original Question 4. An unresolved size is a frontier, not an obstruction. Standard library, returns limits unconditionally from the stated base."""
+from functools import cache
+from math import isqrt
+H=lambda d:d*(2*d-1)//3
+def bounds(r,M,K):
+ D=M-K[r-1]-1
+ if D<2:return []
+ assert D<=r # in this computation there are no degree-one vertices.
+ qmax=min((1+isqrt(1+4*(M*(2*D-1)//3)))//2,H(D)+1,M//2)
+ @cache
+ def cap(n):
+  dd=max(2,(n+D-3)//(D-1))
+  @cache
+  def rec(i,V,last):
+   if i==n:return (0,0)if V==0 else (-1000000,-1000000)
+   A=B=-1000000;nxt=i+1
+   for u in range(max(dd,(V+n-i-1)//(n-i)),min(last,V-(n-nxt)*dd)+1):
+    if nxt<=r and V-u<=K[r-nxt]:continue
+    a,b=rec(nxt,V-u,u);A=max(A,a+H(u));B=max(B,b+u*u//4)
+   return A,B
+  return rec(0,M,D)
+ out=[]
+ for n in range(r+1,qmax+1):
+  a,b=cap(n)
+  for nh in range(n,qmax+1):
+   aa,bb=cap(nh)
+   if a<nh*(nh-1)or aa<n*(n-1):continue
+   if n==r+1 and bb+n*D<n*n or nh==r+1 and b+nh*D<nh*nh:continue
+   out.append((n,nh))
+ return out
+def rangecheck(end=30):
+ K=[0,2,5,9,14,20,27,35,42,48,54,60,66,73,80,87]
+ for r in range(16,end+1):
+  M=K[-1]+1
+  while not bounds(r,M,K):M+=1
+  K.append(M-1);print('r',r,'K>=',K[-1],'remaining at',M,bounds(r,M,K),flush=True)
+ return K
+if __name__=='__main__':
+ import sys
+ K=rangecheck(int(sys.argv[1])if len(sys.argv)>1 else 30)
+ print('PASS family of simultaneous parallel-star lower bounds:',K,flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_psd_rank3_norm_sharp.py",0,1448]
+from fractions import Fraction as F
+from itertools import product,combinations
+from partial_full_psd_helly import det
+def dot(x,y,G):return sum(a*b*G[i][j]for i,a in enumerate(x)for j,b in enumerate(y))
+V=[[1,0,0],[0,1,0],[1,1,0],[0,0,1]]
+M=[[0,1,1,1,1],[0,1,0,1,1],[0,0,1,1,1],[1,0,0,1,2]]
+B=[[[a*b for b in h]for a in h]for h in ([0,0,1],[1,-1,0],[1,0,0])]+[[[1,F(-1,2),0],[F(-1,2),1,0],[0,0,x]]for x in(1,2)]
+assert all(dot(v,v,b)==M[i][j]for i,v in enumerate(V)for j,b in enumerate(B));assert det([r[:4]for r in M])!=0
+assert all(det([[b[i][j]for j in T]for i in T])>=0 for b in B for k in range(1,4)for T in combinations(range(3),k))
+assert [det(b)for b in B]==[0,0,0,F(3,4),F(3,2)]
+def v2(n):
+ z=0
+ while n%2==0:n//=2;z+=1
+ return z
+n=0
+for a,b in product(range(-100,101),repeat=2):
+ if a or b:assert v2(a*a+a*b+b*b)%2==0;n+=1
+print('PASS exact 4x5 rational PSD factors and matrix ordinary rank 4; column ranks 1,1,1,3,3; 2-valuation sanity samples',n)
+def norm(a,b):return a*a+a*b+b*b
+D={}
+for a,b in product(range(-8,9),repeat=2):
+ if a or b:D.setdefault(norm(a,b),(a,b))
+for (k,(a,b))in D.items():
+ # G^-1 is 4/3 times the Eisenstein form; choose c4=3/4 so lambda=k.
+ B0=[[1,F(-1,2),a],[F(-1,2),1,b],[a,b,F(4*k,3)]]
+ assert det(B0)==0 and all(det([[B0[i][j]for j in T]for i in T])>=0 for z in range(1,4)for T in combinations(range(3),z))
+print('PASS Schur-complement exact rational rank-two target columns for norm-class examples',len(D))
+
+@NMF_END
+@NMF_TEXT	["verify_psd_threshold.py",0,3389]
+from fractions import Fraction as F
+from itertools import product,combinations
+from random import Random
+from math import prod,isqrt
+def linbasis(x,S,d):
+ c=[F(1)];i=x
+ for j in S:
+  if j==i:continue
+  z=[F(0)]*(len(c)+1)
+  for k,v in enumerate(c):z[k]-=F(j,i-j)*v;z[k+1]+=F(v,i-j)
+  c=z
+ return c+[F(0)]*(d-len(c))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fact(M,r,root=False):
+ n,m=len(M),len(M[0]);S=[[i for i in range(n)if M[i][j]is not None]for j in range(m)];ix=sorted(range(m),key=lambda j:-len(S[j]))
+ h,d=next((h,(len(S[ix[h]])if h<m else 0))for h in range(min(m,r)+1)if h+(len(S[ix[h]])if h<m else 0)<=r)
+ rank=h+d;e=[[F(int(k==i))for k in range(rank)]for i in range(rank)]
+ R=[];B=[[]for j in range(m)]
+ for i in range(n):
+  v=[F(0)]*h+[F(i)**k for k in range(d)]
+  if root:
+   for a in range(h):v[a]=isqrt(int(M[i][ix[a]]or 0))
+   R.append([(1,v)])
+  else:R.append([(F(M[i][ix[a]]or 0),e[a])for a in range(h)]+[(1,v)])
+ for a,j in enumerate(ix):
+  if a<h:B[j]=[(1,e[a])];continue
+  L={i:[F(0)]*h+linbasis(i,S[j],d)for i in S[j]}
+  if root:
+   b=[F(0)]*rank
+   for i,v in L.items():b=[x+isqrt(int(M[i][j]))*z for x,z in zip(b,v)]
+   B[j]=[(1,b)]
+  else:B[j]=[(M[i][j],v)for i,v in L.items()]
+ return R,B
+def triangular(M):
+ n=len(M);D=next((a for a in range(n)if not M[a][a]),None)
+ T=[]
+ if D is None:
+  v=sorted((j-i,i,j)for i in range(n)for j in range(i+1,n)if M[i][j])
+  if not v:return None
+  _,a,b=v[0]
+ else:a=b=D
+ for i in range(a):
+  u=[int(k==i)for k in range(n)];w=[F(M[i][j]or 0)for j in range(n)];T.append((u,w))
+ for j in range(b+1,n):
+  u=[F(M[i][j]or 0)if i>=a else F(0)for i in range(n)];w=[int(k==j)for k in range(n)];T.append((u,w))
+ for i in range(a+1,b):
+  u=[int(k==i)for k in range(n)];w=[(M[i][i]if k==i else F(0))for k in range(n)];T.append((u,w))
+ if a<b:
+  u=[F(0)]*n;w=[F(0)]*n;u[a]=F(1);u[b]=F(M[b][b],M[a][b]);w[a]=M[a][a];w[b]=M[a][b];T.append((u,w))
+ assert len(T)==n-1
+ for i in range(n):
+  for j in range(i,n):assert sum(u[i]*v[j]for u,v in T)==M[i][j]
+ return T
+def masks(s):
+ d=list(range(s,0,-1));out=[]
+ def dfs(i,cap,rs):
+  if i==s:
+   if not any(cap):out.append(rs)
+   return
+  for S in combinations([j for j,c in enumerate(cap)if c>0],d[i]):
+   z=[a-(j in S)for j,a in enumerate(cap)]
+   if max(z)<=s-i-1:dfs(i+1,z,rs+[S])
+ dfs(0,d,[]);assert out==[[tuple(range(j))for j in d]]
+rr=Random(361991);count=checks=tr=0
+for _ in range(1600):
+ r=rr.randrange(1,8);n,m=rr.randrange(1,10),rr.randrange(1,10);ms=rr.randrange(min(n*m,(r+1)*(r+2)//2-1)+1);obs=rr.sample(range(n*m),ms)
+ for root in [False,True]:
+  M=[[None]*m for dummy in range(n)]
+  for k in obs:M[k//m][k%m]=F(rr.randrange(0,7)**2)if root else F(rr.randrange(7),rr.randrange(1,7))
+  R,B=fact(M,r,root)
+  for k in obs:
+   i,j=divmod(k,m);v=sum(x*y*dot(a,b)**2 for x,a in R[i]for y,b in B[j]);assert v==M[i][j];checks+=1
+  count+=1
+for n in range(1,6):masks(n)
+for n in range(1,5):
+ ix=[(i,j)for i in range(n)for j in range(i,n)]
+ for vals in product((0,1),repeat=len(ix)):
+  M=[[None]*n for i in range(n)]
+  for (i,j),v in zip(ix,vals):M[i][j]=F(v)
+  bad=all(M[i][i] for i in range(n))and not any(M[i][j]for i in range(n)for j in range(i+1,n));assert (triangular(M)is None)==bool(bad);tr+=1
+print('PASS exact rational PSD / real rank-one-sided-square examples',count,'observed traces',checks,'all signed triangular masks',tr,'staircase margins tested through order 5')
+
+@NMF_END
+@NMF_TEXT	["verify_psd_zero_sensitivity.py",0,2082]
+"""Edgelabel and Hall arguments are exact. Independent matching by augmenting paths; enumerate all relevant zero caps on small sizes; direct real root reconstruction for the transpose-boundary case."""
+from itertools import combinations,product
+from fractions import Fraction as Q
+import random
+from verify_real_positive_sqrt import run
+def match(n,m,Z):
+ M=[-1]*m
+ def rec(i,seen):
+  for j in range(m):
+   if (i,j)in Z or j in seen:continue
+   seen.add(j)
+   if M[j]<0 or rec(M[j],seen):M[j]=i;return True
+  return False
+ return sum(rec(i,set())for i in range(n))
+def checks():
+ rows=bad=0
+ for dim in range(1,6):
+  for a in range(1,dim+1):
+   E=list(product(range(a),range(dim)))
+   for z in range(dim+1):
+    for x in combinations(E,z):
+     Z=set(x);r=match(a,dim,Z);rows+=1
+     if r<a:
+      assert z==dim and (len({i for i,j in Z})==1 or len({j for i,j in Z})==1);bad+=1
+ print('PASS Hall exact dimensions/masks',rows,'classified exceptions',bad,flush=True)
+ R=random.Random(24819);N=0
+ for r in range(1,19):
+  for _ in range(160):
+   h=R.randrange(r+1);g=r-h;k=R.randrange(r+1);t=k-g
+   if t<=0:continue
+   V=list(product(range(k),range(h)));Z=set(R.sample(V,R.randrange(min(r,len(V)+1))));I=list(range(k));J=list(range(h))
+   for tr,count in[(0,g),(1,h-t)]:
+    for _ in range(count):
+     z=next(((i,j)for i,j in Z if i in I and j in J),None);A=J if tr else I
+     A.remove(z[tr]if z else A[0])
+   assert len(I)==len(J)==t
+   zz={(ii,jj)for ii,u in enumerate(I)for jj,v in enumerate(J)if(u,v)in Z};assert len(zz)<t and match(t,t,zz)==t;N+=1
+ print('PASS complex minor deterministic deletions / independent matches',N,flush=True)
+ n=0
+ for r in range(2,8):
+  s=r+1;h=r-1;p=s;q=h+s
+  for typ in range(5):
+   E={(i,j):Q(0)if(i==0)else Q(1 if typ==0 else R.randrange(1,5))for i in range(p)for j in range(h)}
+   for i in range(p):
+    for j in (i,(i+1)%s):E[i,h+j]=Q(R.randrange(1,6))
+   assert len(E)==s*s and sum(v==0 for v in E.values())==r-1
+   run(p,q,E,r);n+=1
+ print('PASS actual exact rational signed two-group exceptional boundary',n)
+if __name__=='__main__':checks()
+
+@NMF_END
+@NMF_TEXT	["verify_r8_mixed_prefix_words.py",0,2568]
+"""Independently compare the ORDERED ACTUAL three-row words (not just counts) between every generator used in a mixed proof.
+Temporary compiling changes only the entry to recursion at depth three: it prints the full degree vectors/prefix, then skips its descendants."""
+from pathlib import Path
+import subprocess as sp,os,sys,json,hashlib,tempfile,re
+W=Path(__file__).resolve().parent;Z=W/'rank8_m42_pending_proofs'
+G={'C':'rank8_crossprefix.cpp','CT':'rank8_crossprefix_tied.cpp','R':'rank8_crossprefix_reflect.cpp','RT':'rank8_crossprefix_reflect_tied.cpp','old':'rank8_rowprefix_d5.cpp'}
+h=lambda x:hashlib.sha256(x).hexdigest()
+res={}
+with tempfile.TemporaryDirectory()as tmp:
+ T=Path(tmp)
+ for code,source in G.items():
+  s=(W/source).read_text();mark='void gen(int h,B cp){if(shardM&&h==shardH)'
+  assert s.count(mark)==1
+  extra="""void gen(int h,B cp){if(h==3){for(int x:d)cout<<x<<',';cout<<':';for(int x:e)cout<<x<<',';cout<<':';for(int k=0;k<3;k++)cout<<R[k]<<',';cout<<'\\n';return;}if(shardM&&h==shardH)"""
+  f=T/(code+'.cpp');f.write_text(s.replace(mark,extra));sp.run(['g++','-O3','-std=c++17','-I',str(W),str(f),'-o',str(T/code)],check=True)
+ def run(code,p,q,j,N,asc=True):
+  env=dict(os.environ)
+  for v in ('ROW_ORDER','ROW_PREFIX_MOD','ROW_PREFIX_DEPTH','ROW_PREFIX_ID','COL_REVERSE','ROW_CLASS_ORDER','SIG_ASC','FLIP_DEGREE'):env.pop(v,None)
+  if asc: env.update(ROW_ORDER='3',COL_REVERSE='0')
+  out=sp.run([str(T/code),str(p),str(q),'6','42',str(j),str(N)],capture_output=True,env=env,check=True)
+  vals=out.stdout.splitlines();assert len(vals)==len(set(vals)),(p,q,j);return out.stdout
+ for z in sorted(Z.glob('M?PREFIX_9_*')):
+  cfg=json.loads((z/'MIXED_PROOF.json').read_text());p,q,j=cfg['physical'];_,Q,i,N=cfg['original']
+  group=z.name[1];C=['R','RT']if group=='V'else ['C','CT']
+  vals=[run(s,p,q,j,N)for s in C];assert vals[0]==vals[1]
+  count=len(vals[0].splitlines());m=re.search(r'prefix seen (\d+)',(z/'0.gen.log').read_text());assert count==int(m.group(1))
+  res[z.name]={'production_sources':C,'N':count,'sha256_ordered_full_words':h(vals[0])}
+ p=q=9;j=14;N=465
+ yes=run('C',p,q,j,N);same=run('CT',p,q,j,N);other=run('old',p,q,j,N,False)
+ assert yes==same and len(yes.splitlines())==5173 and len(other.splitlines())==8922 and yes!=other
+ res['last14']={'fixed_ascending_5173':h(yes),'explicitly_excluded_8922':h(other)}
+print(json.dumps(res,indent=2,sort_keys=True))
+print('PASS binary sequence equality and uniqueness on all',len(res)-1,'actual mixed-profile frontiers plus the final independent negative control for degree #14')
+
+@NMF_END
+@NMF_TEXT	["verify_rank13_73.py",0,1487]
+"""Only packs if all 401 original r13 profiles have individual integer duals. Plain check mode reconstructs without scipy or the transient proof directory."""
+from pathlib import Path
+import json,gzip,sys
+from rank13_73_frontier import targets
+from structured_critical_capacity import model,verify
+from rank_threshold_degrees import candidates
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');f=W/'rank13_73_full_0857.json.gz'
+def main(pack=False):
+ K={10:54,11:60,12:66};ss=candidates(13,73,66);assert ss==[(15,15)]
+ a,ls=targets('0857');assert len(a)==31 and len(ls)==401
+ if pack:
+  m={}
+  for j in range(len(ls)):m[j]=json.loads((D/f'r13_73prop_{j}.json').read_bytes())
+  f.write_bytes(gzip.compress(json.dumps(m,sort_keys=True,separators=(',',':')).encode(),mtime=0));print('PACK',len(m),f.stat().st_size,flush=True)
+ doc=json.loads(gzip.decompress(f.read_bytes()));assert set(map(int,doc))==set(range(len(ls)));nontriv=0;gapmin=None
+ for j,(a,b,op,mi)in enumerate(ls):
+  t=doc[str(j)];assert t['a']==list(a)and t['b']==list(b);rr,g=model(13,73,a,b,op,mi,K,6);w={tuple(k):v for k,v in t['w']};u,v,_=verify(rr,g,w);assert (u is None or u<v)and [u,v]==t['bounds']
+  if u is not None:nontriv+=1;gapmin=v-u if gapmin is None else min(gapmin,v-u)
+  if j%50==0:print('reverified',j,flush=True)
+ print('PASS all 401/401 strict r=13,m=73 degrees; nonempty-bank cases',nontriv,'smallest integer margin',gapmin,flush=True)
+if __name__=='__main__':main('--pack'in sys.argv[1:])
+
+@NMF_END
+@NMF_TEXT	["verify_rank13_to_15.py",0,695]
+"""Rank13–15 verification requires previous rank9–12 exact ladder; no LP library in check mode. Each stage is logically conditional only on already verified earlier lower bounds, and the finite 08:57 partial rank8 degree frontier."""
+from pathlib import Path
+import subprocess as sp,sys,math
+W=Path(__file__).resolve().parent
+for f in [('verify_rank13_73.py',),('rank_capacity_ladder.py','14','80','73','check'),('rank_capacity_ladder.py','15','87','73,80','check')]:
+ print('>',*f,flush=True);sp.run([sys.executable,'-B',*f],cwd=W,check=True)
+print('PASS: all 401+372+15 (one elementary regular divisibility branch) at ranks13,14,15; universal strict lower guarantees73,80,87.',flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_rank7_33.py",0,1907]
+#!/usr/bin/env python3
+"""From-scratch 33-observation K7 test. A zero-failure run plus documented eliminations is a certificate."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from subprocess import run
+from math import comb
+from verify_threshold6 import bounds
+import os,re
+def main():
+ src=Path(__file__).resolve().parent
+ with TemporaryDirectory() as t:
+  d=Path(t);exes=[]
+  for name in ['enumerate_rank7fast','universal_colors7','sign7low']:
+   out=d/name
+   run([os.environ.get('CXX','g++'),'-O3','-std=c++17',str(src/(name+'.cpp')),'-o',str(out)],check=True)
+   exes.append(out)
+  m=33;cap=5
+  dims=[(p,q) for p in range(8,m//2+1) for q in range(p,m//2+1) if comb(q,2)<=bounds(p,m,cap) and comb(p,2)<=bounds(q,m,cap)]
+  assert dims==[(8,8),(8,9),(8,10),(8,11),(9,9),(9,10),(10,10)]
+  counts=[]
+  for p,q in dims:
+   a=run([exes[0],str(p),str(q),str(cap),str(m)],capture_output=True,check=True)
+   ag=a.stderr.decode().strip();n=int(re.search(r'parityorbits (\d+)',ag)[1]);assert n==len(a.stdout.splitlines())
+   print(ag,flush=True)
+   b=run([exes[1],str(p),str(q),'7'],input=a.stdout,capture_output=True,check=True)
+   bs=b.stderr.decode().strip();g,tot,rem=map(int,re.search(r'coloring: (\d+)/(\d+) remainder (\d+)',bs).groups());print(bs,flush=True)
+   assert g+rem==tot==n and rem==len(b.stdout.splitlines())
+   c=run([exes[2],str(p),str(q)],input=b.stdout,capture_output=True,check=True)
+   cs=c.stderr.decode().strip();z,na,ng,ne,nf,fail=map(int,re.search(r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)',cs).groups())
+   print(cs,flush=True);assert z==rem and ng+ne+nf==na and not fail and not c.stdout
+   counts.append((p,q,n,rem,na,ng,ne,nf))
+  assert [a[2] for a in counts]==[1294239,7290,0,0,2,0,0] and all(a[3]==0 for a in counts)
+  print('ACCEPTED: 33 cells have a rank-seven completion; counts:',counts)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["verify_rank7_lower.py",0,2470]
+#!/usr/bin/env python3
+"""Certified lower bound K(7)>=32; no prelisted shapes. Python stdlib + C++17.
+The argument uses K(6)=27 (separate exact artifact)."""
+from pathlib import Path
+from math import comb
+from tempfile import TemporaryDirectory
+from subprocess import run
+import os,re
+from verify_threshold6 import bounds
+ROOT=Path(__file__).resolve().parent
+def pycolor(P,cols,k):
+    E=[(i,j) for j,c in enumerate(cols) for i in range(P) if c>>i&1];es=set(E)
+    adj=[{a for a,(b,u) in enumerate(E) if b!=i and u!=j and ((b,j) in es or (i,u) in es)} for i,j in E]
+    color=[-1]*len(E)
+    def go():
+        if -1 not in color:return True
+        opts=(-1,None,None)
+        for i,c in enumerate(color):
+            if c>=0:continue
+            blocked={color[j] for j in adj[i] if color[j]>=0}
+            if len(blocked)==k:return False
+            key=(len(blocked),sum(color[j]==-1 for j in adj[i]))
+            if opts[1] is None or key>opts[1]:opts=(i,key,blocked)
+        i,_,blocked=opts
+        for tag in range(min(k,max(color)+2)):
+            if tag in blocked:continue
+            color[i]=tag
+            if go():return True
+            color[i]=-1
+        return False
+    assert go()
+    for tag in range(k):
+        covered={e for n,e in enumerate(E) if color[n]==tag}
+        X={i for i,j in covered};Y={j for i,j in covered}
+        assert {(i,j) for i,j in E if i in X and j in Y}==covered
+        assert all(sum(a==i for a,b in covered)==1 or sum(b==j for a,b in covered)==1 for i,j in covered)
+def main():
+    m=32;cap=m-28
+    dims=[(p,q) for p in range(8,m//2+1) for q in range(p,m//2+1) if comb(q,2)<=bounds(p,m,cap) and comb(p,2)<=bounds(q,m,cap)]
+    assert dims==[(8,8),(8,9),(8,10),(9,9)]
+    with TemporaryDirectory() as t:
+        d=Path(t);exe=d/'shapes'
+        run([os.environ.get('CXX','g++'),'-O3','-std=c++17',str(ROOT/'enumerate_rank7low.cpp'),'-o',str(exe)],check=True)
+        ns=[];tot=0
+        for p,q in dims:
+            v=run([str(exe),str(p),str(q),str(cap),str(m)],capture_output=True,text=True,check=True)
+            print(v.stderr.strip(),flush=True);lines=v.stdout.splitlines();ns.append(len(lines))
+            assert len(lines)==int(re.search(r'parityorbits (\d+)',v.stderr)[1])
+            for s in lines:pycolor(p,tuple(map(int,s.split())),7);tot+=1
+        assert ns==[178,0,0,0] and tot==178
+        print('COMPLETE: 178/178 exact reconstructed rectangle partitions; K(7)>=32.')
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["verify_rank7_small.py",0,2127]
+#!/usr/bin/env python3
+"""Independent-of-surplus-lemma replay of low-positive terminal masks at 35 cells.
+Takes the .sign files from a fresh --out replay of run_rank7verified.py, reruns
+the identical sign constraints but emits ONLY masks of <=14 positive cells, and
+searches self-checking private forest rectangle partitions. Failure does not
+invalidate the separate winning-hypergraph theorem; no mask is assumed feasible.
+"""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import argparse,subprocess as sp,re
+R=Path(__file__).resolve().parent
+a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('out',type=Path);a.add_argument('--workers',type=int,default=3);o=a.parse_args()
+o.out.mkdir(parents=True,exist_ok=True);S=(R/'symbolic7.cpp').read_text();needle='if(pop(pos)<=14)return;';assert S.count(needle)==1;src=o.out/'emit_low.cpp';src.write_text(S.replace(needle,'if(pop(pos)>14)return;'));bin1=(o.out/'emit_low.bin').resolve();bin2=(o.out/'forest.bin').resolve()
+for f,b in [(src,bin1),(R/'explicit7.cpp',bin2)]:sp.run(['g++','-O3','-std=c++17',str(f),'-o',str(b)],check=True)
+def job(f):
+ p,q,i=map(int,f.stem.split('_'));d=o.out/f.stem;ext=lambda s: Path(str(d)+'.'+s)
+ with f.open('rb') as s,ext('low').open('wb') as b,ext('symlog').open('w') as l:sp.run([str(bin1),str(p),str(q)],stdin=s,stdout=b,stderr=l,check=True)
+ with ext('low').open('rb') as s,ext('fail').open('wb') as b,ext('explog').open('w') as l:ret=sp.run([str(bin2),str(p),str(q)],stdin=s,stdout=b,stderr=l).returncode
+ cm,n=map(int,re.search(r'complete (\d+) terminal (\d+)',ext('symlog').read_text()).groups()); _,_,_,_,fc,fail=map(int,re.search(r'shapes (\d+) parity (\d+) merge (\d+) elbow (\d+) forest (\d+) failed (\d+)',ext('explog').read_text()).groups());assert n==fc+fail; print(f.stem,cm,n,fc,fail,flush=True);return [cm,n,fc,fail]
+with ThreadPoolExecutor(max_workers=o.workers) as pool:total=list(map(sum,zip(*pool.map(job,sorted(o.source.glob('*.sign'),key=lambda x:-x.stat().st_size)))))
+print('TOTAL complete low forest unresolved',total,flush=True);assert total==[23651,1770,1770,0]
+
+@NMF_END
+@NMF_TEXT	["verify_regularized_private.py",0,2181]
+"""Exact local set-cover with common-denominator integral weights; construct and validate the symmetric protocol."""
+from fractions import Fraction
+from math import lcm,factorial
+from itertools import combinations,permutations
+from collections import defaultdict
+def optimal(n,d):
+ N=n-1;u=[sum(1<<x for x in a)for a in combinations(range(N),d-1)];D=lcm(*range(1,n+1));allb=(1<<len(u))-1
+ edges=[(sum(1<<i for i,v in enumerate(u)if not A&v),n*D//(1+A.bit_count()),A)for A in range(1<<N)]
+ costs=[10**15]*(allb+1);prev=[None]*(allb+1);costs[0]=0
+ for b in range(allb+1):
+  cb=costs[b]
+  if cb>10**14:continue
+  for cov,w,a in edges:
+   t=b|cov
+   if cb+w<costs[t]:costs[t]=cb+w;prev[t]=(b,a)
+ fam=[];b=allb
+ while b:b,a=prev[b];fam.append(a)
+ return Fraction(costs[-1],D),fam
+def replay(n,d,price,F):
+ nlay=factorial(n-1);need=defaultdict(lambda:defaultdict(list));allrows=list(range(n))
+ for i in allrows:
+  for a,perm in enumerate(permutations([x for x in allrows if x!=i])):
+   for mask in F:
+    s=tuple(sorted([i]+[x for j,x in enumerate(perm)if mask>>j&1]));need[s][i].append(a)
+ labels=[];own=defaultdict(list)
+ for s,rows in need.items():
+  assert set(rows)==set(s)and len({len(rows[i])for i in s})==1
+  for az in zip(*(rows[i]for i in s)):
+   lab=dict(zip(s,az));v=len(labels);labels.append(lab)
+   for i,a in lab.items():own[i,a].append(v)
+ assert len(labels)==price*nlay
+ incid=0
+ for D in combinations(allrows,d):
+  D=set(D)
+  for a in range(nlay):
+   V={}
+   for i in D:
+    c=next(c for c in own[i,a]if not(set(labels[c])&D-{i}));V[c]=1+(3*i+2*a)%11
+   for h in D:
+    for b in range(nlay):
+     val=sum(w for l,w in V.items()if labels[l].get(h)==b)
+     assert val==((1+(3*h+2*a)%11)if b==a else 0);incid+=1
+ return incid
+total=0
+for n in range(2,8):
+ res=[]
+ for d in range(1,min(3,n)+1):
+  x,fam=optimal(n,d);res.append(str(x))
+  if d==2:
+   u=(n-1)//2;v=n-1-u;assert x==min(n,n*(Fraction(1,u+1)+Fraction(1,v+1)))
+  if n<=5:total+=replay(n,d,x,fam)
+ print('n',n,'d=1..3 exact finite costs',*res,flush=True)
+print('PASS',total,'actual numeric diagonal/off-layer observations on all small masks; d2 formula matches independent exhaustive weighted covers',flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_set_cover_transfer.py",0,3122]
+"""Exact checks: 7-line Fano sharp 4/3, unequal local costs 2,3,3 affine split, every specified small-block scalar. Stdlib."""
+from itertools import combinations
+from fractions import Fraction as F
+from collections import Counter
+def fano():
+ B=[frozenset((a,b,a^b))for a,b in combinations(range(1,8),2)];B=sorted(set(B),key=sorted);assert len(B)==7;E=list(map(frozenset,combinations(range(1,8),2)))
+ r={e:next(i for i,a in enumerate(B)if e<=a)for e in E}
+ types=set()
+ for D in[{e for e in E if k in e}for k in range(1,8)]+[{e for e in E if e<=set(S)}for S in combinations(range(1,8),3)]:
+  for t in range(1,len(D)+1):
+   for T in combinations(D,t):types.add(frozenset(T))
+ for S in types:
+  hits={r[e]for e in S};paid=0
+  for i in hits:
+   local=[e for e in S if r[e]==i];paid+=1 if set.intersection(*map(set,local))else 2
+  assert paid<=3
+ K=[{}for i in range(14)]
+ for i,L in enumerate(B):
+  local=[e for e in E if r[e]==i];remaining={z:[2*(z-1),2*(z-1)+1]for z in L}
+  for l,choose in enumerate(combinations(sorted(L),2)):
+   for z in choose:
+    k=remaining[z].pop()
+    for e in local:
+     if z in e:K[k][e]=l
+ count=Counter((e,l)for G in K for e,l in G.items());charges=0;UV=[]
+ for G in K:
+  assert frozenset(G)in types;u={(r[e],l)for e,l in G.items()};v={(E.index(e),l):F(E.index(e)+2,E.index(e)+1)/count[e,l]for e,l in G.items()};UV.append((u,v))
+ for i,L in enumerate(B):
+  for k,e in enumerate(E):
+   if e&L and r[e]!=i:continue
+   for a in range(3):
+    for b in range(3):
+     charges+=1;y=sum(w.get((k,b),0)for u,w in UV if(i,a)in u)
+     assert y==(F(k+2,k+1)if a==b and r[e]==i else 0)
+ return len(types),charges
+def aff():
+ c=(2,3,3);S=({0,1},{1,2},{0,2});B,p=24,29;P=[(j,u,h)for j,k in enumerate(c)for u in range(p)for h in range(k)];idx={x:i for i,x in enumerate(P)}
+ blocks=[tuple(idx[j,(a+b*j)%p,b%c[j]]for j in range(3))for a in range(p)for b in range(B)]
+ mask=lambda A:sum(1<<i for i in A)
+ BB=[mask(L)for L in blocks];deg=Counter(z for L in blocks for z in L);assert all(deg[z]*c[P[z][0]]==B for z in range(len(P)))
+ assert all((A&L).bit_count()<=1 for A,L in combinations(BB,2));y=(1,1,2);assert all(sum(y[e]for e in s)==k for s,k in zip(S,c));assert all(sum(e in s for s in S)==2 for e in range(3))
+ tau=min(sum(c[i]for i in A)for t in range(1,4)for A in combinations(range(3),t)if set.union(*(S[i]for i in A))=={0,1,2});assert tau==5 and sum(y)==4
+ chosen=mask(z for z,(j,u,h) in enumerate(P)if j in(0,1));assert chosen.bit_count()==p*tau and len(P)//2==p*sum(y)
+ obs=0;typ=Counter()
+ for i,L in enumerate(blocks):
+  for e in range(3):
+   Fm=mask(z for j,z in enumerate(L)if e in S[j]);a=(Fm&chosen).bit_count();assert a>0
+   for h,R in enumerate(BB):
+    if h!=i and R&Fm:continue
+    # Row is indicator of R; marked column has exact value w divided among active chosen supports.
+    obs+=1;num=(chosen&Fm&R).bit_count();assert num==(a if h==i else 0);typ[h==i]+=1
+ return len(BB),len(P),obs,typ
+print('PASS Fano legal nonempty projected classes and exact t3 scalar products:',fano());print('PASS weighted 2,3,3: blocks, typed points, all exact scalar entries, positive/zero tally:',aff())
+
+@NMF_END
+@NMF_TEXT	["verify_shared_critical_z3.py",0,4321]
+"""Independent physical-label proof replay using libz3, no SAT or DSU logic from the original generator. This is a targeted proof of original shapes (not whole degree words)."""
+from pathlib import Path
+import itertools as it,ctypes as ct,ctypes.util,subprocess as sp,collections,sys
+W=Path.cwd();L=ct.CDLL(ct.util.find_library('z3') or 'libz3.so.4')
+for a,ty,re in [('Z3_mk_config',[],ct.c_void_p),('Z3_mk_context',[ct.c_void_p],ct.c_void_p),('Z3_del_context',[ct.c_void_p],None),('Z3_del_config',[ct.c_void_p],None),('Z3_eval_smtlib2_string',[ct.c_void_p,ct.c_char_p],ct.c_char_p)]:
+ f=getattr(L,a);f.argtypes=ty;f.restype=re
+K=(0,2,5,9,14,20,27,35,42);v=lambda x:f'x{x}';Not=lambda x:'(not '+x+')';Or=lambda s:'(or '+' '.join(s)+')' if len(s)>1 else (s[0]if s else'false');And=lambda s:'(and '+' '.join(s)+')'if len(s)>1 else(s[0]if s else'true')
+def canon(G):
+ rr=sorted(set(i for i,j in G));cc=sorted(set(j for i,j in G));return {(rr.index(i),cc.index(j)):x for(i,j),x in G.items()}
+def clauses(G,r):
+ P=sorted({i for i,j in G});Q=sorted({j for i,j in G});M=len(G);z=set();next=[]
+ if min(len(P),len(Q))<=r or M<=K[r]:return {'false'},[]
+ if r<=0:return set(),[]
+ for swapped,A in enumerate((G,{(j,i):v for(i,j),v in G.items()})):
+  nn=sorted(set(i for i,j in A));rows={i:{j:t for(a,j),t in A.items()if a==i}for i in nn};cd=collections.Counter(j for i,j in A);strong=M==K[r]+1 or len(nn)==r+1
+  for i,H in rows.items():
+   if strong:z.add(Or([v(H[c])for c in H]))
+   if M-len(H)<=K[r-1]:z.add('false')
+   elif M-len(H)==K[r-1]+1:next.append((r-1,canon({(a,c):t for(a,c),t in A.items()if a!=i})))
+   for k in range(min(4,r-1,len(H))+1):
+    for supp in it.combinations(H,k):
+     if M-len(H)+k-sum(cd[c]for c in supp)<=K[r-k]:z.add(Or([Not(v(t))if c in supp else v(t)for c,t in H.items()]))
+  unique=collections.defaultdict(list)
+  for i,j in it.combinations(nn,2):
+   a,b=rows[i],rows[j];J=sorted(a.keys()&b.keys())
+   if not J:
+    if len(nn)<=r+1:z.add('false')
+    else:next.append((r,canon({(j if k==i else k,c):z for(k,c),z in A.items()})))
+    continue
+   if not strong:continue
+   mismatch=[f'(xor {v(a[c])} {v(b[c])})'for c in J];double=[And([v(a[c]),v(b[c]),v(a[d]),v(b[d])])for c,d in it.combinations(J,2)]
+   z.add(Or(mismatch+double))
+   if len(J)==1:unique[J[0]].append({i,j})
+  if len(nn)==r+1 and any(not set.intersection(*fam)for fam in unique.values()):z.add('false')
+ return z,next
+def solve(clauses,m):
+ conf=L.Z3_mk_config();ctx=L.Z3_mk_context(conf);L.Z3_del_config(conf)
+ s='(set-option :timeout 10000)\n'+''.join(f'(declare-const x{i} Bool)\n'for i in range(m))+''.join(f'(assert {c})\n'for c in clauses)+'(check-sat)';res=L.Z3_eval_smtlib2_string(ctx,s.encode()).decode().strip();L.Z3_del_context(ctx);assert res in ('sat','unsat'),res;return res=='sat'
+def analyze(words):
+ a=[list(map(int,w.split()))for w in words];data=''.join(f'8 {len(z)} '+' '.join(map(str,z))+'\n'for z in a);g=sp.run([W/'nmf_recovery_bin/sharedcrit43','50','128'],input=data,text=True,capture_output=True,check=True);g0=sp.run([W/'nmf_recovery_bin/sharedcrit43','1','128'],input=data,text=True,capture_output=True,check=True)
+ for row,yes,initial in zip(a,g.stdout.split(),g0.stdout.split()):
+  if int(yes)and not int(initial):yield row
+def verify(masks):
+ D={};m=0
+ for i,c in enumerate(masks):
+  for j in range(c.bit_length()):
+   if c>>j&1:D[i,j]=m;m+=1
+ assert m==43
+ stages=[];seen=set();todo=[(8,D)]
+ while todo:
+  r,G=todo.pop(0);key=r,tuple(sorted(G.items()))
+  if key in seen:continue
+  seen.add(key);assert len(seen)<10000
+  cl,ne=clauses(G,r);stages.append(cl);todo.extend(ne)
+ assert not solve(set.union(*stages),m);root=solve(stages[0],m);individual=all(solve(c,m)for c in stages);pair=all(solve(stages[0]|c,m)for c in stages)
+ return root,individual,pair,len(stages)
+if __name__=='__main__':
+ names=['9x9_335_228_d4_m8','9x9_327_737_d4_m8','9x9_718_537_d4_m8','9x9_534_537_d4_m8','9x9_713_537_d4_m8','9x9_477_1738_d4_m8','9x9_112_1541_d4_m8','9x9_113_1541_d4_m8'];out=collections.Counter()
+ for n in names:
+  f=W/'rank8_m43_word_partitions'/n;words=sorted(set(l for x in sorted(f.glob('*.gen'))for l in x.read_bytes().splitlines()))
+  for s in analyze(words):
+   z=verify(s);out[z[:3]]+=1;print(n,z,s,flush=True)
+ print('PASS independent all-state physical-label SMT',sum(out.values()),out,flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["verify_six_wide_actual.py",0,1922]
+"""Independent numerical exact factor multiplication from all actual final assignments, using no inference from solver node counts."""
+from pathlib import Path
+from itertools import combinations as C
+from fractions import Fraction as F
+from collections import Counter
+W=Path(__file__).resolve().parent;hard={tuple(map(int,s.split()))for s in (W/'six_wide_suffix.hard').read_text().splitlines()};assert len(hard)==1130
+seen=set();how=Counter();ac=pa=0
+for line in (W/'six_wide_private.certs').read_text().splitlines():
+ assert not line.startswith('FAIL');a,b=line.split(':');a=tuple(map(int,a.split()));p,k,*B=map(int,b.split());assert a in hard and a not in seen and len(B)==len(a)==12;seen.add(a);how[p>=0]+=1
+ uaxes=4 if p<0 else 5;direct=[i for i in range(6)if i!=p];assert uaxes+len(direct)==10;U=[[F(0)]*10 for i in a];V=[[F(0)]*10 for j in range(6)]
+ X=[[F((i+1)*(j+5)+27,3*i+2*j+2)if s>>j&1 else F(0)for j in range(6)]for i,s in enumerate(a)]
+ for d,j in enumerate(direct,uaxes):
+  V[j][d]=1
+  for i in range(12):U[i][d]=X[i][j]
+ if p>=0:
+  assert 0<=k<=uaxes
+  for d in range(k,uaxes):V[p][d]=1
+ for i,(s,v) in enumerate(zip(a,B)):
+  assert v>=0 and v<1<<uaxes
+  sc=F(1)
+  if p>=0:
+   out=(v>>k).bit_count();assert bool(out)==bool(s>>p&1)
+   if out:sc=X[i][p]/out
+  for d in range(uaxes):
+   if v>>d&1:U[i][d]=sc
+  assert any(U[i])
+ for i in range(12):
+  for j in range(6):
+   assert sum(x*y for x,y in zip(U[i],V[j]))==X[i][j];ac+=1
+ for i,j in C(range(12),2):
+  k=next(t for t in range(10)if U[i][t]and not U[j][t]);l=next(t for t in range(10)if U[j][t]and not U[i][t]);assert k!=l
+  x=F(i+2,j+3);y=F(j+3,i+4);v=x/U[i][k];w=y/U[j][l];assert U[i][k]*v+U[i][l]*w==x and U[j][k]*v+U[j][l]*w==y;pa+=1
+assert seen==hard
+print('PASS all',len(seen),'critical support patterns; full rational UV products',ac,', exact private row-pair interpolations',pa,'; all columns copied',how[False],', one pivot recoded',how[True])
+
+@NMF_END

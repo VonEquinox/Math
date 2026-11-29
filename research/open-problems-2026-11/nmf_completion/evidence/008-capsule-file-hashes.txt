@@ -1,0 +1,547 @@
+NMF plain-text source / data volume: capsule-file-hashes
+@NMF_TEXT	["nmf_verified_capsules/rank7fast33.manifest.json",0,392]
+{
+  "archive": "rank7fast33.tar.zst",
+  "archive_bytes": 5694477,
+  "archive_sha256": "df5239252f3a2076031faa7dda1ca3abe5d2724a4be9b7e0abdc09dab3c297cb",
+  "content_mode_mtime_manifest_sha256": "ab17790ce23a0f1ba172cedc7ad646216b3fa33d07b60a680f1a9b0adb4ebf91",
+  "files": 42,
+  "logical_bytes": 36826687,
+  "path": "rank7fast33",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank7fast33"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank7m33.manifest.json",0,383]
+{
+  "archive": "rank7m33.tar.zst",
+  "archive_bytes": 5695141,
+  "archive_sha256": "0d4a65a90c7fae6bd66eed327333850902bc496eda574dc526a69b279d46160c",
+  "content_mode_mtime_manifest_sha256": "b1317b0c1f4cf697e66761792dd9be724465606357a8f39d588085af3b06c979",
+  "files": 21,
+  "logical_bytes": 36825507,
+  "path": "rank7m33",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank7m33"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m42_pending_proofs.manifest.json",0,435]
+{
+  "archive": "rank8_m42_pending_proofs.tar.zst",
+  "archive_bytes": 6457565,
+  "archive_sha256": "54fc753c4adce30c140b2f3eacd160ca76fb533915a7a242bddece1728faed3a",
+  "content_mode_mtime_manifest_sha256": "653a427f9efb71c017ce58300edfb0749b36a64b48a50b94e14812357d820883",
+  "files": 118206,
+  "logical_bytes": 10172278,
+  "path": "rank8_m42_pending_proofs",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m42_pending_proofs"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0005_11x9_11x9_2500000_3_0of1g4.manifest.json",0,495]
+{
+  "archive": "rank8_m43_tail__0005_11x9_11x9_2500000_3_0of1g4.tar.zst",
+  "archive_bytes": 56042,
+  "archive_sha256": "9e2e20d2be551458c1ac43889ce598423e2593c73aeb643569e1709c3c81752d",
+  "content_mode_mtime_manifest_sha256": "fda168a884c324f4c2258b84810acdb3c3ffbe79f4ff3f45b779bfb9e8ca5ca3",
+  "files": 536,
+  "logical_bytes": 100485,
+  "path": "rank8_m43_tail/0005_11x9_11x9_2500000_3_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0005_11x9_11x9_2500000_3_0of1g4"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0010_10x10_10x10_230000_11_0of1g4.manifest.json",0,503]
+{
+  "archive": "rank8_m43_tail__0010_10x10_10x10_230000_11_0of1g4.tar.zst",
+  "archive_bytes": 212811,
+  "archive_sha256": "62585ee9027baa1e5d1514c9c841c04ef46784716a9362880955ffe84e6f35fa",
+  "content_mode_mtime_manifest_sha256": "c8b8c255b02cd1edae078671176267bb5f5b1f1fb0f5aa4165396d2d30a61be4",
+  "files": 2080,
+  "logical_bytes": 384930,
+  "path": "rank8_m43_tail/0010_10x10_10x10_230000_11_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0010_10x10_10x10_230000_11_0of1g4"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0010_10x9_9x10_125000_93_0of1g4.manifest.json",0,497]
+{
+  "archive": "rank8_m43_tail__0010_10x9_9x10_125000_93_0of1g4.tar.zst",
+  "archive_bytes": 521953,
+  "archive_sha256": "40bfc3bb64600e9584f245f8b5e4725746b89a2296bfa6e4a384ee075779df35",
+  "content_mode_mtime_manifest_sha256": "c8c8ab9a160947e675221de1222420b5d99c62b63b6654e99a475b1c06b81dd7",
+  "files": 5016,
+  "logical_bytes": 929946,
+  "path": "rank8_m43_tail/0010_10x9_9x10_125000_93_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0010_10x9_9x10_125000_93_0of1g4"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0010_11x9_9x11_3500000_3_0of1g2.manifest.json",0,495]
+{
+  "archive": "rank8_m43_tail__0010_11x9_9x11_3500000_3_0of1g2.tar.zst",
+  "archive_bytes": 68746,
+  "archive_sha256": "6421eac083290f82d619a4bfb93d48f6024e49d5c7024123c475e5287760f9a1",
+  "content_mode_mtime_manifest_sha256": "2781570ccec905f03bfee1c734df6fa4155bbd3f85080617c187fa55fbc97c93",
+  "files": 732,
+  "logical_bytes": 121410,
+  "path": "rank8_m43_tail/0010_11x9_9x11_3500000_3_0of1g2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0010_11x9_9x11_3500000_3_0of1g2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0027_11x9_11x9_1500000_7_0of1g2.manifest.json",0,494]
+{
+  "archive": "rank8_m43_tail__0027_11x9_11x9_1500000_7_0of1g2.tar.zst",
+  "archive_bytes": 41482,
+  "archive_sha256": "7910c2874baf75cc5426712af24f2d9fc01898d81ffafd8e15583f53aeedaf9f",
+  "content_mode_mtime_manifest_sha256": "2ba40cbecf45f41812eece58eeda5329be96548a3ab0f8fedaa625a1cad9f45d",
+  "files": 460,
+  "logical_bytes": 76398,
+  "path": "rank8_m43_tail/0027_11x9_11x9_1500000_7_0of1g2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0027_11x9_11x9_1500000_7_0of1g2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0027_11x9_9x11_12000000_93_0of1g1.manifest.json",0,501]
+{
+  "archive": "rank8_m43_tail__0027_11x9_9x11_12000000_93_0of1g1.tar.zst",
+  "archive_bytes": 83167,
+  "archive_sha256": "6e10b55fa26e3e309aea10a957e13a5ab84f37e48569bbc43de7243dd60d6942",
+  "content_mode_mtime_manifest_sha256": "ddda8a8fe289c9eec6f52ca9c28b09e947eacc63dff2fddd6fe53ba7353fa4b4",
+  "files": 916,
+  "logical_bytes": 141728,
+  "path": "rank8_m43_tail/0027_11x9_9x11_12000000_93_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0027_11x9_9x11_12000000_93_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0027_9x9_9x9_150000_11_0of1g4.manifest.json",0,491]
+{
+  "archive": "rank8_m43_tail__0027_9x9_9x9_150000_11_0of1g4.tar.zst",
+  "archive_bytes": 186405,
+  "archive_sha256": "e3f5d010eaa3c9090e1eb02f849a3b479ce334b216cbb73a451ad52b50c32e36",
+  "content_mode_mtime_manifest_sha256": "ab86bc38aa87b298eecd5e93f2780d03fa46f7645f8f67b0d1053367923146be",
+  "files": 1760,
+  "logical_bytes": 323857,
+  "path": "rank8_m43_tail/0027_9x9_9x9_150000_11_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0027_9x9_9x9_150000_11_0of1g4"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0040_11x9_9x11_25000000_3_0of2g1.manifest.json",0,497]
+{
+  "archive": "rank8_m43_tail__0040_11x9_9x11_25000000_3_0of2g1.tar.zst",
+  "archive_bytes": 18483,
+  "archive_sha256": "47792cc8451de7d79774da26e70c10c2e15b35782e4a092417e20dbac74ded78",
+  "content_mode_mtime_manifest_sha256": "f2e3b883f66d6fcb87bfd4beac61cf1b46c2600eb43072ba7bdfdb082229d61a",
+  "files": 208,
+  "logical_bytes": 32403,
+  "path": "rank8_m43_tail/0040_11x9_9x11_25000000_3_0of2g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0040_11x9_9x11_25000000_3_0of2g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0057_10x10_10x10_850000_93_0of1g4.manifest.json",0,503]
+{
+  "archive": "rank8_m43_tail__0057_10x10_10x10_850000_93_0of1g4.tar.zst",
+  "archive_bytes": 141868,
+  "archive_sha256": "b38362fffebbe95eddcf06fe1b82130a75348506284bf9007849b0f04a5325c0",
+  "content_mode_mtime_manifest_sha256": "868484b113c20d9d7ebb426dfb53d808c0e2e46683371d05f160ac2e1196729e",
+  "files": 1356,
+  "logical_bytes": 253446,
+  "path": "rank8_m43_tail/0057_10x10_10x10_850000_93_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0057_10x10_10x10_850000_93_0of1g4"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0057_11x9_9x11_1500000_8_0of1g2.manifest.json",0,492]
+{
+  "archive": "rank8_m43_tail__0057_11x9_9x11_1500000_8_0of1g2.tar.zst",
+  "archive_bytes": 7804,
+  "archive_sha256": "85474029e25d32506b6d711028c5161cc3bd99dbb1f0e109d731593c6665dc55",
+  "content_mode_mtime_manifest_sha256": "8b591c3e2632a5785489334a0d6535507413e49c73a526419ddd155a717acd72",
+  "files": 88,
+  "logical_bytes": 14596,
+  "path": "rank8_m43_tail/0057_11x9_9x11_1500000_8_0of1g2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0057_11x9_9x11_1500000_8_0of1g2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0057_11x9_9x11_90000000_3_1of2g1.manifest.json",0,497]
+{
+  "archive": "rank8_m43_tail__0057_11x9_9x11_90000000_3_1of2g1.tar.zst",
+  "archive_bytes": 10597,
+  "archive_sha256": "042ab7c65f3f0d19033048aa3ec4613ed317844619b33cc906786f392bd0059c",
+  "content_mode_mtime_manifest_sha256": "93461dfa9dd2b6d0dadf7b88fb2233021c8d1447af10a7a083ea064120eececc",
+  "files": 116,
+  "logical_bytes": 18111,
+  "path": "rank8_m43_tail/0057_11x9_9x11_90000000_3_1of2g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0057_11x9_9x11_90000000_3_1of2g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0106_10x9_10x9_110000_94_0of1.manifest.json",0,491]
+{
+  "archive": "rank8_m43_tail__0106_10x9_10x9_110000_94_0of1.tar.zst",
+  "archive_bytes": 211971,
+  "archive_sha256": "1f76fde556de39907773d80525899b2cec0731b5f882cd187159224d5df016db",
+  "content_mode_mtime_manifest_sha256": "02da98f5e7350eca98e63885bb677cd27934dc1aff4ac00d7fc1f683dbdc0ea3",
+  "files": 1808,
+  "logical_bytes": 422622,
+  "path": "rank8_m43_tail/0106_10x9_10x9_110000_94_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0106_10x9_10x9_110000_94_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0106_10x9_9x10_375000_95_0of1.manifest.json",0,491]
+{
+  "archive": "rank8_m43_tail__0106_10x9_9x10_375000_95_0of1.tar.zst",
+  "archive_bytes": 219195,
+  "archive_sha256": "2e387d8ca3a3fa248b46228782f58003e196181638a17b02dc12eba2b51f0c8f",
+  "content_mode_mtime_manifest_sha256": "6c820d03dad04046683fb0450a594ddfc67a0aa87db3866439cc71b0ef30e65d",
+  "files": 1808,
+  "logical_bytes": 424376,
+  "path": "rank8_m43_tail/0106_10x9_9x10_375000_95_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0106_10x9_9x10_375000_95_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0106_11x9_9x11_180000000_95_0of1g1.manifest.json",0,502]
+{
+  "archive": "rank8_m43_tail__0106_11x9_9x11_180000000_95_0of1g1.tar.zst",
+  "archive_bytes": 9547,
+  "archive_sha256": "6ab074c66bf419548f8cbe85faa328b8d7ece360d8a4445e95dcc4b2259ab010",
+  "content_mode_mtime_manifest_sha256": "72467c895500ad10d7527b813ccb935beb2ada2cf0a43a78779298c8a6510ed8",
+  "files": 100,
+  "logical_bytes": 16238,
+  "path": "rank8_m43_tail/0106_11x9_9x11_180000000_95_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0106_11x9_9x11_180000000_95_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0106_9x9_9x9_185000_94_0of1.manifest.json",0,484]
+{
+  "archive": "rank8_m43_tail__0106_9x9_9x9_185000_94_0of1.tar.zst",
+  "archive_bytes": 103164,
+  "archive_sha256": "1e3e592c6928811384c4f0c4b6a51b5fc958c21921751b9c3c5a827b349a05ff",
+  "content_mode_mtime_manifest_sha256": "241c518841654d74570de5acf68b9f94372a3bf43127bedacbc4deaaba31c254",
+  "files": 836,
+  "logical_bytes": 193506,
+  "path": "rank8_m43_tail/0106_9x9_9x9_185000_94_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0106_9x9_9x9_185000_94_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0127dim_10x10_10x10_1200000_97_0of1g3.manifest.json",0,515]
+{
+  "archive": "rank8_m43_tail__0127dim_10x10_10x10_1200000_97_0of1g3.tar.zst",
+  "archive_bytes": 158473,
+  "archive_sha256": "c55808b6613f95d708d346af27001de68cb3c25a59a13e359dc250ebc395e5cf",
+  "content_mode_mtime_manifest_sha256": "51ec8b551a3ac25a7113ec2958508e3d5ba5d339f201a4d5a27040ba31e97286",
+  "files": 1524,
+  "logical_bytes": 288497,
+  "path": "rank8_m43_tail/0127dim_10x10_10x10_1200000_97_0of1g3",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0127dim_10x10_10x10_1200000_97_0of1g3"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0127dim_10x10_10x10_1900000_96_0of1g2.manifest.json",0,515]
+{
+  "archive": "rank8_m43_tail__0127dim_10x10_10x10_1900000_96_0of1g2.tar.zst",
+  "archive_bytes": 233713,
+  "archive_sha256": "2629a59639ba56f61e150786e468f95677d65f23868c4a135e95a111e7cd5b8e",
+  "content_mode_mtime_manifest_sha256": "66f282a9fb58d67e1cef254dc6f9621b41057b916c5ca623fc7e6cdc8303e826",
+  "files": 2284,
+  "logical_bytes": 406437,
+  "path": "rank8_m43_tail/0127dim_10x10_10x10_1900000_96_0of1g2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0127dim_10x10_10x10_1900000_96_0of1g2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0214_10x10_10x10_3500000_97_0of2g1.manifest.json",0,506]
+{
+  "archive": "rank8_m43_tail__0214_10x10_10x10_3500000_97_0of2g1.tar.zst",
+  "archive_bytes": 131215,
+  "archive_sha256": "8a0c771763d0c7e22f182b3637beca1ff30b2a8a91b95fca135ab1968fe2645e",
+  "content_mode_mtime_manifest_sha256": "40cf90815b367b22106f2821754f6a4db5f097bac570112b7fdf3b46fcd2ecb5",
+  "files": 1368,
+  "logical_bytes": 228187,
+  "path": "rank8_m43_tail/0214_10x10_10x10_3500000_97_0of2g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0214_10x10_10x10_3500000_97_0of2g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0214_10x10_10x10_4000000_96_1of2g1.manifest.json",0,506]
+{
+  "archive": "rank8_m43_tail__0214_10x10_10x10_4000000_96_1of2g1.tar.zst",
+  "archive_bytes": 124546,
+  "archive_sha256": "b913815ee7baf7e64c9f82d5e466dad37ebe0a84df84bcb11d4bdd98b7469c1c",
+  "content_mode_mtime_manifest_sha256": "34efc3f092ee6e56279ee6071d7ea0c761b89ded21b4ca811da620d1768735be",
+  "files": 1296,
+  "logical_bytes": 216600,
+  "path": "rank8_m43_tail/0214_10x10_10x10_4000000_96_1of2g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0214_10x10_10x10_4000000_96_1of2g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0227_10x10_10x10_6500000_106_0of3g1.manifest.json",0,507]
+{
+  "archive": "rank8_m43_tail__0227_10x10_10x10_6500000_106_0of3g1.tar.zst",
+  "archive_bytes": 72999,
+  "archive_sha256": "680d5d0a308db8fe8c8c5e445eff14b174223d0bfa162d01e752c38e78961d68",
+  "content_mode_mtime_manifest_sha256": "498861062ae2771a15bd09224fad70ca2f682a7aa4958d84a025f816a1f5b3b0",
+  "files": 764,
+  "logical_bytes": 134285,
+  "path": "rank8_m43_tail/0227_10x10_10x10_6500000_106_0of3g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0227_10x10_10x10_6500000_106_0of3g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0227_10x10_10x10_7500000_108_1of3g1.manifest.json",0,507]
+{
+  "archive": "rank8_m43_tail__0227_10x10_10x10_7500000_108_1of3g1.tar.zst",
+  "archive_bytes": 77072,
+  "archive_sha256": "d0acab30b2427136b9ccc97f0574eb111d03b22aba8245b69a36c4da14ff91cc",
+  "content_mode_mtime_manifest_sha256": "59a06d11b9291443afa66a9695a590685cc7de9303bd37df19a19d40e2c672ef",
+  "files": 764,
+  "logical_bytes": 141818,
+  "path": "rank8_m43_tail/0227_10x10_10x10_7500000_108_1of3g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0227_10x10_10x10_7500000_108_1of3g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0227_10x9_9x10_950000_104_1of3g1.manifest.json",0,500]
+{
+  "archive": "rank8_m43_tail__0227_10x9_9x10_950000_104_1of3g1.tar.zst",
+  "archive_bytes": 373830,
+  "archive_sha256": "58510bd7ff0e260f3822a1c5710ea92ac52f1aeeb2659e119d7fb591620eb997",
+  "content_mode_mtime_manifest_sha256": "32a995509166341298008966eaa2b44fd47c1970f4857f34519ef2361f6ee837",
+  "files": 3820,
+  "logical_bytes": 667052,
+  "path": "rank8_m43_tail/0227_10x9_9x10_950000_104_1of3g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0227_10x9_9x10_950000_104_1of3g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0257bs107_10x10_10x10_9000000_107_0of1g1.manifest.json",0,524]
+{
+  "archive": "rank8_m43_tail__0257bs107_10x10_10x10_9000000_107_0of1g1.tar.zst",
+  "archive_bytes": 102421,
+  "archive_sha256": "37fef680e4a0c854e956d2bb384ecf188046bd1d96316797650bd3be167609e4",
+  "content_mode_mtime_manifest_sha256": "b3b3a4d8d64bf7ca11359787543190aa14a5bdc5d01192c0a7c437ad2bc3dfe6",
+  "files": 1004,
+  "logical_bytes": 186063,
+  "path": "rank8_m43_tail/0257bs107_10x10_10x10_9000000_107_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0257bs107_10x10_10x10_9000000_107_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0257bs108_10x10_10x10_9000000_108_0of1g1.manifest.json",0,522]
+{
+  "archive": "rank8_m43_tail__0257bs108_10x10_10x10_9000000_108_0of1g1.tar.zst",
+  "archive_bytes": 68407,
+  "archive_sha256": "a3b8d9dd19272392cd2fd1625f88bd1544c1243b30abfde34ba1602048072c70",
+  "content_mode_mtime_manifest_sha256": "c34329d04ed046c29dfb1a59818f31fc70d4e723551f75540b3a57240f2b8763",
+  "files": 672,
+  "logical_bytes": 124404,
+  "path": "rank8_m43_tail/0257bs108_10x10_10x10_9000000_108_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0257bs108_10x10_10x10_9000000_108_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0257rb1110d9_10x9_9x10_2300000_125_0of1g1.manifest.json",0,524]
+{
+  "archive": "rank8_m43_tail__0257rb1110d9_10x9_9x10_2300000_125_0of1g1.tar.zst",
+  "archive_bytes": 15123,
+  "archive_sha256": "47655bcc643255d3fb1db7bb7c2da8bfc9abf5190a8f16cee32a25fd33dea68c",
+  "content_mode_mtime_manifest_sha256": "b1ef3362a5230dea2db296c5a1ac1659e70697ade89d12a68c2d7589519d7d30",
+  "files": 152,
+  "logical_bytes": 29449,
+  "path": "rank8_m43_tail/0257rb1110d9_10x9_9x10_2300000_125_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0257rb1110d9_10x9_9x10_2300000_125_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0257rb1310d9_10x9_9x10_2300000_123_0of1g1.manifest.json",0,527]
+{
+  "archive": "rank8_m43_tail__0257rb1310d9_10x9_9x10_2300000_123_0of1g1.tar.zst",
+  "archive_bytes": 229297,
+  "archive_sha256": "67252e057c9d4463f9a7201e590585c2283b87385239858406fdc98edd604aff",
+  "content_mode_mtime_manifest_sha256": "0eaeeaa92b58ad3998f4ad466673beb82fbffc76d04acf92b9f737ff6fb4b905",
+  "files": 2212,
+  "logical_bytes": 420451,
+  "path": "rank8_m43_tail/0257rb1310d9_10x9_9x10_2300000_123_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0257rb1310d9_10x9_9x10_2300000_123_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0327sj140_10x10_10x10_27000000_140_0of1g1.manifest.json",0,524]
+{
+  "archive": "rank8_m43_tail__0327sj140_10x10_10x10_27000000_140_0of1g1.tar.zst",
+  "archive_bytes": 15825,
+  "archive_sha256": "3e53e46dc68297beacbd689703a4801d7e10e2b5287a70123f276238abe1dec4",
+  "content_mode_mtime_manifest_sha256": "b397bd2a84ae7014a614885f098226131fd67f67ed4d9fe269e22955e8ac506d",
+  "files": 144,
+  "logical_bytes": 30579,
+  "path": "rank8_m43_tail/0327sj140_10x10_10x10_27000000_140_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0327sj140_10x10_10x10_27000000_140_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0327sj147_10x10_10x10_27000000_147_0of1g1.manifest.json",0,524]
+{
+  "archive": "rank8_m43_tail__0327sj147_10x10_10x10_27000000_147_0of1g1.tar.zst",
+  "archive_bytes": 25063,
+  "archive_sha256": "00749812d736b020ef53430bd3fab9ead693bd669137d4395a07d8fe4ddcbda6",
+  "content_mode_mtime_manifest_sha256": "92441a6f4e8990c9efcb18c42431172a5e960205891a997abff8b270c2548470",
+  "files": 236,
+  "logical_bytes": 49972,
+  "path": "rank8_m43_tail/0327sj147_10x10_10x10_27000000_147_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0327sj147_10x10_10x10_27000000_147_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0327sj148_10x10_10x10_27000000_148_0of1g1.manifest.json",0,524]
+{
+  "archive": "rank8_m43_tail__0327sj148_10x10_10x10_27000000_148_0of1g1.tar.zst",
+  "archive_bytes": 13294,
+  "archive_sha256": "124bb12ba63b3f72ff3c69d3b33399261b5e478f20b968864c59c9aa9f289731",
+  "content_mode_mtime_manifest_sha256": "c0e043177586439e439860d0b364245fe20417cac40b87f2d40daf8fed6ebf68",
+  "files": 120,
+  "logical_bytes": 25601,
+  "path": "rank8_m43_tail/0327sj148_10x10_10x10_27000000_148_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0327sj148_10x10_10x10_27000000_148_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__0357sh99t0m139p0of3_9x9_9x9_5200000_139_0of1g1.manifest.json",0,539]
+{
+  "archive": "rank8_m43_tail__0357sh99t0m139p0of3_9x9_9x9_5200000_139_0of1g1.tar.zst",
+  "archive_bytes": 17620,
+  "archive_sha256": "f790493bece1ef8816aa09c9b45eae6d7baf0bea58cbdd4c77218b073aa79d27",
+  "content_mode_mtime_manifest_sha256": "17b543e8347a28ef11532c6819659ff6ac01e1aaf75fdf3367c9cec1850ba78c",
+  "files": 160,
+  "logical_bytes": 33447,
+  "path": "rank8_m43_tail/0357sh99t0m139p0of3_9x9_9x9_5200000_139_0of1g1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/0357sh99t0m139p0of3_9x9_9x9_5200000_139_0of1g1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2327_11x10_11x10_180000_3_0of2.manifest.json",0,491]
+{
+  "archive": "rank8_m43_tail__2327_11x10_11x10_180000_3_0of2.tar.zst",
+  "archive_bytes": 20968,
+  "archive_sha256": "1fc979867e7e5fbde699454a69d3024525b931be3174c7f6e345c3d7b8a3b087",
+  "content_mode_mtime_manifest_sha256": "5c6b1c508d504ffd4aabb424a3003e78db6e4027e9a9dab25fb49ca4f319f234",
+  "files": 188,
+  "logical_bytes": 42799,
+  "path": "rank8_m43_tail/2327_11x10_11x10_180000_3_0of2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2327_11x10_11x10_180000_3_0of2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2327_11x10_11x10_180000_3_1of2.manifest.json",0,491]
+{
+  "archive": "rank8_m43_tail__2327_11x10_11x10_180000_3_1of2.tar.zst",
+  "archive_bytes": 18815,
+  "archive_sha256": "abc9dbc54190efb2f57a1d51b83f9a7bf89e9a30b9673a7134c5b9ce15f4683d",
+  "content_mode_mtime_manifest_sha256": "dfc367542e9b4a44ce67107d2050981649573aa8b7881a172d9c54ce8bc74d00",
+  "files": 168,
+  "logical_bytes": 38423,
+  "path": "rank8_m43_tail/2327_11x10_11x10_180000_3_1of2",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2327_11x10_11x10_180000_3_1of2"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2332_11x10_10x11_250000_3_0of1.manifest.json",0,489]
+{
+  "archive": "rank8_m43_tail__2332_11x10_10x11_250000_3_0of1.tar.zst",
+  "archive_bytes": 7577,
+  "archive_sha256": "0be1271d7a0f43d430e5840712f4c3995240a27956643b768e3b614f77646871",
+  "content_mode_mtime_manifest_sha256": "4792ac28bc88c479a5f555ac46cd7fea73f1b8f70e11eabd37464b98c8cd2908",
+  "files": 64,
+  "logical_bytes": 14777,
+  "path": "rank8_m43_tail/2332_11x10_10x11_250000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2332_11x10_10x11_250000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2332_11x9_11x9_40000_3_0of1.manifest.json",0,485]
+{
+  "archive": "rank8_m43_tail__2332_11x9_11x9_40000_3_0of1.tar.zst",
+  "archive_bytes": 163473,
+  "archive_sha256": "71f9b5a9d67f424091a7c1109610b8d9da1b83467867de3f253826be7ef7f524",
+  "content_mode_mtime_manifest_sha256": "9782d1d17c939666387edabc206e1d484a457d72b0055328b176ffff98774d7f",
+  "files": 1436,
+  "logical_bytes": 323730,
+  "path": "rank8_m43_tail/2332_11x9_11x9_40000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2332_11x9_11x9_40000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2339_10x10_10x10_110000_3_0of1.manifest.json",0,494]
+{
+  "archive": "rank8_m43_tail__2339_10x10_10x10_110000_3_0of1.tar.zst",
+  "archive_bytes": 183048,
+  "archive_sha256": "781c0ac7afd23987c4bebf2f22276e4fe5a0fb49820eec4c3f942c4811bd3356",
+  "content_mode_mtime_manifest_sha256": "3f9b2948703c35ba6f4c4e7891266f46d41342c2a1c9d174d091fc1e91b802df",
+  "files": 1552,
+  "logical_bytes": 353964,
+  "path": "rank8_m43_tail/2339_10x10_10x10_110000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2339_10x10_10x10_110000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2339_10x9_10x9_80000_3_0of1.manifest.json",0,485]
+{
+  "archive": "rank8_m43_tail__2339_10x9_10x9_80000_3_0of1.tar.zst",
+  "archive_bytes": 345312,
+  "archive_sha256": "e735568442c6981542f3fbc81a0a1f186aa2f9243aaa08bfc947d423ea9bd138",
+  "content_mode_mtime_manifest_sha256": "fb96ef0a6a68d76809c797b69432ed0a7d9ea7e4f60d76f1deaae5dd36bb7b63",
+  "files": 2884,
+  "logical_bytes": 651395,
+  "path": "rank8_m43_tail/2339_10x9_10x9_80000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2339_10x9_10x9_80000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2339_11x9_11x9_450000_3_0of1.manifest.json",0,486]
+{
+  "archive": "rank8_m43_tail__2339_11x9_11x9_450000_3_0of1.tar.zst",
+  "archive_bytes": 82869,
+  "archive_sha256": "da9cb2fb010c87dbee8c52d1aba871360ec5f3b4250237144b3ca1a2f91c539e",
+  "content_mode_mtime_manifest_sha256": "f197550df958532094b913edee901f7f264bd6eb5f84b2b705bbba9347266903",
+  "files": 708,
+  "logical_bytes": 161774,
+  "path": "rank8_m43_tail/2339_11x9_11x9_450000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2339_11x9_11x9_450000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2339_9x9_9x9_60000_3_0of1.manifest.json",0,479]
+{
+  "archive": "rank8_m43_tail__2339_9x9_9x9_60000_3_0of1.tar.zst",
+  "archive_bytes": 127196,
+  "archive_sha256": "70fb90e3e7eb16bfa3c2532fb71225550c7b08681c5e7c1a00f82dc70e834a24",
+  "content_mode_mtime_manifest_sha256": "1846a1ce23365ef84771a77f7070bd828f45197c2e493292b38c5d95833664ea",
+  "files": 1072,
+  "logical_bytes": 237942,
+  "path": "rank8_m43_tail/2339_9x9_9x9_60000_3_0of1",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2339_9x9_9x9_60000_3_0of1"
+}
+
+@NMF_END
+@NMF_TEXT	["nmf_verified_capsules/rank8_m43_tail__2357_11x9_9x11_350000_3_0of1g4.manifest.json",0,492]
+{
+  "archive": "rank8_m43_tail__2357_11x9_9x11_350000_3_0of1g4.tar.zst",
+  "archive_bytes": 98083,
+  "archive_sha256": "ceb0902b5b7255b1937ead41f067fb98be56e8a24135ca4301df8196bdfa41e8",
+  "content_mode_mtime_manifest_sha256": "c791190e274690590b18b7b7e0595ab96613bc208733926d7ce9451b0f9696db",
+  "files": 972,
+  "logical_bytes": 181044,
+  "path": "rank8_m43_tail/2357_11x9_9x11_350000_3_0of1g4",
+  "replica": "/tmp/euler_nmf_proof_cache/cold/rank8_m43_tail/2357_11x9_9x11_350000_3_0of1g4"
+}
+
+@NMF_END

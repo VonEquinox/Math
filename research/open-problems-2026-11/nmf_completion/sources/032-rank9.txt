@@ -1,0 +1,1967 @@
+NMF plain-text source / data volume: rank9
+@NMF_TEXT	["thin_three_fan_49.py",0,6480]
+"""Exact signed multiplicity refinement at triple-thin interface. Join all three supplying stars' (count, true unique singleton count, positive NOT-singleton count) at each peer degree; candidate central marks constrain every peer atom."""
+from thin_three_star_49 import *
+from collections import defaultdict
+@cache
+def sigdiagrams(N):
+ Z=[]
+ def rec(cnt,m):
+  if len(cnt)<6:
+   for k in range(m+1):rec(cnt+(k,),m-k)
+   return
+  C=cnt+(m,);inc=tuple(sum(C[h-1]for h in range(1,8)if h>>i&1)for i in range(3));ov=tuple(sum(C[h-1]for h in range(1,8)if (h>>i&1)and(h>>j&1))for i,j in((0,1),(0,2),(1,2)))
+  base=tuple(8*inc[i]+C[(1<<i)-1]for i in range(3));Z.append((base,ov,C))
+ rec((),N);return tuple(sorted(Z,key=lambda a:(sum(a[0]),a)))
+@cache
+def distrib(C,sm,mark):
+ # Only ONE common observed positive with no mismatch permits a proportional merge, so such sign atoms cannot occur anywhere in the minimum pattern.
+ V={(0,0,0)}
+ for S in (3,5,6,7):
+  if not C[S-1]:continue
+  choices=[]
+  for z in range(8):
+   if z&~S:continue
+   if (z^(sm&S))==0 and (z&sm).bit_count()<2:continue
+   if mark>=0:
+    if S>>mark&1:
+     if z>>mark&1 and not(z&~(1<<mark)):continue
+    elif not(z&~sm):continue
+   choices.append(tuple((z>>i)&1 for i in range(3)))
+  if not choices:return ()
+  for _ in range(C[S-1]):V={(u+a,v+b,w+c)for u,v,w in V for a,b,c in choices}
+ return tuple(sorted(V))
+def sigbank(y,x,q,p,d,O,F):
+ cs=Counter(y);cs[3]-=1;xo=list(x);xo.remove(d);xo=tuple(xo);root=[{},{}];cache={}
+ for n in product(*(range(min(d-1,cs[v])+1)for v in F)):
+  if sum(n)!=d-1 or sum(t*(v-1)for t,v in zip(n,F))+2<p-1:continue
+  fixed=[v for f,v in enumerate(F)for _ in range(cs[v]-n[f])];cls={tuple(sorted((a,b))):0 for a in F for b in F}
+  for t in product(*(range(h+1)for h in n)):
+   for s in (0,1):
+    if not s+sum(t):continue
+    verts=((3,s),)+tuple((v,b)for v,t0,n0 in zip(F,t,n)for b in [1]*t0+[0]*(n0-t0));sg=tuple(b for _,b in verts);eg,_,_=catalogue(sg);gg,_=possible(9,49,d,verts,cls,O.get(d),fixed,xo,q-9,K,False)
+    for G in gg:
+     protected=set()
+     if q==10 and s and any((not j or not k)and(G>>e&1)for e,(j,k)in enumerate(eg)):
+      protected={k if sg[k]else j for e,(j,k)in enumerate(eg)if(G>>e&1)}-{0}
+     pc=Counter(verts[k][0]for k in protected)
+     ars=Counter(verts[j if k==0 else k][0]for e,(j,k)in enumerate(eg)if G>>e&1 and(j==0 or k==0));sub=tuple(ars[v]for v in F);z=root[s]
+     for i in range(len(F)):
+      tt=t[i]-(1-s)*sub[i];assert 0<=tt<=n[i]-sub[i];z=z.setdefault(8*n[i]+sub[i],{}).setdefault((tt,pc[F[i]]),{})
+     z['uniq']=sum(sub)
+ return root
+def choose(y,x,O,req,tr):
+ q,p=len(y),len(x);cs=Counter(y);cs[3]-=1;F=tuple(sorted(cs,key=lambda u:(-cs[u],u)));ds=tuple(sorted(set(x)));Sbank={d:sigbank(y,x,q,p,d,O,F)for d in ds};stat=Counter()
+ for de in combinations_with_replacement(ds,3):
+  if any(de.count(a)>x.count(a)for a in de)or sum(d-1 for d in de)<q-1:continue
+  bound=tuple(min(de[i],de[j],*([99]+[d-req[d][tr]for d in(de[i],de[j])if d in req]))-1 for i,j in((0,1),(0,2),(1,2)))
+  for sm in range(1,8):
+   s=tuple((sm>>i)&1 for i in range(3));B=[Sbank[d][v]for d,v in zip(de,s)]
+   if not all(B):continue
+   for mark in ([i for i in range(3)if s[i]]if q==10 else[-1]):
+    def rec(k,U,ov):
+     stat['blocks']+=1
+     if k==len(F):
+      if q==10 and any(i!=mark and s[i]and U[i]['uniq']for i in range(3)):return False
+      if any(not w and s[i]==s[j]for w,(i,j)in zip(ov,((0,1),(0,2),(1,2)))):return False
+      # Other critical shore p==10: two donor leaves anchored at center T via a third zero donor need at least two MORE mutual observations.
+      if p==10:
+       O2=[[0]*3 for _ in range(3)]
+       for w,(i,j)in zip(ov,((0,1),(0,2),(1,2))):O2[i][j]=O2[j][i]=w
+       pos=[i for i in range(3)if s[i]and any(not s[k]and not O2[i][k]for k in range(3))]
+       if any(O2[i][j]<2 for i,j in combinations(pos,2)):return False
+      return True
+     for base,dd,C in sigdiagrams(cs[F[k]]):
+      if any(b not in z for b,z in zip(base,U)):continue
+      v=tuple(i+j for i,j in zip(ov,dd))
+      if any(u>h for u,h in zip(v,bound)):continue
+      if q==10 and any(C[(1<<i)-1]and s[i]and i!=mark for i in range(3)):continue
+      # If the target has no observed chosen mark in a singleton, its peer sign must be + there even before filling other coordinates.
+      # Singleton sign is forced opposite s_i; the preceding check imposes this for every nonmarked positive s_i.
+      V=[z[b]for z,b in zip(U,base)]
+      for t in distrib(C,sm,mark):
+       opts=[[n for (m,n)in o if m==ti and (not n or C[6]>=n and (sm&~(1<<ii)) and ii==mark)]for ii,(ti,o)in enumerate(zip(t,V))]
+       for nn in product(*opts):
+        # Each protected peer has all THREE contacts including the target mark, plus a positive residual on a distinct coordinate where tau can be smaller. Marginal-only upper bound treats as independent when in doubt.
+        if any(n>min(sum(t)-t[j],sum(t[i]for i in range(3)if i!=j and any(((sm>>h)&1)for h in range(3)if h!=i and h!=j)))for j,n in enumerate(nn)):continue
+        if rec(k+1,[o[ti,n]for o,ti,n in zip(V,t,nn)],v):return True
+     return False
+    if rec(0,B,(0,0,0)):return True,stat
+ return False,stat
+def main(cut,p,J,limit=9999):
+ old=digest(loadz(W/'r949_joint_certificate_0957_1014.json.gz')['strict'])|digest(loadz(W/'r949_small_extra_1027_1049.json.gz'));V=frontier(cut);O=op(cut);E=Defect(cut);out=D/f'r949_threefan_{cut}';out.mkdir(exist_ok=True);C=Counter()
+ def k(z):a,b=z;ds=a+b;return(len(set(ds)),not(a.count(3)>=2 and b.count(3)>=2),max(len(a),len(b)),z)
+ todo=sorted((z for z in V if len(z[1])<=11 and z not in old and 3 in z[0]+z[1]and good(cut,z,O)),key=k)
+ for j,(a,b)in enumerate(todo):
+  if j%J!=p or j//J>=limit:continue
+  f=out/f'{j}.json'
+  if f.exists():C['cached']+=1;continue
+  data=E.data(a,b);w=['unavailable']if data is None else[];work=0
+  if data:
+   ot,rr=data
+   order=sorted([i for i,q in enumerate((a,b))if 3 in q],key=lambda i:(len((a,b)[i]),-(a,b)[i].count(3)))
+   for tr in order:
+    y,x=(a,b)if not tr else(b,a);yes,zz=choose(y,x,ot,rr,1-tr);work+=zz['blocks']
+    if not yes:w=[tr,work];break
+  if w:f.write_text(json.dumps({'a':a,'b':b,'candidate':w},separators=(',',':'))+'\n')
+  C['strict'if w else'open']+=1
+  if w or j//J%5==0:print('signed three',j,'excluded'if w else'open',work,dict(C),flush=True)
+ print('DONE signed three',p,J,len(todo),dict(C),flush=True)
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),*(map(int,sys.argv[4:])))
+
+@NMF_END
+@NMF_TEXT	["thin_three_fan_exact_49.py",0,6549]
+from three_fan_atom_capacity import options as fanoptions
+"""Exact signed multiplicity refinement at triple-thin interface. Join all three supplying stars' (count, true unique singleton count, positive NOT-singleton count) at each peer degree; candidate central marks constrain every peer atom."""
+from thin_three_star_49 import *
+from collections import defaultdict
+@cache
+def sigdiagrams(N):
+ Z=[]
+ def rec(cnt,m):
+  if len(cnt)<6:
+   for k in range(m+1):rec(cnt+(k,),m-k)
+   return
+  C=cnt+(m,);inc=tuple(sum(C[h-1]for h in range(1,8)if h>>i&1)for i in range(3));ov=tuple(sum(C[h-1]for h in range(1,8)if (h>>i&1)and(h>>j&1))for i,j in((0,1),(0,2),(1,2)))
+  base=tuple(8*inc[i]+C[(1<<i)-1]for i in range(3));Z.append((base,ov,C))
+ rec((),N);return tuple(sorted(Z,key=lambda a:(sum(a[0]),a)))
+@cache
+def distrib(C,sm,mark):
+ # Only ONE common observed positive with no mismatch permits a proportional merge, so such sign atoms cannot occur anywhere in the minimum pattern.
+ V={(0,0,0)}
+ for S in (3,5,6,7):
+  if not C[S-1]:continue
+  choices=[]
+  for z in range(8):
+   if z&~S:continue
+   if (z^(sm&S))==0 and (z&sm).bit_count()<2:continue
+   if mark>=0:
+    if S>>mark&1:
+     if z>>mark&1 and not(z&~(1<<mark)):continue
+    elif not(z&~sm):continue
+   choices.append(tuple((z>>i)&1 for i in range(3)))
+  if not choices:return ()
+  for _ in range(C[S-1]):V={(u+a,v+b,w+c)for u,v,w in V for a,b,c in choices}
+ return tuple(sorted(V))
+def sigbank(y,x,q,p,d,O,F):
+ cs=Counter(y);cs[3]-=1;xo=list(x);xo.remove(d);xo=tuple(xo);root=[{},{}];cache={}
+ for n in product(*(range(min(d-1,cs[v])+1)for v in F)):
+  if sum(n)!=d-1 or sum(t*(v-1)for t,v in zip(n,F))+2<p-1:continue
+  fixed=[v for f,v in enumerate(F)for _ in range(cs[v]-n[f])];cls={tuple(sorted((a,b))):0 for a in F for b in F}
+  for t in product(*(range(h+1)for h in n)):
+   for s in (0,1):
+    if not s+sum(t):continue
+    verts=((3,s),)+tuple((v,b)for v,t0,n0 in zip(F,t,n)for b in [1]*t0+[0]*(n0-t0));sg=tuple(b for _,b in verts);eg,_,_=catalogue(sg);gg,_=possible(9,49,d,verts,cls,O.get(d),fixed,xo,q-9,K,False)
+    for G in gg:
+     protected=set()
+     if q==10 and s and any((not j or not k)and(G>>e&1)for e,(j,k)in enumerate(eg)):
+      protected={k if sg[k]else j for e,(j,k)in enumerate(eg)if(G>>e&1)}-{0}
+     pc=Counter(verts[k][0]for k in protected)
+     ars=Counter(verts[j if k==0 else k][0]for e,(j,k)in enumerate(eg)if G>>e&1 and(j==0 or k==0));sub=tuple(ars[v]for v in F);z=root[s]
+     for i in range(len(F)):
+      tt=t[i]-(1-s)*sub[i];assert 0<=tt<=n[i]-sub[i];z=z.setdefault(8*n[i]+sub[i],{}).setdefault((tt,pc[F[i]]),{})
+     z['uniq']=sum(sub)
+ return root
+def choose(y,x,O,req,tr):
+ q,p=len(y),len(x);cs=Counter(y);cs[3]-=1;F=tuple(sorted(cs,key=lambda u:(-cs[u],u)));ds=tuple(sorted(set(x)));Sbank={d:sigbank(y,x,q,p,d,O,F)for d in ds};stat=Counter()
+ for de in combinations_with_replacement(ds,3):
+  if any(de.count(a)>x.count(a)for a in de)or sum(d-1 for d in de)<q-1:continue
+  bound=tuple(min(de[i],de[j],*([99]+[d-req[d][tr]for d in(de[i],de[j])if d in req]))-1 for i,j in((0,1),(0,2),(1,2)))
+  for sm in range(1,8):
+   s=tuple((sm>>i)&1 for i in range(3));B=[Sbank[d][v]for d,v in zip(de,s)]
+   if not all(B):continue
+   for mark in ([i for i in range(3)if s[i]]if q==10 else[-1]):
+    def rec(k,U,ov):
+     stat['blocks']+=1
+     if k==len(F):
+      if q==10 and any(i!=mark and s[i]and U[i]['uniq']for i in range(3)):return False
+      if any(not w and s[i]==s[j]for w,(i,j)in zip(ov,((0,1),(0,2),(1,2)))):return False
+      # Other critical shore p==10: two donor leaves anchored at center T via a third zero donor need at least two MORE mutual observations.
+      if p==10:
+       O2=[[0]*3 for _ in range(3)]
+       for w,(i,j)in zip(ov,((0,1),(0,2),(1,2))):O2[i][j]=O2[j][i]=w
+       pos=[i for i in range(3)if s[i]and any(not s[k]and not O2[i][k]for k in range(3))]
+       if any(O2[i][j]<2 for i,j in combinations(pos,2)):return False
+      return True
+     for base,dd,C in sigdiagrams(cs[F[k]]):
+      if any(b not in z for b,z in zip(base,U)):continue
+      v=tuple(i+j for i,j in zip(ov,dd))
+      if any(u>h for u,h in zip(v,bound)):continue
+      if q==10 and any(C[(1<<i)-1]and s[i]and i!=mark for i in range(3)):continue
+      # If the target has no observed chosen mark in a singleton, its peer sign must be + there even before filling other coordinates.
+      # Singleton sign is forced opposite s_i; the preceding check imposes this for every nonmarked positive s_i.
+      V=[z[b]for z,b in zip(U,base)]
+      for t,cap in fanoptions(C,sm,mark):
+       opts=[[n for (m,n)in o if m==ti and (not n or cap>=n and (sm&~(1<<ii)) and ii==mark)]for ii,(ti,o)in enumerate(zip(t,V))]
+       for nn in product(*opts):
+        # Each protected peer has all THREE contacts including the target mark, plus a positive residual on a distinct coordinate where tau can be smaller. Marginal-only upper bound treats as independent when in doubt.
+        if any(n>min(sum(t)-t[j],sum(t[i]for i in range(3)if i!=j and any(((sm>>h)&1)for h in range(3)if h!=i and h!=j)))for j,n in enumerate(nn)):continue
+        if rec(k+1,[o[ti,n]for o,ti,n in zip(V,t,nn)],v):return True
+     return False
+    if rec(0,B,(0,0,0)):return True,stat
+ return False,stat
+def main(cut,p,J,limit=9999):
+ old=digest(loadz(W/'r949_joint_certificate_0957_1014.json.gz')['strict'])|digest(loadz(W/'r949_small_extra_1027_1049.json.gz'));V=frontier(cut);O=op(cut);E=Defect(cut);out=D/f'r949_threefanexact_{cut}';out.mkdir(exist_ok=True);C=Counter()
+ def k(z):a,b=z;ds=a+b;return(len(set(ds)),not(a.count(3)>=2 and b.count(3)>=2),max(len(a),len(b)),z)
+ todo=sorted((z for z in V if len(z[1])<=11 and z not in old and 3 in z[0]+z[1]and good(cut,z,O)),key=k)
+ for j,(a,b)in enumerate(todo):
+  if j%J!=p or j//J>=limit:continue
+  f=out/f'{j}.json'
+  if f.exists():C['cached']+=1;continue
+  data=E.data(a,b);w=['unavailable']if data is None else[];work=0
+  if data:
+   ot,rr=data
+   order=sorted([i for i,q in enumerate((a,b))if 3 in q],key=lambda i:(len((a,b)[i]),-(a,b)[i].count(3)))
+   for tr in order:
+    y,x=(a,b)if not tr else(b,a);yes,zz=choose(y,x,ot,rr,1-tr);work+=zz['blocks']
+    if not yes:w=[tr,work];break
+  if w:f.write_text(json.dumps({'a':a,'b':b,'candidate':w},separators=(',',':'))+'\n')
+  C['strict'if w else'open']+=1
+  if w or j//J%5==0:print('signed three',j,'excluded'if w else'open',work,dict(C),flush=True)
+ print('DONE signed three',p,J,len(todo),dict(C),flush=True)
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),*(map(int,sys.argv[4:])))
+
+@NMF_END
+@NMF_TEXT	["thin_three_signed_49.py",0,5729]
+"""Exact signed multiplicity refinement at triple-thin interface. Join all three supplying stars' (count, true unique singleton count, positive NOT-singleton count) at each peer degree; candidate central marks constrain every peer atom."""
+from thin_three_star_49 import *
+from collections import defaultdict
+@cache
+def sigdiagrams(N):
+ Z=[]
+ def rec(cnt,m):
+  if len(cnt)<6:
+   for k in range(m+1):rec(cnt+(k,),m-k)
+   return
+  C=cnt+(m,);inc=tuple(sum(C[h-1]for h in range(1,8)if h>>i&1)for i in range(3));ov=tuple(sum(C[h-1]for h in range(1,8)if (h>>i&1)and(h>>j&1))for i,j in((0,1),(0,2),(1,2)))
+  base=tuple(8*inc[i]+C[(1<<i)-1]for i in range(3));Z.append((base,ov,C))
+ rec((),N);return tuple(sorted(Z,key=lambda a:(sum(a[0]),a)))
+@cache
+def distrib(C,sm,mark):
+ # Only ONE common observed positive with no mismatch permits a proportional merge, so such sign atoms cannot occur anywhere in the minimum pattern.
+ V={(0,0,0)}
+ for S in (3,5,6,7):
+  if not C[S-1]:continue
+  choices=[]
+  for z in range(8):
+   if z&~S:continue
+   if (z^(sm&S))==0 and (z&sm).bit_count()<2:continue
+   if mark>=0:
+    if S>>mark&1:
+     if z>>mark&1 and not(z&~(1<<mark)):continue
+    elif not(z&~sm):continue
+   choices.append(tuple((z>>i)&1 for i in range(3)))
+  if not choices:return ()
+  for _ in range(C[S-1]):V={(u+a,v+b,w+c)for u,v,w in V for a,b,c in choices}
+ return tuple(sorted(V))
+def sigbank(y,x,q,p,d,O,F):
+ cs=Counter(y);cs[3]-=1;xo=list(x);xo.remove(d);xo=tuple(xo);root=[{},{}];cache={}
+ for n in product(*(range(min(d-1,cs[v])+1)for v in F)):
+  if sum(n)!=d-1 or sum(t*(v-1)for t,v in zip(n,F))+2<p-1:continue
+  fixed=[v for f,v in enumerate(F)for _ in range(cs[v]-n[f])];cls={tuple(sorted((a,b))):0 for a in F for b in F}
+  for t in product(*(range(h+1)for h in n)):
+   for s in (0,1):
+    if not s+sum(t):continue
+    verts=((3,s),)+tuple((v,b)for v,t0,n0 in zip(F,t,n)for b in [1]*t0+[0]*(n0-t0));sg=tuple(b for _,b in verts);eg,_,_=catalogue(sg);gg,_=possible(9,49,d,verts,cls,O.get(d),fixed,xo,q-9,K,False)
+    for G in gg:
+     ars=Counter(verts[j if k==0 else k][0]for e,(j,k)in enumerate(eg)if G>>e&1 and(j==0 or k==0));sub=tuple(ars[v]for v in F);z=root[s]
+     for i in range(len(F)):
+      tt=t[i]-(1-s)*sub[i];assert 0<=tt<=n[i]-sub[i];z=z.setdefault(8*n[i]+sub[i],{}).setdefault(tt,{})
+     z['uniq']=sum(sub)
+ return root
+def choose(y,x,O,req,tr):
+ q,p=len(y),len(x);cs=Counter(y);cs[3]-=1;F=tuple(sorted(cs,key=lambda u:(-cs[u],u)));ds=tuple(sorted(set(x)));Sbank={d:sigbank(y,x,q,p,d,O,F)for d in ds};stat=Counter()
+ for de in combinations_with_replacement(ds,3):
+  if any(de.count(a)>x.count(a)for a in de)or sum(d-1 for d in de)<q-1:continue
+  bound=tuple(min(de[i],de[j],*([99]+[d-req[d][tr]for d in(de[i],de[j])if d in req]))-1 for i,j in((0,1),(0,2),(1,2)))
+  for sm in range(1,8):
+   s=tuple((sm>>i)&1 for i in range(3));B=[Sbank[d][v]for d,v in zip(de,s)]
+   if not all(B):continue
+   for mark in ([i for i in range(3)if s[i]]if q==10 else[-1]):
+    def rec(k,U,ov):
+     stat['blocks']+=1
+     if k==len(F):
+      if q==10 and any(i!=mark and s[i]and U[i]['uniq']for i in range(3)):return False
+      if any(not w and s[i]==s[j]for w,(i,j)in zip(ov,((0,1),(0,2),(1,2)))):return False
+      # Other critical shore p==10: two donor leaves anchored at center T via a third zero donor need at least two MORE mutual observations.
+      if p==10:
+       O2=[[0]*3 for _ in range(3)]
+       for w,(i,j)in zip(ov,((0,1),(0,2),(1,2))):O2[i][j]=O2[j][i]=w
+       pos=[i for i in range(3)if s[i]and any(not s[k]and not O2[i][k]for k in range(3))]
+       if any(O2[i][j]<2 for i,j in combinations(pos,2)):return False
+      return True
+     for base,dd,C in sigdiagrams(cs[F[k]]):
+      if any(b not in z for b,z in zip(base,U)):continue
+      v=tuple(i+j for i,j in zip(ov,dd))
+      if any(u>h for u,h in zip(v,bound)):continue
+      if q==10 and any(C[(1<<i)-1]and s[i]and i!=mark for i in range(3)):continue
+      # If the target has no observed chosen mark in a singleton, its peer sign must be + there even before filling other coordinates.
+      # Singleton sign is forced opposite s_i; the preceding check imposes this for every nonmarked positive s_i.
+      V=[z[b]for z,b in zip(U,base)]
+      for t in distrib(C,sm,mark):
+       if all(m in o for m,o in zip(t,V))and rec(k+1,[o[m]for o,m in zip(V,t)],v):return True
+     return False
+    if rec(0,B,(0,0,0)):return True,stat
+ return False,stat
+def main(cut,p,J,limit=9999):
+ old=digest(loadz(W/'r949_joint_certificate_0957_1014.json.gz')['strict'])|digest(loadz(W/'r949_small_extra_1027_1049.json.gz'));V=frontier(cut);O=op(cut);E=Defect(cut);out=D/f'r949_signedthree_{cut}';out.mkdir(exist_ok=True);C=Counter()
+ def k(z):a,b=z;ds=a+b;return(len(set(ds)),not(a.count(3)>=2 and b.count(3)>=2),max(len(a),len(b)),z)
+ todo=sorted((z for z in V if len(z[1])<=11 and z not in old and 3 in z[0]+z[1]and good(cut,z,O)),key=k)
+ for j,(a,b)in enumerate(todo):
+  if j%J!=p or j//J>=limit:continue
+  f=out/f'{j}.json'
+  if f.exists():C['cached']+=1;continue
+  data=E.data(a,b);w=['unavailable']if data is None else[];work=0
+  if data:
+   ot,rr=data
+   order=sorted([i for i,q in enumerate((a,b))if 3 in q],key=lambda i:(len((a,b)[i]),-(a,b)[i].count(3)))
+   for tr in order:
+    y,x=(a,b)if not tr else(b,a);yes,zz=choose(y,x,ot,rr,1-tr);work+=zz['blocks']
+    if not yes:w=[tr,work];break
+  if w:f.write_text(json.dumps({'a':a,'b':b,'candidate':w},separators=(',',':'))+'\n')
+  C['strict'if w else'open']+=1
+  if w or j//J%5==0:print('signed three',j,'excluded'if w else'open',work,dict(C),flush=True)
+ print('DONE signed three',p,J,len(todo),dict(C),flush=True)
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),*(map(int,sys.argv[4:])))
+
+@NMF_END
+@NMF_TEXT	["thin_three_star_49.py",0,5064]
+"""Exact 3-supplier local interface: a named three-observation line meets peers in 7 nonempty membership types across its three donor stars. Their recorded TRUE unique edges are exactly singleton memberships. Include signs at center, star graph schedulability, donor-donor intersections, and r+1 marked positive constraint. Boolean success only leaves candidate open."""
+from itertools import product,combinations,combinations_with_replacement
+from collections import Counter
+from functools import cache
+from pathlib import Path
+import sys,json
+from rank9_graph_catalog import catalogue,possible
+from rank9_one_defect_transfer import Defect
+from compare_49_freezes import frontier,op
+from rank9_49_all_thin_star import good
+from rank9_49_extra_census import digest,loadz
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');K={5:20,6:27,7:35,8:42}
+def canon(v):return tuple(sorted(v,reverse=True))
+@cache
+def diagrams(N):
+ out=[]
+ def run(left,counts):
+  if len(counts)==6:
+   z=counts+(left,);inc=[sum(z[m-1]for m in range(1,8)if m>>i&1)for i in range(3)]
+   ov=tuple(sum(z[m-1]for m in range(1,8)if (m&(1<<i))and(m&(1<<j)))for i,j in ((0,1),(0,2),(1,2)))
+   codes=tuple(8*x+z[(1<<i)-1] for i,x in enumerate(inc));out.append((codes,ov));return
+  for i in range(left+1):run(left-i,counts+(i,))
+ run(N,());return tuple(sorted(out,key=lambda a:(sum(a[0]),a)))
+def trie(values,F,DON):
+ U={};
+ for (n,a,s),v in values.items():
+  z=U
+  for k in range(len(F)):z=z.setdefault(8*n[k]+a[k],{})
+  z['sign']=z.get('sign',0)|(1<<s);z['uniq']=sum(a)
+ return U
+def bank(y,x,q,p,d,O,F):
+ if d not in x:return {}
+ cs=Counter(y);cs[3]-=1;Y=[v for v in F for _ in range(cs[v])];xo=list(x);xo.remove(d);xo=tuple(xo);states={}
+ for n in product(*(range(min(d-1,cs[v])+1)for v in F)):
+  if sum(n)!=d-1 or sum(t*(v-1)for t,v in zip(n,F))+2<p-1:continue
+  fixed=[v for f,v in enumerate(F)for _ in range(cs[v]-n[f])];cls={tuple(sorted((a,b))):0 for a in F for b in F}
+  for t in product(*(range(h+1)for h in n)):
+   for s in (0,1):
+    if not s+sum(t):continue
+    verts=((3,s),)+tuple((v,b)for v,t0,n0 in zip(F,t,n)for b in [1]*t0+[0]*(n0-t0));sg=tuple(b for _,b in verts);eg,_,_=catalogue(sg);gg,_=possible(9,49,d,verts,cls,O.get(d),fixed,xo,q-9,K,False)
+    for G in gg:
+     a=Counter(verts[j if k==0 else k][0]for e,(j,k)in enumerate(eg)if G>>e&1 and (j==0 or k==0));u=tuple(a[v]for v in F);states[n,u,s]=True
+ return trie(states,F,d)
+def choices(y,x,O,req,tr):
+ q,p=len(y),len(x);cs=Counter(y);cs[3]-=1;F=tuple(sorted(cs,key=lambda u:(-cs[u],u)));ds=tuple(sorted(set(x)));sbank={d:bank(y,x,q,p,d,O,F)for d in ds};stats=Counter()
+ for d0 in combinations_with_replacement(ds,3):
+  if any(d0.count(a)>x.count(a)for a in d0)or sum(d-1 for d in d0)<q-1:continue
+  U=[sbank[d]for d in d0];bound=tuple(min(d0[i],d0[j],*([99]+[d-req[d][tr]for d in(d0[i],d0[j])if d in req]))-1 for i,j in((0,1),(0,2),(1,2)))
+  def rec(k,B,v):
+   stats['blocks']+=1
+   if k==len(F):
+    for signs in product((0,1),repeat=3):
+     if not sum(signs)or any(not(B[i]['sign']>>s&1)for i,s in enumerate(signs)):continue
+     if q==10 and sum(bool(B[i]['uniq'])and bool(s)for i,s in enumerate(signs))>1:continue
+     if any(h==0 and signs[i]==signs[j]for h,(i,j)in zip(v,((0,1),(0,2),(1,2)))):continue
+     return True
+    return False
+   if not B[0]or not B[1]or not B[2]:return False
+   for c,ov in diagrams(cs[F[k]]):
+    if c[0]not in B[0]or c[1]not in B[1]or c[2]not in B[2]:continue
+    w=tuple(a+b for a,b in zip(v,ov))
+    if any(a>b for a,b in zip(w,bound)):continue
+    if rec(k+1,[b[d]for b,d in zip(B,c)],w):return True
+   return False
+  if rec(0,U,(0,0,0)):return True,stats
+ return False,stats
+def run(cut,p,J,cap=99999):
+ bank0=digest(loadz(W/'r949_joint_certificate_0957_1014.json.gz')['strict'])|digest(loadz(W/'r949_small_extra_1027_1049.json.gz'));V=frontier(cut);O=op(cut);E=Defect(cut);F=D/f'r949_threestar_{cut}';F.mkdir(exist_ok=True);counts=Counter()
+ def key(z):a,b=z;d=list(a+b);return (2 in d,len(set(d)),not(3 in a and 3 in b),sum(map(len,z)))
+ todo=sorted((z for z in V if len(z[1])<=11 and z not in bank0 and 3 in z[0]+z[1]and good(cut,z,O)),key=lambda z:(key(z),z))
+ for j,(a,b)in enumerate(todo):
+  if j%J!=p or j//J>=cap:continue
+  fname=F/f'{j}.json';glob=0;out=[]
+  data=E.data(a,b)
+  if data is None:out=['no deficit child']
+  else:
+   ot,rr=data
+   for tr,(y,x) in enumerate(((a,b),(b,a))):
+    if 3 not in y:continue
+    # req[d][tr] indexes *donor* shore, matches() loops first a then b. Here donors are x, i.e. when y=a donors are b => index 1-tr.
+    ok,stats=choices(y,x,ot,rr,1-tr);glob+=stats['blocks']
+    if not ok:out=[tr,glob];break
+  if out:
+   fname.write_text(json.dumps({'a':a,'b':b,'proof':out},separators=(',',':'))+'\n');counts['strict']+=1
+  else:counts['open']+=1
+  if out or (j//J)%10==0:print('three',j,p,J,'strict'if out else'open',glob,dict(counts),flush=True)
+ print('DONE batches',p,J,len(todo),dict(counts),flush=True)
+if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])if len(sys.argv)>4 else 99999)
+
+@NMF_END
+@NMF_TEXT	["triple_arm_external49.py",0,9559]
+"""Three-arm exterior mark coupling for rank r=9 with 49 cells. Each t of degree three chooses three phenotypic donor columns. We generate every incidence orbit of nine peer rows, keeping full original degrees and actual membership across ALL THREE arms. Negative singleton pins have their unique positive mark already spent. Every true exterior singleton (i,j) must have disjoint membership submasks and an unspent row owner, with every maximal singleton merge surviving the frozen 43/44 seed. Hall couples all exterior resources; failures of relaxation are strict, witnesses are not completions."""
+from itertools import combinations,combinations_with_replacement,product,permutations
+from functools import cache
+from collections import Counter
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+import sys,json,time
+W=Path.cwd();cut=sys.argv[1]if len(sys.argv)>1 else '1227';E=Defect(cut)
+idx=list(range(1,10));ALL=1023
+def bits(a):
+ while a:z=a&-a;yield z.bit_length()-1;a-=z
+def mask(z):return sum(1<<i for i in z)
+def cg(d):return ((1<<d)-1)
+@cache
+def uniform(rows,k):
+ if not rows:return (0,)if k==0 else()
+ x,*R=rows;L=tuple(R);uu=tuple(bits(x));out=[]
+ for c in range(min(len(uu),k)+1):out+= [(mask(uu[:c])|v)for v in uniform(L,k-c)]
+ return tuple(out)
+def univers(y,x,td=3):
+ T=list(y);T.remove(td);T=(td,)+tuple(T);F={};OUT={};B={}
+ for d in sorted(set(x)):
+  K=list(x);K.remove(d);oth=tuple(K)
+  def ok(rr):
+   rr=tuple(sorted(rr,reverse=True))
+   if d==6:return (oth,rr)in E.O
+   if d==5:return E.valid44(oth,rr)
+   return True
+  OUT[d]=[];B[d]=0
+  for ss in combinations(range(10),d):
+   C=mask(ss)
+   if sum(T[i]-1 for i in ss)<len(x)-1:continue
+   R=[v-int(i in ss)for i,v in enumerate(T)];op=ok(R);pp=[]
+   for i,j in combinations(ss,2):
+    g=R[i]+R[j]
+    if d+g>=14:continue
+    if ok([g]+[v for k,v in enumerate(R)if k not in(i,j)]):pp.append((i,j))
+   if op or pp:
+    F[C]=(op,tuple(pp))
+    if not C&1:OUT[d].append((C,op,tuple(pp)))
+ return T,F,OUT
+def hall(o):
+ V=[(u,o.count(u))for u in set(o)]
+ for z in range(1,1<<len(V)):
+  m=h=0
+  for p,(k,n)in enumerate(V):
+   if z>>p&1:m|=k;h+=n
+  if m.bit_count()<h:return False
+ return True
+# independent of any NMF coefficients: return representative signed membership option for each row using pre-chosen mark of t
+@cache
+def signs(S,t,hit):
+ ans=[]
+ for v in range(8):
+  if v&~S:continue
+  # If no mixed coordinate, two shared positives are necessary to prevent a proportional merging.
+  if not((v^t)&S)and(v&t).bit_count()<=1:continue
+  if S>>hit&1:
+   if v>>hit&1 and not(v&~(1<<hit)):continue
+  elif not(v&~t):continue
+  ans.append(v)
+ return tuple(ans)
+def solve(y,x):
+ T,F,ext=univers(y,x);classes=tuple(mask(i for i in idx if T[i]==v)for v in sorted(set(T[1:])));C=Counter();cols=sorted(set(x),reverse=True)
+ def compatible(J,ss,sm,hit):
+  O=[(J[i]&~1)for i in range(3)];single=[mask(g for g in idx if ss[g]==1<<i)for i in range(3)];groups=[single[i]if not(sm>>i&1)else 0 for i in range(3)];pinned=sum(groups)
+  if any(single[i]and sm>>i&1 and hit!=i for i in range(3)):return False
+  if any(not signs(ss[j],sm,hit)for j in idx):return False
+  if len(x)==10:
+   for u,v in combinations(range(3),2):
+    if (J[u]&J[v])==1 and (sm>>u&1)==(sm>>v&1):return False
+  D=list(x)
+  for z in J:D.remove(z.bit_count())
+  # All actual maximal (one-edge) matchings at a star must survive the lower rank. Singleton peers are compulsory root edges.
+  for i,z in enumerate(J):
+   un,pairs=F[z];E0=set(pairs)
+   if any((0,h)not in E0 for h in bits(single[i])):return False
+   if not single[i]and not un and not any((ss[h]&ss[k])==(1<<i)for h,k in pairs if h and k):return False
+   s=groups[i].bit_count()
+   if s>=2:
+    low=sum(T[h]==3 for h in bits(groups[i]));nv=s+10-z.bit_count()
+    if low>2 or sum(d>=nv for d in D)<low or low and sum(d>=s+1 for d in D)<2:return False
+  ids=[i for i in idx if not(pinned>>i&1)]
+  by={d:0 for d in set(D)if d>=5};need=[]
+  # Groups of singled-out peers with different already-pinned positions cannot give an exterior singleton at all; unpinned owners cannot be shared by distinct mandatory external stars.
+  for d in by:
+   have=0;opt=False
+   for mc,un,pairs in ext[d]:
+    if any(not(mc&q)for q in O):continue
+    if un:opt=True;break
+    for i,j in pairs:
+     if ss[i]&ss[j]:continue
+     owners=(1<<i|1<<j)&~pinned
+     have|=owners
+   if not opt:
+    if not have:return False
+    need.extend([have]*D.count(d))
+  if not hall(need):return False
+  small=[(i,g)for g,full in enumerate(groups)for i in bits(full)if T[i]==3]if pinned.bit_count()>=2 else []
+  if not small:return True
+  if len(small)>2:return False
+  if len(small)==2:
+   if small[0][1]!=small[1][1]and pinned.bit_count()>2:return False
+   if small[0][1]==small[1][1]and pinned!=groups[small[0][1]]:return False
+  # port 0 means the first narrow peer's only zero outside its arm; port 1 its only positive outside; a second such peer is exactly reversed. Every non-own-arm peer must actually be positive at its negative port.
+  needm=[0,0];fixp=[0,0];fixz=[0,0];outside=[];PEERS=1022
+  for w,(i,g)in enumerate(small):
+   a=w;b=1-w;miss=PEERS&~O[g];other=pinned&~groups[g]
+   outside.append(miss)
+   needm[a]|=miss|groups[g];fixp[a]|=miss|(groups[g]&~(1<<i));fixz[a]|=1<<i
+   needm[b]|=pinned;fixp[b]|=1<<i;fixz[b]|=other
+  if any(a&b for a,b in zip(fixp,fixz)):return False
+  # Preserve complete physical labelled candidate supports for these two ports; all positive/zero lower bounds enforced without numerical relaxation.
+  def selected(d,j):
+   return [(mc,un,set(pairs))for mc,un,pairs in ext[d]if mc&needm[j]==needm[j]and all(mc&q for q in O)]
+  for d0 in sorted(set(D),reverse=True):
+   l0=selected(d0,0)
+   if not l0:continue
+   D0=list(D);D0.remove(d0)
+   for d1 in sorted(set(D0),reverse=True):
+    l1=selected(d1,1)
+    if not l1:continue
+    R=list(D0);R.remove(d1);nr=len(R)
+    for q0 in l0:
+     for q1 in l1:
+      zones=(q0,q1);mc=(q0[0],q1[0]);forced=[[]for _ in range(2)];paid=[0,0];v=True
+      for w,(u,g)in enumerate(small):
+       # Every outside peer which misses the positive port has exactly one intersection with u, namely the negative port. It must spend its mark there.
+       st=outside[w]&~mc[1-w];paid[w]|=st
+       for o in bits(st):
+        t=edge=tuple(sorted((o,u)))
+        if t not in zones[w][2]:v=False;break
+        forced[w].append(t)
+       if not v:break
+      if not v or paid[0]&paid[1]or(paid[0]|paid[1])&pinned:continue
+      rem=[0]+[T[i]-ss[i].bit_count()-((mc[0]>>i)&1)-((mc[1]>>i)&1)for i in idx]
+      if min(rem)<0 or max(rem)>nr:continue
+      done=mask(i for i in idx if not rem[i]);full=mask(i for i in idx if rem[i]==nr)
+      # Any fully determined row must still meet every other row and, if pinned, find the opposite +/0 whenever the other misses its arm; both signs known here.
+      none=False
+      for i in bits(done):
+       for j in idx:
+        if i!=j and not(ss[i]&ss[j])and not any( z>>i&1 and z>>j&1 for z in mc):none=True;break
+       if none:break
+      if none:continue
+      need2=[];prior=pinned|paid[0]|paid[1]
+      for j,(m,un,pairs)in enumerate(zones):
+       if forced[j]or un:continue
+       own=0
+       for i,k in pairs:
+        if ss[i]&ss[k]:continue
+        if not(fixz[j]>>i&1)and not(fixp[j]>>k&1):own|=1<<i
+        if not(fixz[j]>>k&1)and not(fixp[j]>>i&1):own|=1<<k
+       own&=~prior
+       if not own:v=False;break
+       need2.append(own)
+      if not v:continue
+      for d in sorted(set(R)):
+       owner=0;opt=False
+       for m,un,pairs in ext[d]:
+        if m&done or m&full!=full or any(not(m&q)for q in O):continue
+        if un:opt=True;break
+        for i,j in pairs:
+         if not(ss[i]&ss[j]):owner|=(1<<i|1<<j)&~prior
+       if not opt:
+        if not owner:v=False;break
+        need2.extend([owner]*R.count(d))
+      if v and hall(need2):return True
+  return False
+ def core(J):
+  S=[0]+[sum(1<<i for i,z in enumerate(J)if z>>h&1)for h in idx]
+  for sm in range(1,8):
+   for hit in bits(sm):
+    if compatible(J,S,sm,hit):return True
+  return False
+ def geom(ds,k,J,rows,covered):
+  if k==3:
+   if covered!=1022:return False
+   C['geometries']+=1
+   return core(J)
+  d=ds[k];cands=uniform(tuple(sorted(rows)),d-1)
+  # If only one donor remains, every peer without a previous arm incidence must join it.
+  for v in cands:
+   q=1|v
+   if q not in F or k==2 and covered|v!=1022:continue
+   if k<2:
+    nxt=tuple(u for p in rows for u in (p&v,p&~v)if u)
+   else:nxt=()
+   if geom(ds,k+1,J+(q,),nxt,covered|v):return True
+  return False
+ for D0 in combinations_with_replacement(cols,3):
+  if any(D0.count(d)>x.count(d)for d in D0)or sum(d-1 for d in D0)<9:continue
+  if geom(D0,0,(),classes,0):return True,C
+ return False,C
+if __name__=='__main__':
+ L=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_secondary_1119.json').read_bytes())];part=int(sys.argv[2])if len(sys.argv)>2 else 0;step=int(sys.argv[3])if len(sys.argv)>3 else 1;cap=int(sys.argv[4])if len(sys.argv)>4 else 1000
+ todo=sorted([(i,y,x)for i,(a,b)in enumerate(L)for y,x in ((a,b),(b,a))if len(y)==10 and 3 in y],key=lambda z:(len(set(z[1])),len(set(z[2])),-z[1].count(3),len(z[2]),z[0]))
+ print('triple targets',len(todo),flush=True);out=[]
+ for k,(j,y,x)in enumerate(todo):
+  if k%step!=part or k//step>=cap:continue
+  st=time.monotonic();res,cc=solve(y,x);
+  if not res:out.append((j,y,x));print('CUT',j,y,x,flush=True)
+  if k%25==0:print('triple progress',k,j,dict(cc),round(time.monotonic()-st,2),'cut',len(out),flush=True)
+ print('DONE complete',len(todo),'strict',out,flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["triple_ext_shape49.py",0,9692]
+"""Three-arm exterior mark coupling for rank r=9 with 49 cells. Each t of degree three chooses three phenotypic donor columns. We generate every incidence orbit of nine peer rows, keeping full original degrees and actual membership across ALL THREE arms. Negative singleton pins have their unique positive mark already spent. Every true exterior singleton (i,j) must have disjoint membership submasks and an unspent row owner, with every maximal singleton merge surviving the frozen 43/44 seed. Hall couples all exterior resources; failures of relaxation are strict, witnesses are not completions."""
+from itertools import combinations,combinations_with_replacement,product,permutations
+from functools import cache
+from collections import Counter
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+import sys,json,time
+W=Path.cwd();cut=sys.argv[1]if len(sys.argv)>1 else '1227';E=Defect(cut)
+idx=list(range(1,10));ALL=1023
+def bits(a):
+ while a:z=a&-a;yield z.bit_length()-1;a-=z
+def mask(z):return sum(1<<i for i in z)
+def cg(d):return ((1<<d)-1)
+@cache
+def uniform(rows,k):
+ if not rows:return (0,)if k==0 else()
+ x,*R=rows;L=tuple(R);uu=tuple(bits(x));out=[]
+ for c in range(min(len(uu),k)+1):out+= [(mask(uu[:c])|v)for v in uniform(L,k-c)]
+ return tuple(out)
+def univers(y,x,td=3):
+ T=list(y);T.remove(td);T=(td,)+tuple(T);F={};OUT={};B={}
+ for d in sorted(set(x)):
+  K=list(x);K.remove(d);oth=tuple(K)
+  def ok(rr):
+   rr=tuple(sorted(rr,reverse=True))
+   if d==6:return (oth,rr)in E.O
+   if d==5:return E.valid44(oth,rr)
+   return True
+  OUT[d]=[];B[d]=0
+  for ss in combinations(range(10),d):
+   C=mask(ss)
+   if sum(T[i]-1 for i in ss)<len(x)-1:continue
+   R=[v-int(i in ss)for i,v in enumerate(T)];op=ok(R);pp=[]
+   for i,j in combinations(ss,2):
+    g=R[i]+R[j]
+    if d+g>=14:continue
+    if ok([g]+[v for k,v in enumerate(R)if k not in(i,j)]):pp.append((i,j))
+   if op or pp:
+    F[C]=(op,tuple(pp))
+    if not C&1:OUT[d].append((C,op,tuple(pp)))
+ return T,F,OUT
+def hall(o):
+ V=[(u,o.count(u))for u in set(o)]
+ for z in range(1,1<<len(V)):
+  m=h=0
+  for p,(k,n)in enumerate(V):
+   if z>>p&1:m|=k;h+=n
+  if m.bit_count()<h:return False
+ return True
+# independent of any NMF coefficients: return representative signed membership option for each row using pre-chosen mark of t
+@cache
+def signs(S,t,hit):
+ ans=[]
+ for v in range(8):
+  if v&~S:continue
+  # If no mixed coordinate, two shared positives are necessary to prevent a proportional merging.
+  if not((v^t)&S)and(v&t).bit_count()<=1:continue
+  if S>>hit&1:
+   if v>>hit&1 and not(v&~(1<<hit)):continue
+  elif not(v&~t):continue
+  ans.append(v)
+ return tuple(ans)
+import external_joint_shapes49 as REAL
+def solve(y,x):
+ T,F,ext=univers(y,x);classes=tuple(mask(i for i in idx if T[i]==v)for v in sorted(set(T[1:])));C=Counter();cols=sorted(set(x),reverse=True)
+ REAL.setup(T,x,F)
+ def compatible(J,ss,sm,hit):
+  O=[(J[i]&~1)for i in range(3)];single=[mask(g for g in idx if ss[g]==1<<i)for i in range(3)];groups=[single[i]if not(sm>>i&1)else 0 for i in range(3)];pinned=sum(groups)
+  if any(single[i]and sm>>i&1 and hit!=i for i in range(3)):return False
+  if any(not signs(ss[j],sm,hit)for j in idx):return False
+  if len(x)==10:
+   for u,v in combinations(range(3),2):
+    if (J[u]&J[v])==1 and (sm>>u&1)==(sm>>v&1):return False
+  D=list(x)
+  for z in J:D.remove(z.bit_count())
+  # All actual maximal (one-edge) matchings at a star must survive the lower rank. Singleton peers are compulsory root edges.
+  for i,z in enumerate(J):
+   un,pairs=F[z];E0=set(pairs)
+   if any((0,h)not in E0 for h in bits(single[i])):return False
+   if not single[i]and not un and not any((ss[h]&ss[k])==(1<<i)for h,k in pairs if h and k):return False
+   s=groups[i].bit_count()
+   if s>=2:
+    low=sum(T[h]==3 for h in bits(groups[i]));nv=s+10-z.bit_count()
+    if low>2 or sum(d>=nv for d in D)<low or low and sum(d>=s+1 for d in D)<2:return False
+  ids=[i for i in idx if not(pinned>>i&1)]
+  by={d:0 for d in set(D)if d>=5};need=[]
+  # Groups of singled-out peers with different already-pinned positions cannot give an exterior singleton at all; unpinned owners cannot be shared by distinct mandatory external stars.
+  for d in by:
+   have=0;opt=False
+   for mc,un,pairs in ext[d]:
+    if any(not(mc&q)for q in O):continue
+    if un:opt=True;break
+    for i,j in pairs:
+     if ss[i]&ss[j]:continue
+     owners=(1<<i|1<<j)&~pinned
+     have|=owners
+   if not opt:
+    if not have:return False
+    need.extend([have]*D.count(d))
+  if not hall(need):return False
+  if not REAL.probe(J,sm,hit):C["shared_shape_rejections"]+=1;return False
+  small=[(i,g)for g,full in enumerate(groups)for i in bits(full)if T[i]==3]if pinned.bit_count()>=2 else []
+  if not small:return True
+  if len(small)>2:return False
+  if len(small)==2:
+   if small[0][1]!=small[1][1]and pinned.bit_count()>2:return False
+   if small[0][1]==small[1][1]and pinned!=groups[small[0][1]]:return False
+  # port 0 means the first narrow peer's only zero outside its arm; port 1 its only positive outside; a second such peer is exactly reversed. Every non-own-arm peer must actually be positive at its negative port.
+  needm=[0,0];fixp=[0,0];fixz=[0,0];outside=[];PEERS=1022
+  for w,(i,g)in enumerate(small):
+   a=w;b=1-w;miss=PEERS&~O[g];other=pinned&~groups[g]
+   outside.append(miss)
+   needm[a]|=miss|groups[g];fixp[a]|=miss|(groups[g]&~(1<<i));fixz[a]|=1<<i
+   needm[b]|=pinned;fixp[b]|=1<<i;fixz[b]|=other
+  if any(a&b for a,b in zip(fixp,fixz)):return False
+  # Preserve complete physical labelled candidate supports for these two ports; all positive/zero lower bounds enforced without numerical relaxation.
+  def selected(d,j):
+   return [(mc,un,set(pairs))for mc,un,pairs in ext[d]if mc&needm[j]==needm[j]and all(mc&q for q in O)]
+  for d0 in sorted(set(D),reverse=True):
+   l0=selected(d0,0)
+   if not l0:continue
+   D0=list(D);D0.remove(d0)
+   for d1 in sorted(set(D0),reverse=True):
+    l1=selected(d1,1)
+    if not l1:continue
+    R=list(D0);R.remove(d1);nr=len(R)
+    for q0 in l0:
+     for q1 in l1:
+      zones=(q0,q1);mc=(q0[0],q1[0]);forced=[[]for _ in range(2)];paid=[0,0];v=True
+      for w,(u,g)in enumerate(small):
+       # Every outside peer which misses the positive port has exactly one intersection with u, namely the negative port. It must spend its mark there.
+       st=outside[w]&~mc[1-w];paid[w]|=st
+       for o in bits(st):
+        t=edge=tuple(sorted((o,u)))
+        if t not in zones[w][2]:v=False;break
+        forced[w].append(t)
+       if not v:break
+      if not v or paid[0]&paid[1]or(paid[0]|paid[1])&pinned:continue
+      rem=[0]+[T[i]-ss[i].bit_count()-((mc[0]>>i)&1)-((mc[1]>>i)&1)for i in idx]
+      if min(rem)<0 or max(rem)>nr:continue
+      done=mask(i for i in idx if not rem[i]);full=mask(i for i in idx if rem[i]==nr)
+      # Any fully determined row must still meet every other row and, if pinned, find the opposite +/0 whenever the other misses its arm; both signs known here.
+      none=False
+      for i in bits(done):
+       for j in idx:
+        if i!=j and not(ss[i]&ss[j])and not any( z>>i&1 and z>>j&1 for z in mc):none=True;break
+       if none:break
+      if none:continue
+      need2=[];prior=pinned|paid[0]|paid[1]
+      for j,(m,un,pairs)in enumerate(zones):
+       if forced[j]or un:continue
+       own=0
+       for i,k in pairs:
+        if ss[i]&ss[k]:continue
+        if not(fixz[j]>>i&1)and not(fixp[j]>>k&1):own|=1<<i
+        if not(fixz[j]>>k&1)and not(fixp[j]>>i&1):own|=1<<k
+       own&=~prior
+       if not own:v=False;break
+       need2.append(own)
+      if not v:continue
+      for d in sorted(set(R)):
+       owner=0;opt=False
+       for m,un,pairs in ext[d]:
+        if m&done or m&full!=full or any(not(m&q)for q in O):continue
+        if un:opt=True;break
+        for i,j in pairs:
+         if not(ss[i]&ss[j]):owner|=(1<<i|1<<j)&~prior
+       if not opt:
+        if not owner:v=False;break
+        need2.extend([owner]*R.count(d))
+      if v and hall(need2):return True
+  return False
+ def core(J):
+  S=[0]+[sum(1<<i for i,z in enumerate(J)if z>>h&1)for h in idx]
+  for sm in range(1,8):
+   for hit in bits(sm):
+    if compatible(J,S,sm,hit):return True
+  return False
+ def geom(ds,k,J,rows,covered):
+  if k==3:
+   if covered!=1022:return False
+   C['geometries']+=1
+   return core(J)
+  d=ds[k];cands=uniform(tuple(sorted(rows)),d-1)
+  # If only one donor remains, every peer without a previous arm incidence must join it.
+  for v in cands:
+   q=1|v
+   if q not in F or k==2 and covered|v!=1022:continue
+   if k<2:
+    nxt=tuple(u for p in rows for u in (p&v,p&~v)if u)
+   else:nxt=()
+   if geom(ds,k+1,J+(q,),nxt,covered|v):return True
+  return False
+ for D0 in combinations_with_replacement(cols,3):
+  if any(D0.count(d)>x.count(d)for d in D0)or sum(d-1 for d in D0)<9:continue
+  if geom(D0,0,(),classes,0):return True,C
+ return False,C
+if __name__=='__main__':
+ L=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_secondary_1119.json').read_bytes())];part=int(sys.argv[2])if len(sys.argv)>2 else 0;step=int(sys.argv[3])if len(sys.argv)>3 else 1;cap=int(sys.argv[4])if len(sys.argv)>4 else 1000
+ todo=sorted([(i,y,x)for i,(a,b)in enumerate(L)for y,x in ((a,b),(b,a))if len(y)==10 and 3 in y],key=lambda z:(len(set(z[1])),len(set(z[2])),-z[1].count(3),len(z[2]),z[0]))
+ print('triple targets',len(todo),flush=True);out=[]
+ for k,(j,y,x)in enumerate(todo):
+  if k%step!=part or k//step>=cap:continue
+  st=time.monotonic();res,cc=solve(y,x);
+  if not res:out.append((j,y,x));print('CUT',j,y,x,flush=True)
+  if k%25==0:print('triple progress',k,j,dict(cc),round(time.monotonic()-st,2),'cut',len(out),flush=True)
+ print('DONE complete',len(todo),'strict',out,flush=True)
+
+
+@NMF_END
+@NMF_TEXT	["two_arm_external_layer_simple49.py",0,4094]
+"""Original rank 9, 49 observations; 10-line shore with a 2-observation row. Coupled external private marks. Uses only complete rank-8 frozen receipts (49 after paid width-6 star -> 43) and structural necessary 44 filter after width 5. Read-only by default."""
+from itertools import combinations
+from collections import Counter
+from functools import cache
+import json,sys
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+from rank9_signed_joint_traffic import openpatterns
+W=Path.cwd()
+cut=sys.argv[1] if len(sys.argv)>1 else '1157'
+Z=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_coupled_1119.json').read_bytes())]
+E=Defect(cut)
+def execute(y,x):
+ if len(y)!=10 or 2 not in y:return (True,0,0)
+ q,p=len(y),len(x);T=list(y);T.remove(2);TT=(2,)+tuple(T);V=range(9);ALL=511;ss=Counter();done=set();degs=sorted(set(x));colrest={}
+ for d in degs:
+  L=list(x);L.remove(d);colrest[d]=tuple(L)
+ @cache
+ def terminal(d,deg):
+  t=tuple(sorted(deg,reverse=True))
+  if d==6:return (colrest[d],t)in E.O
+  if d==5:return E.valid44(colrest[d],t)
+  return True
+ def zres(d,marks,uv=()):
+  v=[f-int(pos in marks)for pos,f in enumerate(TT)]
+  if uv:
+   i,j=uv;lo,hi=sorted(uv);h=v[lo]+v[hi];v.pop(hi);v.pop(lo);v.append(h)
+  return terminal(d,tuple(sorted(v,reverse=True)))
+ @cache
+ def exterior(d,C):
+  # First residual flag = no unique pair at all. P contains all plausible maximum-matching endpoints.
+  Q=set(j+1 for j in V if C>>j&1);d0=zres(d,Q);ox=set()
+  if d>=5:
+   for i,j in combinations(Q,2):
+    if d+TT[i]+TT[j]-2>=14:continue
+    if zres(d,Q,(i,j)):ox.add((min(i,j)-1,max(i,j)-1))
+  return d0,ox
+ for da in degs:
+  for db in degs:
+   if (da==db and x.count(da)<2)or da+db<11:continue
+   ds=list(x);ds.remove(da);ds.remove(db);ni=da+db-11;nx=10-db;ny=10-da
+   for xu in combinations(V,nx):
+    X=set(xu);rx=tuple(sorted(T[i]for i in X));others=set(V)-X
+    for iu in combinations(sorted(others),ni):
+     I=set(iu);Y=others-I;ry=tuple(sorted(T[j]for j in Y));ri=tuple(sorted(T[j]for j in I));key=(da,db,rx,ry,ri)
+     if key in done:continue
+     done.add(key);ss['partition']+=1
+     if min(ry)<4:continue
+     A=X|I;B=Y|I
+     # Both arms type 5 AND 6 must test all star leaves, individually maximal singleton matchings.
+     if not all(zres(d,{0,*[j+1 for j in S]},(0,i+1))and d+2+T[i]-2<14 for d,S,U in ((da,A,X),(db,B,Y))for i in U):continue
+     ss['arms']+=1
+     low=[i for i in X if T[i]==3];k=len(low);ssy=len(Y);fast=False
+     for cc in combinations(range(len(ds)),k):
+      dsel=[ds[i]for i in cc];dr=[ds[i]for i in range(len(ds))if i not in cc]
+      if any(u<ssy+1 for u in dsel)or min(T[j]for j in Y)<k+3:continue
+      h=max(0,len(X)-sum(z-ssy for z in dsel));t=sum(T[j]==k+3 for j in Y)
+      if t and sum(d>=ssy+1 for d in dr)<2:continue
+      if h and(t>2 or sum(d>=ssy+h for d in dr)<t):continue
+      fast=True;break
+     if not fast:continue
+     need=[]; bad=False
+     for d in sorted(set(ds)):
+      if d<5:continue
+      xmask=0;opt=False
+      for C0 in combinations(V,d):
+       C=set(C0)
+       if not C&A or not C&B or sum(T[i]-1 for i in C)<p-1:continue
+       mask=sum(1<<i for i in C);a0,ep=exterior(d,mask)
+       if a0:opt=True;break
+       for i in C&X:
+        if any((min(i,j),max(i,j))in ep for j in C&Y):xmask|=1<<i
+      if not opt:
+       if xmask:need.extend([xmask]*ds.count(d))
+       else:bad=True;break
+     if bad:continue
+     v={0}
+     for z in need:
+      v={h|(1<<i)for h in v for i in X if z>>i&1 and not h>>i&1}
+      if not v:break
+     if v:ss['pass']+=1;return True,ss,done
+ return False,ss,done
+if __name__=='__main__':
+ CC=Counter();exc=[]
+ for i,(a,b)in enumerate(Z):
+  if not(len(a)==10 and 2 in a or len(b)==10 and 2 in b):continue
+  stats=[]
+  for y,x in ((a,b),(b,a)):
+   if len(y)==10 and 2 in y:
+    ok,st,dd=execute(y,x);stats.append((ok,dict(st),len(dd)))
+    if not ok:break
+  if not all(t[0]for t in stats):exc.append([a,b,stats]);print('STRICT',i,a,b,stats,flush=True)
+  CC['tested']+=1;CC['excluded']=len(exc)
+ print('RESULT',CC,'strict',[(Z.index((a,b)))for a,b,st in exc],flush=True)
+
+@NMF_END
+@NMF_TEXT	["two_arm_external_mark_flow49.py",0,3571]
+"""Original rank 9, 49 observations; 10-line shore with a 2-observation row. Coupled external private marks. Uses only complete rank-8 frozen receipts (49 after paid width-6 star -> 43) and structural necessary 44 filter after width 5. Read-only by default."""
+from itertools import combinations
+from collections import Counter
+from functools import cache
+import json,sys
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+from rank9_signed_joint_traffic import openpatterns
+W=Path.cwd()
+cut=sys.argv[1] if len(sys.argv)>1 else '1157'
+Z=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_coupled_1119.json').read_bytes())]
+E=Defect(cut)
+def execute(y,x):
+ if len(y)!=10 or 2 not in y:return (True,0,0)
+ q,p=len(y),len(x);T=list(y);T.remove(2);TT=(2,)+tuple(T);V=range(9);ALL=511;ss=Counter();done=set();degs=sorted(set(x));colrest={}
+ for d in degs:
+  L=list(x);L.remove(d);colrest[d]=tuple(L)
+ @cache
+ def terminal(d,deg):
+  t=tuple(sorted(deg,reverse=True))
+  if d==6:return (colrest[d],t)in E.O
+  if d==5:return E.valid44(colrest[d],t)
+  return True
+ def zres(d,marks,uv=()):
+  v=[f-int(pos in marks)for pos,f in enumerate(TT)]
+  if uv:
+   i,j=uv;lo,hi=sorted(uv);h=v[lo]+v[hi];v.pop(hi);v.pop(lo);v.append(h)
+  return terminal(d,tuple(sorted(v,reverse=True)))
+ @cache
+ def exterior(d,C):
+  # First residual flag = no unique pair at all. P contains all plausible maximum-matching endpoints.
+  Q=set(j+1 for j in V if C>>j&1);d0=zres(d,Q);ox=set()
+  if d>=5:
+   for i,j in combinations(Q,2):
+    if d+TT[i]+TT[j]-2>=14:continue
+    if zres(d,Q,(i,j)):ox.add((min(i,j)-1,max(i,j)-1))
+  return d0,ox
+ for da in degs:
+  for db in degs:
+   if (da==db and x.count(da)<2)or da+db<11:continue
+   ds=list(x);ds.remove(da);ds.remove(db);ni=da+db-11;nx=10-db;ny=10-da
+   for xu in combinations(V,nx):
+    X=set(xu);rx=tuple(sorted(T[i]for i in X));others=set(V)-X
+    for iu in combinations(sorted(others),ni):
+     I=set(iu);Y=others-I;ry=tuple(sorted(T[j]for j in Y));ri=tuple(sorted(T[j]for j in I));key=(da,db,rx,ry,ri)
+     if key in done:continue
+     done.add(key);ss['partition']+=1
+     if min(ry)<4:continue
+     A=X|I;B=Y|I
+     # Both arms type 5 AND 6 must test all star leaves, individually maximal singleton matchings.
+     if not all(zres(d,{0,*[j+1 for j in S]},(0,i+1))and d+2+T[i]-2<14 for d,S,U in ((da,A,X),(db,B,Y))for i in U):continue
+     ss['arms']+=1
+     need=[]; bad=False
+     for d in sorted(set(ds)):
+      if d<5:continue
+      xmask=0;opt=False
+      for C0 in combinations(V,d):
+       C=set(C0)
+       if not C&A or not C&B or sum(T[i]-1 for i in C)<p-1:continue
+       mask=sum(1<<i for i in C);a0,ep=exterior(d,mask)
+       if a0:opt=True;break
+       for i in C&X:
+        if any((min(i,j),max(i,j))in ep for j in C&Y):xmask|=1<<i
+      if not opt:
+       if xmask:need.extend([xmask]*ds.count(d))
+       else:bad=True;break
+     if bad:continue
+     v={0}
+     for z in need:
+      v={h|(1<<i)for h in v for i in X if z>>i&1 and not h>>i&1}
+      if not v:break
+     if v:ss['pass']+=1;return True,ss,done
+ return False,ss,done
+if __name__=='__main__':
+ CC=Counter();exc=[]
+ for i,(a,b)in enumerate(Z):
+  if not(len(a)==10 and 2 in a or len(b)==10 and 2 in b):continue
+  stats=[]
+  for y,x in ((a,b),(b,a)):
+   if len(y)==10 and 2 in y:
+    ok,st,dd=execute(y,x);stats.append((ok,dict(st),len(dd)))
+    if not ok:break
+  if not all(t[0]for t in stats):exc.append([a,b,stats]);print('STRICT',i,a,b,stats,flush=True)
+  CC['tested']+=1;CC['excluded']=len(exc)
+ print('PASS',CC,'excluded details',exc,flush=True)
+
+@NMF_END
+@NMF_TEXT	["verify_ext_marginal49.py",0,6349]
+"""Independent triple-arm Hall replay. Per peer degree group enumerate all integer multiplicities of seven possible nonempty arm-membership types; this is unrelated to the first verifier's labelled nested arm-refinement. Rebuild actual star kernels by explicit labelled line deletion and merging. No floating-point arithmetic."""
+from itertools import combinations,combinations_with_replacement,product
+from functools import cache
+from collections import Counter
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+import sys,json
+W=Path.cwd();cut=sys.argv[1];E=Defect(cut)
+def sortedword(v):return tuple(sorted(v,reverse=True))
+@cache
+def groups(k):
+ return tuple((c,tuple(sum(bool(t&(1<<s))for t in c)for s in range(3)))for c in combinations_with_replacement(range(1,8),k))
+def valid_neighbor(col,degree,other,external,ps,S):
+ if degree not in [5,6]:return True
+ if degree==6:return (other,sortedword(external))in E.O
+ return E.valid44(other,sortedword(external))
+def nth(a0,b0):
+ y=list(a0);y.remove(3);T=(3,*y);D=list(b0);peers=tuple(range(1,10));C=Counter(T[1:]);use=sorted(C,reverse=True);stats=Counter();U={}
+ for k in set(D):
+  L=list(D);L.remove(k)
+  for zs in combinations(range(10),k):
+   m=sum(1<<h for h in zs)
+   if sum(T[i]-1 for i in zs)<len(D)-1:continue
+   f=[x-(i in zs) for i,x in enumerate(T)];empty=valid_neighbor(m,k,tuple(L),f,None,None);ed=[]
+   for h,j in combinations(zs,2):
+    if k+f[h]+f[j]>=14:continue
+    ff=[z for i,z in enumerate(f)if i!=h and i!=j]+[f[h]+f[j]]
+    if valid_neighbor(m,k,tuple(L),ff,None,None):ed.append((h,j))
+   if empty or ed:U[k,m]=(empty,tuple(ed))
+ def physical(labels,ds):
+  J=tuple(1+sum(1<<j for j in peers if labels[j]&(1<<k))for k in range(3))
+  if any((k,a) not in U for k,a in zip(ds,J)):return False
+  one=[tuple(j for j in peers if labels[j]==1<<i)for i in range(3)]
+  rest=list(D)
+  for d in ds:rest.remove(d)
+  for r,k in enumerate(ds):
+   no,ar=U[k,J[r]]
+   if any((0,j)not in ar for j in one[r]):return False
+   if not one[r]and not no and not any(i and j and labels[i]&labels[j]==1<<r for i,j in ar):return False
+  for pi in range(1,8):
+   for mr in range(3):
+    if not((pi>>mr)&1):continue
+    if any(one[j]and pi>>j&1 and j!=mr for j in range(3)):continue
+    if len(D)==10 and any(J[u]&J[v]==1 and ((pi>>u)^(pi>>v))&1==0 for u,v in combinations(range(3),2)):continue
+    # Dedicated/free infeasibility of the target against each peer; construct all 3-bit positive possibilities once.
+    for h in peers:
+     m=labels[h];yes=False
+     for p in range(8):
+      if p&~m:continue
+      same=(p^(m&pi))==0
+      if same and (p&pi).bit_count()<=1:continue
+      if not(m&(1<<mr)) and not(p&~pi):continue
+      if p&(1<<mr) and not(p&~(1<<mr)):continue
+      yes=True;break
+     if not yes:break
+    else:
+     pinned=set();ok=True
+     for u,G in enumerate(one):
+      if pi>>u&1:continue
+      pinned.update(G);s=len(G);t=sum(T[j]==3 for j in G)
+      if s>=2 and(t>2 or sum(d>=10-ds[u]+s for d in rest)<t or t and sum(d>=s+1 for d in rest)<2):ok=False;break
+     if not ok:continue
+     # A relaxation: every compulsory exterior star may choose ANY neighbour arising in ANY of its possible complete supports, but distinct stars must give distinct paying positive rows.
+     banks=[]
+     for d in sorted(set(rest)):
+      if d<5:continue
+      homes=set();optional=False
+      for S in combinations(peers,d):
+       mask=sum(1<<i for i in S)
+       if any(not(mask&z)for z in J):continue
+       if(d,mask)not in U:continue
+       no,ar=U[d,mask]
+       if no:optional=True;break
+       for i,j in ar:
+        if not(labels[i]&labels[j]):
+         homes.update({i,j}-pinned)
+      if not optional:banks.extend([homes]*rest.count(d))
+     # Dynamic programming constructs actual distinct representatives, no Hall-subset counting code shared with the primary.
+     states={frozenset()}
+     for H in sorted(banks,key=len):states={v|{j}for v in states for j in H if j not in v}
+     if states:
+      # Rebuild all exterior supports as frozensets of physically labelled row indices (no bit mask arithmetic for incidence capacities). Disjoint triple memberships are required for true singleton edges, with an unspent positive payer.
+      restrows={i:T[i]-labels[i].bit_count() for i in peers};N=len(rest)
+      if any(z<0 or z>N for z in restrows.values()):continue
+      dom={}
+      for d in sorted(set(rest)):
+       opts=[]
+       for ss0 in combinations(peers,d):
+        S=set(ss0);ms=sum(1<<i for i in S)
+        if (d,ms)not in U or any(S.isdisjoint({i for i in peers if labels[i]>>k&1})for k in range(3)):continue
+        if any((z==0 and i in S)or(z==N and i not in S)for i,z in restrows.items()):continue
+        na,ed=U[d,ms]
+        if not na and not any(not(labels[i]&labels[j])and (i not in pinned or j not in pinned)for i,j in ed):continue
+        opts.append(S)
+       dom[d]=opts
+      if any(not domain for domain in dom.values()):continue
+      # Test every labelled row subset; size>4 constraints are complements because column widths are exact.
+      out=True
+      for k in range(1,5):
+       for H0 in combinations(peers,k):
+        H=set(H0);value=sum(restrows[h]for h in H);lower=upper=0
+        for d,opt in dom.items():
+         counts=[len(H&op)for op in opt];lower+=min(counts)*rest.count(d);upper+=max(counts)*rest.count(d)
+        if not lower<=value<=upper:out=False;break
+       if not out:break
+      if out:return True
+  return False
+ def gen(k,rem,lab,ds):
+  if k==len(use):
+   if rem!=(0,0,0):return False
+   stats['full_seven_type']+=1;return physical((0,*lab),ds)
+  d=use[k];n=C[d]
+  for m,cs in groups(n):
+   r=tuple(x-z for x,z in zip(rem,cs));left=sum(C[u]for u in use[k+1:])
+   if any(z<0 or z>left for z in r)or sum(r)<left:continue
+   if gen(k+1,r,lab+m,ds):return True
+  return False
+ for ds in combinations_with_replacement(sorted(set(D)),3):
+  if any(ds.count(d)>D.count(d)for d in set(ds))or sum(ds)-3<9:continue
+  if gen(0,tuple(d-1 for d in ds),(),ds):return True,dict(stats)
+ return False,dict(stats)
+if __name__=='__main__':
+ L=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_secondary_1119.json').read_bytes())]
+ for i in map(int,sys.argv[2:]):
+  a,b=L[i];r=[]
+  for y,x in [(a,b),(b,a)]:
+   if len(y)==10 and 3 in y:r.append(nth(y,x))
+  print(i,r,flush=True);assert any(not q for q,_ in r)
+
+
+@NMF_END
+@NMF_TEXT	["verify_ordinary_nonnegative_49_short.py",0,2127]
+"""Independently enumerate actual (3,4,4) partitions, single-column bad sets, exact fillings and score extrema; no profile data or third-party package."""
+from itertools import combinations,product
+from math import comb
+from fractions import Fraction as F
+from random import Random
+V=(1<<11)-1
+def bits(t,k):
+    return [sum(1<<j for j in a)for a in combinations([i for i in range(11)if t>>i&1],k)]
+G=[(a,b,V^a^b) for a in bits(V,3) for b in bits(V^a,4) if b<(V^a^b)];assert len(G)==5775
+bad=[]
+for d in range(6):
+    S=(1<<d)-1
+    v=sum(any(b&~S==0 for b in t)for t in G)
+    f=5775*F(comb(d,3),comb(11,3))+11550*F(comb(d,4),comb(11,4))
+    assert v==f
+    bad.append(v)
+assert bad==[0,0,0,35,175,525]and all(v<=105*d for d,v in enumerate(bad))and 105*49<5775
+scores=[max(2*t*(d-t)+comb(t,2)for t in range(d+1))for d in range(6)]
+mx=max((a*scores[2]+b*scores[3]+c*scores[4]+e*scores[5],(a,b,c,e))for a,b,c,e in product(range(13),repeat=4)if a+b+c+e==12 and 2*a+3*b+4*c+5*e<=49)
+assert scores==[0,0,2,5,9,15]and mx==(131,(3,1,0,8))and 3*49<13*12
+R=Random(5933);count=0
+for n in (10,11):
+ for _ in range(80):
+    P=(tuple([31,992]),)if n==10 else G;D=[];data=[];remaining=49
+    while remaining:
+        d=R.randint(1,min(5,remaining));remaining-=d
+        O=R.sample(range(n),d);D.append(sum(1<<i for i in O));data.append({i:F(R.randrange(10),R.randint(1,7))for i in O})
+    group=next(g for g in P if n==10 or all(all(t&~o for t in g)for o in D))
+    for m,o in zip(data,D):
+        sums=[sum(m.get(i,0)for i in range(n)if t>>i&1)for t in group]
+        # For n=10 if one immutable side exists, the other has zero.
+        hi=max(sums);v=dict(m)
+        for q,t in zip(sums,group):
+            if q<hi:
+                avail=t&~o;assert avail
+                v[(avail&-avail).bit_length()-1]=hi-q
+        assert all(sum(v.get(i,0)for i in range(n)if t>>i&1)==hi for t in group)and all(v[i]==a for i,a in m.items())
+        count+=n
+print('PASS 11 row partitions',len(G),'bad sets by column degree',bad,'union bound',49*105,'scores',scores,'max 12x12 at most 49 entries',mx,'exact numerical row-groups checked entries',count)
+
+@NMF_END
+@NMF_TEXT	["verify_rank9_48_and_descendants.py",0,3424]
+"""Permanent replay of 48/54/60/66 relative to the documented validated lower-rank receipts. Freshly reconstructs both incidence searches; SciPy, external services, and optimization solvers are not used. --skip-eight skips only the large precursor snapshot auditing. --fast omits native regeneration, DOES NOT replace or validate it."""
+from pathlib import Path
+import subprocess as sp,sys,json,gzip,hashlib,os,re
+from collections import Counter
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');D.mkdir(exist_ok=True);P=sys.executable;A='55555444443';B='55555544433';F0='55554444444';F3='55555554333';L='5555555544'
+def run(*cmd):
+ print('>',*map(str,cmd),flush=True);sp.run(list(map(str,cmd)),cwd=W,check=True)
+def py(*a):return run(P,'-B',*a)
+def main():
+ if '--skip-eight'not in sys.argv:
+  for cut in('0827','0857'):py('audit_rank8_m43_union.py','--check',f'rank8_m43_20261129_{cut}.json')
+ # Known earlier rank-eight source results, including #25 which was completed after 08:27.
+ r=json.loads((W/'m43_0857_open_ids.json').read_bytes());assert all(not r[k]for k in('10x10','11x10','11x9','11x11','12x9','12x10')) and {0,1,25,99}.isdisjoint(r['10x9'])
+ py('qa_rank9_maximal_unique.py');py('rank9_48_square_three.py')
+ py('rank9_full_unique_traffic.py','0827','check')
+ from rank9_48_focus import targets
+ _,T=targets('0827',False);F=json.loads((W/'rank9_48_fullunique_0827.json').read_bytes());Q={'_'.join((''.join(map(str,a)),''.join(map(str,b))))for a,b,x,y in T}
+ assert len(Q)==21 and set(F)<=Q and Q-set(F)=={L+'_'+F0,L+'_'+A,A+'_'+A,B+'_'+F0,B+'_'+A,B+'_'+B,F3+'_'+A}
+ py('rank9_anchor_traffic.py',A,L,'0827','3','signed','check')
+ py('rank9_multianchor_traffic.py',B,F0,'0827','33','check')
+ py('rank9_anchor_traffic.py',F3,A,'0827','3','signed','check')
+ py('verify_rank9_three_rows.py')
+ FAMS=[(A,A),(A,B),(B,B)];ct=[(6,49,8,9),(9,52,5,6),(6,37,4,5)]
+ for (a,b),(cnt,closed,left,lit)in zip(FAMS,ct):
+  py('rank9_patch_certificate.py',a,b,'check');f=W/f'rank9_integral_patch_0827_{a}_{b}.json.gz';co=json.loads(gzip.decompress(f.read_bytes()))['cases']
+  assert len(co)==cnt and sum(sum(z is not None for z in s.values())for s in co.values())==closed and sum(sum(z is None for z in s.values())for s in co.values())==left
+ if '--fast'not in sys.argv:
+  for fn,out in [('rank9_signed_skeleton.cpp','r9skel'),('rank9_skeleton_independent.cpp','r9alternate')]:run('g++','-O3','-std=c++17',W/fn,'-o',D/out)
+  for mode,expnodes in [('direct',25607131),('alt-transpose',16392173)]:
+   tot=0;entered=0
+   for (a,b),(cnt,closed,left,lit)in zip(FAMS,ct):
+    py('rank9_skeleton_final.py',a,b,mode,'1');c=json.loads((W/f'rank9_48_K48_{a}_{b}_{mode}.json').read_bytes())
+    assert len(c)==lit and all('clipped 0' in q[4] and 'stopped 0'in q[4] and 'witnesses 0'in q[4]for q in c);tot+=sum(int(re.search(r'visits (\d+)',q[4])[1])for q in c);entered+=sum(int(re.search(r'(?:signed|signchecks) (\d+)',q[4])[1])for q in c)
+   assert tot==expnodes and entered==(26 if mode=='direct'else 6);print('FULL20',mode,tot,'sign checks',entered,flush=True)
+ for fn in ('rank10_54_transfer.py','rank11_60_transfer.py','rank12_66_transfer.py'):py(fn,'0857','check')
+ print('PASS local certificate replay'+(' (FAST excludes native regeneration)'if '--fast'in sys.argv else ' INCLUDING all 2×20 complete primitive trees')+': original Q4 K(9)≥48,K(10)≥54,K(11)≥60,K(12)≥66.',flush=True)
+if __name__=='__main__':main()
+
+@NMF_END
+@NMF_TEXT	["verify_rank9_49_anchor_join.py",0,3355]
+"""Assemble and replay a coverage TREE per complete residual 11x12 degree class. An unresolved sibling prevents certification of the entire class. Every signed plan is regenerated; unlike a frozen count, absent children are explicitly forbidden. Only uses integer dual data."""
+from pathlib import Path
+from rank9_sparse_anchor import branches,model
+from rank9_sparse_double_driver import branches as doublebranch
+from rank9_sparse_double import model as doublemodel
+from rank9_one_defect_transfer import stage
+from verify_rank9_49_joint_freeze import independent
+import gzip,json,sys
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work')
+def read(f):return json.loads(f.read_bytes())if f.is_file()and f.stat().st_size else None
+def run(cut,slot,mode,p,J):
+ _,L=stage(cut);O=json.loads(gzip.decompress((W/f'rank9_49_12shore_{cut}.json.gz').read_bytes()))['open'];U=D/f'r949anchor_{cut}';V=D/f'r949svc_{cut}';C=D/f'r949double_{cut}';F=W/f'r949_anchor_join_{cut}_{slot}.json.gz';pack=mode=='pack';whole={}if pack else json.loads(gzip.decompress(F.read_bytes()));count=0;leaves=0
+ for j in O:
+  if not pack and(str(j)not in whole or j%J!=p):continue
+  b,a,op,r=L[j];rr={d:[q,v]for d,(v,q)in r.items()};M={t:i for i,(t,*_)in enumerate(branches(a,b,3,False))};S=list(branches(a,b,3,True));choice={} if pack else whole[str(j)];complete=True;seen=set()
+  def get(key,options,tag,fun,x,y):
+   nonlocal leaves
+   if pack:
+    for method,f in options:
+     doc=read(f)
+     if doc is not None:assert doc['tag']==tag;choice[key]=[method,doc];return True
+    return False
+   if key not in choice or choice[key][0]=='3-forbidden':return False
+   method,doc=choice[key];assert method in {z for z,_ in options}and doc['tag']==tag;R,G=fun(x,y,op,rr,True)if method=='svc'else fun(x,y,op,rr)
+   u,v=independent(R,G,doc['w']);assert [u,v]==doc['bounds'];leaves+=1;seen.add(key);return True
+  for ui,(ut,x0,y0)in enumerate(branches(a,b,3,False)):
+   uk=f'u{ui}'
+   if get(uk,[('plain',U/f'{j}_0_{ui}.json'),('svc',V/f'{j}_0_{ui}.json')],ut,model,x0,y0):continue
+   # Independent structural branch: no degree-three opponent can occur in the chosen 3-column (RANK9_49_ENDPOINT_SERVICE_ZH.md).
+   if any(k//4==3 and k%4 for k in y0):
+    if not pack:assert choice.get(uk)==['3-forbidden',ut];seen.add(uk)
+    else:choice[uk]=['3-forbidden',ut]
+    continue
+   for n,(t,x,y)in enumerate(S):
+    if t.split('/')[0]!=ut:continue
+    sk=f's{n}'
+    if get(sk,[('plain',U/f'{j}_1_{n}.json')],t,model,x,y):continue
+    for dk,(tt,xx,yy)in enumerate(doublebranch(x,y,False)):
+     kk=f'd{n}_{dk}'
+     if not get(kk,[('double',C/f'{j}_{n}_0_{dk}.json')],tt,doublemodel,xx,yy):complete=False;break
+    if not complete:break
+   if not complete:break
+  if pack and complete:whole[str(j)]=choice;print('fully covered',j,len(choice),flush=True)
+  if not pack:
+   assert complete and set(choice)==seen,(j,set(choice)-seen);count+=1
+ if pack:F.write_bytes(gzip.compress(json.dumps(whole,sort_keys=True,separators=(',',':')).encode(),mtime=0));print('packed entire classes',len(whole),list(whole),F.stat().st_size)
+ else:print('PASS complete branch trees',p,J,'classes',count,'integer leaves',leaves,'of total',len(whole),flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])if len(sys.argv)>4 else 0,int(sys.argv[5])if len(sys.argv)>5 else 1)
+
+@NMF_END
+@NMF_TEXT	["verify_rank9_49_joint_freeze.py",0,2024]
+"""Freeze/replay the SAME signed true-graph model for the <12 half of rank9/49. Verification never reads raw advisory LP runs, only the immutable small certificate bank and exact 43 frontier. All variables have integer load and exact counts."""
+from rank9_one_defect_transfer import stage
+from rank9_complete_defect_graph import model
+from pathlib import Path
+from collections import Counter
+import gzip,json,sys
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');K={5:20,6:27,7:35,8:42}
+def loadz(f):return json.loads(gzip.decompress(f.read_bytes()))
+def independent(R,G,pairs):
+ Wt=dict((tuple(k),v)for k,v in pairs);assert len(Wt)==len(pairs)and all(type(v)is int and v>0 for v in Wt.values())
+ rhs=sum(Wt.get(k,0)*v for k,v in R.items());total=0
+ for tr,d,N,choices in G:
+  assert N>0
+  if not choices:return None,rhs
+  mx=None
+  for z in choices:
+   s=sum(v*z.get(k,0)for k,v in Wt.items());mx=s if mx is None else max(mx,s)
+  total+=N*mx
+ assert total<rhs;return total,rhs
+def run(cut,slot,act,p,J):
+ cache=D/f'r949joint_{cut}';dest=W/f'r949_joint_certificate_{cut}_{slot}.json.gz'
+ if act=='pack':
+  d={int(f.stem):json.loads(f.read_bytes())for f in cache.glob('*.json')};dest.write_bytes(gzip.compress(json.dumps({'cut':cut,'strict':d},sort_keys=True,separators=(',',':')).encode(),mtime=0));print('packed',len(d),dest.stat().st_size);return
+ _,L=stage(cut);z=loadz(dest);assert z['cut']==cut
+ ids=sorted(map(int,z['strict']));T=Counter();minmargin=10**9
+ for j in ids[p::J]:
+  a,b,op,req=L[j];doc=z['strict'][str(j)];assert len(b)<12 and a==tuple(doc['a'])and b==tuple(doc['b'])
+  R,G=model(9,49,a,b,op,req,K,6);u,v=independent(R,G,doc['w']);assert [u,v]==doc['bounds']
+  if u is not None:minmargin=min(minmargin,v-u)
+  T[len(a),len(b)]+=1
+ print('PASS integer joint bank',cut,slot,p,J,sorted(T.items()),'min margin',minmargin,'of',len(ids),flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])if len(sys.argv)>4 else 0,int(sys.argv[5])if len(sys.argv)>5 else 1)
+
+@NMF_END
+@NMF_TEXT	["verify_rank9_49_twelve_shore.py",0,1794]
+"""Rebuild all 12-shore profile words and all pairs of star transports; exact integer verification only; unresolved words explicitly listed. No SciPy optimizer in check mode."""
+from rank9_one_defect_transfer import stage
+from rank9_complete_defect_graph import model,verify
+from pathlib import Path
+from collections import Counter
+import sys,json,gzip,hashlib
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work');K={5:20,6:27,7:35,8:42}
+def run(cut,mode,p,J):
+ _,L=stage(cut);ids=[j for j,(a,b,op,req)in enumerate(L)if len(b)==12];f=W/f'rank9_49_12shore_{cut}.json.gz'
+ if mode=='pack':
+  doc={j:json.loads((D/f'r949true_{cut}/{j}.json').read_bytes())for j in ids if(D/f'r949true_{cut}/{j}.json').is_file()}
+  op=set(ids)-set(doc);print('open classes',sorted(op));assert len(ids)==176 and len(doc)==157 and all(len(L[j][0])==11 for j in op)
+  f.write_bytes(gzip.compress(json.dumps({'strict':doc,'open':sorted(op)},sort_keys=True,separators=(',',':')).encode(),mtime=0));return
+ z=json.loads(gzip.decompress(f.read_bytes()));S=set(map(int,z['strict']));op=set(z['open']);assert S|op==set(ids)and not S&op;assert len(ids)==176 and len(S)==157 and len(op)==19 and all(len(L[j][0])==11 for j in op)
+ n=Counter();mi=99999
+ for j in ids[p::J]:
+  if j not in S:continue
+  a,b,ot,req=L[j];d=z['strict'][str(j)];assert a==tuple(d['a'])and b==tuple(d['b'])
+  R,G=model(9,49,a,b,ot,req,K,6);u,v,parts=verify(R,G,{tuple(q):t for q,t in d['w']});assert [u,v]==d['bounds']and(u is None or u<v)
+  if u is not None:mi=min(mi,v-u)
+  n[len(a)]+=1
+ print('PASS twelve-shore exact integer partition',p,J,'checked',sorted(n.items()),'min strict gap',mi,flush=True)
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],int(sys.argv[3])if len(sys.argv)>3 else 0,int(sys.argv[4])if len(sys.argv)>4 else 1)
+
+@NMF_END
+@NMF_TEXT	["verify_rank9_three_rows.py",0,454]
+from rank9_anchor_traffic import branches
+from rank9_feedback_traffic import finddeps,aset
+from itertools import product
+F=['55555444443','55555544433']
+for x,y in product(F,repeat=2):
+ a,b=tuple(map(int,x)),tuple(map(int,y));Z=aset(a,b,'0827',finddeps(a,b,'0827',1))
+ y0={tg for tg,xx,yy in branches(a,b,3,True)if tg not in Z[x,y,3]};assert y0=={'0,0,3/0,0,2','0,0,3/0,0,3','0,1,2/0,0,2'}
+ print(x,y,'PASS exact required degree3 signatures',sorted(y0))
+
+@NMF_END
+@NMF_TEXT	["verify_three_fan49.py",0,2991]
+"""Independent check for exact 3-star fan: instead of optimizer storing maxima, multiply bit polynomials for ALL marked subsets of intrinsically eligible actual rows. Rebuild actual local-compatible Y endpoints for all possible local true graphs."""
+from functools import cache
+import sys,types,builtins,gzip,json
+from pathlib import Path
+W=Path(__file__).resolve().parent;D=Path('/tmp/euler_nmf_work')
+@cache
+def poly(C,sg,mark):
+ P=[1]
+ for S in range(1,8):
+  if not C[S-1]:continue
+  L=[]
+  for tp in range(8):
+   if tp|S!=S:continue
+   z=[i for i in range(3)if S>>i&1];common=sum(bool(sg>>i&1 and tp>>i&1)for i in z);mix=any((sg^tp)>>i&1 for i in z)
+   if not mix and common<=1:continue
+   if mark>=0:
+    if mark not in z and not any((tp>>i&1)and not(sg>>i&1)for i in z):continue
+    if mark in z and tp>>mark&1 and not any(tp>>i&1 for i in z if i!=mark):continue
+   score=sum((tp>>i&1)*8**i for i in z)if len(z)>1 else 0
+   other=[i for i in z if i!=mark];eligible=S==7 and mark>=0 and (tp>>mark&1)and any(a!=b and(tp>>a&1)and (sg>>b&1)for a in other for b in other)
+   L.append((score,eligible))
+  for _ in range(C[S-1]):
+   Q=[0]*(len(P)+1)
+   for i,p in enumerate(P):
+    for s,e in L:
+     Q[i]|=p<<s
+     if e:Q[i+1]|=p<<s
+   P=Q
+ return tuple(P)
+s=(W/'verify_three_suppliers49.py').read_text();s=s.replace('from thin_three_signed_49 import sigbank','from thin_three_fan_exact_49 import sigbank');a='''possible=sign_vectors(vals,sg,mark)
+      for ts in product(*(w.keys()for w in nt)):
+       if (possible>>(ts[0]+8*ts[1]+64*ts[2]))&1 and dfs(h+1,ov2,tuple(w[t]for w,t in zip(nt,ts))):return True''';b='''p0=poly(vals,sg,mark)
+      for vv in product(*(w.keys()for w in nt)):
+       ns=[v[1]for v in vv];ts=[v[0]for v in vv];need=sum(ns)
+       if any(n and i!=mark for i,n in enumerate(ns)):continue
+       if need<len(p0)and(p0[need]>>(ts[0]+8*ts[1]+64*ts[2]))&1 and dfs(h+1,ov2,tuple(w[t]for w,t in zip(nt,vv))):return True''';assert s.count(a)==1;s=s.replace(a,b);s=s[:s.index('def pack(slot):')];M=dict(globals(),__name__='independent_fan');exec(compile(s,'independent-three-fan-replay','exec'),M);test=M['test'];Defect=M['Defect']
+def go(mode,sl,p,J):
+ f=W/f'r949_exact3fan_{sl}.json.gz'
+ if mode=='pack':
+  R={}
+  for z in sorted((D/'r949_threefanexact_1057').glob('*.json')):
+   try:R[z.stem]=json.loads(z.read_bytes())
+   except ValueError:continue
+  f.write_bytes(gzip.compress(json.dumps(R,sort_keys=True,separators=(',',':')).encode(),mtime=0));print('pack',len(R));return
+ D0=Defect('1057');R=json.loads(gzip.decompress(f.read_bytes()));nn=0
+ for k,z in sorted(R.items())[p::J]:
+  Z=tuple(tuple(z[n])for n in ('a','b'));d=D0.data(*Z)
+  if d is None:continue
+  tr=z['candidate'][0];assert tr in(0,1);v,n=test(Z[tr],Z[1-tr],*d,1-tr,True);assert not v,(k,Z);nn+=n
+ print('PASS exact fan independent subset polynomial',p,J,len(R),nn)
+if __name__=='__main__':go(sys.argv[1],sys.argv[2],int(sys.argv[3])if len(sys.argv)>3 else 0,int(sys.argv[4])if len(sys.argv)>4 else 1)
+
+@NMF_END
+@NMF_TEXT	["verify_three_suppliers49.py",0,4975]
+"""Second replay of signed/coarse exclusions, independent join: decode singletons analytically from three trie marginals, fill each peer with an actual admissible sign word and count column sums with an exact bit mask. No advisory LP, original seven-type diagram enumerator, or down-selection of bags is used."""
+from thin_three_signed_49 import sigbank
+from thin_three_star_49 import bank
+from rank9_one_defect_transfer import Defect
+from functools import cache
+from itertools import product,combinations,combinations_with_replacement
+from collections import Counter
+from pathlib import Path
+import sys,gzip,json
+D=Path('/tmp/euler_nmf_work');W=Path(__file__).resolve().parent;ij=((0,1),(0,2),(1,2))
+@cache
+def atoms(n,bases):
+ n1,n2,n3=(b//8 for b in bases);u1,u2,u3=(b%8 for b in bases);u=u1+u2+u3
+ ab=n-u-n3+u3;ac=n-u-n2+u2;bc=n-u-n1+u1;abc=n1+n2+n3-2*n+u
+ vals=u1,u2,ab,u3,ac,bc,abc
+ if min(vals)<0:return None
+ assert sum(vals)==n and [sum(vals[m-1]for m in range(1,8)if m>>i&1)for i in range(3)]==[n1,n2,n3];return vals
+@cache
+def sign_vectors(vals,sg,mark):
+ # Independently iterate distinct allowed *labelled peer word signs*, accumulating mixed-radix counts in a bitset. Singletons signs forced by their genuinely unique common cell.
+ S=[]
+ for mask in range(1,8):
+  n=vals[mask-1];
+  if not n:continue
+  allowed=[]
+  for tt in range(8):
+   if tt|mask!=mask:continue
+   pair=[((sg>>i)&1,(tt>>i)&1)for i in range(3)if mask>>i&1];different=any(a!=b for a,b in pair);jointp=sum(a and b for a,b in pair)
+   if not different and jointp<=1:continue
+   if mark!=-1:
+    marked=bool(mask&(1<<mark))
+    if not marked and not any(b and not a for a,b in pair):continue
+    if marked and tt>>mark&1 and tt==(1<<mark):continue
+   allowed.append(0 if mask&(mask-1)==0 else sum(8**k for k in range(3)if tt>>k&1))
+  if not allowed:return 0
+  S.extend([tuple(allowed)]*n)
+ result=1
+ for t in sorted(S,key=len):
+  vv=0
+  for v in t:vv|=result<<v
+  result=vv
+ return result
+def test(y,x,O,req,tr,signed):
+ q,p=len(y),len(x);freq=Counter(y);freq[3]-=1;F=tuple(sorted(freq,key=lambda u:(-freq[u],u)));ds=tuple(sorted(set(x)))
+ A={d:(sigbank if signed else bank)(y,x,q,p,d,O,F)for d in ds};states=0
+ for de in combinations_with_replacement(ds,3):
+  if any(need>x.count(d)for d,need in Counter(de).items())or sum(de)<q+2:continue
+  bounds=[min(de[i],de[j],*(99 if f not in req else f-req[f][tr] for f in(de[i],de[j])))-1 for i,j in ij]
+  for sg in range(1,8):
+   ss=[(sg>>i)&1 for i in range(3)];roots=tuple((A[d][t]if signed else A[d])for d,t in zip(de,ss))
+   for mark in ([i for i in range(3)if ss[i]]if signed and q==10 else[-1]):
+    def dfs(h,ov,B):
+     nonlocal states;states+=1
+     if h==len(F):
+      if not signed and any(not(u['sign']>>s&1)for s,u in zip(ss,B)):return False
+      if q==10 and sum(bool(bb['uniq'])and bool(s)for s,bb in zip(ss,B))>1:return False
+      if any(v==0 and ss[i]==ss[j]for v,(i,j)in zip(ov,ij)):return False
+      if signed and p==10:
+       anchored={i for v,(j,k)in zip(ov,ij)if not v and ss[j]!=ss[k]for i in (j if ss[j]else k,)}
+       if any(v<2 and i in anchored and j in anchored for v,(i,j)in zip(ov,ij)):return False
+      return True
+     for bases in product(*(w.keys()for w in B)):
+      vals=atoms(freq[F[h]],bases)
+      if vals is None:continue
+      ov2=tuple(ov[k]+vals[(1<<i)+(1<<j)-1]+vals[6]for k,(i,j)in enumerate(ij))
+      if any(t>b for t,b in zip(ov2,bounds)):continue
+      nt=tuple(w[z]for w,z in zip(B,bases))
+      if not signed:
+       if dfs(h+1,ov2,nt):return True
+       continue
+      possible=sign_vectors(vals,sg,mark)
+      for ts in product(*(w.keys()for w in nt)):
+       if (possible>>(ts[0]+8*ts[1]+64*ts[2]))&1 and dfs(h+1,ov2,tuple(w[t]for w,t in zip(nt,ts))):return True
+     return False
+    if dfs(0,(0,0,0),roots):return True,states
+ return False,states
+def pack(slot):
+ Z={}
+ for name in ('threestar','signedthree'):
+  z={}
+  for f in (D/('r949_'+name+'_1057')).glob('*.json'):
+   try:j=json.loads(f.read_bytes())
+   except ValueError:continue
+   z[f.stem]=j
+  Z[name]=z
+ (W/f'r949_three_named_{slot}.json.gz').write_bytes(gzip.compress(json.dumps(Z,separators=(',',':'),sort_keys=True).encode(),mtime=0));print('named',[(k,len(v))for k,v in Z.items()])
+def verify(slot,p,J):
+ Z=json.loads(gzip.decompress((W/f'r949_three_named_{slot}.json.gz').read_bytes()));E=Defect('1057');items=[(name,gg[k])for name,gg in Z.items()for k in sorted(gg)];nn=0
+ for mode,g in items[p::J]:
+  z=tuple(tuple(g[k])for k in('a','b'));data=E.data(*z)
+  if data is None:continue
+  oo,rr=data;signed=mode=='signedthree';key='candidate'if signed else'proof';tr=g[key][0];assert tr in (0,1)
+  ok,s=test(z[tr],z[1-tr],oo,rr,1-tr,signed);assert not ok,(mode,z);nn+=s;print('replayed',mode,z,s,flush=True)
+ print('PASS recomputed using independent peer disintegration and bitsets',p,J,len(items[p::J]),nn,flush=True)
+if __name__=='__main__':
+ ac,slot,*args=sys.argv[1:];pack(slot)if ac=='pack'else verify(slot,*map(int,args))
+
+@NMF_END
+@NMF_TEXT	["verify_triple_arm_external49.py",0,4900]
+"""Independent triple-arm Hall replay. Per peer degree group enumerate all integer multiplicities of seven possible nonempty arm-membership types; this is unrelated to the first verifier's labelled nested arm-refinement. Rebuild actual star kernels by explicit labelled line deletion and merging. No floating-point arithmetic."""
+from itertools import combinations,combinations_with_replacement,product
+from functools import cache
+from collections import Counter
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+import sys,json
+W=Path.cwd();cut=sys.argv[1];E=Defect(cut)
+def sortedword(v):return tuple(sorted(v,reverse=True))
+@cache
+def groups(k):
+ return tuple((c,tuple(sum(bool(t&(1<<s))for t in c)for s in range(3)))for c in combinations_with_replacement(range(1,8),k))
+def valid_neighbor(col,degree,other,external,ps,S):
+ if degree not in [5,6]:return True
+ if degree==6:return (other,sortedword(external))in E.O
+ return E.valid44(other,sortedword(external))
+def nth(a0,b0):
+ y=list(a0);y.remove(3);T=(3,*y);D=list(b0);peers=tuple(range(1,10));C=Counter(T[1:]);use=sorted(C,reverse=True);stats=Counter();U={}
+ for k in set(D):
+  L=list(D);L.remove(k)
+  for zs in combinations(range(10),k):
+   m=sum(1<<h for h in zs)
+   if sum(T[i]-1 for i in zs)<len(D)-1:continue
+   f=[x-(i in zs) for i,x in enumerate(T)];empty=valid_neighbor(m,k,tuple(L),f,None,None);ed=[]
+   for h,j in combinations(zs,2):
+    if k+f[h]+f[j]>=14:continue
+    ff=[z for i,z in enumerate(f)if i!=h and i!=j]+[f[h]+f[j]]
+    if valid_neighbor(m,k,tuple(L),ff,None,None):ed.append((h,j))
+   if empty or ed:U[k,m]=(empty,tuple(ed))
+ def physical(labels,ds):
+  J=tuple(1+sum(1<<j for j in peers if labels[j]&(1<<k))for k in range(3))
+  if any((k,a) not in U for k,a in zip(ds,J)):return False
+  one=[tuple(j for j in peers if labels[j]==1<<i)for i in range(3)]
+  rest=list(D)
+  for d in ds:rest.remove(d)
+  for r,k in enumerate(ds):
+   no,ar=U[k,J[r]]
+   if any((0,j)not in ar for j in one[r]):return False
+   if not one[r]and not no and not any(i and j and labels[i]&labels[j]==1<<r for i,j in ar):return False
+  for pi in range(1,8):
+   for mr in range(3):
+    if not((pi>>mr)&1):continue
+    if any(one[j]and pi>>j&1 and j!=mr for j in range(3)):continue
+    if len(D)==10 and any(J[u]&J[v]==1 and ((pi>>u)^(pi>>v))&1==0 for u,v in combinations(range(3),2)):continue
+    # Dedicated/free infeasibility of the target against each peer; construct all 3-bit positive possibilities once.
+    for h in peers:
+     m=labels[h];yes=False
+     for p in range(8):
+      if p&~m:continue
+      same=(p^(m&pi))==0
+      if same and (p&pi).bit_count()<=1:continue
+      if not(m&(1<<mr)) and not(p&~pi):continue
+      if p&(1<<mr) and not(p&~(1<<mr)):continue
+      yes=True;break
+     if not yes:break
+    else:
+     pinned=set();ok=True
+     for u,G in enumerate(one):
+      if pi>>u&1:continue
+      pinned.update(G);s=len(G);t=sum(T[j]==3 for j in G)
+      if s>=2 and(t>2 or sum(d>=10-ds[u]+s for d in rest)<t or t and sum(d>=s+1 for d in rest)<2):ok=False;break
+     if not ok:continue
+     # A relaxation: every compulsory exterior star may choose ANY neighbour arising in ANY of its possible complete supports, but distinct stars must give distinct paying positive rows.
+     banks=[]
+     for d in sorted(set(rest)):
+      if d<5:continue
+      homes=set();optional=False
+      for S in combinations(peers,d):
+       mask=sum(1<<i for i in S)
+       if any(not(mask&z)for z in J):continue
+       if(d,mask)not in U:continue
+       no,ar=U[d,mask]
+       if no:optional=True;break
+       for i,j in ar:
+        if not(labels[i]&labels[j]):
+         homes.update({i,j}-pinned)
+      if not optional:banks.extend([homes]*rest.count(d))
+     # Dynamic programming constructs actual distinct representatives, no Hall-subset counting code shared with the primary.
+     states={frozenset()}
+     for H in sorted(banks,key=len):states={v|{j}for v in states for j in H if j not in v}
+     if states:return True
+  return False
+ def gen(k,rem,lab,ds):
+  if k==len(use):
+   if rem!=(0,0,0):return False
+   stats['full_seven_type']+=1;return physical((0,*lab),ds)
+  d=use[k];n=C[d]
+  for m,cs in groups(n):
+   r=tuple(x-z for x,z in zip(rem,cs));left=sum(C[u]for u in use[k+1:])
+   if any(z<0 or z>left for z in r)or sum(r)<left:continue
+   if gen(k+1,r,lab+m,ds):return True
+  return False
+ for ds in combinations_with_replacement(sorted(set(D)),3):
+  if any(ds.count(d)>D.count(d)for d in set(ds))or sum(ds)-3<9:continue
+  if gen(0,tuple(d-1 for d in ds),(),ds):return True,dict(stats)
+ return False,dict(stats)
+if __name__=='__main__':
+ L=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_secondary_1119.json').read_bytes())]
+ for i in map(int,sys.argv[2:]):
+  a,b=L[i];r=[]
+  for y,x in [(a,b),(b,a)]:
+   if len(y)==10 and 3 in y:r.append(nth(y,x))
+  print(i,r,flush=True);assert any(not q for q,_ in r)
+
+
+@NMF_END
+@NMF_TEXT	["verify_two_arm_external49.py",0,6515]
+"""Independent labelled-endpoint checker for the external compulsory-mark and common-zero supply theorems. It replays the old probe without importing its implementation. Mode 0 = basic, 1 = common-zero layer; write-free."""
+from itertools import combinations,permutations
+from collections import Counter
+from functools import cache
+import json,sys
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+from rank9_signed_joint_traffic import openpatterns
+W=Path.cwd();cut=sys.argv[1]if len(sys.argv)>1 else '1157'
+DE=Defect(cut); cchoose=lambda ar,k:combinations(ar,k)if 0<=k<=len(ar)else()
+cs=lambda x:tuple(sorted(x,reverse=True))
+def powers(a):return [sum(1<<i for i in J)for k in range(len(a)+1)for J in combinations(a,k)]
+P=[m for m in range(1,1024)if not(m&1)]
+def bit(q):return [i for i in range(10)if q>>i&1]
+# Build terminal by actual 10 labelled row coordinates, not degree-count transport.
+@cache
+def universe(Y0,X0):
+ T=tuple([2]+list(Y0[:-1]));assert Y0[-1]==2 and len(T)==10
+ A={};dlist=set(X0)
+ for e in dlist:
+  base=list(X0);base.remove(e);base=tuple(base)
+  def accept(rr):
+   if e==6:return (base,cs(rr))in DE.O
+   if e==5:return DE.valid44(base,cs(rr))
+   return True
+  for v in range(1,1024):
+   if v.bit_count()!=e:continue
+   R=[f-(v>>i&1)for i,f in enumerate(T)]
+   if e+sum(T[i]-1 for i in bit(v))<e+len(X0)-1:continue
+   # 0 means no actual unique edges; all positive pairs represent the (unique) edge of a maximal singleton matching.
+   F=set([0]if accept(R)else[])
+   for i,j in combinations(bit(v),2):
+    g=R[i]+R[j]
+    if e+g<14 and accept([g]+[z for k,z in enumerate(R)if k!=i and k!=j]):F.add((1<<i)|(1<<j))
+   A[e,v]=F
+ return T,A
+def solve(Y0,X0,deep,extra=False):
+ T,A=universe(Y0,X0);ALL=1023;vrange=range(1,10);p=len(X0);memo=set();sig=Counter();ds=sorted(set(X0))
+ for a0 in P:
+  a=1|a0;da=a.bit_count()
+  if da not in X0:continue
+  for b0 in P:
+   b=1|b0;db=b.bit_count()
+   if db not in X0 or (a|b)!=ALL or da==db and X0.count(db)<2:continue
+   xx=a&~b;yy=b&~a;ii=a0&b0;X=bit(xx);Y=bit(yy);I=bit(ii)
+   # Only skip genuinely label-isomorphic pairs of arms. All 512x512 labelled pairs are produced above.
+   key=tuple(cs(T[i]for i in bit(w))for w in (xx,yy,ii))
+   if key in memo:continue
+   memo.add(key);sig['arm']+=1
+   if min(T[j]for j in Y)<4:continue
+   if any((1|1<<i)not in A.get((d,v),set()) for v,d,rows in ((a,da,X),(b,db,Y))for i in rows):continue
+   sig['arm_pass']+=1;low=[i for i in X if T[i]==3];k=len(low);s=len(Y)
+   D=list(X0);D.remove(da);D.remove(db);D=tuple(D)
+   # For external local signature (required, forbidden positive X, forced positive Y, only-zero Y if specified)
+   @cache
+   def alternatives(d,req=0,zero_x=0,positive_y=0,only_y=-1):
+    support=set()
+    for m in P:
+     if m.bit_count()!=d or m&req!=req or not(m&a)or not(m&b):continue
+     F=A.get((d,m))
+     if not F:continue
+     if 0 in F:support.add(-1)
+     for edge in F:
+      xe=edge&xx;ye=edge&yy
+      if xe.bit_count()!=1 or ye.bit_count()!=1 or xe&zero_x or ye&positive_y or (only_y!=-1 and ye!=1<<only_y):continue
+      support.add(xe.bit_length()-1)
+    return frozenset(support)
+   def hall(config):
+    # Build bipartite graph of physical mandatory 5/6 stars vs possible mark-bearing X. Hall exact for this relaxation.
+    N=[]
+    for jj,d in enumerate(D):
+     if d<5 and jj not in config:continue
+     opt=alternatives(d,*config.get(jj,()))
+     if not opt:return False
+     if -1 not in opt:N.append(sum(1<<z for z in opt))
+    if not N:return True
+    # Equal-D slots have identical neighborhoods unless specifically marked.
+    V=[(u,N.count(u)) for u in set(N)]
+    for z in range(1,1<<len(V)):
+     a=h=0
+     for i,(mask,n)in enumerate(V):
+      if z>>i&1:a|=mask;h+=n
+     if a.bit_count()<h:return False
+    return True
+   if not hall({}):continue
+   sig['flow_pass']+=1
+   if not deep:return (True,dict(sig))
+   if k>3 or any(T[j]<k+3 for j in Y):continue
+   ysmall=[j for j in Y if T[j]==k+3]
+   # Distinct positive columns of each degree-three X; all original Y observe ZERO there.
+   # If k=0, this is also a disjoint rederivation of the basic three-Y-leaf local theorem.
+   seenP=set()
+   for named in permutations(range(len(D)),k):
+    if any(D[j]<s+1 for j in named):continue
+    lic=tuple(D[j]for j in named)
+    if lic in seenP:continue
+    seenP.add(lic)
+    h=max(0,len(X)-sum(d-s for d in lic))
+    if h>len(X)-k:continue
+    if h and len(ysmall)>2:continue
+    rest=[j for j in range(len(D))if j not in named]
+    if ysmall and sum(D[j]>=s+1 for j in rest)<2:continue
+    if h and sum(D[j]>=s+h for j in rest)<len(ysmall):continue
+    lmask=sum(1<<i for i in low)
+    for uncov in cchoose([i for i in X if not(lmask>>i&1)],h):
+     un=sum(1<<i for i in uncov)
+     base={j:(yy|1<<i,un|lmask&~(1<<i),0,-1)for j,i in zip(named,low)}
+     for j in rest:base[j]=(0,lmask,0,-1)
+     if not ysmall:
+      if hall(base):return True,dict(sig)
+      continue
+     # Small Y see two common comparison columns besides B and the named zero columns.
+     if h:
+      tried=set()
+      for pairs in permutations(rest,2):
+       ty=tuple(D[j]for j in pairs)
+       if ty in tried:continue
+       tried.add(ty)
+       d0,d1=ty
+       if min(ty)<s+1:continue
+       if d0<s+h or len(ysmall)==2 and d1<s+h:continue
+       cfg=dict(base)
+       for i,j in enumerate(pairs):
+        if i<len(ysmall):
+         y=ysmall[i];cfg[j]=(yy|un,lmask,yy&~(1<<y),y)
+        else:
+         y=ysmall[0];cfg[j]=(yy,lmask,1<<y,-1)
+       if hall(cfg):return True,dict(sig)
+     else:
+      tried=set()
+      for u,v in combinations(rest,2):
+       ty=cs([D[u],D[v]])
+       if ty in tried:continue
+       tried.add(ty)
+       if min(ty)<s+1:continue
+       cfg=dict(base);cfg[u]=cfg[v]=(yy,lmask,0,-1)
+       if hall(cfg):return True,dict(sig)
+ return False,dict(sig)
+def run(mode):
+ Z=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_coupled_1119.json').read_bytes())];R=[];T=0;K=Counter()
+ for i,(a,b)in enumerate(Z):
+  if not(len(a)==10 and 2 in a or len(b)==10 and 2 in b):continue
+  T+=1
+  for x,y in [(a,b),(b,a)]:
+   if len(x)!=10 or 2 not in x:continue
+   ok,diag=solve(x,y,mode)
+   if not ok:
+    R.append(i);K[len(a),len(b)]+=1;print('reject',mode,i,diag,flush=True);break
+ print('RESULT',mode,'tested',T,'dedup',len(R),'by size',sorted(K.items()),'ids',R,flush=True)
+ return R
+if __name__=='__main__':
+ m=list(map(int,sys.argv[2:]))if len(sys.argv)>2 else[0,1]
+ out=[run(mode)for mode in m]
+ if len(out)==2:assert set(out[0])<=set(out[1])
+
+
+@NMF_END
+@NMF_TEXT	["verify_two_arm_secondary49.py",0,8108]
+"""Independent labelled-endpoint checker for the external compulsory-mark and common-zero supply theorems. It replays the old probe without importing its implementation. Mode 0 = basic, 1 = common-zero layer; write-free."""
+from itertools import combinations,permutations,product
+from collections import Counter
+from functools import cache
+import json,sys
+from pathlib import Path
+from rank9_one_defect_transfer import Defect
+from rank9_signed_joint_traffic import openpatterns
+W=Path.cwd();cut=sys.argv[1]if len(sys.argv)>1 else '1157'
+DE=Defect(cut); cchoose=lambda ar,k:combinations(ar,k)if 0<=k<=len(ar)else()
+cs=lambda x:tuple(sorted(x,reverse=True))
+def powers(a):return [sum(1<<i for i in J)for k in range(len(a)+1)for J in combinations(a,k)]
+P=[m for m in range(1,1024)if not(m&1)]
+def bit(q):return [i for i in range(10)if q>>i&1]
+# Build terminal by actual 10 labelled row coordinates, not degree-count transport.
+@cache
+def universe(Y0,X0):
+ T=tuple([2]+list(Y0[:-1]));assert Y0[-1]==2 and len(T)==10
+ A={};dlist=set(X0)
+ for e in dlist:
+  base=list(X0);base.remove(e);base=tuple(base)
+  def accept(rr):
+   if e==6:return (base,cs(rr))in DE.O
+   if e==5:return DE.valid44(base,cs(rr))
+   return True
+  for v in range(1,1024):
+   if v.bit_count()!=e:continue
+   R=[f-(v>>i&1)for i,f in enumerate(T)]
+   if e+sum(T[i]-1 for i in bit(v))<e+len(X0)-1:continue
+   # 0 means no actual unique edges; all positive pairs represent the (unique) edge of a maximal singleton matching.
+   F=set([0]if accept(R)else[])
+   for i,j in combinations(bit(v),2):
+    g=R[i]+R[j]
+    if e+g<14 and accept([g]+[z for k,z in enumerate(R)if k!=i and k!=j]):F.add((1<<i)|(1<<j))
+   A[e,v]=F
+ return T,A
+def solve(Y0,X0,deep,extra=False):
+ T,A=universe(Y0,X0);ALL=1023;vrange=range(1,10);p=len(X0);memo=set();sig=Counter();ds=sorted(set(X0))
+ for a0 in P:
+  a=1|a0;da=a.bit_count()
+  if da not in X0:continue
+  for b0 in P:
+   b=1|b0;db=b.bit_count()
+   if db not in X0 or (a|b)!=ALL or da==db and X0.count(db)<2:continue
+   xx=a&~b;yy=b&~a;ii=a0&b0;X=bit(xx);Y=bit(yy);I=bit(ii)
+   # Only skip genuinely label-isomorphic pairs of arms. All 512x512 labelled pairs are produced above.
+   key=tuple(cs(T[i]for i in bit(w))for w in (xx,yy,ii))
+   if key in memo:continue
+   memo.add(key);sig['arm']+=1
+   if min(T[j]for j in Y)<4:continue
+   if any((1|1<<i)not in A.get((d,v),set()) for v,d,rows in ((a,da,X),(b,db,Y))for i in rows):continue
+   sig['arm_pass']+=1;low=[i for i in X if T[i]==3];k=len(low);s=len(Y)
+   D=list(X0);D.remove(da);D.remove(db);D=tuple(D)
+   # For external local signature (required, forbidden positive X, forced positive Y, only-zero Y if specified)
+   @cache
+   def alternatives(d,req=0,zero_x=0,positive_y=0,only_y=-1,forbid=0,force=-1,many=0):
+    support=set()
+    for m in P:
+     if m.bit_count()!=d or m&req!=req or m&forbid or not(m&a)or not(m&b):continue
+     F=A.get((d,m))
+     if not F:continue
+     if many:
+      if (1<<force)&zero_x or sum(((1<<force)|(1<<j))in F and not(positive_y>>j&1)and(only_y==-1 or only_y==j)for j in Y)<many:continue
+      support.add(force);continue
+     if 0 in F:support.add(-1)
+     for edge in F:
+      xe=edge&xx;ye=edge&yy
+      if xe.bit_count()!=1 or ye.bit_count()!=1 or xe&zero_x or ye&positive_y or (only_y!=-1 and ye!=1<<only_y):continue
+      support.add(xe.bit_length()-1)
+    return frozenset(support)
+   def hall(config):
+    # Build bipartite graph of physical mandatory 5/6 stars vs possible mark-bearing X. Hall exact for this relaxation.
+    N=[]
+    for jj,d in enumerate(D):
+     if d<5 and jj not in config:continue
+     opt=alternatives(d,*config.get(jj,()))
+     if not opt:return False
+     if -1 not in opt:N.append(sum(1<<z for z in opt))
+    if not N:return True
+    # Equal-D slots have identical neighborhoods unless specifically marked.
+    V=[(u,N.count(u)) for u in set(N)]
+    for z in range(1,1<<len(V)):
+     a=h=0
+     for i,(mask,n)in enumerate(V):
+      if z>>i&1:a|=mask;h+=n
+     if a.bit_count()<h:return False
+    return True
+   if not hall({}):continue
+   sig['flow_pass']+=1
+   if not deep:return (True,dict(sig))
+   if k>3 or any(T[j]<k+3 for j in Y):continue
+   ysmall=[j for j in Y if T[j]==k+3]
+   # Distinct positive columns of each degree-three X; all original Y observe ZERO there.
+   # If k=0, this is also a disjoint rederivation of the basic three-Y-leaf local theorem.
+   seenP=set()
+   for named in permutations(range(len(D)),k):
+    if any(D[j]<s+1 for j in named):continue
+    lic=tuple(D[j]for j in named)
+    if lic in seenP:continue
+    seenP.add(lic)
+    h=max(0,len(X)-sum(d-s for d in lic))
+    if h>len(X)-k:continue
+    if h and len(ysmall)>2:continue
+    rest=[j for j in range(len(D))if j not in named]
+    if ysmall and sum(D[j]>=s+1 for j in rest)<2:continue
+    if h and sum(D[j]>=s+h for j in rest)<len(ysmall):continue
+    lmask=sum(1<<i for i in low)
+    for uncov in cchoose([i for i in X if not(lmask>>i&1)],h):
+     un=sum(1<<i for i in uncov)
+     base={j:(yy|1<<i,un|lmask&~(1<<i),0,-1)for j,i in zip(named,low)}
+     for j in rest:base[j]=(0,lmask,0,-1)
+     def last(cfg):
+      if not k:return hall(cfg)
+      allowed=[[(1<<i)|v for v in powers([w for w in X if w!=i])if (v.bit_count()+1+s<=D[j])]for i,j in zip(low,named)]
+      for mem in product(*allowed):
+       miss=[xx&~m for m in mem];pools=[]
+       for z,xc in enumerate(low):
+        loc=named[z];js=[]
+        for j,d in enumerate(D):
+         if j==loc:continue
+         if d<miss[z].bit_count()+1:continue
+         if any((mem[w]>>xc&1)!=(j==named[w])for w in range(k)if w!=z):continue
+         if any((miss[z]>>w&1)and j!=named[low.index(w)]for w in low):continue
+         if j in named and (miss[z]|1<<xc)&~mem[named.index(j)]:continue
+         js.append(j)
+        pools.append(js)
+       if any(not z for z in pools):continue
+       for secondary in product(*pools):
+        conf={};ok=True
+        for j,d in enumerate(D):
+         req,zx,py,oy=cfg.get(j,(0,0,0,-1));ban=0;force=-1;many=0
+         if j in named:
+          w=named.index(j);req|=mem[w];ban|=xx&~mem[w];force=low[w];v=secondary[w];many=max(0,s-(D[v]-1-miss[w].bit_count()))
+         for w,i in enumerate(low):
+          if j==secondary[w]:req|=miss[w]|(1<<i)
+          elif j!=named[w]:ban|=1<<i
+         if req&ban or req.bit_count()>d:ok=False;break
+         conf[j]=(req,zx,py,oy,ban,force,many)
+        if ok and hall(conf):return True
+      return False
+     if not ysmall:
+      if last(base):return True,dict(sig)
+      continue
+     # Small Y see two common comparison columns besides B and the named zero columns.
+     if h:
+      tried=set()
+      for pairs in permutations(rest,2):
+       ty=tuple(D[j]for j in pairs)
+       if ty in tried:continue
+       tried.add(ty)
+       d0,d1=ty
+       if min(ty)<s+1:continue
+       if d0<s+h or len(ysmall)==2 and d1<s+h:continue
+       cfg=dict(base)
+       for i,j in enumerate(pairs):
+        if i<len(ysmall):
+         y=ysmall[i];cfg[j]=(yy|un,lmask,yy&~(1<<y),y)
+        else:
+         y=ysmall[0];cfg[j]=(yy,lmask,1<<y,-1)
+       if last(cfg):return True,dict(sig)
+     else:
+      tried=set()
+      for u,v in combinations(rest,2):
+       ty=cs([D[u],D[v]])
+       if ty in tried:continue
+       tried.add(ty)
+       if min(ty)<s+1:continue
+       cfg=dict(base);cfg[u]=cfg[v]=(yy,lmask,0,-1)
+       if last(cfg):return True,dict(sig)
+ return False,dict(sig)
+def run(mode):
+ Z=[(tuple(a),tuple(b))for a,b in json.loads((W/f'r949_open_{cut}_coupled_1119.json').read_bytes())];R=[];T=0;K=Counter()
+ for i,(a,b)in enumerate(Z):
+  if not(len(a)==10 and 2 in a or len(b)==10 and 2 in b):continue
+  T+=1;universe.cache_clear()
+  for x,y in [(a,b),(b,a)]:
+   if len(x)!=10 or 2 not in x:continue
+   ok,diag=solve(x,y,mode)
+   if not ok:
+    R.append(i);K[len(a),len(b)]+=1;print('reject',mode,i,diag,flush=True);break
+ print('RESULT',mode,'tested',T,'dedup',len(R),'by size',sorted(K.items()),'ids',R,flush=True)
+ return R
+if __name__=='__main__':
+ m=list(map(int,sys.argv[2:]))if len(sys.argv)>2 else[0,1]
+ out=[run(mode)for mode in m]
+ if len(out)==2:assert set(out[0])<=set(out[1])
+
+
+@NMF_END

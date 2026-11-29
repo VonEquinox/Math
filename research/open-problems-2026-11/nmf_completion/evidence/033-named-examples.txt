@@ -1,0 +1,2667 @@
+NMF plain-text source / data volume: named-examples
+@NMF_TEXT	["NMF_20261129_1457_NEW_MATH.sha256",0,2474]
+5ca4e8df07cc9d846f29329b6d1c8780516ef90260fb8484eacbb90a9dc523fa  ORDINARY_NONNEGATIVE_COMPLETION_43_ZH.md
+0e98dce740d152b6d4e338eaa59b3249643d6eec100daede7e4ad44ed53a4bbf  verify_ordinary_nonnegative_43.py
+c3147553cdf9b9f8c9c86c1b50d80b850836b770115129e9e5e3395eed2398a8  qa_ordinary_nonnegative_43.log
+e46f9f2a83b6b97e7432d4fb340f99e7545b49f89ad3e840f43b369f7756bd26  TWO_POSSIBLE_ROWS_INTERVAL_BOTH_RANKS_ZH.md
+379cd13670c12a21343910eff9c4d9a78eacff77ccc4121558d47bf6ff70ecd4  verify_two_possible_intervals.py
+3bc0a1e3c6810a83560681ee13b9ae303f033623e67d5fc22fe4f8fa8d51ded7  qa_two_possible_intervals.log
+2b77f1c047c6d31af4e88978b2a353398ec7fcb5c1bb77277a6fb75be63ba59f  ONE_POSITIVE_ONE_HOLE_BOTH_EXACT_RANKS_ZH.md
+787a3437dd9185fdacc6c5b1198b3457a621240f1af18600ca9cf0dc597f5aec  verify_one_pos_one_hole.py
+bba3ae489a2325c83b21b7f0871c72f91554d13afbad43c5846aa2c555b4d650  qa_one_pos_one_hole.log
+7d8fad6b49a0b6c0d785afd2972034d9caec256a95b67c247bb8e75fd6ec1515  ONE_HOLE_ORDINARY_NONNEGATIVE_HARDNESS_ZH.md
+bb53cdc5f4228abb7f81964d2f436a8f0a25bb4ff1dc84dc02c3eb8714feac13  verify_one_hole_ordinary.py
+7624eaa46a40f6d9b2acedc694c9a8357b55da07a5b4f0fb88856e1ee3e5f610  qa_one_hole_ordinary_sharp.log
+be5dade3a06f92043307d82036e6fce899436fab9cfcd9c7a649efbb587afe24  SHARED_ORDERED_SOURCES_FOR_Q4_ZH.md
+f443082f315a1793c1b6a3cc579b943b6a82254df37d38b4c36a126c71b3b2ba  overlap_anchor_orders43.py
+d857a1e93f9c748ec6adf81292eee6c8ccdbe75faa8e5eaa8c7168f361f8eb05  verify_overlap_anchor_orders43.py
+16dac3bc6fbfb9ecff37238c0a675e09e2b5731f7da440ab024746b327623a74  qa_overlap_independent7.log
+1e888275609b1eff90dac14073a93c7a1dd0aaed8deba7e180e0280fb4eb19ad  qa_overlap_independent6.log
+529a7a93d0f3a88b0efffa03a8d280522eafc5db7b9b4b6868fd8f83d9bcb24d  freeze_atlas43_v2.py
+80b5cca2b7a690b0cebca848b8773a3c43b2519cff576d76d9f52b703f436ee7  verified_atlas43_v2_records.json.gz
+d41c1c10b3ac075df6f2af1e40bdbea0610483d87bf11f8d0fa9ca82ae4c6913  nmf_recovery_bin/verified_atlas43_v2.bin
+1f666bf198974d73a095f97001eb2f7588d1d333599359856943404cc5913826  verified_atlas43_v2_digest.hpp
+a7eaa823123e3aee090ab3dc5b87826f4ccdab99bf168fca8aaa09af40c365c4  verified_prefix_atlas43_v2.hpp
+77213f6ab4cc1b41195199baefed2ab1be330d9468aed29c5f75735e9e1db5a0  enumerate_rank8_43_prefixatlas2.cpp
+b7166caf12c34498be9071c4daf61925b93fbe9086992c82b2ef94cc4a259f91  qa_atlas43_v2_full_ground.log
+cc441ad012c4b72e2203a773704e3016043a8db72d5a42e36f975c948cd460ba  qa_frozen_atlas_native43_v2.log
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1527_NEW_MATH.sha256",0,1880]
+5998f74a934c88e83191b8dec060d2085090bc25d8cd163d0a93c1ba87e56985  BINARY_THREE_SPARSE_RANK_LADDER_ZH.md
+86237bb963e22db902a221f4b89f806ba94a1a12bb790b7cbe93c057e7c6f67a  verify_binary_three_sparse_rank_ladder.py
+2eb9e11e3f62cbcefa7f8fcb05831ede4c81caffa1bdb1cb18f98653da5ab890  qa_binary_three_sparse_rank_ladder.log
+8eb6c70b44325b5c85633885c5218ffb2d50b573296d3e292a63db91d8fc20a4  THREE_SPARSE_LADDER_GAPS_POSITIVE_ZH.md
+dec828d403923381d62cbe31b50f36894f4e10f481d82e132c10c10742e5692e  verify_three_sparse_gap_supplement.py
+97fefee360368853fe427d0b0b1dbcea6ece790de7dc1220f248d6211457bbd0  qa_three_sparse_gap_supplement.log
+639d4069e82b5212c9b9b248db65dbb1982eee1d2fdfd9d14665beeb766c38c5  ORDINARY_NONNEGATIVE_COMPLETION_49_SHORT_ZH.md
+ab279d105a1710fbe295f7e7d373741b3d5878472e5057bcf66e4891030af8d1  verify_ordinary_nonnegative_49_short.py
+2818c498349e960df90b9a5642ab63d5298c42ca6d94cc3003b5f662d15ac6d0  qa_ordinary_nonnegative_49_short.log
+80a77027babeb8bf56fd9e4b1b978f1c5eef853e0a711d59f7b93e9722efbf7e  NESTED_OBSERVATION_POSITIVE_SHEAR_ZH.md
+182776962894eafee78b6a6bb292395ee954789ed500b10e78f577da76ee44fe  nested_positive_shear43.py
+4bfc92aa678bac1f63bbccaa11b6a174a941c5860af6d3c6df895d3ab3b8494a  verify_nested_positive_shear43.py
+d686fa80c80702def17c2e6d44baf3a280b64ecd280a86ac43c1ecad1da946f8  qa_nested_positive_shear43_h6.log
+9d0cd5fefc427996bea394cda6dc0dc1691192d09460c46a7b77cb98e3ffab47  qa_nested_positive_shear43_independent.log
+beda67de8adfdd8fd6b1868595a472cf7a4901cf2d699aff8a3d706690f741c4  live_1357_prefix_atlas43/nested_shear_h6_300.json.gz
+bf566a01874406fb56cd30e7956289b263278540130aa5129ea4f77ebdd19aba  WIDTH3_VERTEX_COVER_TRUE_NONNEGATIVE_RANK_ZH.md
+ec95da51d6bf5e7aaa9afc30d71419719cba62e9bf11727a18ef9f5a554e9ab3  verify_width3_vertex_cover.py
+b0df8d6384366ff591a85c179e0599b07e271a8ba16cdd95f8861f17eec003ab  qa_width3_vertex_cover.log
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1557_NEW_MATH.sha256",0,1992]
+017881b33b8a6021c06179f02098970f40153eab6827008dc840ad4fc98df428  freeze_shear_supplement43.py
+4917c8a270422923a79e94425ab1c6fd853828037b5cf0720c7f7184e20ea326  install_shear_supplement43.py
+2e2336dd678cda1db887e77b63ce5b1d6ac23e2f79172e16ae2eea14f293113a  enumerate_rank8_43_prefixshear.cpp
+e3c9e85307b5d556492fd687767adff182af2a8d844faab45bfe7a81177401a5  verified_prefix_atlas43_shear.hpp
+9d125ec6a86c75234aebbc2438db9ccf6b6b39726cc0816e03f52b92d94784bb  verified_atlas43_shear_digest.hpp
+316946be96507745a2272743a58c12a4e43888ac773049d7ddedadc80bf0c595  verified_atlas43_shear_records.json.gz
+da170abecdd6b06e1376d927d185e2315e55d0bf239d9909a4092497b606ee4e  nmf_recovery_bin/verified_atlas43_shear.bin
+68983bd76503b2054a09ebec99eb4853e443d03f7f9394c682f5882f6d4548e3  qa_freeze_shear_supplement43.log
+3b6c4dc005b829ce0fec91082a94868003d7735946b9476bf9b08e87a13361a4  qa_native_shear_supplement43.cpp
+e592981d63b6d894b42ddc6a6f398c908ae7015f7c3c7c2d8c11f1d58199688b  qa_native_shear_supplement43.log
+1686bf7a2a13e9f8e33705ef665c11db8033024b898282d122ebe22bd6cfc4c3  SELFSCALED_RESIDUAL_ROW_COLUMN_ZH.md
+8c2f41cb6528da46579d6d76cd0d35f73617d00505c380f266aa194673dd9eaf  selfscaled_shear43.py
+72ff553c709adf492df44c52cdf3be12dbac70b8f83a77c2ecbfbbd3156034fc  verify_selfscaled_shear43.py
+b25fd69a74561888ba74cf65e6e70bbff720144b7d6005a6fae895d8c9d0624a  run_selfscaled_shear43.py
+3ff0faa3f372728d67e79f4f634d1f64dd63d1b23fedac9cf3c1a02d6e8abf0d  qa_selfscaled_shear43_independent.log
+76250679c5f8e27fb3b9536d6fb166fa204ea72c050d68a84c796c0e014a1514  qa_selfscaled_shear43_h6_130.log
+f2df3b3fcdc0cb84dfd15a0573a6a1d8c0e233eddd87c62c5477d397d713f916  live_1357_prefix_atlas43/self_scaled_h6_130_0.json.gz
+8579a707ac2ddc6c4bb033d624d4496f9b696dc4a58f2e1f7c0a2b6a0505d6a5  SHEAR_RATIO_CYCLE_CAPACITY_43_ZH.md
+5dfd7517fae1c0cde22eef415506956964e6a9307664c5c9c53d76c5382c7763  ratio_cycle_shear43.py
+34a2029ebf9ada3b683cb3ca874d6cf7de45c548e5391b327f8d511d4f246845  verify_ratio_cycle_shear43.py
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1627_ANCHOR_EXACT_UPGRADE.sha256",0,404]
+12253aacc32786000913a2f42dc8b7ec23b3837d23a7f33cbb638f7e6ff3c336  verify_anchor_strict_gap43.py
+d54e44323deb90cc715e7c5f6c9a4d7be6b925121d22864eb5851dc29113234e  qa_anchor_strict_gap43.log
+2b49777b6b4a40d59c5ec1160b61588f351b9e00a20ffd045a15e0cf4c8b66de  COMMON_ANCHOR_STRICT_GAP_4V3_ZH.md
+afd1a8652d6672c084e6582bb76a819dc85dbcdae13cb0274841027593841431  SINGLE_SHARED_ANCHOR_RATIONAL_CAPACITY_43_ZH.md
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1627_NEW_MATH.sha256",0,3241]
+46aa00d425e048e4fc02a9f264f6fa60a640a7d3534ebc8ddec350a6f088caf9  ordered_mask_cover43.cpp
+848e51ce87be4dca600b1c2bd489783c47cdb6c8c7c31f9736f5412144f0b1a1  ordered_mask_cover43.py
+cef2257b60b727278ed18c95a4b444fc255a59bd84c661b72f074926b474b579  verify_ordered_mask_cover43.py
+83c90391e6b0b08468995c6e56de5fc6e1684e30278c1c5fa5f0e1a26da2b70c  all_sign_ordered_cylinders43.py
+58896f010b2d0f078b5d59046e338a51c69b3a8886ea426d21415e96c53251f2  shadow_orbits43.cpp
+e00310ce4d80d524036538e728a5d34c2807fd898eb9bd2f14d26524962be515  freeze_ordered_multi43.py
+13d2612eed7d82cee9f0a13878b7359fba5f31da8a9a10b3c33c31c6b3b7e095  verify_ordered_shadow_direct43.py
+28c4c2879a1c9876ad0ea88161f7d6b45cc5fc222a6624f3737c43c1fe576e09  qa_ordered_shadow_direct43.log
+54c9cf249abdd36dd7f9c750b56376dc034fd44da149d7c1efb6448808795fab  qa_freeze_ordered_multi43_ext5.log
+171284c60f0fb04b7ffbb624d50fe2c398861157dde7a4cfaf32092899d2df91  qa_native_order43_ext5.log
+ff8532804cf581a88e6d693818edae7c71e80113f4d46a156ef4d074b9218213  fast_ordered_lookup43.hpp
+5e81fcfa49b60a08ee9b988cef841a9dc9cc9c6b41e19557fa6e607ea24fd070  make_fast_ordered43.py
+5e876d3620ea68f1c12973e4a99b0c01076a3684688f2c711e25d42d2120ce9d  qa_fast_ordered_lookup43.cpp
+20003b3e9e6974cb49d575d92e909c123bcbdbc2a115f2e0b3f5449b6a95b101  qa_fast_order_lookup43.log
+71a2eea94831edf88c3d5b2d1c5e5ee114569b8cb0d65fce1d0eff69b342fb2d  enumerate_rank8_43_orderedfast.cpp
+78b4766478955a6fdf6c9ccd6fb4bcaf81a46b0042c3dc6e090c31bb3f2723a3  verified_prefix_ordered43_ext5.hpp
+3c32f68ec2178db2624d02226ff4da21e11ea6eb2b016dae5557075f4206eeff  verified_ordered43_ext5_digest.hpp
+f43b1103d4bcbad1f68c02ef677f5db4db467dcc6efa70d231878cb734be8f25  nmf_recovery_bin/verified_ordered43_ext5.bin
+640407548babced6334ee8686cbb57b38df1c2f777858a375e77f543b5df34cb  qa_compare_orderfast_original43.log
+913b6889fa6a3d3cbe8e1f0e02fefcdd4bb73d1fa2e5ce9026423e40bdcb5a50  live_1357_prefix_atlas43/all_signed_ordered_h4_93_0_60.json.gz
+dd3d91331f79b13dd8d2cfd1ab22f3c732bce5f1e974769b1a2cc88f13b2e67c  live_1357_prefix_atlas43/all_signed_ordered_h5_180_0_75.json.gz
+ec4d01de13b6dd6d5880deb5aefc96246f0d31ad333e4678d96f1db7b4c17101  live_1357_prefix_atlas43/all_signed_ordered_h6_100_0_60.json.gz
+3926eef64cb69ca410e03965528b7fbc857d02405b16e33810b81e819ee9853f  live_1357_prefix_atlas43/all_signed_ordered_h6_210_100_64.json.gz
+aa276203c5f9d2b0ef7a25fac83a45a9f355be00b19f170707c2f75769c4294c  ordered_tied_anchor43.py
+c23586158d2b8e22a1fdf5aa581916b7df390e0fa876657caaf4a6bc583fd578  verify_tied_anchor43.py
+eb512ed52056912751bfa46e78d38954f23b84e165f064d385d2c34ab92388a9  all_sign_tied_anchor43.py
+afd1a8652d6672c084e6582bb76a819dc85dbcdae13cb0274841027593841431  SINGLE_SHARED_ANCHOR_RATIONAL_CAPACITY_43_ZH.md
+af3512943a37e5548af3f9db5b6eaed966ee6c0bb2d37587c66a9e65639a547c  qa_tied_anchor_exact43.log
+bdaa1c3865a4676990b02605f7daa3247d0783e602e7e6a1876b13755eef3001  qa_tied_anchor_all_sign43.log
+675ba4d4443e243088c2ce55afa449ca6badec9ca16a88ed0eb8562601761ffc  live_1357_prefix_atlas43/tied_anchor_all_signs43.json.gz
+ff06b1351721acb81ec2c5c6ca9376c53c0361152c228dd11a08ed199cdc2f96  verify_multi_anchor_cross43.py
+f6d395acd46decb0073fa695117cb7c216a7afadfba03ebea67e888d88f6848d  qa_multi_anchor_cross43.log
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1647_CROSSED_ORIGINAL49.sha256",0,689]
+87992233f5641453dd25bd3c601aeb55efa6f22311beabcd295009eded8ee4e6  shortened_crossed_thin49.py
+e1d9a674814371cbd84c83ba325380672a79f2ebf5476931e14aa50f64fad92f  independent_crossed_thin49.py
+6b2f838745975c77bb3585cfe2761c20a8e78c5cfc6686c113f6dfca8fc6b85d  q49_crossed_thin.py
+9112eccc113da01db80b452b4859af907e4223b24912c632b56cadfd1312696d  CROSSED_OPPOSITE_THIN_ARMS_49_ZH.md
+3334ccb0ffa4978f1e8202ac4e4e3ea829f8f7bb5c44035cae84e9bd8ddb73c2  qa_shortened_crossed_thin49_1627.log
+2be1faa219760e75f123290b599293329aef2bf8bda0ed9b53e89ffa819418bc  qa_independent_crossed_thin49_1627_no5.log
+a004cb388159c00d0204f8b2dd647fc196d1a45c1f070e99bbe409dd0094f09a  qa_49_crossed_thin_sign_1627.log
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1652_SCAFFOLD49.sha256",0,291]
+299373de12b8cb082f178f2491e40a2760a20ba0a9940a9614aec13d94d56d73  sole_zero_scaffold49.py
+afc441d7ddd970d1f8e69445d69d712f43a2f6dd728a1ac78c780d1507abd4d8  ONE_ZERO_SCAFFOLD_ORIGINAL_49_ZH.md
+9a4807dff2d2222f3b95dc5a5b33311e5e2e01bea1f7ecf3ea4444e00ce5e7bf  qa_sole_zero_scaffold49_1627.log
+
+@NMF_END
+@NMF_TEXT	["NMF_20261129_1655_SCAFFOLD49.sha256",0,291]
+299373de12b8cb082f178f2491e40a2760a20ba0a9940a9614aec13d94d56d73  sole_zero_scaffold49.py
+6cbb5def7556a592aa6d429f4f635c9f6a3099a669a495aebb64e4aa8fe0dd5a  ONE_ZERO_SCAFFOLD_ORIGINAL_49_ZH.md
+9a4807dff2d2222f3b95dc5a5b33311e5e2e01bea1f7ecf3ea4444e00ce5e7bf  qa_sole_zero_scaffold49_1627.log
+
+@NMF_END
+@NMF_TEXT	["NMF_43_REAL_FOREST_AND_SOURCE_SHA256.txt",0,2624]
+ad002e60ac0ce69051b223f7754412dfc2e8c2e8d1d875341b48105aa4923cb4  FOREST_COMPRESSION_FPT_VS_INDEPENDENT_SET_ZH.md
+5a629b9dcc913f871b09152feb657f00a6008dd0fa3133224db7c14e1ffdee54  verify_forest_compression_gap.py
+2fd6446679fc5265460ee6beeb806667db8a30fc36e72021f44dd88079f506d8  qa_forest_compression_gap.log
+04c23b57887bb852c35d81e4b13cf311a1bb36a36e1d8424b8886814fabad401  local_forest_star43.hpp
+7680338b19a0a511851b3c8d4283448aa1f50aff3d4af010db10382d2e88b940  local_forest_native43.hpp
+b93bc2f48150cb56e9d1e0ae0d90d3e77f22023d8889c4740a7666fd804570e7  enumerate_rank8_43_localforest.cpp
+968aaae987541c79136ec039ec6c9b395daec18a38c706275e5888576266f31f  qa_local_forest_star43.cpp
+d5b2932daa1273a016a045ff568ae8a67567fdd33f1f7f7312f800c0885eff60  qa_local_forest_star43.log
+0ca579e879bb5d24fba37fa7ee32cac0d26347b64c98db89c0c0be1f422bb422  last112_forest_protocol.py
+505edb1d71d06dbbcd20fbaada8db076c73e3a9eb96dc25f687e148b8b92efe3  verify_last112_forest_independent.py
+a816fe15bbf8dc04c05269a48c8f806d00dc33037c325bcf35f5e9f0a0087d90  qa_last112_independent.log
+c40104a56ef5b1a04e5a09f586d00518ce1bdd2f4f05d2ef7dfa1663aa278d35  last112_43_forest_partitions.json
+59a8c01e3bebd4cc23b481bc025834bb8812753cf5d4c8e029f972d99cd6d6f1  one_star_generic_protocol43.py
+f2beeae7d14907960f84ff7f218aeed8d45413fc78de6ec0b95d4a6e33a7994d  audit_one_star_generic43.py
+4f49553e35871f546ed57ce65ef28c32c65f7c3eb8210e9ef780763b471fa8d7  qa_one_star_generic43.log
+c28efda8d6ad9486489ef997bbcb24a85d4b5637f489447ba5b39bd7a62d41b0  qa_one_star_generic43_independent.log
+689a17271a6230f335b72fed22127d6dad080628eba8a6a8e9f6457c5bc061f0  DISJOINT_POSITIVE_CONE_ERASURE_ZH.md
+cc2e96e0d1e7534b39feaaa16fc6e1f33ba45b76dec7c68ac689e9c1926372d7  disjoint_cone_portfolio43.py
+a9110181d91bbd05b2dce503ff60bddce85865c1373f666a63382fe36e48a961  verify_disjoint_cone43.py
+3f3e4d2c31e49a873b9440656686370f74c9774d3716c285c90ac071c089af48  disjoint_cone43_prooflist.jsonl
+6f486f84c7cd99a564b72c09fec4aa4262b9c93c4525395b561bb417ba0b49ae  qa_disjoint_cone_independent43.log
+41b64b02effcc9a2217054745e18be4add1c44d8d963055c8579705d2d4e5968  verify_source_allocation_dp.py
+c79db83faedbcf39a7543b800cc41d1b31519dd0b6c0b7c383d0af719b67be9c  qa_source_allocation_dp.log
+6f634ba1f2cbdf05c80bd9fd8763f8bf0b575b226aabbef4dcc8c09f4da59497  sample_live_cones43.py
+2f2163d4821d8b8859a3785f8d7fdfba8c32b8685416b56632157e58931bee5e  live_1327_cones43_cohort.json
+c6dd9c61ef5a415c3e12b7fe059ea7ae23b1115d3819173ebd497f1f658d4fa2  live_1327_cones43_certificates.json
+346b82a676a5fae32b6f8570c76c6756376ece3204c963690d0bf004e4df7782  qa_live_1327_cones43_independent.log
+
+@NMF_END
+@NMF_TEXT	["NMF_CRITICAL_SIGN_43_SHA256.txt",0,1433]
+49a9b355432462c90f01f5609f8bde22dbdad4e7673b4690a5fe5e47ee6c0bb1  SHARED_CRITICAL_SUBMATRIX_SIGN_CERTIFICATE_ZH.md
+0af6d140009d064c7e6b62537cb851729d73bb34bb83ef11331dc9bf07f5deb9  shared_critical_shapes43.hpp
+51cc5a2b123bbb6a55825abe7d9753f3e946d39be2f17023f2581604709ebd1f  shared_critical_driver43.cpp
+851de403787cf97cef37ac9d0f65275f4804e03fc241dc1d187938808d052d10  qa_shared_critical43.py
+4b002669ae6f568baee46b23d88769df21ed5d3ffdc0badbce41c5f791556eae  qa_shared_critical43.log
+bfabb140f7ad0df7f275617e3d2b2745bb0be3e44bfd7dc3247bc57694956ba1  bench_shared_critical43.py
+0f85c47eddffe3bc2ffb56beb53a9d64dd937df92a75033fc3f1c904c0fb5afa  bench_shared_critical43.log
+295bf751e1ce1a0414460a54d8ee2f685e6fce8fd7f1d70b851ac7952f2294fd  verify_shared_critical_z3.py
+daa68162fbbb25db854a666b00322ad6bebf0734fcdefec0d9a2ca4ecf94d023  qa_shared_critical_z3.log
+3557a0acad1f15031ca1b06343b02fd559a19fc6ca9deb03aa2e68115a50f53f  small_joint_critical_core.py
+7d8a7a7f60f4f6813110c03a20638420e60a670e1142b3024c1a35d01f82d91e  small_joint_critical_core.log
+74d87bf93c7e364283404361327258aaf8e7bb05e4ed47398c057e5e78429b3c  projected_critical43.hpp
+80ea82354d1d75d0e061e96d206ca15e0288af330a4d1003f9163f48fc38548b  enumerate_rank8_43_projectedcrit.cpp
+b57606e5678ca2403ffd9ac98fd1502cf6019968749b8b677e602d645f71c454  qa_projected_critical43.cpp
+9227843e4bc0f6ed20973ef261e1b1f56dc27048ef1790586ebedbd5dedc52dc  qa_projected_critical43.log
+
+@NMF_END
+@NMF_TEXT	["NMF_Q4_CURRENT1257_METHOD_SHA256.txt",0,1329]
+79a24f1e84d6a5c0291b452ad43a5d74b57033323952c23fcaa7ac9c4d22977d  LEAF_EXACT_CRITICAL_RECURSION_ZH.md
+a7335a40042141954546b0babbb78ec8d09c35b9a7c13b6e34f5155e28d09472  critical36_leaf_kernel.cpp
+defcaebe4d2043f78b490851f9c3d55f82b74e0bdd52fcf5f5bd6bc4aeca7df2  m43_leaf36_check.py
+6e2324213454c59f0606626683158ba1492d1a23e0782bf75d0b25ea56ce39ba  rank8_43_1227_leaf36_screen.log
+66f816e1876d3e6c3e447448a409853b4dfa779249548f8da53dc0bc4fb591d1  EXTERIOR_OCCUPANCY_CAPACITY49_ZH.md
+0aca713fa47165929302c8b5a890133149f0da77b734dfc10fad7a2b1e03f3a4  external_joint_shapes49.cpp
+ea9ee551e541b3614f1dd277aae3c6c0483dd7eb930490fb5951407af20d82eb  external_joint_shapes49.py
+0bafc8dc10840975c1ba8a46975d4e2f9ff18b451236f6e8b264d97dade3e727  triple_ext_shape49.py
+b8351e62d8d172c08ee632319a5bbc4b35f85f35ac96fb246c7cea3bb78fd7d9  verify_ext_marginal49.py
+993622c605d3e867651c131e728dafc3037920965ec6a5086d27876b5270eedd  qa_49_513_extshape.log
+05e15c36dc860f4434aa077a49d744c94fc2b90b290ea5e0a78746ac42496fd9  TRIPLE_ARM_EXTERNAL_MARK_CAPACITY_ZH.md
+7c0302ebe500ef17d6bb4f90e2c690bb06383cd0cee23816e40fed4575b20d58  verify_triple_arm_external49.py
+b9a7ac5f9a2efd60b021d170d164d17167de8622859864072ff4cb0999a4641b  triple_arm_external49.py
+50b3d1fbcb8f9c206e179de0d0a239fa41309833eecc0eaea02716b4c2d7736a  qa_triple_arm_external_1227.log
+
+@NMF_END
+@NMF_TEXT	["PREFIX_PARALLEL_16_TO_40_SHA256.txt",0,696]
+f4db83f61b1c0f25361d14fcc7b7f27039c271257b13f0bd193109812bf11528  ELEMENTARY_STAR_PAIR_RECURRENCE_ZH.md
+662b01c5c07c0a03962c059a6b1c49436b5652c47d9af7a1953cb1cd8cacea2d  verify_elementary_range.py
+af8cfa783e0e1bd055d0406ef6e00401a6cec95fd2bed3e1dc46d023fd6b28d1  verify_prefix_star_degree_range.py
+46a9e11e29b976175094732651a07a02268fdfa026b3edb3d0b11ce5f6b68c0c  verify_parallel_stars_independent.py
+be2ed93d632e925ee429d9cbf800067178c7689d851256a2f36d3f24a710d933  elementary_range_replay_0947.log
+52ba0343c75620ea4684175dc9e0a712d3c0a8d21512a50fa3ee8064e91b5b27  parallel_star_range_0948.log
+431b851f65a5a9f9ca93c590b361a0407bda923383350079c0aec5ad48842df4  parallel_star_independent_0949.log
+
+@NMF_END
+@NMF_TEXT	["RANK13_TO_15_SHA256.txt",0,1024]
+b89063d2bb29b0c86c66f4a39e3694b1f9c96a7e7eb9dff54cbbdc0d33009f13  HIGH_RANK_UNIQUE_EDGE_BUDGET_ZH.md
+fa86fbba163680a867e3a30d1b7460efeb7b0cf3785b2a398afbc26b67ffc050  verify_rank13_to_15.py
+74e9828eb03bd5aa1d5233058167f25b85e95ab42031201485acd761a5a26ad5  structured_critical_capacity.py
+324d08962f06b8fae9472f304708af094901ea01f1cd25b0ff4944df16d235df  rank13_73_frontier.py
+25e814fe0b3c5ccebb6e6c98a60379a248adbf7ae82e6b849d3951a78d099bef  rank_capacity_ladder.py
+ef2550f5cea671c1f608570d2600fece2341a925e8f532c27d52d4c983472291  verify_rank13_73.py
+371185431d61a7692a7b0930595f668443b217b80c40fcaf9fadd5faf60b42a6  rank13_73_full_0857.json.gz
+81a438646054fd0c2c7a38342a9c655ae7126d46c978c82052e8fb920342c2b7  ladder_r14_80_0857.json.gz
+978eee892351e74e4fa8309bd927dda9ec71dbef57d27ea708e8583d02a95946  ladder_r15_87_0857.json.gz
+42bfb2aded730da7999ee7038f73257c87bd3b75d7a4dc6c915fe7734761b0e9  RANK9_48_UNIVERSAL_ZH.md
+09c7e59a9b5113abbad9d8207fd030202b37c6a693505ba0e6186fe361624f59  RANK10_12_TRANSFER_UNIVERSAL_ZH.md
+
+@NMF_END
+@NMF_TEXT	["RANK9_49_12SHORE_SHA256.txt",0,857]
+4345d9233e55567a50b04bb7eab0ed0e30493a70c36e583c22e49b1257a59588  RANK9_49_TWELVE_SHORE_BRANCH_ZH.md
+0789f6d347848616dc8ec7965a5f61010b1b94c84850190033f9ea1ec3547deb  verify_rank9_49_twelve_shore.py
+baac4715d51061c7145b2a6e172762496c1ca92817bda5cb17c5d2f5aa6ac60f  rank9_graph_catalog.py
+8217b7d2ceef4debc430d66ce183e7e944637ce3572a31f79d74060f284efeeb  rank9_complete_defect_graph.py
+5e5a25a5de1f12840061a2bc9ae4ccd9a01004dda3e94a368b4dc2e645059664  rank9_one_defect_transfer.py
+654be58cad84f81fba4c30ca2ef3f33aca83f48d7686ba3c15e1301ffbf0e7af  rank9_49_frontier.py
+1a02f708455384d9959b0b67b321e561f564e35ed364455f610ca66e7753b14d  rank9_49_12shore_0927.json.gz
+c0aac03c6aa3970aa9644a33ce3605017eed1c4542614fa738711320adfb9bdc  rank9_49_12shore_recheck_0.log
+f34f2b1287ac893c8816c1721680d63c8420bd43eea58825b69e61d6f922a8d2  rank9_49_12shore_recheck_1.log
+
+@NMF_END
+@NMF_TEXT	["RANK9_TO_12_EXACT_SHA256.txt",0,6535]
+09c7e59a9b5113abbad9d8207fd030202b37c6a693505ba0e6186fe361624f59  RANK10_12_TRANSFER_UNIVERSAL_ZH.md
+c59916712da2d870b49f5361950d6887b71ec45439a3ccaddec47082e385521e  RANK9_48_THREE_DEGREE_PAIRS_ZH.md
+42bfb2aded730da7999ee7038f73257c87bd3b75d7a4dc6c915fe7734761b0e9  RANK9_48_UNIVERSAL_ZH.md
+24f6504b105de40c67bed4a1fb9d6de372d75d7a167b5e1e956b97cbc492caa9  RANK9_ANCHORED_UNIQUE_CAPACITY_ZH.md
+4a595e9007bdf619943a56d0cb329a2082db2d633c4b4c5ceefcba788c654e89  RANK9_SIMULTANEOUS_DELETION_TRANSFER_ZH.md
+524b51ed1b0e1a54afc210278e276f4318b9e51e8a34b3ca6fea6ca35c348386  RANK_TEN_53_HANDPROOF_ZH.md
+df8c2cb01f5e3fbad42373fefd1ff02e2fd88f715f6e84c5640a13f929937f9c  m43_0827_open_ids.json
+d9f7de00dfb91d9e12002379803bec7dbe5fc4416ccb391ffd9708acedbb9980  m43_0857_open_ids.json
+6fdf0901138d00c95d2be0979004f5bead35102ed4cc4b0d3cf5199aa867c53b  m44_preliminary_dimensions.py
+2776518b20c1153b8fda052ea17ac4bc7a44f162a3d00334b35ca2c9a8a61f93  qa_rank9_maximal_unique.py
+dc776ad186ccbc892c2d43be6268701bdfe4d7f955744044694127f8d4548fe4  rank10_54_model.py
+ef71e23f560b9e7df5d1f67ece4591db6e1405983f5944e5b05b15313180f071  rank10_54_raw_0857.json
+615a0d43d6cc90a77168aa468b9617b4599f6423a8f8af9212af9b89a0fdcd97  rank10_54_raw_0857_replay.log
+1c6d18ea9760b442dec043a91ec5ae8ce4b6980a040ea0b1a39ae782a2b33b7a  rank10_54_transfer.py
+198a54ac2d4d61b0b620726a1d5a9d7dbc9e0586a22cc807d3b1b38e1fd06a8f  rank11_60_raw_0857.json
+e7ede9d1c4808353f38ec2f00b280448f5563b0128e41ca08090854080cf3342  rank11_60_raw_0857_replay.log
+04b410553ad4f4dd009dffc93b23af3eb6cc2811ad059b0f27c8245ab35a8186  rank11_60_transfer.py
+ee4dd04418a49c52669af47d79f65b86d61e3156d3b2059b8e78c719ef00f5fb  rank12_66_raw_0857.json
+3b70096e07f1e7563c57125bc17028b46ac59049c0ebf4cdb7b0acfa3db18c40  rank12_66_raw_0857_replay.log
+5bf95f377ebf8d8c367c0e0affe505f9a094bd3f09a9d4bf3bfa93db18d9f69c  rank12_66_transfer.py
+c0ef3f95a564fdfbad5bcf9c39e87078693f8cb9f0547543c19a71d148f8b813  rank8_m43_20261129_0827.json
+de48b9acd84bd50a8a707090057ecb6dff7d439967199f9ca2c42245ce92bc64  rank8_m43_20261129_0857.json
+4a2328a9d9e67ff20361857bb674aabb113d64cbb465f927aca2c2f4b9b41325  rank9_48_K48_55555444443_55555444443_alt-transpose.json
+2d4c21afe98c45f26174476769ca4320d6388e33902e0c01dedf2a9f195a729e  rank9_48_K48_55555444443_55555444443_direct.json
+b284e3754d6d72bcc300161e92d7c377278159591932dead448227e7a1672688  rank9_48_K48_55555444443_55555544433_alt-transpose.json
+dd63c6f798771d18e03e63ea069d04cf474d5260688d98f145910a78585ff124  rank9_48_K48_55555444443_55555544433_direct.json
+4bd4f691ca887e7c12aa5bcbae62bd36d28c0595f3d1da9dcd0fff29f214fc2c  rank9_48_K48_55555544433_55555544433_alt-transpose.json
+e45f8d2da7061e6b01d7e015e61241529b51a2896e14dc2ead005ca41a241849  rank9_48_K48_55555544433_55555544433_direct.json
+c95246f47e0bc9c67f1d9f4d15a6987deb714575a15b0a7c49b478bde8221b67  rank9_48_PATCH_55555444443_55555444443_replay.log
+f8391a02e5e9e4ebf22c24af8f63a1b0da6c5f291bf08adea3b5ef6194f58a02  rank9_48_PATCH_55555444443_55555544433_replay.log
+0ede5a0d76d715a931b34d743bf534c3b3a4b0cad8ad9164216b9539ca6f5039  rank9_48_PATCH_55555544433_55555544433_replay.log
+87a3414e7715f569154d298c92c3883b6a57c30ecacb85dfa524c50aab0010d7  rank9_48_focus.py
+9d7e7f97e57afffd66ca8d49624801b96fcc22086c2b6f630f75b4cb51d868d9  rank9_48_fullunique_0827.json
+63a556b0a6011c4fd8e3bf6d17f0b4b930458439512ac4e2a58725286838fc51  rank9_48_square_three.py
+cf5a2cff9fff24f5bd3eaa34f7a1371009fdd4c486a6f07ea18f5e01571b1085  rank9_anchor_0827_55555444443_55555444443_d31.json
+924ec9783e5ff4e5dacbb6846b15451759bf51d8b1249006fc9cd5e2adf77b49  rank9_anchor_0827_55555444443_55555544433_d31.json
+4783b935ce32896b4ecd75d94ef2747f15b2630a2b1ce09614f2c7d6c52827ab  rank9_anchor_0827_55555444443_55555554333_d30.json
+73264c47e79130b223bfcca4c86a61fad8376a84a9d2c3fb19530225bf6e6fdd  rank9_anchor_0827_55555444443_55555554333_d31.json
+9e582f4093a0a25d0c0fde8770bff53b7af8b43908decea74f2305d9ead0e274  rank9_anchor_0827_55555444443_5555555544_d31.json
+278131e321c39099fb7b4b46d16bb12ae1ce66413a2686185bf8e48c2beaf228  rank9_anchor_0827_55555544433_55554444444_d31.json
+34e42878b5f8c3497217ad5823e378cb2b51448f52ebda49e58dc69c86f8e865  rank9_anchor_0827_55555544433_55555444443_d31.json
+4518ff40bc2c3ce238a669f578a84255beb62f1900e32cb80c6509f7695c650c  rank9_anchor_0827_55555544433_55555544433_d31.json
+94f6850ec8555b80e6d8f07247b2197c1877bf6c076fabb0199781115ac4f326  rank9_anchor_0827_55555554333_55555444443_d31.json
+c8b88eabd81d04c90f199aed30272672e5406f334088f79f7e369bb77698f386  rank9_anchor_0827_5555555544_55555444443_d40.json
+2e6cf37e27b9e3226d90aea0d0075d6af1392cdc5ff36c5cc91fa15ecb55e197  rank9_anchor_traffic.py
+8ba50bcdccbb68fd6ee908fe1f3405a69579e4bbb10823e3d2c0be074613f556  rank9_critical_transfer.py
+4252bd3a2e925a6b62750c8f19cfc847fca5e2dd37032436c74487771d1e9c58  rank9_cross_patch.py
+be05bda2680a10fda3a1fb0805ef6e6c7c79f468b243d770cf60e1dbf86166a4  rank9_double_opposite.py
+7d77d7fae805c7c50fd8ee40e4c370203a6720029b89f0165c1de0b5a25d7cb3  rank9_feedback_traffic.py
+24070b04cdab54f19e3408dd32c17d4e5d198d9e055110171b37f65af4d4e104  rank9_full_unique_traffic.py
+fb26da017a9eb1bb8e0a82a30923830c79ef043b2dd00183d5d86395f0fd2800  rank9_integral_patch_0827_55555444443_55555444443.json.gz
+dfc2fe25a2ba4f25b58035fa77f4b8c6e17158f555bd5086d59452baa2c8d66a  rank9_integral_patch_0827_55555444443_55555544433.json.gz
+bce1190c3c8e61f915de0351935a46e0b68dfd0cab7d822131bdab21d5a14fad  rank9_integral_patch_0827_55555544433_55555544433.json.gz
+17e46b78df6b5dbfc56ec504525721e3fb9c2eec65f9d839bc8e31e592cf7082  rank9_multi_0827_55555544433_55554444444_a33.json
+1c9381fcf058a0c8f44a3d6a84d49452718538841b3d0d82354c790949cc8f0e  rank9_multianchor_traffic.py
+0acb4a10a2c4939a7a6199c2784691332ad59836379ca6d12d4d4d3b74f31d3e  rank9_patch_certificate.py
+13c20ef0653ad8152fc798c152464e03eb18e2b0f197c059c5010d5d305e82dd  rank9_patch_skeleton_run.py
+6dd566ce4a1a9de27af9b3b5a9387c7c4617bee5792cc79e620dca76e05a60e1  rank9_signed_joint_traffic.py
+8ea286ad975b53bd19a8133b8dbe396a42d4fa6a094e1cd2550e888a982ce6bf  rank9_signed_skeleton.cpp
+5c691ad309a2cc5de67fdbd4e02908f7f82a5ea136de45ff9a8335f3e67adbed  rank9_skeleton_final.py
+d5a38dd238ab943998f0629f2b97c82874cf72e6b4ecbe0c4e30dc714170862e  rank9_skeleton_independent.cpp
+05fa3f221c8e5867cb6f0c2cc4c2568d4416b905114a8e75c0fe5cff487ed9a0  rank9_skeleton_run.py
+645baca7fbe9227ea3be999565760c386c3d9bcdbc5182df2ad8c7623e6a998b  verify_rank9_48_and_descendants.py
+7a6bd11b31ef359a26d53b0e3a087b5ea5631b4cd9cd51340150d32e263c3443  verify_rank9_three_rows.py
+
+@NMF_END
+@NMF_TEXT	["THIN_HUB_M43_SHA256.txt",0,639]
+a829c7537bf486b3440c21908722bdd0d9716189f9b06619121135123f32ac1a  THIN_HUB_EXACT_RANK8_ZH.md
+ebb51015fb0723208eca7779fed5acdf8a0991b7830b5fe4b02d003b8405cafe  thin_hub43.hpp
+585908772f20cedfba7ad081392e9032f29f138d028316c060fdf18e6bde8f6a  build_m43_thinhub.py
+3650b34584ee83526db2aa5ee114ce81ee987fc31bc19ada3188be2f6d8b6826  enumerate_rank8_43_thinhub.cpp
+80159e7960c5497aea69b943f13e5115ab34457cf2dc0f80bed79196855796e0  enumerate_rank8_43_targeted_thinhub.cpp
+76166f6c40856c94b40057bcb4d6084b4330763cd4137634dd18a32bfafbbed1  qa_m43_thinhub.py
+2a9ea285685b59bac82fee7f90fbf91adb8826d2ba95288b7421ecded025f60c  qa_m43_thin_hub_1010.log
+
+@NMF_END
+@NMF_TEXT	["all_small_private_path4.txt",0,2297]
+11 15 10 11 12 3 10 11 4 0 0 1 3 3 2 
+12 15 14 11 12 3 14 11 4 0 0 1 3 3 2 
+12 15 14 11 12 3 10 11 4 0 0 1 3 3 2 
+12 15 10 15 12 3 10 15 4 0 0 1 3 3 2 
+13 15 14 15 12 3 10 15 4 0 0 1 3 2 2 
+12 15 12 13 14 5 12 13 6 0 0 1 3 3 1 
+13 15 14 13 14 5 14 13 6 0 0 1 3 3 1 
+13 15 14 13 14 5 12 13 6 0 0 1 3 3 1 
+13 15 12 15 14 7 12 15 4 0 1 1 3 3 2 
+12 14 15 11 12 2 11 11 4 0 1 1 3 3 2 
+13 14 15 15 12 2 11 15 4 0 1 1 3 2 2 
+13 14 15 13 14 4 13 13 6 0 2 1 3 3 1 
+12 10 13 15 14 2 13 13 4 0 1 1 3 3 2 
+13 14 13 15 14 6 13 13 4 0 1 1 3 3 2 
+13 12 15 15 14 8 15 7 2 0 3 1 2 3 1 
+12 15 9 13 14 5 9 13 6 0 0 1 3 3 1 
+12 15 9 13 14 5 9 13 2 0 0 1 3 3 1 
+13 15 15 9 14 1 15 9 6 0 0 1 3 3 1 
+13 15 11 13 14 5 11 13 6 0 0 1 3 3 1 
+13 15 11 13 14 5 11 13 2 0 0 1 3 3 1 
+13 15 11 13 14 5 9 13 6 0 0 1 3 3 1 
+13 15 11 13 14 5 9 13 2 0 0 1 3 3 1 
+13 11 15 13 14 1 13 13 6 0 0 1 3 3 1 
+13 15 9 15 14 3 9 15 6 0 0 1 3 3 2 
+13 15 9 15 14 7 9 15 2 0 2 1 3 3 1 
+13 15 9 15 14 1 9 15 6 0 0 1 3 3 1 
+13 15 9 15 14 5 9 15 2 0 0 1 3 3 1 
+13 11 13 15 14 3 13 13 4 0 1 1 3 3 2 
+13 15 13 13 14 6 12 13 6 0 1 1 3 2 0 
+12 7 11 13 14 5 3 12 10 0 0 1 1 2 3 
+13 15 11 13 14 5 3 12 10 0 0 1 1 2 3 
+12 15 12 12 15 5 12 12 7 0 0 1 3 3 1 
+12 15 12 12 15 7 12 12 5 0 1 1 3 3 0 
+13 15 14 12 15 5 14 12 7 0 0 1 3 3 1 
+13 15 14 12 15 5 12 12 7 0 0 1 3 3 1 
+13 15 12 14 15 7 12 14 5 0 1 1 3 3 0 
+13 15 12 14 15 7 12 12 5 0 1 1 3 3 0 
+13 13 14 14 15 5 14 12 5 1 1 2 3 3 0 
+13 15 12 14 15 6 12 14 5 0 1 1 3 3 0 
+11 9 14 12 15 1 14 12 6 0 0 1 3 3 1 
+12 13 14 12 15 5 14 12 6 0 0 1 3 3 1 
+12 11 14 12 15 3 14 12 6 0 0 1 3 3 1 
+12 11 14 12 15 1 14 12 6 0 0 1 3 3 1 
+13 15 14 12 15 5 14 12 6 0 0 1 3 3 1 
+13 14 15 12 15 4 15 12 7 0 2 1 3 3 1 
+12 10 15 12 15 2 15 12 5 0 1 1 3 3 0 
+12 10 13 14 15 2 13 14 5 0 1 1 3 3 0 
+13 14 13 14 15 6 13 14 5 0 1 1 3 3 0 
+12 10 13 14 15 2 13 12 5 0 1 1 3 3 0 
+13 14 13 14 15 6 13 12 5 0 1 1 3 3 0 
+13 12 15 14 15 8 15 6 3 0 3 1 2 3 0 
+13 11 15 12 15 1 15 12 7 0 0 1 3 3 1 
+13 11 15 12 15 3 15 12 5 0 1 1 3 3 0 
+13 11 13 14 15 3 13 14 5 0 1 1 3 3 0 
+13 11 13 14 15 3 13 12 5 0 1 1 3 3 0 
+13 11 15 12 15 2 15 12 5 0 1 1 3 3 0 
+13 11 13 14 15 2 13 14 5 0 1 1 3 3 0 
+13 11 13 14 15 10 9 6 5 0 3 1 0 2 2 
+13 11 13 14 15 2 13 12 5 0 1 1 3 3 0 
+13 11 15 12 15 3 15 12 4 0 0 1 3 3 2 
+13 11 12 15 15 3 12 15 4 0 0 1 3 3 2 
+
+@NMF_END
+@NMF_TEXT	["disjoint_cone43_prooflist.jsonl",0,4198]
+[[142, 294, 464, 480, 345, 233, 118, 440, 471], [[1, 8, [["cone", 0, [2]], ["cone", 1, [3, 8]]]], [1, 8, [["cone", 0, [2]], ["cone", 1, [7, 8]]]], [1, 8, [["cone", 0, [1]], ["cone", 2, [3, 8]]]], [1, 8, [["cone", 0, [1]], ["cone", 2, [7, 8]]]], [1, 8, [["cone", 0, [2]], ["cone", 1, [3, 4]]]], [1, 8, [["cone", 0, [2]], ["cone", 1, [3, 6]]]], [1, 8, [["cone", 0, [2]], ["cone", 1, [4, 7]]]], [1, 8, [["cone", 0, [2]], ["cone", 1, [6, 7]]]]]]
+[[180, 312, 464, 480, 395, 115, 333, 206, 502], [[1, 5, [["cone", 0, [5]], ["cone", 4, [1, 3]]]], [1, 5, [["cone", 0, [4]], ["cone", 5, [1, 3]]]], [1, -1, [["cone", 0, [4, 7]]]], [1, -1, [["cone", 0, [5, 7]]]], [0, 4, [["cone", 0, [4, 5]], ["pair", 2, 1]]], [0, 5, [["cone", 0, [4, 5]], ["pair", 3, 1]]], [0, 7, [["cone", 2, [4, 7]], ["pair", 3, 0]]], [0, 8, [["cone", 2, [4, 6]], ["pair", 3, 1]]]]]
+[[417, 60, 456, 464, 121, 230, 358, 410, 471], [[0, -1, [["cone", 1, [2, 3]]]], [1, -1, [["cone", 3, [1, 2]]]], [1, 8, [["cone", 0, [1]], ["cone", 2, [7, 8]]]], [0, 0, [["cone", 1, [2, 3]], ["pair", 4, 0]]], [1, 8, [["cone", 3, [1, 2]], ["pair", 7, 0]]], [1, 8, [["cone", 4, [1, 2]], ["pair", 7, 0]]], [0, 5, [["cone", 1, [2, 3]], ["pair", 5, 0]]], [1, 8, [["cone", 3, [1, 2]], ["pair", 8, 0]]]]]
+[[404, 360, 480, 47, 199, 409, 410, 372, 371], [[0, 8, [["cone", 0, [1]], ["cone", 5, [2, 7]]]], [0, 8, [["cone", 0, [1]], ["cone", 6, [2, 7]]]], [1, 4, [["pair", 2, 0], ["cone", 6, [3, 7]]]], [1, 4, [["pair", 2, 1], ["cone", 6, [3, 7]]]], [1, 3, [["pair", 2, 0], ["cone", 5, [3, 7]]]], [1, 3, [["pair", 2, 1], ["cone", 5, [3, 7]]]], [1, 8, [["cone", 6, [3, 4]], ["pair", 8, 0]]], [0, 3, [["cone", 3, [0, 6]], ["pair", 5, 1]]]]]
+[[11, 13, 279, 295, 203, 118, 188, 249, 462], [[0, 2, [["cone", 1, [5]], ["cone", 6, [0, 2]]]], [1, -1, [["cone", 8, [4, 5]]]], [0, 2, [["cone", 1, [5]], ["cone", 6, [0, 3]]]], [0, 2, [["cone", 1, [5]], ["cone", 6, [2, 3]]]], [1, 8, [["cone", 2, [6, 7]], ["cone", 3, [8]]]], [0, 0, [["cone", 2, [1, 4]], ["pair", 3, 0]]], [0, 0, [["cone", 2, [1, 4]], ["pair", 7, 0]]], [0, 2, [["pair", 3, 1], ["cone", 6, [0, 2]]]]]]
+[[13, 22, 103, 167, 59, 283, 203, 476, 492], [[0, 2, [["cone", 0, [1]], ["cone", 7, [2, 3]]]], [0, 3, [["pair", 5, 0], ["cone", 8, [1, 4]]]], [0, 3, [["pair", 7, 0], ["cone", 8, [1, 4]]]], [0, -1, [["cone", 0, [1, 4]]]], [0, -1, [["cone", 0, [1, 5]]]], [0, -1, [["cone", 8, [1, 4]]]], [0, 6, [["cone", 0, [1, 4]], ["pair", 7, 2]]], [0, 6, [["cone", 0, [1, 5]], ["pair", 7, 2]]]]]
+[[13, 38, 279, 199, 91, 155, 299, 252, 492], [[0, 2, [["cone", 1, [2, 8]], ["pair", 7, 0]]], [0, 2, [["cone", 1, [2, 7]], ["pair", 8, 0]]], [0, 2, [["cone", 1, [3, 7]], ["pair", 2, 0]]], [0, 2, [["cone", 1, [3, 8]], ["pair", 2, 0]]], [0, 2, [["cone", 1, [4, 7]], ["pair", 2, 0]]], [0, 2, [["cone", 1, [4, 8]], ["pair", 2, 0]]], [0, 2, [["cone", 1, [5, 7]], ["pair", 2, 0]]], [0, 2, [["cone", 1, [5, 8]], ["pair", 2, 0]]]]]
+[[13, 38, 87, 151, 283, 299, 203, 252, 492], [[0, 2, [["cone", 0, [1]], ["cone", 8, [2, 3]]]], [0, 2, [["pair", 7, 1], ["cone", 8, [2, 3]]]], [0, -1, [["cone", 0, [1, 4]]]], [0, -1, [["cone", 0, [1, 5]]]], [1, 8, [["cone", 2, [8]], ["cone", 6, [1, 5]]]], [1, -1, [["cone", 6, [1, 8]]]], [1, 8, [["cone", 2, [8]], ["cone", 7, [1, 5]]]], [1, -1, [["cone", 7, [1, 8]]]]]]
+[[3, 15, 307, 93, 181, 110, 186, 461, 462], [[0, 1, [["cone", 0, [5]], ["cone", 1, [2, 6]]]], [0, 0, [["cone", 0, [3]], ["cone", 1, [2, 4]]]], [0, -1, [["cone", 0, [3, 5]]]], [0, -1, [["cone", 0, [3, 6]]]], [0, -1, [["cone", 0, [3, 8]]]], [0, -1, [["cone", 0, [4, 5]]]], [0, -1, [["cone", 0, [4, 6]]]], [0, -1, [["cone", 0, [4, 8]]]]]]
+[[9, 15, 199, 115, 181, 286, 302, 459, 252], [[0, -1, [["cone", 0, [2, 5]]]], [0, -1, [["cone", 0, [2, 6]]]], [0, -1, [["cone", 0, [2, 8]]]], [0, -1, [["cone", 0, [3, 5]]]], [0, -1, [["cone", 0, [3, 6]]]], [0, -1, [["cone", 0, [3, 8]]]], [0, -1, [["cone", 0, [4, 5]]]], [0, -1, [["cone", 0, [4, 6]]]]]]
+[[9, 15, 87, 103, 179, 398, 316, 459, 252], [[0, -1, [["cone", 0, [2, 5]]]], [0, -1, [["cone", 0, [2, 6]]]], [0, -1, [["cone", 0, [2, 8]]]], [0, -1, [["cone", 0, [3, 5]]]], [0, -1, [["cone", 0, [3, 6]]]], [0, -1, [["cone", 0, [3, 8]]]], [0, -1, [["cone", 0, [4, 5]]]], [0, -1, [["cone", 0, [4, 6]]]]]]
+
+@NMF_END
+@NMF_TEXT	["five_wide_suffix.hard",0,106]
+0 0 0 1 1 1 1 6 11 16 28 
+0 0 0 1 1 1 5 11 23 24 30 
+1 1 1 1 1 1 1 6 11 16 28 
+1 1 1 1 1 1 5 11 23 24 30 
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/all_nine.input.json",0,115]
+{"mask": ["+++", "+++", "+++"], "ports": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/all_nine.proof.json",0,62]
+{"verdict":"possible","h":[-2,-1,0,-1,-2,0,0,0,0],"nodes":10}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/missing_corner.input.json",0,83]
+{"mask": ["+++", "++?", "+++"], "ports": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1]]}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/missing_corner.proof.json",0,995]
+{"verdict":"impossible","tree":{"port":2,"children":[{"port":3,"children":[{"port":4,"children":[{"port":0,"children":[{"port":1,"children":[{"lambda":[1,0,0,0,1]},{"lambda":[0,0,1,0,1]},{"lambda":[1,0,0,1,1]}]},{"port":1,"children":[{"lambda":[1,0,0,0,1]},{"lambda":[0,0,1,0,1]},{"lambda":[0,0,0,1,1]}]},{"port":1,"children":[{"lambda":[1,0,0,0,1]},{"lambda":[0,0,1,0,1]},{"lambda":[0,1,1,0,1]}]}]},{"lambda":[0,1,1]}]},{"port":4,"children":[{"lambda":[0,1,1]},{"port":0,"children":[{"lambda":[1,1,1,1]},{"lambda":[0,1,1,1]},{"lambda":[0,1,0,1]}]}]}]},{"port":3,"children":[{"port":4,"children":[{"port":0,"children":[{"lambda":[1,0,0,1]},{"port":1,"children":[{"lambda":[1,0,0,1,1]},{"lambda":[0,0,1,0,1]},{"lambda":[0,0,0,1,1]}]},{"port":1,"children":[{"lambda":[1,1,1,0,1]},{"lambda":[0,0,1,0,1]},{"lambda":[0,1,1,0,1]}]}]},{"lambda":[0,1,1]}]},{"port":4,"children":[{"lambda":[0,1,1]},{"port":0,"children":[{"lambda":[1,0,0,1]},{"lambda":[0,1,1,1]},{"lambda":[0,1,0,1]}]}]}]}]},"nodes":42}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/two_by_three.input.json",0,60]
+{"mask": ["+++", "+++"], "ports": [[0, 0], [0, 1], [0, 2]]}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/two_by_three.proof.json",0,318]
+{"verdict":"impossible","tree":{"port":0,"children":[{"port":1,"children":[{"port":2,"children":[{"lambda":[0,1,1]},{"lambda":[1,0,1]}]},{"port":2,"children":[{"lambda":[1,1,1]},{"lambda":[1,0,1]}]}]},{"port":1,"children":[{"port":2,"children":[{"lambda":[0,1,1]},{"lambda":[1,1,1]}]},{"lambda":[1,1]}]}]},"nodes":13}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/unblockable.input.json",0,42]
+{"mask": ["++", "+?"], "ports": [[0, 0]]}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/unblockable.proof.json",0,40]
+{"verdict":"impossible","empty_port":0}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/zero_already_blocks.input.json",0,42]
+{"mask": ["++", "+0"], "ports": [[0, 0]]}
+
+@NMF_END
+@NMF_TEXT	["gordan_pivot_examples/zero_already_blocks.proof.json",0,45]
+{"verdict":"possible","h":[0,0,0],"nodes":1}
+
+@NMF_END
+@NMF_TEXT	["marked_capacity_0753_draft_hashes.txt",0,1302]
+51afe89a2c71f6ebac58fbd56619cc00e400de12fbe6c1855085f7f5f2ee1935  MARKED_PAIR_JOINT_CAPACITY_ZH.md
+276128213b35534b70004545f3dd0ac37fe1f3a547329fe945346e30b6c183b6  SHARP_QUARTER_SINGLE_ROW_TOOL_ZH.md
+77d42f0774a4c34dafd1cfbae5e2f231ccbfef40518954cf0f9e4f7bbcbef48c  cyclic_source_capacity.py
+17498a1e574e320e28d872070f5a9088690db21b30943c038278273fb21b08a1  cyclic_source_capacity.log
+dae78b5a13b08438576a1704f40e6942597719f3aed8bed865ab15002e022077  cyclic_source_rank_upper.py
+5ae096bfe7eb3f521ec9247be16014ac2ece6915f95f13bb6de54ff682fc41c0  cyclic_source_rank_upper.log
+eaeb9244d2d013ac663d15dddd0fe0f0ff0260b9f079befcf24e078a9fd02548  cyclic_source_balanced.py
+fd10569500ad89ae42e60632e276e593197b5a982cc5d0e941502f46c30a9869  cyclic_source_balanced.log
+675e960737a8f3d8cf2b4ac7e1fe9777794bdd9864c966dc5284815d77744e22  witness_pair_blocker.py
+1278d945d4ac4878f08cc8168d42000fe888c95225cf1904b48d2735ad1af746  witness_pair_blocker.log
+471cdacfdecfaf9f8572203369b185efaa1df58192ed3378653ee1f610be3fb8  marked_pair_envelope.cpp
+d5d9c7895a492b8d2ac57dc293fbf8eaca66ac86b5e807f4e8d5c65771b46df1  run_marked_pair_envelope.py
+7b25c95e636ca48e97ee783f05ce5189e8a1fce106caba4bb61f1731aecf8b8b  marked_pair_r9_48.log
+5a0531ccf0bb8ce4d0a6aadab1c155b21c56715903b85abbdbd7090fbca486f7  marked_pair_r8_43.log
+
+@NMF_END
+@NMF_TEXT	["marked_capacity_0755_final_sha256.txt",0,1302]
+51afe89a2c71f6ebac58fbd56619cc00e400de12fbe6c1855085f7f5f2ee1935  MARKED_PAIR_JOINT_CAPACITY_ZH.md
+8c8872835445b71e0ed5c39ad9a30fcf0c4932571a40d0886aa452b5995c4456  SHARP_QUARTER_SINGLE_ROW_TOOL_ZH.md
+77d42f0774a4c34dafd1cfbae5e2f231ccbfef40518954cf0f9e4f7bbcbef48c  cyclic_source_capacity.py
+17498a1e574e320e28d872070f5a9088690db21b30943c038278273fb21b08a1  cyclic_source_capacity.log
+dae78b5a13b08438576a1704f40e6942597719f3aed8bed865ab15002e022077  cyclic_source_rank_upper.py
+5ae096bfe7eb3f521ec9247be16014ac2ece6915f95f13bb6de54ff682fc41c0  cyclic_source_rank_upper.log
+eaeb9244d2d013ac663d15dddd0fe0f0ff0260b9f079befcf24e078a9fd02548  cyclic_source_balanced.py
+fd10569500ad89ae42e60632e276e593197b5a982cc5d0e941502f46c30a9869  cyclic_source_balanced.log
+675e960737a8f3d8cf2b4ac7e1fe9777794bdd9864c966dc5284815d77744e22  witness_pair_blocker.py
+1278d945d4ac4878f08cc8168d42000fe888c95225cf1904b48d2735ad1af746  witness_pair_blocker.log
+471cdacfdecfaf9f8572203369b185efaa1df58192ed3378653ee1f610be3fb8  marked_pair_envelope.cpp
+d5d9c7895a492b8d2ac57dc293fbf8eaca66ac86b5e807f4e8d5c65771b46df1  run_marked_pair_envelope.py
+7b25c95e636ca48e97ee783f05ce5189e8a1fce106caba4bb61f1731aecf8b8b  marked_pair_r9_48.log
+5a0531ccf0bb8ce4d0a6aadab1c155b21c56715903b85abbdbd7090fbca486f7  marked_pair_r8_43.log
+
+@NMF_END
+@NMF_TEXT	["posdeg_10.txt",0,18964]
+11 11 11 11 8 8 8 8 8 4 3 3 3 11 11 8 8 7 7 7 7 3 3 3
+11 11 11 11 9 8 8 8 8 3 3 3 3 11 11 8 8 8 8 7 7 3 2 2
+11 11 11 11 9 8 8 8 8 3 3 3 3 11 11 8 8 8 8 8 7 2 2 2
+11 11 11 11 9 9 7 7 7 7 3 2 2 11 11 9 8 8 8 8 4 4 2 2
+11 11 11 11 9 9 8 8 8 3 3 3 2 11 11 8 8 8 8 8 7 2 2 2
+11 11 11 11 9 9 9 8 8 3 3 2 2 11 11 8 8 8 8 8 7 2 2 2
+11 11 11 11 9 9 9 8 8 3 3 2 2 11 11 9 8 8 8 7 7 2 2 2
+11 11 11 11 9 9 9 9 4 4 3 3 3 11 11 7 7 7 7 7 7 7 2 2
+11 11 11 11 9 9 9 9 4 4 3 3 3 11 11 8 7 7 7 7 7 6 2 2
+11 11 11 11 9 9 9 9 4 4 3 3 3 11 11 8 8 7 7 7 6 6 2 2
+11 11 11 11 9 9 9 9 4 4 4 3 2 11 11 7 7 7 7 7 7 7 2 2
+11 11 11 11 9 9 9 9 5 4 4 2 2 11 11 9 9 7 6 6 6 6 2 2
+11 11 11 11 9 9 9 9 5 5 3 2 2 11 11 9 8 8 6 6 6 6 2 2
+11 11 11 11 9 9 9 9 8 3 2 2 2 11 11 8 8 8 8 8 7 2 2 2
+11 11 11 11 9 9 9 9 8 3 2 2 2 11 11 9 8 8 8 7 7 2 2 2
+11 11 11 11 9 9 9 9 9 2 2 2 2 11 11 7 7 7 7 7 7 7 2 2
+11 11 11 11 9 9 9 9 9 2 2 2 2 11 11 8 8 8 8 8 7 2 2 2
+11 11 11 11 9 9 9 9 9 2 2 2 2 11 11 9 8 8 8 7 7 2 2 2
+11 11 11 11 9 9 9 9 9 2 2 2 2 11 11 9 9 8 7 7 7 2 2 2
+11 11 11 11 9 9 9 9 9 2 2 2 2 11 11 9 9 9 9 9 2 2 2 2
+11 11 11 11 11 6 6 5 5 5 5 5 5 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 6 6 6 5 5 5 5 4 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 6 6 6 5 5 5 5 4 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 7 7 6 6 6 6 2 2 11 11 9 9 9 5 5 4 4 4 4
+11 11 11 11 11 7 7 6 6 6 6 2 2 11 11 9 9 9 9 4 4 3 3 3
+11 11 11 11 11 7 7 6 6 6 6 2 2 11 11 9 9 9 9 5 3 3 3 3
+11 11 11 11 11 7 7 7 5 4 4 4 4 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 7 7 7 7 4 4 3 3 11 11 11 7 7 7 7 4 4 3 3
+11 11 11 11 11 7 7 7 7 7 3 2 2 11 11 8 8 8 8 8 4 3 3 3
+11 11 11 11 11 7 7 7 7 7 3 2 2 11 11 9 8 8 8 4 4 4 4 4
+11 11 11 11 11 7 7 7 7 7 3 2 2 11 11 9 8 8 8 8 3 3 3 3
+11 11 11 11 11 8 6 6 6 6 6 2 2 11 11 9 9 9 9 4 4 3 3 3
+11 11 11 11 11 8 6 6 6 6 6 2 2 11 11 9 9 9 9 5 3 3 3 3
+11 11 11 11 11 8 7 7 7 4 3 3 3 11 11 11 8 7 7 7 4 3 3 3
+11 11 11 11 11 8 7 7 7 7 2 2 2 11 11 8 8 8 8 8 4 3 3 3
+11 11 11 11 11 8 7 7 7 7 2 2 2 11 11 9 8 8 8 8 3 3 3 3
+11 11 11 11 11 8 7 7 7 7 2 2 2 11 11 9 9 9 9 4 4 3 3 3
+11 11 11 11 11 8 8 7 7 3 3 3 3 11 11 11 8 8 7 7 3 3 3 3
+11 11 11 11 11 8 8 8 4 4 4 3 3 11 11 11 7 7 7 6 6 3 3 3
+11 11 11 11 11 8 8 8 5 4 3 3 3 11 11 11 8 7 6 6 6 3 3 3
+11 11 11 11 11 8 8 8 8 3 3 2 2 11 11 8 8 7 7 7 7 3 3 3
+11 11 11 11 11 8 8 8 8 3 3 2 2 11 11 9 7 7 7 7 7 3 3 3
+11 11 11 11 11 8 8 8 8 3 3 2 2 11 11 9 8 8 8 8 3 3 3 3
+11 11 11 11 11 8 8 8 8 4 2 2 2 11 11 8 8 7 7 7 7 3 3 3
+11 11 11 11 11 8 8 8 8 4 2 2 2 11 11 9 7 7 7 7 7 3 3 3
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 7 7 7 7 6 6 6 6 6 6
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 6 6 6 6 6 6 6 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 7 6 6 6 6 6 5 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 7 7 6 6 6 5 5 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 7 7 7 6 6 6 6 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 6 6 6 6 5 5 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 6 6 6 6 6 4 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 6 5 5 5 5 5 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 6 6 5 5 5 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 6 6 6 5 4 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 7 6 5 5 4 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 5 5 5 4 4 4 4 11 11 11 11 5 5 5 4 4 4 4
+11 11 11 11 11 11 5 5 5 5 4 4 3 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 5 5 5 5 4 4 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 5 5 5 5 4 4 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 5 5 5 5 4 4 3 11 11 11 6 6 6 6 5 5 4 4
+11 11 11 11 11 11 5 5 5 5 4 4 3 11 11 11 6 6 6 6 6 4 4 4
+11 11 11 11 11 11 5 5 5 5 5 3 3 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 5 5 5 5 5 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 5 5 5 5 5 3 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 5 5 5 5 5 3 3 11 11 11 6 6 6 6 5 5 4 4
+11 11 11 11 11 11 5 5 5 5 5 3 3 11 11 11 6 6 6 6 6 4 4 4
+11 11 11 11 11 11 5 5 5 5 5 4 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 7 6 5 5 5 5 5 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 7 6 6 5 5 5 4 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 7 7 6 5 5 4 4 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 11 5 5 5 4 4 4 4
+11 11 11 11 11 11 6 5 4 4 4 4 4 11 11 11 11 6 5 4 4 4 4 4
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 7 6 5 5 5 5 5 4
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 7 6 6 5 5 5 4 4
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 6 5 5 4 4 4 3 11 11 11 7 7 6 5 5 4 4 4
+11 11 11 11 11 11 6 5 5 5 4 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 5 5 5 4 3 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 6 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 6 6 5 5 5 4 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 7 6 5 5 4 4 4
+11 11 11 11 11 11 6 6 4 4 4 4 3 11 11 11 7 7 7 5 4 4 4 4
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 7 6 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 7 6 6 5 5 5 4 4
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 6 6 5 4 4 3 3 11 11 11 7 7 6 5 5 4 4 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 8 8 8 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 8 8 8 6 5 5 5 4 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 6 6 6 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 8 5 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 8 6 5 5 5 5 4 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 8 6 6 5 5 4 4 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 8 8 5 5 4 4 4 4
+11 11 11 11 11 11 6 6 5 5 3 3 3 11 11 11 8 8 6 4 4 4 4 4
+11 11 11 11 11 11 6 6 5 5 5 2 2 11 11 9 9 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 5 5 5 2 2 11 11 9 9 6 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 5 5 5 2 2 11 11 9 9 6 6 5 5 5 4 4
+11 11 11 11 11 11 6 6 5 5 5 2 2 11 11 9 9 9 5 5 4 4 4 4
+11 11 11 11 11 11 6 6 5 5 5 2 2 11 11 9 9 9 6 4 4 4 4 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 8 7 7 7 5 5 5 5 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 8 8 7 7 5 5 5 4 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 7 7 5 5 5 5 4 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 7 7 7 5 4 4 4 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 8 5 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 8 7 5 5 5 4 4 4
+11 11 11 11 11 11 6 6 6 4 3 3 3 11 11 11 8 7 7 4 4 4 4 4
+11 11 11 11 11 11 6 6 6 4 4 3 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 6 6 6 5 3 3 2 11 11 8 8 8 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 6 5 4 2 2 11 11 9 9 5 5 5 5 5 5 5
+11 11 11 11 11 11 6 6 6 6 3 2 2 11 11 8 8 8 5 5 5 5 5 4
+11 11 11 11 11 11 6 6 6 6 3 2 2 11 11 8 8 8 8 5 4 4 4 4
+11 11 11 11 11 11 6 6 6 6 3 2 2 11 11 9 8 8 5 5 5 5 4 4
+11 11 11 11 11 11 6 6 6 6 3 2 2 11 11 9 8 8 8 4 4 4 4 4
+11 11 11 11 11 11 7 4 4 4 4 4 4 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 4 4 4 4 4 4 11 11 11 7 7 7 5 4 4 4 4
+11 11 11 11 11 11 7 4 4 4 4 4 4 11 11 11 11 5 5 5 4 4 4 4
+11 11 11 11 11 11 7 4 4 4 4 4 4 11 11 11 11 6 5 4 4 4 4 4
+11 11 11 11 11 11 7 4 4 4 4 4 4 11 11 11 11 7 4 4 4 4 4 4
+11 11 11 11 11 11 7 5 4 4 4 4 3 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 5 5 4 4 3 3 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 5 5 5 3 3 3 11 11 11 8 6 6 6 4 4 4 4
+11 11 11 11 11 11 7 5 5 5 3 3 3 11 11 11 8 8 5 5 4 4 4 4
+11 11 11 11 11 11 7 5 5 5 3 3 3 11 11 11 8 8 6 4 4 4 4 4
+11 11 11 11 11 11 7 5 5 5 5 2 2 11 11 9 9 9 5 5 4 4 4 4
+11 11 11 11 11 11 7 5 5 5 5 2 2 11 11 9 9 9 6 4 4 4 4 4
+11 11 11 11 11 11 7 6 4 4 4 3 3 11 11 11 7 7 7 5 4 4 4 4
+11 11 11 11 11 11 7 6 5 4 3 3 3 11 11 11 8 7 6 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 3 3 3 3 11 11 8 8 8 8 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 3 3 3 3 11 11 11 7 7 7 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 3 3 3 3 11 11 11 8 7 7 4 4 4 4 4
+11 11 11 11 11 11 7 6 6 3 3 3 3 11 11 11 8 8 5 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 4 4 2 2 11 11 9 9 7 7 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 6 2 2 2 11 11 8 8 8 8 5 4 4 4 4
+11 11 11 11 11 11 7 6 6 6 2 2 2 11 11 9 8 8 8 4 4 4 4 4
+11 11 11 11 11 11 7 6 6 6 2 2 2 11 11 9 9 9 5 5 4 4 4 4
+11 11 11 11 11 11 7 7 4 4 3 3 3 11 11 8 8 7 7 7 4 4 4 4
+11 11 11 11 11 11 7 7 4 4 3 3 3 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 4 4 3 3 3 11 11 11 8 6 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 4 4 3 3 3 11 11 11 8 7 7 4 4 4 4 4
+11 11 11 11 11 11 7 7 5 3 3 3 3 11 11 11 7 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 5 3 3 3 3 11 11 11 8 6 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 5 3 3 3 3 11 11 11 8 8 6 4 4 4 4 4
+11 11 11 11 11 11 7 7 5 4 4 2 2 11 11 9 9 7 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 5 5 3 2 2 11 11 9 8 8 6 6 4 4 4 4
+11 11 11 11 11 11 7 7 7 3 3 2 2 11 11 8 8 7 7 7 4 4 4 4
+11 11 11 11 11 11 7 7 7 3 3 2 2 11 11 9 7 7 7 7 4 4 4 4
+11 11 11 11 11 11 7 7 7 3 3 2 2 11 11 9 8 8 8 4 4 4 4 4
+11 11 11 11 11 11 7 7 7 4 2 2 2 11 11 8 8 7 7 7 4 4 4 4
+11 11 11 11 11 11 7 7 7 4 2 2 2 11 11 9 7 7 7 7 4 4 4 4
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 7 7 7 7 7 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 7 7 7 7 7 7 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 7 7 7 7 7 7 7 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 7 7 7 6 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 7 7 7 7 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 7 7 7 7 7 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 8 7 6 6 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 8 7 7 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 8 7 7 7 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 8 8 8 8 7 7 7 7 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 7 7 7 7 6 6 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 7 7 7 7 7 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 7 7 7 7 7 7 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 7 7 7 7 7 7 7 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 7 7 6 6 6 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 7 7 7 6 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 7 7 7 7 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 7 7 7 7 7 6 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 6 6 6 6 6 6 6 6
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 7 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 7 7 6 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 7 7 7 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 7 7 7 7 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 8 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 8 7 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 8 8 8 7 7 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 3 3 3 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 3 3 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 9 6 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 4 4 4 4 2 2 11 11 9 9 5 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 8 8 8 8 7 6 6 6 6 6 6
+11 11 11 11 11 11 11 5 3 3 3 3 3 8 8 8 8 8 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 7 7 7 7 6 6 6 6 6 6
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 7 7 6 6 6 6 6 6 6
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 7 7 7 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 6 6 6 6 6 6 6 6
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 7 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 7 7 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 8 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 8 7 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 8 8 8 8 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 11 6 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 3 3 3 3 3 11 11 11 7 5 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 3 3 3 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 9 6 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 4 4 3 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 9 6 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 3 3 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 6 6 6 6 6 6 6 6 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 7 6 6 6 6 6 6 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 7 7 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 7 7 7 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 8 6 6 6 6 6 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 8 7 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 9 6 6 6 6 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 5 5 4 2 2 2 11 11 9 9 5 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 3 3 3 3 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 6 3 3 3 3 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 3 3 3 3 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 3 3 3 3 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 3 3 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 4 4 2 2 2 11 11 9 9 5 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 8 7 7 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 8 8 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 9 7 6 6 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 5 3 2 2 2 11 11 9 8 6 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 6 2 2 2 2 11 11 7 7 7 7 5 5 5 5 5
+11 11 11 11 11 11 11 6 6 2 2 2 2 11 11 8 8 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 6 2 2 2 2 11 11 9 7 7 5 5 5 5 5 5
+11 11 11 11 11 11 11 6 6 2 2 2 2 11 11 9 9 5 5 5 5 5 5 5
+
+@NMF_END
+@NMF_TEXT	["posdeg_11.txt",0,95211]
+12 12 12 9 9 9 9 9 9 9 4 3 3 3 12 9 9 9 8 8 8 8 8 3 3 3
+12 12 12 12 8 8 8 8 8 8 4 4 4 4 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 9 9 9 9 8 8 3 3 3 3 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 9 9 9 9 9 4 4 4 4 3 12 12 8 8 8 8 8 8 7 3 3 3
+12 12 12 12 9 9 9 9 9 4 4 4 4 3 12 12 8 8 8 8 8 8 8 3 3 2
+12 12 12 12 9 9 9 9 9 5 5 3 3 3 12 12 9 9 9 7 7 7 7 3 3 3
+12 12 12 12 9 9 9 9 9 8 3 3 3 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 9 9 9 9 9 8 3 3 3 2 12 12 9 9 9 9 9 8 3 3 3 2
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 8 8 8 8 8 8 8 3 3 2
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 9 8 8 8 8 8 8 3 2 2
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 9 9 9 9 9 8 3 3 3 2
+12 12 12 12 9 9 9 9 9 9 3 3 2 2 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 9 9 9 9 9 9 4 2 2 2 12 12 8 8 8 8 8 8 8 3 3 2
+12 12 12 12 9 9 9 9 9 9 4 2 2 2 12 12 9 8 8 8 8 8 8 3 2 2
+12 12 12 12 9 9 9 9 9 9 4 2 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 8 8 8 8 8 8 2 2 2 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 10 8 8 8 8 8 8 2 2 2 12 12 9 9 9 9 9 9 4 2 2 2
+12 12 12 12 10 9 9 8 8 8 3 3 3 3 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 10 9 9 9 8 8 3 3 3 2 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 10 9 9 9 9 8 3 3 2 2 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 10 9 9 9 9 8 3 3 2 2 12 12 10 9 9 9 9 8 3 3 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 9 8 8 8 8 8 8 3 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 9 9 9 9 9 9 3 3 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 10 9 9 9 9 8 3 3 2 2
+12 12 12 12 10 9 9 9 9 9 3 2 2 2 12 12 10 9 9 9 9 9 3 2 2 2
+12 12 12 12 10 10 7 7 7 7 7 3 3 3 12 12 9 9 9 9 9 5 5 5 2 2
+12 12 12 12 10 10 8 8 8 8 3 3 3 3 12 12 9 9 9 9 8 8 4 4 2 2
+12 12 12 12 10 10 8 8 8 8 3 3 3 3 12 12 9 9 9 9 9 9 4 2 2 2
+12 12 12 12 10 10 8 8 8 8 4 4 2 2 12 12 10 10 8 8 8 8 4 4 2 2
+12 12 12 12 10 10 9 9 9 4 4 3 3 3 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 9 9 9 9 2 2 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 9 9 9 9 2 2 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 9 9 9 9 2 2 2 2 12 12 10 10 9 9 9 9 2 2 2 2
+12 12 12 12 10 10 10 6 6 6 6 6 2 2 12 12 10 10 10 6 6 6 6 6 2 2
+12 12 12 12 10 10 10 7 7 7 7 2 2 2 12 12 9 9 9 9 9 5 5 5 2 2
+12 12 12 12 10 10 10 9 9 4 3 3 3 3 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 9 9 4 4 3 3 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 9 9 4 4 4 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 9 9 4 4 4 2 2 12 12 10 10 8 8 8 7 7 2 2 2
+12 12 12 12 10 10 10 9 9 5 5 2 2 2 12 12 10 10 10 7 7 7 7 2 2 2
+12 12 12 12 10 10 10 9 9 8 2 2 2 2 12 12 10 10 9 9 9 9 2 2 2 2
+12 12 12 12 10 10 10 9 9 8 2 2 2 2 12 12 10 10 10 9 9 8 2 2 2 2
+12 12 12 12 10 10 10 10 4 4 4 4 4 4 12 8 8 8 8 8 8 8 8 8 2 2
+12 12 12 12 10 10 10 10 4 4 4 4 4 4 12 12 8 8 8 8 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 4 4 4 4 4 4 12 12 8 8 8 8 8 7 7 6 2 2
+12 12 12 12 10 10 10 10 4 4 4 4 4 4 12 12 8 8 8 8 8 8 6 6 2 2
+12 12 12 12 10 10 10 10 5 5 5 3 3 3 12 12 9 9 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 5 5 5 3 3 3 12 12 9 9 9 7 7 7 6 6 2 2
+12 12 12 12 10 10 10 10 5 5 5 5 2 2 12 12 10 10 7 7 7 7 6 6 2 2
+12 12 12 12 10 10 10 10 5 5 5 5 2 2 12 12 10 10 10 6 6 6 6 6 2 2
+12 12 12 12 10 10 10 10 5 5 5 5 2 2 12 12 10 10 10 7 7 7 7 2 2 2
+12 12 12 12 10 10 10 10 6 6 3 3 3 3 12 12 9 9 9 9 6 6 6 6 2 2
+12 12 12 12 10 10 10 10 6 6 4 4 2 2 12 12 10 10 8 8 6 6 6 6 2 2
+12 12 12 12 10 10 10 10 6 6 6 2 2 2 12 12 9 9 9 9 6 6 6 6 2 2
+12 12 12 12 10 10 10 10 6 6 6 2 2 2 12 12 10 10 10 6 6 6 6 6 2 2
+12 12 12 12 10 10 10 10 6 6 6 2 2 2 12 12 10 10 10 10 6 6 6 2 2 2
+12 12 12 12 10 10 10 10 8 8 2 2 2 2 12 12 10 10 9 9 9 9 2 2 2 2
+12 12 12 12 10 10 10 10 8 8 2 2 2 2 12 12 10 10 10 9 9 8 2 2 2 2
+12 12 12 12 10 10 10 10 8 8 2 2 2 2 12 12 10 10 10 10 8 8 2 2 2 2
+12 12 12 12 10 10 10 10 9 3 3 3 3 3 12 9 9 9 9 9 9 8 8 2 2 2
+12 12 12 12 10 10 10 10 9 3 3 3 3 3 12 9 9 9 9 9 9 9 7 2 2 2
+12 12 12 12 10 10 10 10 9 3 3 3 3 3 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 9 3 3 3 3 3 12 12 9 9 9 8 8 8 7 2 2 2
+12 12 12 12 10 10 10 10 9 3 3 3 3 3 12 12 9 9 9 9 8 7 7 2 2 2
+12 12 12 12 10 10 10 10 9 4 3 3 3 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 9 4 4 3 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 9 4 4 3 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 9 4 4 3 2 2 12 12 10 9 8 8 8 8 7 2 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 8 8 8 8 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 9 8 8 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 9 9 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 9 9 9 8 8 8 7 2 2 2
+12 12 12 12 10 10 10 10 10 3 3 3 3 2 12 12 9 9 9 9 8 7 7 2 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 8 8 8 8 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 9 8 8 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 9 9 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 10 8 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 10 4 3 3 2 2 12 12 10 9 8 8 8 8 7 2 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 8 8 8 8 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 9 8 8 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 9 9 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 9 9 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 10 8 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 10 8 8 8 8 8 8 2 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 10 9 8 8 8 8 7 2 2 2
+12 12 12 12 10 10 10 10 10 4 4 2 2 2 12 12 10 10 8 8 8 7 7 2 2 2
+12 12 12 12 10 10 10 10 10 5 3 2 2 2 12 12 9 8 8 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 5 3 2 2 2 12 12 9 9 7 7 7 7 7 7 2 2
+12 12 12 12 10 10 10 10 10 5 3 2 2 2 12 12 10 8 7 7 7 7 7 7 2 2
+12 12 12 12 12 6 6 6 6 6 6 6 5 5 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 6 6 6 6 6 6 6 6 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 6 6 6 6 6 6 6 6 4 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 7 7 7 6 5 5 5 5 5 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 7 7 7 7 5 5 5 5 4 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 7 7 7 7 7 7 6 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 7 7 7 7 7 7 6 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 7 7 7 7 7 7 6 2 2 12 12 10 10 10 10 5 4 4 4 4 3
+12 12 12 12 12 7 7 7 7 7 7 6 2 2 12 12 10 10 10 10 5 5 4 4 3 3
+12 12 12 12 12 7 7 7 7 7 7 6 2 2 12 12 10 10 10 10 5 5 5 3 3 3
+12 12 12 12 12 8 7 7 7 7 6 6 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 8 7 7 7 7 6 6 2 2 12 12 10 10 10 10 5 4 4 4 4 3
+12 12 12 12 12 8 7 7 7 7 6 6 2 2 12 12 10 10 10 10 5 5 4 4 3 3
+12 12 12 12 12 8 7 7 7 7 7 3 3 3 12 12 9 9 9 9 9 4 4 4 4 3
+12 12 12 12 12 8 7 7 7 7 7 3 3 3 12 12 9 9 9 9 9 5 4 4 3 3
+12 12 12 12 12 8 8 7 7 6 6 6 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 8 8 7 7 6 6 6 2 2 12 12 10 10 10 10 5 4 4 4 4 3
+12 12 12 12 12 8 8 7 7 6 6 6 2 2 12 12 10 10 10 10 5 5 4 4 3 3
+12 12 12 12 12 8 8 7 7 7 7 3 3 2 12 12 9 9 9 9 9 4 4 4 4 3
+12 12 12 12 12 8 8 7 7 7 7 3 3 2 12 12 9 9 9 9 9 5 4 4 3 3
+12 12 12 12 12 8 8 8 6 6 4 4 4 4 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 8 8 8 6 6 6 6 2 2 12 12 10 10 10 6 6 6 4 4 4 4
+12 12 12 12 12 8 8 8 6 6 6 6 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 8 8 8 6 6 6 6 2 2 12 12 10 10 10 10 6 4 4 4 3 3
+12 12 12 12 12 8 8 8 6 6 6 6 2 2 12 12 10 10 10 10 6 6 3 3 3 3
+12 12 12 12 12 8 8 8 7 7 7 3 2 2 12 12 9 9 9 9 9 4 4 4 4 3
+12 12 12 12 12 8 8 8 7 7 7 3 2 2 12 12 10 9 9 9 9 4 4 4 3 3
+12 12 12 12 12 8 8 8 8 4 4 4 4 4 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 8 8 8 8 4 4 4 4 4 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 8 8 8 8 4 4 4 4 4 12 12 12 8 8 7 7 7 4 4 4 3
+12 12 12 12 12 8 8 8 8 4 4 4 4 4 12 12 12 8 8 8 7 7 4 4 3 3
+12 12 12 12 12 8 8 8 8 4 4 4 4 4 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 5 4 4 4 3 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 8 8 8 8 5 4 4 4 3 12 12 12 8 8 7 7 7 4 4 4 3
+12 12 12 12 12 8 8 8 8 7 4 3 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 9 9 9 9 9 4 4 4 4 3
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 10 9 9 9 9 4 4 4 3 3
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 10 10 9 9 9 4 4 3 3 3
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 10 10 10 9 9 4 3 3 3 3
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 7 7 2 2 2 12 12 10 10 10 10 9 3 3 3 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 9 9 9 9 9 9 9 9 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 9 9 9 9 8 8 8 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 9 9 9 9 9 8 8 4 4 4 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 9 9 9 9 9 9 8 4 4 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 9 9 9 9 9 9 9 4 3 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 8 8 8 8 8 4 4 4 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 9 8 8 8 8 4 4 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 9 9 8 8 8 4 3 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 9 9 9 9 9 4 4 4 4 3
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 3 3 3 3 12 12 12 8 8 8 8 8 3 3 3 3
+12 12 12 12 12 8 8 8 8 8 4 3 3 2 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 4 3 3 2 12 12 9 8 8 8 8 8 4 4 4 3
+12 12 12 12 12 8 8 8 8 8 4 3 3 2 12 12 9 9 8 8 8 8 4 4 3 3
+12 12 12 12 12 8 8 8 8 8 4 4 2 2 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 4 4 2 2 12 12 10 8 8 8 8 8 4 4 3 3
+12 12 12 12 12 8 8 8 8 8 4 4 2 2 12 12 10 10 8 8 8 4 4 4 4 4
+12 12 12 12 12 8 8 8 8 8 4 4 2 2 12 12 10 10 8 8 8 8 3 3 3 3
+12 12 12 12 12 8 8 8 8 8 6 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 9 7 7 7 6 6 6 2 2 12 12 10 10 10 10 5 5 5 3 3 3
+12 12 12 12 12 9 7 7 7 7 7 3 3 2 12 12 9 9 9 9 9 5 5 3 3 3
+12 12 12 12 12 9 8 7 6 6 6 6 2 2 12 12 10 10 10 10 6 5 4 3 3 3
+12 12 12 12 12 9 8 7 7 7 7 3 2 2 12 12 10 9 9 9 9 5 4 3 3 3
+12 12 12 12 12 9 8 8 7 7 7 2 2 2 12 12 10 10 9 9 9 4 4 3 3 3
+12 12 12 12 12 9 8 8 7 7 7 2 2 2 12 12 10 10 10 9 9 4 3 3 3 3
+12 12 12 12 12 9 8 8 7 7 7 2 2 2 12 12 10 10 10 10 9 3 3 3 3 3
+12 12 12 12 12 9 8 8 8 4 4 4 4 3 12 12 12 8 8 8 8 7 4 3 3 3
+12 12 12 12 12 9 8 8 8 4 4 4 4 3 12 12 12 8 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 8 8 8 5 5 5 2 2 12 12 10 10 10 7 7 7 4 3 3 3
+12 12 12 12 12 9 8 8 8 8 3 3 3 2 12 12 9 9 9 8 8 8 4 3 3 3
+12 12 12 12 12 9 8 8 8 8 3 3 3 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 12 9 8 8 8 8 4 3 2 2 12 12 10 9 8 8 8 8 4 3 3 3
+12 12 12 12 12 9 9 6 6 6 6 6 2 2 12 12 10 10 10 10 5 5 5 3 3 3
+12 12 12 12 12 9 9 6 6 6 6 6 2 2 12 12 10 10 10 10 6 6 3 3 3 3
+12 12 12 12 12 9 9 7 7 7 4 3 3 3 12 12 12 9 8 8 8 5 5 3 3 3
+12 12 12 12 12 9 9 7 7 7 7 2 2 2 12 12 9 9 9 9 9 5 5 3 3 3
+12 12 12 12 12 9 9 7 7 7 7 2 2 2 12 12 10 10 9 9 9 5 3 3 3 3
+12 12 12 12 12 9 9 7 7 7 7 2 2 2 12 12 10 10 10 10 5 5 5 3 3 3
+12 12 12 12 12 9 9 7 7 7 7 2 2 2 12 12 10 10 10 10 9 3 3 3 3 3
+12 12 12 12 12 9 9 8 8 4 4 4 3 3 12 12 12 8 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 8 8 8 3 3 2 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 12 9 9 8 8 8 3 3 2 2 12 12 10 9 9 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 8 8 8 4 2 2 2 12 12 10 10 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 5 4 4 4 4 4 12 12 12 8 7 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 5 4 4 4 4 4 12 12 12 8 8 7 7 7 6 3 3 3
+12 12 12 12 12 9 9 9 5 5 4 4 4 3 12 12 12 8 7 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 5 5 4 4 4 3 12 12 12 8 8 7 7 7 6 3 3 3
+12 12 12 12 12 9 9 9 6 5 5 3 3 3 12 12 12 9 9 7 6 6 6 3 3 3
+12 12 12 12 12 9 9 9 6 5 5 5 2 2 12 12 10 10 10 7 6 6 6 3 3 3
+12 12 12 12 12 9 9 9 6 6 4 3 3 3 12 12 12 9 8 8 6 6 6 3 3 3
+12 12 12 12 12 9 9 9 6 6 6 3 2 2 12 12 10 9 9 9 6 6 6 3 3 3
+12 12 12 12 12 9 9 9 8 4 4 3 3 3 12 12 12 8 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 8 4 4 3 3 3 12 12 12 9 8 8 8 7 3 3 3 3
+12 12 12 12 12 9 9 9 8 8 3 2 2 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 8 8 3 2 2 2 12 12 10 9 9 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 9 9 9 8 8 8 8 8 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 8 8 8 8 8 8 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 9 8 8 8 8 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 9 9 8 8 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 12 8 7 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 12 8 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 4 3 3 3 3 12 12 12 9 8 8 8 7 3 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 3 3 2 12 12 8 8 8 8 8 8 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 3 3 2 12 12 9 8 8 8 8 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 3 3 2 12 12 9 9 8 8 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 4 2 2 12 12 8 8 8 8 8 8 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 4 2 2 12 12 10 8 8 8 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 4 2 2 12 12 10 10 7 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 4 4 4 2 2 12 12 10 10 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 5 3 3 3 2 12 12 9 9 9 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 5 4 3 2 2 12 12 10 9 8 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 5 5 2 2 2 12 12 9 9 9 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 5 5 2 2 2 12 12 10 10 7 7 7 7 7 3 3 3
+12 12 12 12 12 9 9 9 9 8 2 2 2 2 12 12 9 9 9 9 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 8 2 2 2 2 12 12 10 9 9 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 8 2 2 2 2 12 12 10 10 8 8 8 8 3 3 3 3
+12 12 12 12 12 9 9 9 9 8 2 2 2 2 12 12 10 10 10 10 9 3 3 3 3 3
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 7 7 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 7 6 6 6 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 7 7 6 5 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 7 7 7 7 7 7 7 7 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 7 6 5 5 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 7 6 6 4 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 7 7 7 7 7 5 4 4 4
+12 12 12 12 12 12 5 5 5 5 5 5 5 5 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 6 5 5 5 5 5 5 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 6 6 5 5 5 5 5 3 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 6 6 6 5 5 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 6 6 6 6 6 6 5 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 7 6 6 5 5 5 4
+12 12 12 12 12 12 6 6 6 5 5 5 4 3 12 12 12 7 7 7 6 6 6 5 4 4
+12 12 12 12 12 12 6 6 6 5 5 5 5 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 8 8 8 8 8 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 8 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 8 8 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 8 8 8 8 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 6 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 6 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 6 6 6 5 5 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 6 6 6 6 4 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 8 6 5 5 4 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 6 6 6 6 4 4 4 4 12 12 12 12 6 6 6 6 4 4 4 4
+12 12 12 12 12 12 6 6 6 6 5 4 4 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 6 5 4 4 3 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 6 5 5 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 6 5 5 3 3 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 6 6 4 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 6 6 6 6 6 4 3 3 12 12 12 6 6 6 6 6 6 6 6 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 6 6 6 6 6 5 5 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 6 6 6 6 6 6 4 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 10 6 5 5 5 5 4 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 10 6 6 5 5 4 4 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 10 6 6 6 4 4 4 4
+12 12 12 12 12 12 6 6 6 6 6 6 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 5 5 5 5 5 4 4 12 12 12 12 7 5 5 5 5 5 4 4
+12 12 12 12 12 12 7 5 5 5 5 5 5 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 5 5 5 5 5 5 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 7 5 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 5 5 5 4 4 4 12 12 12 12 7 6 5 5 5 4 4 4
+12 12 12 12 12 12 7 6 5 5 5 5 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 7 7 6 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 8 8 7 6 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 7 5 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 7 6 5 5 5 4 4 4
+12 12 12 12 12 12 7 6 6 5 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 7 6 6 5 5 4 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 5 5 5 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 6 4 4 4 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 6 4 4 4 3 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 6 4 4 4 3 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 6 4 4 4 3 12 12 12 8 8 8 6 5 5 4 4 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 9 9 9 9 9 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 9 9 9 9 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 9 9 9 9 6 5 5 4 4 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 12 9 9 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 12 9 9 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 12 9 9 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 6 6 6 6 3 3 3 12 12 12 9 9 9 5 4 4 4 4 4
+12 12 12 12 12 12 7 6 6 6 6 5 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 6 6 6 6 5 2 2 12 12 10 10 10 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 6 6 6 6 5 2 2 12 12 10 10 10 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 7 7 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 7 7 7 5 5 5 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 8 7 6 5 5 5 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 8 8 7 7 5 5 4 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 7 5 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 7 6 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 7 7 5 5 4 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 7 7 5 5 5 4 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 5 4 4 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 5 5 5 5 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 5 5 5 5 3 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 7 7 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 7 6 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 8 8 8 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 6 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 6 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 6 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 7 5 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 7 6 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 7 7 6 4 4 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 7 7 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 5 4 4 4 3 12 12 12 8 8 7 6 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 5 5 4 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 6 4 4 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 6 4 4 3 3 12 12 12 8 8 6 6 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 6 4 4 3 3 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 6 4 4 3 3 12 12 12 8 8 8 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 6 5 3 3 3 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 6 5 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 6 5 3 3 3 12 12 12 9 9 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 6 5 3 3 3 12 12 12 9 9 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 6 5 3 3 3 12 12 12 9 9 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 6 5 5 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 6 6 5 5 2 2 12 12 10 10 10 6 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 6 5 5 2 2 12 12 10 10 10 6 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 6 6 6 3 3 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 7 7 6 6 6 3 3 2 12 12 9 9 9 9 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 6 6 6 3 3 2 12 12 9 9 9 9 6 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 8 8 8 8 8 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 7 7 7 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 8 7 7 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 8 8 7 5 4 4 4 4
+12 12 12 12 12 12 7 7 7 4 4 4 4 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 5 4 4 3 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 4 4 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 5 4 4 3 3 12 12 12 8 7 7 7 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 5 4 4 3 3 12 12 12 8 8 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 4 4 3 3 12 12 12 8 8 7 7 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 9 9 9 7 7 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 7 7 7 7 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 9 7 7 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 9 7 7 7 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 9 9 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 9 9 7 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 5 5 3 3 3 12 12 12 9 9 7 7 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 5 5 5 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 5 5 5 2 2 12 12 10 10 7 7 7 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 5 5 5 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 5 5 5 2 2 12 12 10 10 10 7 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 5 5 5 2 2 12 12 10 10 10 7 7 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 6 4 3 3 3 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 6 4 3 3 3 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 6 4 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 6 4 3 3 3 12 12 12 9 8 8 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 6 6 3 2 2 12 12 9 9 9 9 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 6 6 3 2 2 12 12 10 9 9 9 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 9 9 9 9 9 9 9 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 9 9 9 8 8 8 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 9 9 9 9 8 8 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 9 9 9 9 9 8 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 9 9 9 9 9 9 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 8 8 8 8 8 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 8 8 8 8 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 8 8 8 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 9 8 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 9 8 8 5 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 9 9 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 8 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 9 8 8 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 9 9 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 9 9 8 5 5 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 3 3 3 3 12 12 12 9 9 9 5 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 4 3 3 2 12 12 8 8 8 8 8 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 4 3 3 2 12 12 9 8 8 8 8 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 4 3 3 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 4 3 3 2 12 12 9 9 8 8 8 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 4 4 2 2 12 12 8 8 8 8 8 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 4 4 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 4 4 2 2 12 12 10 8 8 8 8 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 4 4 2 2 12 12 10 10 8 8 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 4 4 2 2 12 12 10 10 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 9 9 9 9 5 5 5 5 4 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 9 9 9 5 5 5 4 4 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 10 9 5 5 5 5 5 5 5
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 10 9 9 5 5 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 10 10 5 5 5 5 5 5 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 10 10 9 5 4 4 4 4 4
+12 12 12 12 12 12 7 7 7 7 6 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 12 8 5 5 5 5 4 4 4 12 12 12 12 6 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 5 5 5 5 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 8 5 5 5 5 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 8 5 5 5 5 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 8 6 5 5 4 4 4 4 12 12 12 12 6 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 5 5 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 8 6 5 5 4 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 8 6 5 5 4 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 8 6 5 5 4 4 4 4 12 12 12 12 8 6 5 5 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 6 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 8 6 5 5 4 4 4 4
+12 12 12 12 12 12 8 6 6 4 4 4 4 4 12 12 12 12 8 6 6 4 4 4 4 4
+12 12 12 12 12 12 8 6 6 6 4 4 3 3 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 6 6 5 3 3 3 12 12 12 9 9 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 6 6 5 5 2 2 12 12 10 10 10 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 6 6 6 6 3 3 2 12 12 9 9 9 9 6 6 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 7 6 6 5 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 7 7 5 5 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 8 6 5 5 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 8 6 6 4 4 4 4 4
+12 12 12 12 12 12 8 7 5 4 4 4 4 4 12 12 12 12 8 7 5 4 4 4 4 4
+12 12 12 12 12 12 8 7 6 5 5 3 3 3 12 12 12 9 9 7 6 5 4 4 4 4
+12 12 12 12 12 12 8 7 6 5 5 5 2 2 12 12 10 10 10 7 6 5 4 4 4 4
+12 12 12 12 12 12 8 7 6 6 4 3 3 3 12 12 12 9 8 8 6 5 4 4 4 4
+12 12 12 12 12 12 8 7 6 6 6 3 2 2 12 12 10 9 9 9 6 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 4 4 4 3 3 12 12 12 8 8 8 7 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 4 4 4 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 7 7 5 4 3 3 3 12 12 12 9 8 7 7 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 6 3 3 3 3 12 12 12 9 9 8 5 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 6 3 3 3 3 12 12 12 9 9 9 5 4 4 4 4 4
+12 12 12 12 12 12 8 7 7 6 6 2 2 2 12 12 10 10 9 9 5 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 6 6 2 2 2 12 12 10 10 10 9 5 4 4 4 4 4
+12 12 12 12 12 12 8 7 7 6 6 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 12 8 7 7 7 3 3 3 2 12 12 9 9 9 8 8 5 4 4 4 4
+12 12 12 12 12 12 8 7 7 7 3 3 3 2 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 12 8 7 7 7 4 3 2 2 12 12 10 9 8 8 8 5 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 8 8 7 7 6 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 12 6 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 12 7 7 6 4 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 12 8 6 6 4 4 4 4 4
+12 12 12 12 12 12 8 8 4 4 4 4 4 4 12 12 12 12 8 8 4 4 4 4 4 4
+12 12 12 12 12 12 8 8 5 4 4 4 4 3 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 5 4 4 4 4 3 12 12 12 8 8 7 7 6 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 4 4 3 3 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 4 4 3 3 12 12 12 8 8 7 7 6 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 3 3 3 12 12 9 9 9 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 3 3 3 12 12 12 9 7 7 7 6 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 3 3 3 12 12 12 9 9 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 3 3 3 12 12 12 9 9 7 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 5 2 2 12 12 10 10 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 5 2 2 12 12 10 10 10 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 5 5 5 5 2 2 12 12 10 10 10 7 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 6 4 4 4 3 3 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 5 4 3 3 3 12 12 12 9 8 7 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 3 3 3 3 12 12 9 9 9 9 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 3 3 3 3 12 12 12 8 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 3 3 3 3 12 12 12 9 9 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 3 3 3 3 12 12 12 9 9 8 6 4 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 4 4 2 2 12 12 10 10 8 8 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 6 2 2 2 12 12 9 9 9 9 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 6 2 2 2 12 12 10 10 9 9 6 4 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 6 2 2 2 12 12 10 10 10 6 6 6 4 4 4 4
+12 12 12 12 12 12 8 8 6 6 6 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 4 4 3 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 4 4 3 3 3 12 12 12 9 8 8 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 5 3 3 3 3 12 12 12 9 9 7 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 7 3 3 2 2 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 7 3 3 2 2 12 12 10 9 9 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 7 7 4 2 2 2 12 12 10 10 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 9 8 8 8 8 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 9 9 8 8 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 12 8 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 12 8 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 3 3 3 3 12 12 12 9 8 8 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 3 3 2 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 3 3 2 12 12 9 8 8 8 8 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 3 3 2 12 12 9 9 8 8 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 4 2 2 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 4 2 2 12 12 10 8 8 8 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 4 2 2 12 12 10 10 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 4 4 4 2 2 12 12 10 10 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 5 3 3 3 2 12 12 9 9 9 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 5 4 3 2 2 12 12 10 9 8 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 5 5 2 2 2 12 12 9 9 9 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 5 5 2 2 2 12 12 10 10 7 7 7 7 4 4 4 4
+12 12 12 12 12 12 8 8 8 5 5 2 2 2 12 12 10 10 10 7 7 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 7 3 2 2 2 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 7 3 2 2 2 12 12 10 9 9 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 8 2 2 2 2 12 12 8 8 8 8 8 8 4 4 4 4
+12 12 12 12 12 12 8 8 8 8 2 2 2 2 12 12 9 9 9 9 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 8 2 2 2 2 12 12 10 9 9 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 8 2 2 2 2 12 12 10 10 8 8 8 4 4 4 4 4
+12 12 12 12 12 12 8 8 8 8 2 2 2 2 12 12 10 10 10 10 4 4 4 4 4 4
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 7 7 7 7 7 7 7 7
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 7 7 7 7 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 7 7 7 7 7 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 7 7 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 7 7 7 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 8 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 8 7 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 8 7 7 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 8 8 8 8 8 8 8 8 8 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 7 7 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 7 7 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 7 7 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 7 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 7 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 6 6 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 7 6 6 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 7 7 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 7 7 7 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 8 6 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 8 7 6 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 8 8 8 8 8 8 8 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 4 4 4 4 4 4 4 12 12 12 12 5 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 7 7 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 7 7 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 7 7 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 7 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 7 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 8 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 8 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 8 8 8 8 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 4 4 4 4 4 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 7 7 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 7 7 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 7 7 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 7 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 7 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 8 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 8 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 8 8 8 8 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 4 4 4 4 2 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 8 8 7 7 7 7 7 7 7 7 7
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 8 8 8 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 8 8 8 8 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 8 8 8 8 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 7 7 7 7 7 7 7 7 7 7
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 8 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 8 8 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 8 8 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 8 8 8 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 8 8 8 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 7 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 7 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 8 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 8 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 8 8 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 8 8 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 8 8 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 8 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 8 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 9 9 9 9 8 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 7 7 7 7 7 7 7 7 7 7 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 7 7 7 7 7 7 7 7 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 7 7 7 7 7 7 7 7 7 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 7 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 7 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 8 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 8 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 8 8 8 8 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 7 7 7 7 7 7 7 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 7 7 7 7 7 7 7 7 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 7 7 7 7 7 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 7 7 7 7 7 7 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 7 7 7 7 7 7 7 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 7 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 7 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 7 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 8 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 8 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 8 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 8 8 8 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 7 7 7 7 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 7 7 7 7 7 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 7 7 7 7 7 7 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 8 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 8 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 8 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 8 8 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 8 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 8 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 8 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 9 9 9 8 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 7 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 7 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 7 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 7 7 7 7 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 7 7 7 7 7 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 4 4 3 2 12 12 8 8 8 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 7 7 7 7 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 7 7 7 7 7 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 3 3 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 7 7 7 7 7 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 7 7 7 7 7 7 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 7 7 7 7 7 7 7 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 7 7 7 7 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 5 5 5 5 4 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 8 8 8 8 8 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 4 4 4 4 4 2 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 8 8 8 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 8 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 8 8 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 8 8 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 9 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 9 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 9 8 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 9 9 9 8 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 4 4 4 3 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 9 9 9 9 9 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 8 8 8 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 8 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 8 8 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 8 8 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 8 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 8 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 9 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 9 9 9 9 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 3 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 8 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 8 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 8 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 8 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 4 4 2 2 12 12 10 10 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 9 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 9 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 5 5 5 3 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 9 9 9 9 8 8 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 8 8 8 8 8 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 8 8 8 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 8 8 8 8 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 8 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 8 8 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 8 8 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 8 8 8 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 9 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 9 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 9 8 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 9 8 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 9 9 9 8 8 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 6 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 7 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 7 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 8 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 3 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 3 3 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 4 4 4 2 2 12 12 10 10 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 3 3 3 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 7 7 7 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 8 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 8 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 8 8 8 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 8 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 8 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 8 8 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 8 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 8 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 8 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 8 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 9 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 9 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 4 3 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 7 7 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 7 7 7 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 9 7 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 9 7 7 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 7 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 7 7 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 7 7 7 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 9 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 9 7 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 5 5 2 2 2 12 12 10 10 9 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 8 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 8 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 9 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 3 3 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 8 8 8 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 8 8 8 8 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 8 6 6 6 6 6 6 6 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 8 8 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 9 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 9 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 8 6 6 6 6 6 6 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 8 8 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 9 6 6 6 6 6 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 10 6 6 6 6 5 5 5 5
+12 12 12 12 12 12 12 6 6 6 4 2 2 2 12 12 10 10 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 9 9 9 8 8 8 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 4 4 4 4 3 2 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 3 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 3 3 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 3 3 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 4 2 2 12 12 10 8 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 4 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 4 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 4 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 4 4 4 2 2 12 12 10 10 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 3 3 3 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 3 3 3 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 3 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 3 3 3 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 3 3 3 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 10 8 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 4 3 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 5 5 5 2 2 2 12 12 10 10 9 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 9 9 9 9 9 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 7 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 8 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 8 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 8 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 9 6 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 9 7 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 3 3 3 3 3 12 12 12 9 8 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 3 3 3 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 3 3 3 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 3 3 3 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 4 4 3 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 3 3 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 9 9 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 8 8 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 9 7 7 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 10 7 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 5 4 2 2 2 12 12 10 10 8 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 9 8 8 8 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 9 9 9 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 10 9 8 6 6 5 5 5 5 5
+12 12 12 12 12 12 12 7 6 6 3 2 2 2 12 12 10 9 9 6 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 3 3 3 3 2 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 3 3 3 3 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 3 3 3 3 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 3 3 3 3 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 3 3 3 3 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 10 8 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 3 3 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 8 8 8 8 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 10 8 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 4 4 2 2 2 12 12 10 10 7 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 5 3 2 2 2 12 12 9 8 8 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 5 3 2 2 2 12 12 9 9 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 5 3 2 2 2 12 12 9 9 9 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 5 3 2 2 2 12 12 10 8 7 7 7 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 5 3 2 2 2 12 12 10 9 8 7 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 6 2 2 2 2 12 12 9 9 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 6 2 2 2 2 12 12 10 8 8 8 5 5 5 5 5 5
+12 12 12 12 12 12 12 7 7 6 2 2 2 2 12 12 10 10 9 5 5 5 5 5 5 5
+12 12 12 12 12 12 12 12 3 3 3 3 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 3 3 3 3 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 3 3 3 3 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 3 3 3 3 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 3 3 3 3 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 3 3 2 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 3 3 2 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 3 3 2 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 3 3 2 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 3 3 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 4 2 2 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 4 2 2 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 4 2 2 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 4 2 2 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 4 4 2 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 5 3 2 2 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 5 3 2 2 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 5 3 2 2 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 5 3 2 2 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 5 3 2 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 6 2 2 2 2 2 12 12 7 7 7 7 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 6 2 2 2 2 2 12 12 8 7 7 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 6 2 2 2 2 2 12 12 8 8 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 6 2 2 2 2 2 12 12 9 7 6 6 6 6 6 6 6 6
+12 12 12 12 12 12 12 12 6 2 2 2 2 2 12 12 10 6 6 6 6 6 6 6 6 6
+12 13 8 8 8 8 7 7 7 7 7 7 7 7 12 12 12 12 5 5 5 5 4 4 4 4 4
+12 13 8 8 8 8 8 7 7 7 7 7 7 6 12 12 12 12 5 5 5 5 4 4 4 4 4
+12 13 9 9 9 7 7 7 7 7 7 7 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 7 7 7 7 7 7 7 6 6 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 7 7 7 7 7 7 7 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 7 7 7 7 7 7 7 7 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 7 7 7 7 7 7 7 7 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 7 7 7 7 7 7 7 7 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 6 6 6 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 6 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 7 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 7 6 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 8 7 7 7 7 7 7 6 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 6 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 6 6 6 6 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 6 6 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 6 6 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 6 6 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 7 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 7 5 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 8 8 7 7 7 7 7 5 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 8 8 8 7 6 6 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 7 7 6 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 7 7 7 6 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 8 6 6 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 8 7 6 6 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 8 7 7 5 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 8 8 8 8 8 6 5 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 6 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 6 6 6 6 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 6 6 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 6 6 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 6 6 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 7 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 7 5 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 7 7 7 7 7 7 5 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 6 6 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 7 7 6 6 6 6 6 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 6 6 6 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 6 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 6 6 6 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 6 6 6 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 7 6 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 7 6 5 5 12 12 12 12 12 5 4 4 3 3 3 3 3
+12 13 9 9 9 9 8 7 7 7 7 6 5 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 8 8 6 6 6 6 6 6 12 12 12 12 6 6 6 6 4 3 3 3 3
+12 13 9 9 9 9 8 8 6 6 6 6 6 6 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 6 6 6 6 6 6 12 12 12 12 12 6 4 3 3 3 3 3 3
+12 13 9 9 9 9 8 8 7 6 6 6 6 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 7 7 6 6 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 7 7 7 5 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 8 6 6 6 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 8 7 6 5 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 8 8 5 5 5 5 12 12 12 12 12 4 4 4 4 3 3 3 3
+12 13 9 9 9 9 8 8 8 8 8 8 2 2 12 12 10 10 10 10 4 4 4 3 3 3 3
+12 13 9 9 9 9 9 7 6 6 6 6 6 6 12 12 12 12 6 6 6 5 5 3 3 3 3
+12 13 9 9 9 9 9 7 6 6 6 6 6 6 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 9 7 7 6 6 6 6 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 9 7 7 7 6 6 5 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 9 7 7 7 7 5 5 5 12 12 12 12 12 5 5 3 3 3 3 3 3
+12 13 9 9 9 9 9 9 9 5 5 5 5 5 12 12 12 12 12 7 3 3 3 3 3 3 3
+12 13 9 9 9 9 9 9 9 9 4 4 4 4 12 8 8 8 8 8 8 8 8 3 3 3 3
+12 13 9 9 9 9 9 9 9 9 9 3 2 2 12 12 10 9 9 9 9 3 3 3 3 3 3
+12 14 8 8 8 8 7 7 7 7 7 7 7 7 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 7 7 7 7 7 7 6 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 7 7 7 7 6 6 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 7 7 7 7 7 5 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 7 7 6 6 6 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 7 7 7 6 5 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 7 7 7 7 4 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 6 6 6 6 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 7 6 6 5 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 7 7 5 5 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 7 7 6 4 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 8 6 5 5 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 8 6 6 4 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 8 7 5 4 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 14 8 8 8 8 8 8 8 8 8 8 4 4 12 12 12 12 4 4 4 4 4 4 4 4 4 4
+12 15 8 8 8 8 7 7 7 7 7 7 7 7 12 12 12 5 5 5 5 4 4 4 4 4 4 4 4
+12 15 8 8 8 8 8 7 7 7 7 7 7 6 12 12 12 5 5 5 5 4 4 4 4 4 4 4 4
+13 13 9 9 9 9 9 9 9 9 4 3 3 3 3 9 9 9 9 8 8 8 8 8 3 3 3 3
+14 14 8 8 8 8 8 8 8 8 4 4 4 4 4 4 8 8 8 8 8 8 8 8 4 4 4 4 4 4
+14 15 8 8 8 8 8 8 8 8 4 4 4 4 4 4 8 8 8 8 8 8 8 4 4 4 4 4 4 4 4
+15 15 7 7 7 7 7 7 6 5 5 5 5 5 5 5 5 7 7 7 7 7 7 6 5 5 5 5 5 5 5 5
+15 15 8 8 8 8 8 8 6 6 4 4 4 4 4 4 4 8 8 8 8 8 8 6 6 4 4 4 4 4 4 4
+15 15 8 8 8 8 8 8 8 4 4 4 4 4 4 4 4 8 8 8 8 7 7 7 7 4 4 4 4 4 4 4
+15 15 8 8 8 8 8 8 8 4 4 4 4 4 4 4 4 8 8 8 8 8 8 8 4 4 4 4 4 4 4 4
+
+@NMF_END
+@NMF_TEXT	["posdeg_8.txt",0,920]
+9 9 9 9 7 7 7 7 2 2 2 9 9 6 6 6 6 6 2 2
+9 9 9 9 7 7 7 7 2 2 2 9 9 7 7 7 7 2 2 2
+9 9 9 9 9 5 4 4 4 4 4 9 9 9 5 4 4 4 4 4
+9 9 9 9 9 5 5 4 4 4 3 9 9 9 5 4 4 4 4 4
+9 9 9 9 9 5 5 4 4 4 3 9 9 9 5 5 4 4 4 3
+9 9 9 9 9 6 5 5 5 2 2 9 9 7 7 7 4 3 3 3
+9 9 9 9 9 6 6 4 3 3 3 9 9 9 6 5 5 3 3 3
+9 9 9 9 9 6 6 6 3 2 2 9 9 7 6 6 6 3 3 3
+9 9 9 9 9 9 4 3 3 3 3 9 6 6 6 5 5 5 5 5
+9 9 9 9 9 9 4 3 3 3 3 9 9 5 5 5 5 5 5 4
+9 9 9 9 9 9 4 3 3 3 3 9 9 6 5 5 5 5 4 4
+9 9 9 9 9 9 4 3 3 3 3 9 9 6 6 5 5 4 4 4
+9 9 9 9 9 9 4 3 3 3 3 9 9 9 5 4 4 4 4 4
+9 9 9 9 9 9 4 4 3 3 2 9 9 5 5 5 5 5 5 4
+9 9 9 9 9 9 4 4 3 3 2 9 9 6 5 5 5 5 4 4
+9 9 9 9 9 9 4 4 3 3 2 9 9 6 6 5 5 4 4 4
+9 9 9 9 9 9 4 4 4 2 2 9 9 5 5 5 5 5 5 4
+9 9 9 9 9 9 4 4 4 2 2 9 9 7 5 5 5 4 4 4
+9 9 9 9 9 9 4 4 4 2 2 9 9 7 7 4 4 4 4 4
+9 9 9 9 9 9 5 3 3 3 2 9 9 6 6 6 4 4 4 4
+9 9 9 9 9 9 5 4 3 2 2 9 9 7 6 5 4 4 4 4
+9 9 9 9 9 9 5 5 2 2 2 9 9 6 6 6 4 4 4 4
+9 9 9 9 9 9 5 5 2 2 2 9 9 7 7 4 4 4 4 4
+
+@NMF_END
+@NMF_TEXT	["posdeg_9.txt",0,3543]
+10 10 10 10 7 7 7 7 7 3 3 2 10 10 7 7 7 7 7 3 3 2
+10 10 10 10 8 7 7 7 7 3 2 2 10 10 8 7 7 7 7 3 2 2
+10 10 10 10 8 8 7 7 7 2 2 2 10 10 8 8 7 7 7 2 2 2
+10 10 10 10 8 8 8 5 5 5 2 2 10 10 8 8 8 5 5 5 2 2
+10 10 10 10 8 8 8 8 3 3 3 2 10 10 7 7 7 6 6 6 2 2
+10 10 10 10 8 8 8 8 4 3 2 2 10 10 8 7 6 6 6 6 2 2
+10 10 10 10 10 5 5 5 5 5 4 4 10 10 10 5 5 5 5 5 4 4
+10 10 10 10 10 5 5 5 5 5 5 3 10 10 10 5 5 5 5 5 4 4
+10 10 10 10 10 5 5 5 5 5 5 3 10 10 10 5 5 5 5 5 5 3
+10 10 10 10 10 6 6 5 4 4 4 4 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 6 6 6 4 4 4 3 10 10 10 6 6 6 4 4 4 3
+10 10 10 10 10 6 6 6 6 3 3 3 10 10 7 7 7 7 4 4 4 3
+10 10 10 10 10 6 6 6 6 5 2 2 10 10 8 8 8 4 4 4 4 3
+10 10 10 10 10 7 7 4 4 4 4 3 10 10 10 6 6 6 6 3 3 3
+10 10 10 10 10 7 7 5 5 3 3 3 10 10 10 7 7 5 5 3 3 3
+10 10 10 10 10 7 7 5 5 5 2 2 10 10 8 8 8 5 5 3 3 3
+10 10 10 10 10 7 7 7 3 3 3 3 10 10 7 7 7 7 6 3 3 3
+10 10 10 10 10 7 7 7 3 3 3 3 10 10 10 6 6 6 6 3 3 3
+10 10 10 10 10 7 7 7 3 3 3 3 10 10 10 7 7 7 3 3 3 3
+10 10 10 10 10 7 7 7 4 4 2 2 10 10 8 8 6 6 6 3 3 3
+10 10 10 10 10 7 7 7 6 2 2 2 10 10 8 8 8 7 3 3 3 3
+10 10 10 10 10 10 4 4 4 4 4 3 10 6 6 6 6 6 6 6 6 5
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 6 6 6 6 5 5 5 4
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 6 6 6 6 6 5 4 4
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 10 5 5 5 5 5 4 4
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 10 6 5 5 5 4 4 4
+10 10 10 10 10 10 4 4 4 4 4 3 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 10 5 4 4 4 3 3 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 5 4 4 4 3 3 10 10 10 5 5 5 5 5 4 4
+10 10 10 10 10 10 5 4 4 4 3 3 10 10 10 6 5 5 5 4 4 4
+10 10 10 10 10 10 5 4 4 4 3 3 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 10 5 4 4 4 4 2 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 7 6 5 5 5 5 5 5
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 7 6 6 5 5 5 5 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 7 7 5 5 5 5 5 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 7 7 6 5 5 5 4 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 10 5 5 5 5 5 4 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 10 6 5 5 5 4 4 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 10 7 5 5 4 4 4 4
+10 10 10 10 10 10 5 5 4 3 3 3 10 10 10 7 6 4 4 4 4 4
+10 10 10 10 10 10 5 5 4 4 3 2 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 5 5 5 3 3 2 10 10 7 7 5 5 5 5 5 4
+10 10 10 10 10 10 5 5 5 3 3 2 10 10 7 7 7 5 5 4 4 4
+10 10 10 10 10 10 5 5 5 4 2 2 10 10 8 5 5 5 5 5 5 5
+10 10 10 10 10 10 5 5 5 4 2 2 10 10 8 8 5 5 5 4 4 4
+10 10 10 10 10 10 6 4 4 3 3 3 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 10 6 4 4 3 3 3 10 10 10 7 5 5 4 4 4 4
+10 10 10 10 10 10 6 4 4 3 3 3 10 10 10 7 6 4 4 4 4 4
+10 10 10 10 10 10 6 5 3 3 3 3 10 10 10 6 6 5 4 4 4 4
+10 10 10 10 10 10 6 5 3 3 3 3 10 10 10 7 5 5 4 4 4 4
+10 10 10 10 10 10 6 5 3 3 3 3 10 10 10 7 6 4 4 4 4 4
+10 10 10 10 10 10 6 5 4 4 2 2 10 10 8 8 6 5 4 4 4 4
+10 10 10 10 10 10 6 5 5 3 2 2 10 10 8 7 7 5 4 4 4 4
+10 10 10 10 10 10 6 6 3 3 3 2 10 10 7 7 7 6 4 4 4 4
+10 10 10 10 10 10 6 6 4 3 2 2 10 10 8 7 6 6 4 4 4 4
+10 10 10 10 10 10 6 6 5 2 2 2 10 10 8 8 7 4 4 4 4 4
+10 10 10 10 10 10 10 3 3 3 2 2 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 10 3 3 3 2 2 10 10 7 6 5 5 5 5 5 5
+10 10 10 10 10 10 10 3 3 3 2 2 10 10 8 5 5 5 5 5 5 5
+10 10 10 10 10 10 10 4 3 2 2 2 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 10 4 3 2 2 2 10 10 7 6 5 5 5 5 5 5
+10 10 10 10 10 10 10 4 3 2 2 2 10 10 8 5 5 5 5 5 5 5
+10 10 10 10 10 10 10 5 2 2 2 2 10 10 6 6 6 5 5 5 5 5
+10 10 10 10 10 10 10 5 2 2 2 2 10 10 7 6 5 5 5 5 5 5
+10 10 10 10 10 10 10 5 2 2 2 2 10 10 8 5 5 5 5 5 5 5
+
+@NMF_END
+@NMF_TEXT	["positive14_remaining.pairs",0,10290]
+132 19 19 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 18 18 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4
+133 18 18 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4
+133 18 18 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4
+133 18 20 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4
+133 18 20 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 18 20 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4
+133 18 20 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 18 21 11 11 11 11 11 11 11 10 10 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 18 21 11 11 11 11 11 11 11 11 9 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 19 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6
+133 19 19 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6
+133 19 19 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6
+133 19 19 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6
+133 19 19 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6
+133 19 19 8 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6
+133 19 19 8 8 8 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+133 19 19 8 8 8 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+133 19 19 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 8 8 8 8 8 8 8 8 8 7 6 6 6 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+133 19 19 10 10 10 10 10 10 10 10 5 5 5 5 5 5 5 5 5 4 4 10 10 10 10 10 10 10 10 5 5 5 5 5 5 5 5 5 4 4
+133 19 19 11 11 11 11 11 11 11 11 5 4 4 4 4 4 4 4 4 4 4 11 11 11 11 10 10 10 10 9 4 4 4 4 4 4 4 4 4 4
+133 19 19 11 11 11 11 11 11 11 11 5 4 4 4 4 4 4 4 4 4 4 11 11 11 10 10 10 10 10 10 4 4 4 4 4 4 4 4 4 4
+133 19 20 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 8 8 8 8 8 8 7 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 8 8 8 8 8 8 7 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 8 8 8 8 8 8 7 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 7 7 7 7 7 7 7 7 7 6 6 6 6 6 8 8 8 8 8 7 7 7 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 8 7 7 7 7 7 7 7 6 6 6 6 6 6 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 8 8 8 8 8 8 8 8 8 7 6 6 6 6 6 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 8 8 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 9 8 8 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 7 7 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 9 8 8 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 8 8 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5
+133 19 20 9 9 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 5 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 8 8 8 8 6 6 6 6 6 6 6 6 6 6 5 9 9 9 7 7 7 7 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 5 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 5 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 8 8 8 8 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 8 8 8 6 6 6 6 6 6 6 6 6 6 6 6 5 5
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 8 8 8 8 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 8 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 7 6 6 6 6 6 6 6 6 6 6 6 6 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5
+133 19 20 9 9 9 9 9 9 7 7 6 6 6 6 6 6 6 6 6 6 5 9 8 8 8 8 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+133 19 20 9 9 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 5 5 9 9 9 9 8 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5
+133 19 20 9 9 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 5 5 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5
+133 19 20 9 9 9 9 9 9 9 6 6 6 6 6 6 6 6 6 6 5 5 9 9 9 9 9 9 6 6 6 6 6 6 6 6 6 5 5 5 5 5
+133 19 20 11 11 11 11 11 11 11 11 5 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 10 10 10 10 9 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 10 10 9 9 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 10 10 10 8 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 9 9 9 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 10 9 8 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 10 10 7 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 11 8 8 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 11 9 7 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 19 21 11 11 11 11 11 11 11 11 5 4 4 4 4 4 4 4 4 4 4 11 10 10 10 10 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 10 10 10 10 10 9 9 5 5 5 5 5 5 5 5 5 5 5 5 5 10 10 10 10 10 9 9 5 5 5 5 5 5 5 5 5 5 5 5 5
+133 20 20 10 10 10 10 10 10 8 5 5 5 5 5 5 5 5 5 5 5 5 5 10 10 10 10 10 9 9 5 5 5 5 5 5 5 5 5 5 5 5 5
+133 20 20 10 10 10 10 10 10 8 5 5 5 5 5 5 5 5 5 5 5 5 5 10 10 10 10 10 10 8 5 5 5 5 5 5 5 5 5 5 5 5 5
+133 20 20 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 20 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 10 5 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 10 10 10 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 11 10 9 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 10 9 7 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 10 10 10 7 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 8 7 4 4 4 4 4 4 4 4 4 4 4 4 4
+133 20 21 11 11 11 11 11 11 11 8 4 4 4 4 4 4 4 4 4 4 4 4 11 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 4 4
+
+@NMF_END
+@NMF_TEXT	["r949_new_bank_1127.sha256",0,1044]
+5c8ed8ff7ac67626d3f7c27a97c03490973a59045b52eb9895d1ebff3d9516b9  r949_strict_new_1109.json.gz
+6f0d57714775de549640f8c04bd747fff1e75355105d9e7dea88398495a1b8b5  r949_strict_new_1119.json.gz
+454329ea8178e13e39bffa853cdce448a1effaa3669a4c352ed07f5b8f9be5af  r949_strict_new_tail1119.json.gz
+187cbc56c6cc591b26b9b14eddc4a196093d446a160764f934f3b9462b2d60bb  r949_three_named_1119.json.gz
+5e6a3034a608d9cb6db86a31242b5bfaaa82f1be030ab64e7baa95473684b02e  rank9_49_stars_1109_p0.log
+45df6b2ce67ff8c72a04fb01ccb602988d5201a78ffbf4c9eef886e8754b8e26  rank9_49_stars_1109_p1.log
+bc1718985c639462e2a496486f77495d57872721df0366f18f6e4f400e84e4e0  rank9_49_stars_1109_p2.log
+c40affe60273154d069e6e76b07a2467e24a8cb2bae236e4bee6c9dc665cf4c5  rank9_49_stars_tail1119_p0.log
+88b47545c181609440a6d53f347fc1fb8c699d82878a2053e860ee8da44472ff  rank9_49_stars_tail1119_p1.log
+c0a3552fe936088a38156e809b4bee3cb4a861e6d8468f5196cb9a59c1a88e9e  rank9_49_three_1119_p0.log
+56d6463f74469c8844e278c14429757998a17b9ef60caed408a0faceaf7bc85e  rank9_49_three_1119_p1.log
+
+@NMF_END
+@NMF_TEXT	["rank9_48_three_0853_sha256.txt",0,932]
+c59916712da2d870b49f5361950d6887b71ec45439a3ccaddec47082e385521e  RANK9_48_THREE_DEGREE_PAIRS_ZH.md
+7d77d7fae805c7c50fd8ee40e4c370203a6720029b89f0165c1de0b5a25d7cb3  rank9_feedback_traffic.py
+1c9381fcf058a0c8f44a3d6a84d49452718538841b3d0d82354c790949cc8f0e  rank9_multianchor_traffic.py
+2e6cf37e27b9e3226d90aea0d0075d6af1392cdc5ff36c5cc91fa15ecb55e197  rank9_anchor_traffic.py
+278131e321c39099fb7b4b46d16bb12ae1ce66413a2686185bf8e48c2beaf228  rank9_anchor_0827_55555544433_55554444444_d31.json
+17e46b78df6b5dbfc56ec504525721e3fb9c2eec65f9d839bc8e31e592cf7082  rank9_multi_0827_55555544433_55554444444_a33.json
+94f6850ec8555b80e6d8f07247b2197c1877bf6c076fabb0199781115ac4f326  rank9_anchor_0827_55555554333_55555444443_d31.json
+0a9422ae0d1ad46651ec0bbac2abe61e1faf185cba519df0053a1229b63e54a0  rank9_multianchor_F2F0_0851_replay.log
+a427ab67145e121bc830d13fa1b978b6dbd6b6a9733881b60796b463631cf2f8  rank9_anchor_F3F1_0852_replay.log
+
+@NMF_END
+@NMF_TEXT	["rank9_49_twelve_shore_1057_SHA256.txt",0,1905]
+e3c17360ce60ecf9498662da01ee64b32a23784d625b92d979589448a9c8c968  RANK9_49_ALL_TWELVE_SHORES_ZH.md
+7edc001105562effad035d8ad20e08a886f10aaa3f0aceab59a3c7ad90dc2660  RANK9_49_TWO_THIN_ARMS_ZH.md
+e6b127cca37fe5cdd915d5743d33646a3b0938285e9e35d5f6379b0f42b3c4f3  rank9_49_all_thin_star.py
+a7a8f1282cf3f5ade841a7489724d1c48f46929361b4134cd51097a18bdfcd8b  rank9_thin_traffic.py
+927d9ebff6c0f55a9ed4ac2be747de7780a32ba90497bdc8cf890cd411fe3813  rank9_thin_incidence.py
+df88f44af22a449808ac869fd10678df873adffcd6a200cb85de679b01bdcbbe  freeze_rank9_thin_traffic.py
+1f5bc12f6efec9112f9e17e106155c135b9ec207016d205c26d4be6cae74e1c5  rank9_49_1723_verify.py
+6c0229fbea75f23397237d0fa385a0adc97847952c275479dc0a32c4e61a8990  rank9_49_1724_verify.py
+2f2d3f9d1abb6e18571c0e0fb21a814caeb78d0d2d004c7d5bb6d5f47c7b88fa  rank9_49_1746_verify.py
+29a27c7f97ef701cc9d79efa127c824acaf23b2940e4a0791e2391e332ba3acd  rank9_two_six_small.cpp
+8f7c4f463bdcdaed9f59bfb644364b281fff83f4c1bee2727c824fadfbb541e3  rank9_two_six_solver.cpp
+1fcc0529053b9988585e528e680bf01315185f676f7327ac82fa9418ff58f05a  r949_kernels_1027_1038_1745.json.gz
+91b108e319da26577fc7a56fd11688dba571578afa7b60476a3ede17c83819fa  r949_kernels_1027_1038_1752.json.gz
+fcbaaac9c1cc97f31b615cd5c5b69373644895c6aefe93e9ceff26aecc9b90fe  r949_kernels_1027_1038_1762.json.gz
+bfff613153aadb1faaa3d1556ee30c2b06313da88e12c17ef525f057af554779  r949_kernels_1027_1038_1763.json.gz
+f723edd9a8ce8fd7b2cf84e80ad398eba1af27a214e00fa6caff62f1b8d342c1  r949_anchor_1723_1030.json.gz
+cbc3dc1621b4eab6d6390a23486db1dfe9d72f71a30e16e4e3c388a230bda4fe  r949_anchor_1724_1023.json.gz
+290d4c3e5c5830ea856e6beed2ad01e96e603f186c3997b743b6a9220412ac2b  r949_anchor_1746_1037.json.gz
+0d4b605b6fb486adceb98969c548e5453e2745568b952ca6298a37c5d5c8c5d7  r949_all_thin_0927_1018.json.gz
+feb784887ca589cc784c2c55ebf53f0f1099311062d7d99548b62fec702ff4d8  r949_small_extra_1027_1049.json.gz
+
+@NMF_END
+@NMF_TEXT	["rank9_anchor_0846_sha256.txt",0,595]
+24f6504b105de40c67bed4a1fb9d6de372d75d7a167b5e1e956b97cbc492caa9  RANK9_ANCHORED_UNIQUE_CAPACITY_ZH.md
+9e582f4093a0a25d0c0fde8770bff53b7af8b43908decea74f2305d9ead0e274  rank9_anchor_0827_55555444443_5555555544_d31.json
+2e6cf37e27b9e3226d90aea0d0075d6af1392cdc5ff36c5cc91fa15ecb55e197  rank9_anchor_traffic.py
+24070b04cdab54f19e3408dd32c17d4e5d198d9e055110171b37f65af4d4e104  rank9_full_unique_traffic.py
+2776518b20c1153b8fda052ea17ac4bc7a44f162a3d00334b35ca2c9a8a61f93  qa_rank9_maximal_unique.py
+08501ee8df2d7972c4119e1bfa12c30c06a6ed5a837bd904d3ef9331e7d08f5a  rank9_0827_A1_anchor_replay.log
+
+@NMF_END
+@NMF_TEXT	["rank9_transfer_0821_sha256.txt",0,680]
+de5416546fc059c14d9da97a6a58a8844f229064578abcac4e4d2f07a527232d  RANK_TEN_53_HANDPROOF_ZH.md
+bf7b8d5ceacb69fa3f00af666e0ab136c2c5e930e90a358d0c76d9aa651a5378  RANK9_SIMULTANEOUS_DELETION_TRANSFER_ZH.md
+c3a36e4efbe6b9cb85cee538ae42b1e00a76a086d99cb33dd4d7035a2ed50b18  rank9_48_signed_0757.json
+6dd566ce4a1a9de27af9b3b5a9387c7c4617bee5792cc79e620dca76e05a60e1  rank9_signed_joint_traffic.py
+64ef2163beaf279137657026f1ca2edc0fef2295545568b155d6f0292d29257e  SIMULTANEOUS_ORIGINAL_ROW_QUARTER_ZH.md
+bf887e03fa79fff4f6c89c91d20c0c6af79259cafad47aea14dea03955431479  simultaneous_source_quarter.py
+dd1502548344d30e10ba4783e961e90c219bd9ea956e47c0be577294cdaaf162  row_color_finite.py
+
+@NMF_END
+@NMF_TEXT	["rank9_transfer_0824_final_sha256.txt",0,666]
+524b51ed1b0e1a54afc210278e276f4318b9e51e8a34b3ca6fea6ca35c348386  RANK_TEN_53_HANDPROOF_ZH.md
+a282774ea9f65f4f2fcaa5228a83d352c4f878c650f9a8a0d70f2b0afe859ad3  RANK9_SIMULTANEOUS_DELETION_TRANSFER_ZH.md
+c3a36e4efbe6b9cb85cee538ae42b1e00a76a086d99cb33dd4d7035a2ed50b18  rank9_48_signed_0757.json
+6dd566ce4a1a9de27af9b3b5a9387c7c4617bee5792cc79e620dca76e05a60e1  rank9_signed_joint_traffic.py
+63a556b0a6011c4fd8e3bf6d17f0b4b930458439512ac4e2a58725286838fc51  rank9_48_square_three.py
+6bae9084c619cebc77a88cd13c1186568c970154113583563db95bd6248fd8e8  rank9_48_square_three.log
+e2a3b8678b8f09d3222ac66af7fc155a5d0bdc495fecbfac060142c44f09c378  rank_threshold_degrees.py
+
+@NMF_END
+@NMF_TEXT	["rect49_fresh_splits/global_1757_1927_4_13_1_6500_4_311.json",0,356]
+["09f355fd71780a9c201dea2ba05fe2fd19c4ae5f13905d82f4e5fd4ab469fa61", "dc4118ca6cb9fde09ad5f9b42d292bd46578b35b21a61960d345151e2826fd08", ["p9_0", "p9_1", "e9_10", "e1_10", "e3_10", "e9_2", "e1_2", "e3_2", "e9_9", "e1_9", "e3_9", "e9_3", "e1_3", "e3_3", "e9_8", "e1_8", "e3_8", "e9_4", "e1_4", "e3_4"], {"": "unknown", "0": "unsat", "1": "unsat"}, "unsat"]
+
+@NMF_END

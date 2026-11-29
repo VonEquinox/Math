@@ -1,0 +1,2898 @@
+NMF plain-text source / data volume: native
+@NMF_TEXT	["enumerate_rank8_43_targeted_covered.cpp",0,28876]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "covered_pivot43.hpp"
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; if(h>=2)for(int j=0;j<Q;j++){int u=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))u++;
+  int rem=e[j]-bc(C[j]),lim=0;if(rem<0 || rem>P-h)return;lim=suff[h][rem];if(u>lim)return;}
+ int missing=count128(need^cp),upper=0;for(int i=h;i<P;i++)upper+=d[i]*(d[i]-1)/2;if(upper<missing)return;
+
+ if(h>=4 && h<P && !futureSlot(h,missing))return;
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&~cp)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;for(int i=0;i<h;i++)if(!(x&R[i])){ok=false;break;}if(!ok)continue;
+  
+  R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+ int freq[17]={};for(int v:d)freq[v]++;int order=getenv("ROW_ORDER")?atoi(getenv("ROW_ORDER")):1;sort(d.begin(),d.end(),[&](int x,int y){if(ord)return classRank[x]<classRank[y];if(order==1||order==2){if(freq[x]!=freq[y])return freq[x]>freq[y];}if(order==5){if((x==6)!=(y==6))return x==6;return x<y;}if(order==6){auto f=[](int z){return z<=3?z:z==6?4:z+2;};return f(x)<f(y);}if(order==3)return x<y;if(order==4)return x>y;if(legal[x].size()!=legal[y].size())return legal[x].size()<legal[y].size();return order==1?x>y:x<y;});
+  for(int h=0;h<=P;h++){vector<int>tail(d.begin()+h,d.end());sort(tail.rbegin(),tail.rend());suff[h][0]=0;for(int j=0;j<(int)tail.size();j++)suff[h][j+1]=suff[h][j]+tail[j]-1;}
+  sixD=sixE=0;for(int i=0;i<P;i++)if(d[i]==7)sixD|=1<<i;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;M2r=M3r=M4r=M2c=M3c=M4c=0;for(int i=0;i<P;i++){
+ if(d[i]==2)M2r|=1<<i;if(d[i]==3)M3r|=1<<i;if(d[i]==4)M4r|=1<<i;}
+ for(int j=0;j<Q;j++){if(e[j]==2)M2c|=1<<j;if(e[j]==3)M3c|=1<<j;if(e[j]==4)M4c|=1<<j;}
+ gen(0,0);}
+ cerr<<P<<" "<<Q<<" visits "<<visits<<" leaves "<<leaves<<" paritysurvivorleaves "<<parities<<" parityorbits "<<emitted<<" PAIRCORE-prunes "<<pairHits<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin<<" PIVW-pruned "<<pwpr<<" refined "<<pwin<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]<<" EDGEPREFIX-pruned "<<edgePref<<" SHAREDCOLOR-pruned "<<localShared<<" ORDER4-prunes "<<tetraHits<<" disj5reject "<<pairclauseprune<<" disj5inferred "<<pairclausenew<<" prefix seen "<<shardSeen<<" visited "<<shardVisited<<" id "<<shardI<<" mod "<<shardM<<" degcases "<<degcases<<"\n";
+}
+
+@NMF_END
+@NMF_TEXT	["enumerate_rank8_43_targeted_cutmerge.cpp",0,31215]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;B pairIncident[16];int prefixUpper[17];
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "covered_pivot43.hpp"
+#include "small_joint43.hpp"
+long long smpr=0,sminf=0,smgr=0;
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int deepMask=1016;long long deepPruned=0,deepCalls=0;
+#include "cut_merge43.hpp"
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; B notCovered=(need^cp)|cut43::extra[h];if(cut43::extra[h])cut43::marked++;int missing=count128(notCovered),upper=prefixUpper[h];
+#ifdef PAIR_INCIDENCE_QA
+ int refUpper=0;for(int i=h;i<P;i++)refUpper+=d[i]*(d[i]-1)/2;assert(refUpper==upper);
+ for(int j=0;j<Q;j++){int ref=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))ref++;assert(ref==count128(pairIncident[j]&(need^cp)));}
+#endif
+ if(upper<missing)return;
+ if(h>=2)for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(rem<0 || rem>P-h)return;if(count128(pairIncident[j]&notCovered)>suff[h][rem])return;}
+
+
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+ if(h>=4 && h<P && !futureSlot(h,missing))return;
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int req[16]={},chk=0,covermax[16],top=P-h-1;
+ if(h){
+ for(int j=0;j<Q;j++){int r=e[j]-bc(C[j]),needj=count128(pairIncident[j]&notCovered);if(r<=top && needj>suff[h+1][r])force|=1<<j;
+ if(r){req[j]=needj-suff[h+1][r-1];if(req[j]>d[h]-1)ban|=1<<j;else if(req[j]>0)chk|=1<<j;}}
+ for(int i=0;i<h;i++)covermax[i]=1+freeSlack[R[i]]-usedSlack[h][i];
+ if(h>=3){for(int loop=0;loop<16;loop++){int F0=force,B0=ban;if(force&ban)return;
+ for(int i=0;i<h;i++){int av=R[i]&~ban;if(!av)return;if(!(av&(av-1)))force|=av;
+ int v=bc(R[i]&force);if(v>covermax[i])return;if(v==covermax[i])ban|=R[i]&~force;}
+ if(bc(force)>d[h]||Q-bc(ban)<d[h])return;if(bc(force)==d[h])ban|=((1<<Q)-1)^force;
+ if(Q-bc(ban)==d[h])force|=((1<<Q)-1)^ban;if(F0==force&&B0==ban)break;}}
+ }
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&notCovered)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;int incsum=0;for(int i=0;i<h;i++){int ov=x&R[i],z=bc(ov);if(cut43::bad(h,i,ov)){if(z==1)cut43::pairkill++;else cut43::multikill++;ok=false;break;}if(!z||z>covermax[i]){ok=false;break;}incsum+=z-1;}if(!ok||incsum>freeSlack[x])continue;
+  for(int z=x&chk;z;z&=z-1){int j=__builtin_ctz(z);if(count128(pairIncident[j]&notCovered&cover[x])<req[j]){ok=false;break;}}if(!ok)continue;
+  
+  cut43::extra[h+1]=cut43::next(h,x,cp);R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];for(int j=0;j<Q;j++)pairIncident[j]=need^cover[F^(1<<j)];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+ int freq[17]={};for(int v:d)freq[v]++;int order=getenv("ROW_ORDER")?atoi(getenv("ROW_ORDER")):1;sort(d.begin(),d.end(),[&](int x,int y){if(ord)return classRank[x]<classRank[y];if(order==1||order==2){if(freq[x]!=freq[y])return freq[x]>freq[y];}if(order==5){if((x==6)!=(y==6))return x==6;return x<y;}if(order==6){auto f=[](int z){return z<=3?z:z==6?4:z+2;};return f(x)<f(y);}if(order==3)return x<y;if(order==4)return x>y;if(legal[x].size()!=legal[y].size())return legal[x].size()<legal[y].size();return order==1?x>y:x<y;});
+  for(int h=0;h<=P;h++){vector<int>tail(d.begin()+h,d.end());sort(tail.rbegin(),tail.rend());suff[h][0]=0;for(int j=0;j<(int)tail.size();j++)suff[h][j+1]=suff[h][j]+tail[j]-1;}
+  sixD=sixE=0;for(int i=0;i<P;i++)if(d[i]==7)sixD|=1<<i;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;M2r=M3r=M4r=M2c=M3c=M4c=0;for(int i=0;i<P;i++){
+ if(d[i]==2)M2r|=1<<i;if(d[i]==3)M3r|=1<<i;if(d[i]==4)M4r|=1<<i;}
+ for(int j=0;j<Q;j++){if(e[j]==2)M2c|=1<<j;if(e[j]==3)M3c|=1<<j;if(e[j]==4)M4c|=1<<j;}
+ prefixUpper[P]=0;for(int i=P-1;i>=0;i--)prefixUpper[i]=prefixUpper[i+1]+d[i]*(d[i]-1)/2;cut43::setup();gen(0,0);}
+ cerr<<P<<" "<<Q<<" visits "<<visits<<" leaves "<<leaves<<" paritysurvivorleaves "<<parities<<" parityorbits "<<emitted<<" CUT-MERGE "<<cut43::marked<<"/"<<cut43::pairkill<<"/"<<cut43::multikill<<" PAIRCORE-prunes "<<pairHits<<" DEEP-CAN "<<deepCalls<<" pruned "<<deepPruned<<" SMALL-JOINT-pruned "<<smpr<<" forced "<<sminf<<" cores "<<smgr<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin<<" PIVW-pruned "<<pwpr<<" refined "<<pwin<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]<<" EDGEPREFIX-pruned "<<edgePref<<" SHAREDCOLOR-pruned "<<localShared<<" ORDER4-prunes "<<tetraHits<<" disj5reject "<<pairclauseprune<<" disj5inferred "<<pairclausenew<<" prefix seen "<<shardSeen<<" visited "<<shardVisited<<" id "<<shardI<<" mod "<<shardM<<" degcases "<<degcases<<"\n";
+}
+
+@NMF_END
+@NMF_TEXT	["enumerate_rank8_43_targeted_deepcan.cpp",0,29547]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "covered_pivot43.hpp"
+#include "small_joint43.hpp"
+long long smpr=0,sminf=0,smgr=0;
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int deepMask=1016;long long deepPruned=0,deepCalls=0;
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; if(h>=2)for(int j=0;j<Q;j++){int u=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))u++;
+  int rem=e[j]-bc(C[j]),lim=0;if(rem<0 || rem>P-h)return;lim=suff[h][rem];if(u>lim)return;}
+ int missing=count128(need^cp),upper=0;for(int i=h;i<P;i++)upper+=d[i]*(d[i]-1)/2;if(upper<missing)return;
+
+
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+ if(h>=4 && h<P && !futureSlot(h,missing))return;
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&~cp)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;for(int i=0;i<h;i++)if(!(x&R[i])){ok=false;break;}if(!ok)continue;
+  
+  R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+ int freq[17]={};for(int v:d)freq[v]++;int order=getenv("ROW_ORDER")?atoi(getenv("ROW_ORDER")):1;sort(d.begin(),d.end(),[&](int x,int y){if(ord)return classRank[x]<classRank[y];if(order==1||order==2){if(freq[x]!=freq[y])return freq[x]>freq[y];}if(order==5){if((x==6)!=(y==6))return x==6;return x<y;}if(order==6){auto f=[](int z){return z<=3?z:z==6?4:z+2;};return f(x)<f(y);}if(order==3)return x<y;if(order==4)return x>y;if(legal[x].size()!=legal[y].size())return legal[x].size()<legal[y].size();return order==1?x>y:x<y;});
+  for(int h=0;h<=P;h++){vector<int>tail(d.begin()+h,d.end());sort(tail.rbegin(),tail.rend());suff[h][0]=0;for(int j=0;j<(int)tail.size();j++)suff[h][j+1]=suff[h][j]+tail[j]-1;}
+  sixD=sixE=0;for(int i=0;i<P;i++)if(d[i]==7)sixD|=1<<i;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;M2r=M3r=M4r=M2c=M3c=M4c=0;for(int i=0;i<P;i++){
+ if(d[i]==2)M2r|=1<<i;if(d[i]==3)M3r|=1<<i;if(d[i]==4)M4r|=1<<i;}
+ for(int j=0;j<Q;j++){if(e[j]==2)M2c|=1<<j;if(e[j]==3)M3c|=1<<j;if(e[j]==4)M4c|=1<<j;}
+ gen(0,0);}
+ cerr<<P<<" "<<Q<<" visits "<<visits<<" leaves "<<leaves<<" paritysurvivorleaves "<<parities<<" parityorbits "<<emitted<<" PAIRCORE-prunes "<<pairHits<<" DEEP-CAN "<<deepCalls<<" pruned "<<deepPruned<<" SMALL-JOINT-pruned "<<smpr<<" forced "<<sminf<<" cores "<<smgr<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin<<" PIVW-pruned "<<pwpr<<" refined "<<pwin<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]<<" EDGEPREFIX-pruned "<<edgePref<<" SHAREDCOLOR-pruned "<<localShared<<" ORDER4-prunes "<<tetraHits<<" disj5reject "<<pairclauseprune<<" disj5inferred "<<pairclausenew<<" prefix seen "<<shardSeen<<" visited "<<shardVisited<<" id "<<shardI<<" mod "<<shardM<<" degcases "<<degcases<<"\n";
+}
+
+@NMF_END
+@NMF_TEXT	["enumerate_rank8_43_targeted_domain.cpp",0,31049]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;B pairIncident[16];int prefixUpper[17];
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "covered_pivot43.hpp"
+#include "small_joint43.hpp"
+long long smpr=0,sminf=0,smgr=0;
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int deepMask=1016;long long deepPruned=0,deepCalls=0;
+#include "future_domain43.hpp"
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; B notCovered=need^cp;int missing=count128(notCovered),upper=prefixUpper[h];
+#ifdef PAIR_INCIDENCE_QA
+ int refUpper=0;for(int i=h;i<P;i++)refUpper+=d[i]*(d[i]-1)/2;assert(refUpper==upper);
+ for(int j=0;j<Q;j++){int ref=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))ref++;assert(ref==count128(pairIncident[j]&notCovered));}
+#endif
+ if(upper<missing)return;
+ if(h>=2)for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(rem<0 || rem>P-h)return;if(count128(pairIncident[j]&notCovered)>suff[h][rem])return;}
+
+
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+ if(h>=4 && h<P && !futureSlot(h,missing))return;
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(!futureDomain(h,notCovered,missing)){domainHits++;return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int req[16]={},chk=0,covermax[16],top=P-h-1;
+ if(h){
+ for(int j=0;j<Q;j++){int r=e[j]-bc(C[j]),needj=count128(pairIncident[j]&notCovered);if(r<=top && needj>suff[h+1][r])force|=1<<j;
+ if(r){req[j]=needj-suff[h+1][r-1];if(req[j]>d[h]-1)ban|=1<<j;else if(req[j]>0)chk|=1<<j;}}
+ for(int i=0;i<h;i++)covermax[i]=1+freeSlack[R[i]]-usedSlack[h][i];
+ if(h>=3){for(int loop=0;loop<16;loop++){int F0=force,B0=ban;if(force&ban)return;
+ for(int i=0;i<h;i++){int av=R[i]&~ban;if(!av)return;if(!(av&(av-1)))force|=av;
+ int v=bc(R[i]&force);if(v>covermax[i])return;if(v==covermax[i])ban|=R[i]&~force;}
+ if(bc(force)>d[h]||Q-bc(ban)<d[h])return;if(bc(force)==d[h])ban|=((1<<Q)-1)^force;
+ if(Q-bc(ban)==d[h])force|=((1<<Q)-1)^ban;if(F0==force&&B0==ban)break;}}
+ }
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&~cp)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;int incsum=0;for(int i=0;i<h;i++){int z=bc(x&R[i]);if(!z||z>covermax[i]){ok=false;break;}incsum+=z-1;}if(!ok||incsum>freeSlack[x])continue;
+  for(int z=x&chk;z;z&=z-1){int j=__builtin_ctz(z);if(count128(pairIncident[j]&notCovered&cover[x])<req[j]){ok=false;break;}}if(!ok)continue;
+  
+  R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];for(int j=0;j<Q;j++)pairIncident[j]=need^cover[F^(1<<j)];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+ int freq[17]={};for(int v:d)freq[v]++;int order=getenv("ROW_ORDER")?atoi(getenv("ROW_ORDER")):1;sort(d.begin(),d.end(),[&](int x,int y){if(ord)return classRank[x]<classRank[y];if(order==1||order==2){if(freq[x]!=freq[y])return freq[x]>freq[y];}if(order==5){if((x==6)!=(y==6))return x==6;return x<y;}if(order==6){auto f=[](int z){return z<=3?z:z==6?4:z+2;};return f(x)<f(y);}if(order==3)return x<y;if(order==4)return x>y;if(legal[x].size()!=legal[y].size())return legal[x].size()<legal[y].size();return order==1?x>y:x<y;});
+  for(int h=0;h<=P;h++){vector<int>tail(d.begin()+h,d.end());sort(tail.rbegin(),tail.rend());suff[h][0]=0;for(int j=0;j<(int)tail.size();j++)suff[h][j+1]=suff[h][j]+tail[j]-1;}
+  sixD=sixE=0;for(int i=0;i<P;i++)if(d[i]==7)sixD|=1<<i;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;M2r=M3r=M4r=M2c=M3c=M4c=0;for(int i=0;i<P;i++){
+ if(d[i]==2)M2r|=1<<i;if(d[i]==3)M3r|=1<<i;if(d[i]==4)M4r|=1<<i;}
+ for(int j=0;j<Q;j++){if(e[j]==2)M2c|=1<<j;if(e[j]==3)M3c|=1<<j;if(e[j]==4)M4c|=1<<j;}
+ prefixUpper[P]=0;for(int i=P-1;i>=0;i--)prefixUpper[i]=prefixUpper[i+1]+d[i]*(d[i]-1)/2;gen(0,0);}
+ cerr<<P<<" "<<Q<<" visits "<<visits<<" leaves "<<leaves<<" paritysurvivorleaves "<<parities<<" parityorbits "<<emitted<<" FUTURE-DOMAIN "<<domainCalls<<"/"<<domainHits<<" PAIRCORE-prunes "<<pairHits<<" DEEP-CAN "<<deepCalls<<" pruned "<<deepPruned<<" SMALL-JOINT-pruned "<<smpr<<" forced "<<sminf<<" cores "<<smgr<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin<<" PIVW-pruned "<<pwpr<<" refined "<<pwin<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]<<" EDGEPREFIX-pruned "<<edgePref<<" SHAREDCOLOR-pruned "<<localShared<<" ORDER4-prunes "<<tetraHits<<" disj5reject "<<pairclauseprune<<" disj5inferred "<<pairclausenew<<" prefix seen "<<shardSeen<<" visited "<<shardVisited<<" id "<<shardI<<" mod "<<shardM<<" degcases "<<degcases<<"\n";
+}
+
+@NMF_END
+@NMF_TEXT	["enumerate_rank8_43_targeted_exterior.cpp",0,32993]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;B pairIncident[16];int prefixUpper[17];
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ if(P==9)for(int i=0;i<h;i++)if(d[i]==2){int x=R[i],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(i*Q+a,i*Q+b))return false;}
+ if(Q==9)for(int j=0;j<Q;j++)if(e[j]==2&&bc(C[j])==2){int x=C[j],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(a*Q+j,b*Q+j))return false;}
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "private_fan_source_window43.hpp"
+#include "fan_anchored_minor43.hpp"
+#include "parallel_anchor43.hpp"
+#include "covered_pivot43.hpp"
+#include "small_joint43.hpp"
+long long smpr=0,sminf=0,smgr=0;
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;if(!paranti43::run(h,f)){paranti43::failed++;return false;}if(!anchored43::signs(h,f)){anchored43::nrex++;return false;}int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int deepMask=1016;long long deepPruned=0,deepCalls=0;
+#include "cut_merge43.hpp"
+#include "marked_sources43.hpp"
+#include "thin_hub43.hpp"
+#include "thin_three_joint43.hpp"
+#include "thin_two_three_press43.hpp"
+#include "two_arm_external_common43.hpp"
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; B notCovered=(need^cp)|cut43::extra[h]|thinhub43::pending[h];if(cut43::extra[h])cut43::marked++;int missing=count128(notCovered),upper=prefixUpper[h];
+#ifdef PAIR_INCIDENCE_QA
+ int refUpper=0;for(int i=h;i<P;i++)refUpper+=d[i]*(d[i]-1)/2;assert(refUpper==upper);
+ for(int j=0;j<Q;j++){int ref=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))ref++;assert(ref==count128(pairIncident[j]&(need^cp)));}
+#endif
+ if(upper<missing)return;
+ if(h>=2)for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(rem<0 || rem>P-h)return;if(count128(pairIncident[j]&notCovered)>suff[h][rem])return;}
+
+
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+ if(!thinpress43::check(h))return;if(!externalbudget43::check(h))return;if(!anchored43::prep(h))return; if(h>=4 && h<P && !futureSlot(h,missing))return; if(!marked43::check(h)){marked43::fail++;return;}
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int req[16]={},chk=0,covermax[16],top=P-h-1;
+ if(h){
+ for(int j=0;j<Q;j++){int r=e[j]-bc(C[j]),needj=count128(pairIncident[j]&notCovered);if(r<=top && needj>suff[h+1][r])force|=1<<j;
+ if(r){req[j]=needj-suff[h+1][r-1];if(req[j]>d[h]-1)ban|=1<<j;else if(req[j]>0)chk|=1<<j;}}
+ for(int i=0;i<h;i++)covermax[i]=1+freeSlack[R[i]]-usedSlack[h][i];
+ if(h>=3){for(int loop=0;loop<16;loop++){int F0=force,B0=ban;if(force&ban)return;
+ for(int i=0;i<h;i++){int av=R[i]&~ban;if(!av)return;if(!(av&(av-1)))force|=av;
+ int v=bc(R[i]&force);if(v>covermax[i])return;if(v==covermax[i])ban|=R[i]&~force;}
+ if(bc(force)>d[h]||Q-bc(ban)<d[h])return;if(bc(force)==d[h])ban|=((1<<Q)-1)^force;
+ if(Q-bc(ban)==d[h])force|=((1<<Q)-1)^ban;if(F0==force&&B0==ban)break;}}
+ }
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&notCovered)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;int incsum=0;for(int i=0;i<h;i++){int ov=x&R[i],z=bc(ov);if(cut43::bad(h,i,ov)){if(z==1)cut43::pairkill++;else cut43::multikill++;ok=false;break;}if(!z||z>covermax[i]){ok=false;break;}incsum+=z-1;}if(!ok||incsum>freeSlack[x])continue;
+  for(int z=x&chk;z;z&=z-1){int j=__builtin_ctz(z);if(count128(pairIncident[j]&notCovered&cover[x])<req[j]){ok=false;break;}}if(!ok)continue;
+  
+  if(!thinhub43::next(h,x,cp)){thinhub43::stop++;continue;}cut43::extra[h+1]=cut43::next(h,x,cp);R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];for(int j=0;j<Q;j++)pairIncident[j]=need^cover[F^(1<<j)];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+ int freq[17]={};for(int v:d)freq[v]++;int order=getenv("ROW_ORDER")?atoi(getenv("ROW_ORDER")):1;sort(d.begin(),d.end(),[&](int x,int y){if(ord)return classRank[x]<classRank[y];if(order==1||order==2){if(freq[x]!=freq[y])return freq[x]>freq[y];}if(order==5){if((x==6)!=(y==6))return x==6;return x<y;}if(order==6){auto f=[](int z){return z<=3?z:z==6?4:z+2;};return f(x)<f(y);}if(order==3)return x<y;if(order==4)return x>y;if(legal[x].size()!=legal[y].size())return legal[x].size()<legal[y].size();return order==1?x>y:x<y;});
+  for(int h=0;h<=P;h++){vector<int>tail(d.begin()+h,d.end());sort(tail.rbegin(),tail.rend());suff[h][0]=0;for(int j=0;j<(int)tail.size();j++)suff[h][j+1]=suff[h][j]+tail[j]-1;}
+  sixD=sixE=0;for(int i=0;i<P;i++)if(d[i]==7)sixD|=1<<i;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;M2r=M3r=M4r=M2c=M3c=M4c=0;for(int i=0;i<P;i++){
+ if(d[i]==2)M2r|=1<<i;if(d[i]==3)M3r|=1<<i;if(d[i]==4)M4r|=1<<i;}
+ for(int j=0;j<Q;j++){if(e[j]==2)M2c|=1<<j;if(e[j]==3)M3c|=1<<j;if(e[j]==4)M4c|=1<<j;}
+ prefixUpper[P]=0;for(int i=P-1;i>=0;i--)prefixUpper[i]=prefixUpper[i+1]+d[i]*(d[i]-1)/2;cut43::setup();thinhub43::setup();gen(0,0);}
+ cerr<<P<<" "<<Q<<" visits "<<visits<<" leaves "<<leaves<<" paritysurvivorleaves "<<parities<<" parityorbits "<<emitted<<" WITNESS-DUAL "<<marked43::calls<<"/"<<marked43::fail<<"/"<<marked43::countfail<<" EXTERNAL-BUDGET "<<externalbudget43::calls<<"/"<<externalbudget43::oriented_rejects<<"/"<<externalbudget43::stops<<"/"<<externalbudget43::reserved<<" FAN-WINDOW "<<fan3win43::fall<<"/"<<fan3win43::fcuts<<" THIN-PRESSURE "<<thinpress43::leftcalls<<"/"<<thinpress43::leftkill<<"/"<<thinpress43::rightcalls<<"/"<<thinpress43::rightkill<<" JOINT-ORDER "<<jointorder43::inputs<<"/"<<jointorder43::inferred<<"/"<<jointorder43::blocked<<" PARALLEL-ANCHOR "<<paranti43::calls<<"/"<<paranti43::failed<<"/"<<paranti43::units<<"/"<<paranti43::cuts<<" ANCHORED-MINOR "<<anchored43::calls<<"/"<<anchored43::srex<<"/"<<anchored43::nrex<<"/"<<anchored43::ninfer<<"/"<<anchored43::minorct<<"/"<<anchored43::cyct<<" THIN-HUB "<<thinhub43::needs<<"/"<<thinhub43::stop<<" CUT-MERGE "<<cut43::marked<<"/"<<cut43::pairkill<<"/"<<cut43::multikill<<" PAIRCORE-prunes "<<pairHits<<" DEEP-CAN "<<deepCalls<<" pruned "<<deepPruned<<" SMALL-JOINT-pruned "<<smpr<<" forced "<<sminf<<" cores "<<smgr<<" COVER-PIV-pruned "<<cvpr<<" refined "<<cvin<<" PIVW-pruned "<<pwpr<<" refined "<<pwin<<" TIGHTSIGN-pruned "<<tsgprune<<" inferred "<<tsginfer<<" SIGNB-pruned "<<sjt[1]+sjt[2]+sjt[3]<<" signParts "<<sjt[1]<<"/"<<sjt[2]<<"/"<<sjt[3]<<" EDGEPREFIX-pruned "<<edgePref<<" SHAREDCOLOR-pruned "<<localShared<<" ORDER4-prunes "<<tetraHits<<" disj5reject "<<pairclauseprune<<" disj5inferred "<<pairclausenew<<" prefix seen "<<shardSeen<<" visited "<<shardVisited<<" id "<<shardI<<" mod "<<shardM<<" degcases "<<degcases<<"\n";
+}
+
+@NMF_END
+@NMF_TEXT	["enumerate_rank8_43_targeted_fanwindow.cpp",0,30082]
+// 43 observations only: safe coupled conversion, see build_m43_generator.py.
+// Fixed row *and* column degree sequences, rank-eight m=41 exploration.
+// Candidate shapes are generated directly, none is preloaded. Degree and
+// neighbouring-column-degree signatures refine row classes before canonical
+// max-word testing. Captures every orbit up to row-column permutation/transpose.
+#include "tied_ordered4_fast.hpp"
+#include "five_core_fast.hpp"
+#include <algorithm>
+#include <fstream>
+#include <set>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;using B=__uint128_t;
+int P,Q,M,D; vector<int> R,C,d,e,sg,revv;vector<vector<int>> masks;
+vector<B> cover;B need;B pairIncident[16];int prefixUpper[17];
+long long visits=0,leaves=0,parities=0,emitted=0,degcases=0;
+int skip=0,step=1;
+int bc(int x){return __builtin_popcount(x);}int count128(B z){return __builtin_popcountll((uint64_t)z)+__builtin_popcountll((uint64_t)(z>>64));}
+struct UF{int p[200],v[200]={};UF(){iota(p,p+200,0);}pair<int,int>root(int x){int b=0;while(x!=p[x]){b^=v[x];x=p[x];}return{x,b};}bool unequal(int x,int y){auto [a,b]=root(x);auto[c,d]=root(y);if(a==c)return (b^d)==1;p[a]=c;v[a]=1^b^d;return true;}};
+bool xorOK(int h,bool cols){UF f;
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];if(bc(z)==1){int j=__builtin_ctz(z);if(!f.unequal(i*Q+j,k*Q+j))return false;}}
+ if(cols)for(int j=0;j<Q;j++)for(int k=0;k<j;k++){int z=C[j]&C[k];if(bc(z)==1){int i=__builtin_ctz(z);if(!f.unequal(i*Q+j,i*Q+k))return false;}}
+ return true;
+}
+bool lexmax(int h,int k,int used,const int*cl,int nc){
+ if(k==h)return true;int seen[16],nseen=0;
+ for(int i=0;i<h;i++)if(!(used>>i&1)&&d[i]==d[k]&&sg[i]==sg[k]){
+  bool dup=false;for(int j=0;j<nseen;j++)if(seen[j]==R[i])dup=true;if(dup)continue;seen[nseen++]=R[i];
+  int w=0,nxt[16],nn=0;for(int a=0;a<nc;a++){int x=cl[a]&R[i],y=cl[a]^x;int l=bc(x),t=bc(y);
+   w=(w<<(l+t))|(((1<<l)-1)<<t);if(x)nxt[nn++]=x;if(y)nxt[nn++]=y;}
+  if(w>revv[R[k]])return false;if(w==revv[R[k]]&&!lexmax(h,k+1,used|(1<<i),nxt,nn))return false;
+ }return true;
+}
+bool can(int h){int cl[16],n=0;for(int j=0;j<Q;j++){if(!j||e[j]!=e[j-1])cl[n++]=0;cl[n-1]|=1<<j;}return lexmax(h,0,0,cl,n);}
+bool triangle(int h){if(h<3)return false;int x=R[h-1];for(int a=0;a<h-1;a++){int z=x&R[a];if(bc(z)==1)for(int b=a+1;b<h-1;b++)if((x&R[b])==z&&(R[a]&R[b])==z)return true;}return false;}
+int sig(int mask){int a[8]={};for(int j=0;j<Q;j++)if(mask>>j&1)a[e[j]]++;int val=0;for(int k=D;k>=2;k--)val=16*val+a[k];return val;}
+vector<int> siglookup,freeSlack; vector<vector<int>> legal; int suff[17][17],usedSlack[17][17];
+// A per-column prefix obstruction at p=r+1: the graph of row pairs with
+// unique common column j cannot contain either a matching of size two (delete
+// the j-column, then merge both disjoint row-star pairs) or a triangle (XOR).
+// A triangle-free-intersecting family of 2-subsets has a common endpoint.
+int hubs[17][17];
+bool hubOK(int h){
+ if(!h){for(int j=0;j<Q;j++)hubs[h][j]=(1<<P)-1;return true;}
+ for(int j=0;j<Q;j++)hubs[h][j]=hubs[h-1][j];
+ for(int i=0;i<h-1;i++){int both=R[i]&R[h-1];
+  if(bc(both)==1 && !(hubs[h][__builtin_ctz(both)] &= (1<<i)|(1<<(h-1))))return false;}
+ return true;
+}
+// For any deleted column mask S, empty residual rows need no label; rows
+// with pairwise disjoint observed residuals can share one star-forest term.
+// Each success returns a genuine positive certificate (no converse used).
+bool rowhyb(const vector<int>& RR,int h,int nrow,int ncol,int maxdel){
+ for(int a=0;a<ncol;a++)for(int b=-1;b<a;b++){
+   if(b>=0&&maxdel<2)continue;
+   int mask=(1<<a)|(b>=0?1<<b:0),cost=bc(mask)+nrow-h;
+   int groups[16],ng=0;
+   for(int t=0;t<h;t++){
+     int x=RR[t]&~mask;if(!x)continue;int k=0;while(k<ng && (x&groups[k]))k++;
+     if(k==ng)groups[ng++]=x;else groups[k]|=x;
+   }
+   if(cost+ng<=8)return true;
+ }
+ return false;
+}
+// For p=r+1 choose one positive no-source witness j_i per row. A pair
+// whose unique common column is k must choose k in exactly one of its
+// rows. This tests a necessary prefix CSP; no sign-dependent guess is fixed.
+bool witnessShape(const vector<int>&rr,int h){
+ struct E{int i,j,x;};E edge[130];int ne=0;
+ for(int i=0;i<h;i++)for(int j=0;j<i;j++){int x=rr[i]&rr[j];if(bc(x)==1)edge[ne++]={i,j,x};}
+ if(ne<3)return true;
+ auto dfs=[&](auto&&f,int*rrr)->bool{int dom[16];copy(rrr,rrr+h,dom);bool change=true;
+  while(change){change=false;for(int p=0;p<ne;p++){auto [i,j,x]=edge[p];
+   for(int side=0;side<2;side++){int old=dom[j];
+    if(!(dom[i]&x))dom[j]&=x;else if(dom[i]==x)dom[j]&=~x;
+    if(!dom[j])return false;if(dom[j]!=old)change=true;swap(i,j);}
+  }}
+  int vi=-1,best=100;for(int e=0;e<ne;e++){auto [i,j,x]=edge[e];
+   if((dom[i]&x)&&dom[i]!=x && (dom[j]&x)&&dom[j]!=x)for(int k:{i,j})if(bc(dom[k])<best)best=bc(dom[k]),vi=k;
+  }if(vi<0)return true;int orig=dom[vi];for(int y=orig;y;y&=y-1){dom[vi]=y&-y;if(f(f,dom))return true;}return false;
+ };int root[16];copy(rr.begin(),rr.begin()+h,root);return dfs(dfs,root);
+}
+
+// q-column independent XOR frontiers. In each column, each pair of completed
+// rows whose unique intersection is that column MUST have opposite signs.
+// Complete its remaining slots fictitiously and enumerate <=64 local signs.
+// The global sum of all pair separation scores, and each individual row's
+// best possible separation score, must meet their target. The maximizing
+// assignments may be incompatible: deliberately a necessary relaxation.
+
+struct Zprof{signed char tot=-1,u[8]={};};
+vector<Zprof> stabs[8];
+void prepscore(){for(int d=2;d<=D;d++){assert(d<=7);int L=d*(d-1)/2,all=(1<<L)-1;
+ stabs[d].resize(1<<L);
+ for(int m=0;m<(1<<d);m++){
+  int k=bc(m),good=0;for(int a=1,n=0;a<d;a++)for(int b=0;b<a;b++,n++)if(((m>>a)^(m>>b))&1)good|=1<<n;
+  for(int mask=good;;mask=(mask-1)&good){auto &f=stabs[d][mask];
+   f.tot=max<int>(f.tot,2*k*(d-k)+k*(k-1)/2);
+   for(int i=0;i<d;i++)f.u[i]=max<int>(f.u[i],(m>>i&1)?2*d-k-1:2*k);if(!mask)break;
+  }
+ }
+}}
+bool colscore(int h){
+ int sum=0,row[16]={};for(int j=0;j<Q;j++){
+  int d=e[j],verts[9],t=0;for(int w=C[j];w;w&=w-1)verts[t++]=__builtin_ctz(w);int graph=0;
+  for(int i=1,n=0;i<t;i++)for(int k=0;k<i;k++,n++){int z=R[verts[i]]&R[verts[k]],other=z^(1<<j);if(!other||(bc(other)==1&&e[__builtin_ctz(other)]==7))graph|=1<<n;}
+  auto&f=stabs[d][graph];if(f.tot<0)return false;sum+=f.tot;for(int k=0;k<t;k++)row[verts[k]]+=f.u[k];
+ }
+ if(sum<P*(P-1))return false;for(int i=0;i<h;i++)if(row[i]<2*(P-1))return false;return true;
+}
+// Arc-consistent row witness domains with forced signs from unique-common
+// row pairs. At a true obstruction choose one positive witness per finished
+// row (P=r+1). On each unique intersection (i,h) at k: exactly one witness
+// is k, actual sign of row i at k equals [w_i=k]. Other row signs range over
+// all {0,1}. Certain opposite-column pairs already frozen (one col saturated)
+// force an internal XOR in row i; new rows cannot change that intersection.
+// This rejects only if every candidate or every partner is lost.
+
+// Rows i,k with overlap S: if deleting a degree-d column z makes them
+// proportional on the surviving s-1 common cells, the lost d+s-1
+// observations suffice for the K(7)=35 residual when d+s>=8.
+// For s=2,d=6 this means an additional exact XOR on the OTHER column.
+// The same applies on the opposite shore for frozen column intersections.
+int sixD,sixE;
+bool strongUF(int h,UF &f,bool partial){
+ // Two complementary constant nodes fix single-positive pendant signs
+ // after a maximum-degree star. P*Q+1<=122 for all m42 shore templates.
+ int zero=P*Q,one=zero+1;assert(one<128);if(!f.unequal(zero,one))return false;
+ if(P==9)for(int i=0;i<h;i++)if(d[i]==2){int x=R[i],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(i*Q+a,i*Q+b))return false;}
+ if(Q==9)for(int j=0;j<Q;j++)if(e[j]==2&&bc(C[j])==2){int x=C[j],a=__builtin_ctz(x),b=__builtin_ctz(x&(x-1));if(!f.unequal(a*Q+j,b*Q+j))return false;}
+ auto force=[&](int i,int j,bool b){return f.unequal(i*Q+j,b?zero:one);};
+ for(int i=0;i<h;i++)if(d[i]==2)for(int v=R[i]&sixE;v;v&=v-1){
+  int j=__builtin_ctz(R[i]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=C[j]&~(1<<i);t;t&=t-1)if(!force(__builtin_ctz(t),j,0))return false;
+ }
+ for(int j=0;j<Q;j++)if(bc(C[j])==2&&e[j]==2)for(int v=C[j]&sixD;v;v&=v-1){
+  int i=__builtin_ctz(C[j]^(v&-v));if(!force(i,j,1))return false;
+  for(int t=R[i]&~(1<<j);t;t&=t-1)if(!force(i,__builtin_ctz(t),0))return false;
+ }
+
+ auto ins=[&](int a,int b,int w,int deg6,auto cell){
+  int k=bc(w);if(k>2)return true;
+  for(int z=w;z;z&=z-1){int t=z&-z;if(k==1||((w^t)&deg6)){
+   int j=__builtin_ctz(t);if(!f.unequal(cell(a,j),cell(b,j)))return false;}}
+  return true;
+ };
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++)
+  if(!ins(i,k,R[i]&R[k],sixE,[&](int a,int j){return a*Q+j;}))return false;
+ for(int j=0;j<Q;j++)for(int k=0;k<j;k++){
+  if(partial && bc(C[j])<e[j] && bc(C[k])<e[k])continue;
+  if(!ins(j,k,C[j]&C[k],sixD,[&](int c,int i){return i*Q+c;}))return false;
+ }return true;
+}
+
+// In 42 known cells, peel a five-cell star. Its neighbor pairs that had
+// one remaining common cell can be merged whenever their two signs agree,
+// saving one cell. Two vertex-disjoint such agreements would suffice for
+// 35 residual cells / rank<=7. So each pair of disjoint tests satisfies
+// (sign_a!=sign_b) OR (sign_c!=sign_d). Propagate all root-forced
+// consequences simultaneously with the existing XOR support system.
+long long pairclauseprune=0,pairclausenew=0;
+bool disjoint5(int h,UF &f){
+ struct Clause{int a,b,c,d;};Clause L[4096];int nl=0;
+ for(int tr=0;tr<2;tr++){
+  int stops=tr?h:Q;for(int center=0;center<stops;center++){
+   if((tr?d[center]:e[center])!=6)continue;int N=tr?R[center]:C[center];
+   if(bc(N)<4)continue;struct Pair{int a,b,s;};Pair ep[24];int sz=0;
+   for(int A=N;A;A&=A-1){int i=__builtin_ctz(A);
+    for(int B=A&(A-1);B;B&=B-1){int k=__builtin_ctz(B);
+     // A column-pair overlap can grow before the row shore completes.
+     // It is final if at least one of the columns is saturated.
+     if(tr&&h<P&&bc(C[i])<e[i]&&bc(C[k])<e[k])continue;
+     int g=(tr?(C[i]&C[k]):(R[i]&R[k]))&~(1<<center);
+     if(!g||(g&(g-1)))continue;int z=__builtin_ctz(g);
+     int a=tr?z*Q+i:i*Q+z,b=tr?z*Q+k:k*Q+z;
+     int mask=(1<<i)|(1<<k);
+     for(int t=0;t<sz;t++)if(!(ep[t].s&mask))L[nl++]={ep[t].a,ep[t].b,a,b};
+     ep[sz++]={a,b,mask};
+    }
+   }
+  }
+ }
+ assert(nl<=4096);if(!nl)return true;
+ auto val=[&](int a,int b,int&key){auto [x,px]=f.root(a);auto[y,py]=f.root(b);
+   if(x==y){key=-1;return px^py;}if(x>y)std::swap(x,y);key=x*200+y;return px^py;};
+ bool change=true;
+ while(change){change=false;
+  for(int k=0;k<nl;k++){auto &c=L[k];int a,b,p=val(c.a,c.b,a),q=val(c.c,c.d,b);
+   if((a<0&&p)||(b<0&&q))continue;
+   if(a<0&&b<0){pairclauseprune++;return false;}
+   int x=-1,y=-1;
+   if(a<0){x=c.c;y=c.d;}else if(b<0||(a==b&&p==q)){x=c.a;y=c.b;}
+   if(x>=0){if(!f.unequal(x,y)){pairclauseprune++;return false;}change=true;pairclausenew++;}
+  }
+ }return true;
+}
+
+#include "signbudget43.hpp"
+#include "tight_sign43.hpp"
+#include "pivot_witness43.hpp"
+#include "private_fan_source_window43.hpp"
+#include "fan_anchored_minor43.hpp"
+#include "parallel_anchor43.hpp"
+#include "covered_pivot43.hpp"
+#include "small_joint43.hpp"
+long long smpr=0,sminf=0,smgr=0;
+long long cvpr=0,cvin=0;
+long long pwpr=0,pwin=0;
+long long tsgprune=0,tsginfer=0;
+long long sjt[4]={};
+bool jointwit(int h){
+ if(h<5)return true;UF f;if(!strongUF(h,f,h<P)||!disjoint5(h,f))return false;int kk=0;if(h>=6&&!tight43::run(h,f,kk)){tsgprune++;return false;}tsginfer+=kk;if(!paranti43::run(h,f)){paranti43::failed++;return false;}if(!anchored43::signs(h,f)){anchored43::nrex++;return false;}int jj=0;if(!pivot43::run(h,f,jj)){pwpr++;return false;}pwin+=jj;int cv=0;if(!covered43::run(h,f,cv)){cvpr++;return false;}cvin+=cv;int sm=0,sg=0;if(!smalljoint43::run(h,f,sm,sg)){smpr++;return false;}sminf+=sm;smgr+=sg;int rs=signbudget43::run(h,f);if(rs){sjt[rs]++;return false;}
+ if(P!=9)return true;
+ int U[16]={},Rmut[16][16]={},dm[16]={},actual[16][16][2]={};B polar[16][16][2]={};
+ pair<int,int> rf[16][16];
+ for(int i=0;i<h;i++)for(int y=R[i];y;y&=y-1){int j=__builtin_ctz(y);rf[i][j]=f.root(i*Q+j);}
+ for(int i=0;i<h;i++)for(int k=0;k<i;k++){int z=R[i]&R[k];Rmut[i][k]=Rmut[k][i]=z;if(bc(z)==1)U[i]|=z,U[k]|=z;}
+ for(int i=0;i<h;i++)for(int t=R[i];t;t&=t-1){
+  int A=t&-t,j=__builtin_ctz(A),pos=A,neg=U[i]&~A;B m[2]={};auto [cb,cp]=f.root(P*Q);m[cp]|=(B)1<<cb;
+  for(int z=pos|neg;z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];m[((pos&y)!=0)^u]|=(B)1<<b;}
+  if(m[0]&m[1])continue;dm[i]|=A;polar[i][j][0]=m[0];polar[i][j][1]=m[1];
+  for(int z=R[i];z;z&=z-1){int y=z&-z;auto [b,u]=rf[i][__builtin_ctz(y)];
+   if((m[0]>>b)&1)actual[i][j][u]|=y; if((m[1]>>b)&1)actual[i][j][u^1]|=y;}
+  if(actual[i][j][1]==R[i] || (!(R[i]&~actual[i][j][0]&~A)&&d[i]+e[j]>=9))dm[i]&=~A;
+
+ }
+ for(int i=0;i<h;i++)if(!dm[i])return false;
+ bool repeat=true;while(repeat){repeat=false;
+ for(int i=0;i<h;i++)for(int k=0;k<h;k++)if(k!=i){int S=Rmut[i][k],sn=bc(S);for(int z=dm[i];z;z&=z-1){
+  int A=z&-z,va=__builtin_ctz(A);bool ok=false;B ia=polar[i][va][0],ib=polar[i][va][1];
+  for(int zz=dm[k];zz;zz&=zz-1){int Bbit=zz&-zz,vb=__builtin_ctz(Bbit);
+   if((ia&polar[k][vb][1])||(ib&polar[k][vb][0]))continue;
+   if(sn==1 && ((S==A)==(S==Bbit)))continue;
+   int ZA=actual[i][va][0],PA=actual[i][va][1],ZB=actual[k][vb][0],PB=actual[k][vb][1];
+   if((PB&A)&&!(S&~A&~ZB))continue;if((PA&Bbit)&&!(S&~Bbit&~ZA))continue;
+   int aa=S&~PA&~ZB,bb=S&~PB&~ZA;bool na=!(A&R[k]),nb=!(Bbit&R[i]);
+   if((na&&!aa)||(nb&&!bb)||(na&&nb&&bc(aa|bb)<2))continue;
+   if(!na&&!nb&&!aa&&!bb&&bc(S&~ZA&~ZB)<2)continue;
+   // For every one-column deletion expensive enough, the remaining
+   // overlaps must still permit a mismatch or two common positives.
+   int canmis=aa|bb,canpp=S&~ZA&~ZB;
+   bool valid=true;
+   if(sn>=2 && bc(canmis)<=1 && bc(canpp)<=2){
+    for(int s=S;s;s&=s-1){int x=s&-s;
+     if(e[__builtin_ctz(x)]+sn>=9 && !(canmis&~x)&&bc(canpp&~x)<2){valid=false;break;}}
+   }if(!valid)continue;
+   ok=true;break;
+  }if(!ok){dm[i]&=~A;repeat=true;}
+ }if(!dm[i])return false;
+ }}return true;
+}
+// Universally solve after t columns removed when enough rows' residual degree <=1.
+// A single remaining row with a positive sole cell j can use any base row
+// free in column j; all other coordinates of the singleton row are free.
+// On a prefix unresolved later rows are conservatively retained as base rows.
+int M2r,M3r,M4r,M2c,M3c,M4c;
+bool tinyTail(int p,int n,int h,const vector<int>&cc,const vector<int>&cap,int active,int m2,int m3,int m4){
+ int th=p-8+2, all=(1<<h)-1;
+ if(bc((m2|m3)&all)>=th)for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];
+    int low=(m2&(a|b))|(m3&(a&b));int z=bc(low);if(z>th)return true;
+    if(z==th){bool ok=true;int S=(1<<j)|(1<<k);for(int g=0;g<n;g++)if(!(S>>g&1) && cap[g]>6){
+       int hit=bc(cc[g]&low);if(hit&&cap[g]-hit>=6&&!(all&~low&~cc[g])){ok=false;break;}}
+       if(ok)return true;}
+ }
+ ++th;if(bc((m2|m3|m4)&all)<th)return false;
+ for(int j=0;j<active;j++)for(int k=0;k<j;k++){int a=cc[j],b=cc[k];int x=a|b,y=a&b;
+  for(int l=0;l<k;l++){int c=cc[l],low=(m2&(x|c))|(m3&(y|(x&c)))|(m4&y&c);
+   int z=bc(low);if(z<th)continue;if(z>th)return true; // spare extra rank-one for all residual singleton rows
+   bool ok=true;int S=(1<<j)|(1<<k)|(1<<l);
+   for(int e=0;e<n;e++)if(!(S>>e&1) && cap[e]>5){
+     int hit=bc(cc[e]&low);
+     // If a full-degree-six column has a singleton target, either two known
+     // low hits or an already finished free base row certifies a free source.
+     if(hit && cap[e]-hit>=5 && !(all&~low&~cc[e])){ok=false;break;}
+   }if(ok)return true;
+  }
+ }
+ return false;
+}
+
+// Columns with ONE future slot must use the same future row on every edge
+// (j,k) of their prefix-disjointness graph. All edges internal to one
+// component therefore end in the same future row, and the edge graph
+// must be bipartite (opposite signs at every final unique common row).
+// A matching in components assigned to one row can be merged after peeling
+// that row. Its total size must be <=Q-8; disjoint components add.
+bool futureSlot(int h,int missing){
+ int l=P-h;if(l<1)return true;
+ int sing=0,full=0,larger=0,best=0,rem[16],mx=0;
+ for(int k=h;k<P;k++)mx=max(mx,d[k]);
+ for(int j=0;j<Q;j++){rem[j]=e[j]-bc(C[j]);if(rem[j]==1)sing|=1<<j;
+  if(rem[j]==l)full|=1<<j;if(rem[j]>=2)larger|=1<<j;}
+ if(bc(sing)<2||!missing||l==1)return true;
+ int G[16]={},cl[16]={},n=0,freet=sing,load=0;
+ while(freet){int c=freet&-freet,processing=c;freet^=c;
+  while(processing){int bit=processing&-processing;processing^=bit;int j=__builtin_ctz(bit);
+   int zz=0;for(int v=sing&~bit;v;v&=v-1){int k=__builtin_ctz(v);if(!(C[j]&C[k]))zz|=1<<k;}
+   G[j]=zz;int add=zz&freet;c|=add;processing|=add;freet^=add;
+  }
+  cl[n++]=c;if(bc(c)+bc(full)>mx)return false;
+  if(!(c&(c-1)))continue;
+  int L=0,R=0,front=c&-c;
+  for(int p=0;front;p^=1){int &aa=p?R:L, &bb=p?L:R;aa|=front;int zz=0;
+   for(int v=front;v;v&=v-1)zz|=G[__builtin_ctz(v)];
+   if(zz&aa)return false;front=zz&~bb;bb|=zz;
+  }
+  int val=0;if(Q==9){int hub=c;for(int v=c;v;v&=v-1){int j=__builtin_ctz(v);
+    for(int z=G[j];z;z&=z-1)hub&=(1<<j)|(z&-z);}
+   if(!hub)return false;val=1;
+  }else{int match[16];fill(match,match+16,-1);
+   for(int v=L;v;v&=v-1){int seen=0;
+    auto aug=[&](auto&&f,int i)->bool{int opts=G[i]&~seen;for(int w=opts;w;w&=w-1){int j=__builtin_ctz(w);if(seen>>j&1)continue;
+      seen|=1<<j;if(match[j]<0||f(f,match[j])){match[j]=i;return true;}}
+     return false;};if(aug(aug,__builtin_ctz(v))&&++val>Q-8)return false;
+   }
+  }load+=val;if(load>l*(Q-8))return false;
+ }
+ for(int i=0;i<h;i++){int sum=0;for(int w=larger&R[i];w;w&=w-1)sum+=rem[__builtin_ctz(w)];
+  if(sum>=l)continue;for(int k=0;k<n;k++)if(cl[k]&R[i])sum++;if(sum<l)return false;}
+ if(l==2){int bits=1;for(int k=0;k<n;k++)bits|=bits<<bc(cl[k]);int targ=d[h]-bc(full);
+    if(targ<0||!(bits>>targ&1))return false;}
+ return true;
+}
+
+
+// Four selected rows, no column meets three. Two disjoint unique-overlap
+// pairs, or three incident such pairs, guarantee rank3 for ANY signs/values.
+// Tetra sets from row prefixes are exact for every extension. Two disjoint
+// compressible sets suffice on the ten-row shore. For partial column masks,
+// apply the test to a set only when all of its columns are saturated.
+long long tetraHits=0;
+bool tetra(const vector<int>&N,int s,int finish,int maxrow,int budget){
+ if(s<4||maxrow<9||maxrow>10)return false;
+ int elig[16],m=0;for(int i=0;i<s;i++)if(finish>>i&1)elig[m++]=i;
+ if(m<(maxrow==9?4:8))return false;
+ int covered[220],ct=0;
+ for(int t=3;t<m;t++)for(int c=2;c<t;c++)for(int b=1;b<c;b++){
+  int d=elig[t],k=elig[c],j=elig[b],dj=N[d]&N[j],dk=N[d]&N[k],jk=N[j]&N[k];
+  if(dj&N[k])continue;
+  for(int a=0;a<b;a++){
+   int i=elig[a];if(N[i]&(dj|dk|jk))continue;
+   int u=bc(N[i]&N[j])==1,v=bc(N[i]&N[k])==1,w=bc(N[i]&N[d])==1,
+       x=bc(jk)==1,y=bc(dj)==1,z=bc(dk)==1;
+   if(!(u*z||v*y||w*x||u*v*w||u*x*y||v*x*z||w*y*z))continue;
+   if(maxrow==9)return true;int mask=(1<<i)|(1<<j)|(1<<k)|(1<<d);
+   for(int h=0;h<ct;h++)if(!(covered[h]&mask))return true;
+   covered[ct++]=mask;
+  }
+ }return false;
+}
+
+
+#include "shared_color43.hpp"
+long long localShared=0;
+#include "prefix_edges43.hpp"
+long long edgePref=0;long long pairHits=0;
+// For subset S of completed rows, reserve all other rows as individual
+// stars. Remove <=k columns as stars. In residual each column has <=2 known
+// entries. With at most 8 double columns rank <=3 for arbitrary data; with
+// <=20 doubles rank <=4, by co-observation row merging until a clique and
+// a 6-element antichain in B4. Single observations never obstruct.
+//
+// Compute subset profiles from scratch (to avoid stale caches on siblings).
+// The work is small (<2^10) and can be restricted to subsets containing the
+// newest finished vertex; other subsets were considered at their creation.
+bool paircore(const vector<int>&N,int h,int Ptot,int maxmask){
+ if(h<(Ptot-5))return false;
+ int legal[16],n=0;for(int i=0;i<h;i++)if(maxmask>>i&1)legal[n++]=i;
+ if(n<(Ptot-5))return false;
+ int last=legal[n-1],row=N[last],m=1<<(n-1);assert(m<=4096);
+ int one[4096],two[4096],tri[4096];one[0]=two[0]=tri[0]=0;
+ for(int T=1;T<m;T++){int prev=T&(T-1),x=N[legal[__builtin_ctz(T)]];one[T]=one[prev]|x;two[T]=two[prev]|(one[prev]&x);tri[T]=tri[prev]|(two[prev]&x);}
+ for(int T=1;T<m;T++){
+  int size=1+bc(T),slack=size-Ptot+8;
+  int sh=two[T]|(one[T]&row);
+  if(slack>0 && sharedc::can(N,T,legal,row,sh,slack)){localShared++;return true;}
+  int triple=bc(tri[T]|(two[T]&row));
+  if(triple>slack-2)continue;
+  int repeated=bc(two[T]|(one[T]&row));
+  if((triple<=slack-3 && repeated<=8+(slack-3)) ||
+     (triple<=slack-4 && repeated<=20+(slack-4)) ||
+     (triple<=slack-2 && repeated<=2+(slack-2)))return true;
+ }return false;
+}
+
+vector<vector<vector<int>>> SUBMASK;vector<char> legalBIT;
+std::set<long long> targetIds; bool targetMode=false;long long boundedCap=0,baseVisits=0,baseEmits=0;bool exhausted=false;
+struct DegreeAudit {
+ long long k;const vector<int>&a,&b;
+ DegreeAudit(long long n,const vector<int>&rows,const vector<int>&cols):k(n),a(rows),b(cols){baseVisits=visits;baseEmits=emitted;exhausted=false;}
+ ~DegreeAudit(){cout<<k<<' '<<(exhausted?'?':emitted>baseEmits?'E':'C')<<' '<<visits-baseVisits<<' '<<emitted-baseEmits<<' ';
+ for(int z:a)cout<<z;cout<<' ';for(int z:b)cout<<z;cout<<'\n';}
+};
+int deepMask=1016;long long deepPruned=0,deepCalls=0;
+#include "cut_merge43.hpp"
+#include "marked_sources43.hpp"
+#include "thin_hub43.hpp"
+#include "thin_three_joint43.hpp"
+#include "thin_two_three_press43.hpp"
+int shardH,shardI,shardM;long long shardSeen=0,shardVisited=0;void gen(int h,B cp){if(exhausted)return;if(visits-baseVisits>=boundedCap){exhausted=true;return;}if(shardM&&h==shardH){if(shardSeen++%shardM!=shardI)return;shardVisited++;}
+ visits++; B notCovered=(need^cp)|cut43::extra[h]|thinhub43::pending[h];if(cut43::extra[h])cut43::marked++;int missing=count128(notCovered),upper=prefixUpper[h];
+#ifdef PAIR_INCIDENCE_QA
+ int refUpper=0;for(int i=h;i<P;i++)refUpper+=d[i]*(d[i]-1)/2;assert(refUpper==upper);
+ for(int j=0;j<Q;j++){int ref=0;for(int k=0;k<Q;k++)if(k!=j&&!(C[j]&C[k]))ref++;assert(ref==count128(pairIncident[j]&(need^cp)));}
+#endif
+ if(upper<missing)return;
+ if(h>=2)for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(rem<0 || rem>P-h)return;if(count128(pairIncident[j]&notCovered)>suff[h][rem])return;}
+
+
+ if(h>=3 && h<P && (deepMask&(1<<h))){
+  bool tied=h<=5;
+  for(int i=1;!tied&&i<h;i++)for(int k=0;k<i;k++)if(d[i]==d[k]&&sg[i]==sg[k]&&R[i]!=R[k]){tied=true;break;}
+  if(tied){deepCalls++;if(!can(h)){deepPruned++;return;}}
+ }
+ if(!thinpress43::check(h))return;if(!anchored43::prep(h))return; if(h>=4 && h<P && !futureSlot(h,missing))return; if(!marked43::check(h)){marked43::fail++;return;}
+ if(h){int t=h-1, total=0;for(int i=0;i<t;i++){int inc=bc(R[i]&R[t])-1;
+  total+=inc;usedSlack[h][i]=usedSlack[h-1][i]+inc;if(usedSlack[h][i]>freeSlack[R[i]])return;}
+  usedSlack[h][t]=total;if(total>freeSlack[R[t]])return;}
+ if(h>=3){
+ if(tinyTail(P,Q,h,C,e,Q,M2r,M3r,M4r))return;
+ // Do not apply m42 degree-six mirrored shortcut on partial m43 columns.
+ if(h==P&&tinyTail(Q,P,Q,R,d,P,M2c,M3c,M4c))return;
+ }if(P==9){if(!hubOK(h))return;}else if(triangle(h))return; if(h>=4 && paircore(R,h,P,(1<<h)-1)){pairHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(paircore(C,Q,Q,done)){pairHits++;return;}}
+ if(h>=5&&fivecore::test(R,P,(1<<h)-1,1<<(h-1)))return;
+ if(h>=5&&Q==9){int sat=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+ if(fivecore::test(C,Q,sat,h==5?sat:(sat&R[h-1])))return;}
+ if(h>=4 && ordered4::allset(R,h,P,(1<<h)-1,Q,h==P)){tetraHits++;return;}
+ if(h>=5){int done=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])done|=1<<j;
+  if(ordered4::allset(C,Q,Q,done,P,h==P)){tetraHits++;return;}}
+ if(h>=4&&!colscore(h))return;if(h>=4 && h>=P-5 && prefedge::tryit(R,P,(1<<h)-1)){edgePref++;return;}
+  if(h>=4){int sat=0,raw=0;for(int j=0;j<Q;j++)if(bc(C[j])==e[j])sat|=1<<j;
+   if(bc(sat)>=Q-5 && (sat&R[h-1]) && prefedge::tryit(C,Q,sat)){edgePref++;return;}}
+   if(!jointwit(h))return; if(h>=6 && h<P && rowhyb(R,h,P,Q,1))return; if(h>=3&&h<=5&&!(deepMask&(1<<h))&&!can(h))return;if(P==9&&h>=6&&!witnessShape(R,h))return;
+ if(h==P){if(Q==9&&!witnessShape(C,Q))return;if(rowhyb(R,P,P,Q,2)||rowhyb(C,Q,Q,P,2))return;if(cp!=need)return;for(int j=0;j<Q;j++)if(bc(C[j])!=e[j])return;leaves++;if(!xorOK(h,true))return;parities++;if(!can(h))return;emitted++;return;}
+ int force=0,ban=0;for(int j=0;j<Q;j++){int rem=e[j]-bc(C[j]);if(!rem)ban|=1<<j;if(rem==P-h)force|=1<<j;}
+ int req[16]={},chk=0,covermax[16],top=P-h-1;
+ if(h){
+ for(int j=0;j<Q;j++){int r=e[j]-bc(C[j]),needj=count128(pairIncident[j]&notCovered);if(r<=top && needj>suff[h+1][r])force|=1<<j;
+ if(r){req[j]=needj-suff[h+1][r-1];if(req[j]>d[h]-1)ban|=1<<j;else if(req[j]>0)chk|=1<<j;}}
+ for(int i=0;i<h;i++)covermax[i]=1+freeSlack[R[i]]-usedSlack[h][i];
+ if(h>=3){for(int loop=0;loop<16;loop++){int F0=force,B0=ban;if(force&ban)return;
+ for(int i=0;i<h;i++){int av=R[i]&~ban;if(!av)return;if(!(av&(av-1)))force|=av;
+ int v=bc(R[i]&force);if(v>covermax[i])return;if(v==covermax[i])ban|=R[i]&~force;}
+ if(bc(force)>d[h]||Q-bc(ban)<d[h])return;if(bc(force)==d[h])ban|=((1<<Q)-1)^force;
+ if(Q-bc(ban)==d[h])force|=((1<<Q)-1)^ban;if(F0==force&&B0==ban)break;}}
+ }
+ int freeBits=((1<<Q)-1)^((force|ban)&((1<<Q)-1));
+ int how=d[h]-bc(force);if(how<0||how>bc(freeBits)||(force&ban))return;
+ int tied=0;for(int j=1;j<Q;j++)if(e[j]==e[j-1]&&C[j]==C[j-1])tied|=1<<j;
+ for(int sub:SUBMASK[freeBits][how]){int x=force|sub;if(!legalBIT[x]||(x&~(x<<1)&tied))continue;
+  if(h&&d[h]==d[h-1]){if(sg[h-1]<siglookup[x])continue;if(sg[h-1]==siglookup[x]&&revv[x]>revv[R[h-1]])continue;}
+  if(count128(cover[x]&notCovered)+upper-d[h]*(d[h]-1)/2<missing)continue;
+  bool ok=true;int incsum=0;for(int i=0;i<h;i++){int ov=x&R[i],z=bc(ov);if(cut43::bad(h,i,ov)){if(z==1)cut43::pairkill++;else cut43::multikill++;ok=false;break;}if(!z||z>covermax[i]){ok=false;break;}incsum+=z-1;}if(!ok||incsum>freeSlack[x])continue;
+  for(int z=x&chk;z;z&=z-1){int j=__builtin_ctz(z);if(count128(pairIncident[j]&notCovered&cover[x])<req[j]){ok=false;break;}}if(!ok)continue;
+  
+  if(!thinhub43::next(h,x,cp)){thinhub43::stop++;continue;}cut43::extra[h+1]=cut43::next(h,x,cp);R[h]=x;sg[h]=siglookup[x];for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]|=1<<h;gen(h+1,cp|cover[x]);for(int u=x;u;u&=u-1)C[__builtin_ctz(u)]^=1<<h;
+ }
+}
+void allseq(vector<vector<int>>&v,vector<int>&s,int len,int mx,int sum){if((int)s.size()==len){if(sum==M)v.push_back(s);return;}int left=len-s.size()-1;for(int x=2;x<=mx;x++)if(sum+x+2*left<=M&&sum+x+x*left>=M){s.push_back(x);allseq(v,s,len,x,sum+x);s.pop_back();}}
+int main(int argc,char**av){assert(argc==5||argc==7);if(getenv("CAN_EARLY_MASK")){deepMask=atoi(getenv("CAN_EARLY_MASK"));assert(deepMask>=0&&deepMask<4096);}if(getenv("ROW_PREFIX_MOD")){shardM=atoi(getenv("ROW_PREFIX_MOD"));shardI=atoi(getenv("ROW_PREFIX_ID"));shardH=atoi(getenv("ROW_PREFIX_DEPTH"));assert(shardM>0&&shardI>=0&&shardI<shardM&&shardH>0);}P=atoi(av[1]);Q=atoi(av[2]);D=atoi(av[3]);M=atoi(av[4]);assert(M==43&&D==7&&P>=9&&Q>=9&&P<=12&&Q<=12&&P*Q+1<128);if(argc==7){skip=atoi(av[5]);step=atoi(av[6]);}
+ if(const char*fn=getenv("M43_TARGETS")){targetMode=true;std::ifstream z(fn);assert(z.good());long long k;while(z>>k)targetIds.insert(k);assert(z.eof());}assert(!shardM);boundedCap=atoll(getenv("M43_CLASS_BUDGET")?getenv("M43_CLASS_BUDGET"):"2000");assert(boundedCap>0);prepscore(); int F=(1<<Q)-1;SUBMASK.assign(F+1,vector<vector<int>>(Q+1));legalBIT.resize(F+1);
+ for(int m=0;m<=F;m++){int u=m;while(true){SUBMASK[m][bc(u)].push_back(u);if(!u)break;u=(u-1)&m;}for(auto &z:SUBMASK[m])reverse(z.begin(),z.end());}
+ masks.resize(Q+1);revv.resize(1<<Q);cover.resize(1<<Q);
+ for(int x=1;x<=F;x++){int k=0,v=0;B z=0;for(int j=0;j<Q;j++){v=2*v+int(x>>j&1);for(int i=0;i<j;i++,k++)if((x>>i&1)&&(x>>j&1))z|=(B)1<<k;}cover[x]=z;revv[x]=v;masks[bc(x)].push_back(x);}need=cover[F];for(int j=0;j<Q;j++)pairIncident[j]=need^cover[F^(1<<j)];
+ vector<vector<int>>Ds,Es;vector<int>tmp;allseq(Ds,tmp,P,D,0);allseq(Es,tmp,Q,D,0);R.resize(P);C.resize(Q);sg.resize(P);siglookup.resize(1<<Q);
+ auto twice_score=[](int a){int hi=0;for(int k=0;k<=a;k++)hi=max(hi,2*k*(a-k)+k*(k-1)/2);return hi;};
+ for(auto a:Ds)for(auto b:Es){if(P==Q && a<b)continue;int u=0,v=0;for(int x:a)u+=twice_score(x);for(int x:b)v+=twice_score(x);
+  if(u<Q*(Q-1)||v<P*(P-1))continue;long long k=degcases++;if(k%step!=skip||(targetMode&&!targetIds.count(k)))continue;DegreeAudit audit(k,a,b);
+ if(count(a.begin(),a.end(),2)>P-8||count(b.begin(),b.end(),2)>Q-8)continue;d=a;e=b; if(P==Q && getenv("FLIP_DEGREE") && atoi(getenv("FLIP_DEGREE")))swap(d,e);
+  bool ok=true;
+  if((P>2*D-1 && count(a.begin(),a.end(),2)>0)||(P==2*D-1&&D>=3&&count(a.begin(),a.end(),2)>1))ok=false;
+  if((Q>2*D-1 && count(b.begin(),b.end(),2)>0)||(Q==2*D-1&&D>=3&&count(b.begin(),b.end(),2)>1))ok=false;
+  for(int x:a){int u=0;for(int j=0;j<x;j++)u+=b[j]-1;if(u<P-1)ok=false;}
+  for(int x:b){int u=0;for(int j=0;j<x;j++)u+=a[j]-1;if(u<Q-1)ok=false;}if(!ok)continue; if(getenv("COL_REVERSE") && atoi(getenv("COL_REVERSE")))reverse(e.begin(),e.end());
+  sixE=0;for(int j=0;j<Q;j++)if(e[j]==7)sixE|=1<<j;freeSlack.resize(F+1);legal.assign(Q+1,{});for(int x=0;x<=F;x++){siglookup[x]=(getenv("SIG_ASC") && atoi(getenv("SIG_ASC"))?-1:1)*sig(x);int u=0;for(int j=0;j<Q;j++)if(x>>j&1)u+=e[j]-1;freeSlack[x]=u-(P-1);if(u>=P-1 && !(bc(x)==2 && ((x & ~sixE)==0)))legal[bc(x)].push_back(x);}
+  fill(legalBIT.begin(),legalBIT.end(),0);for(auto const&L:legal)for(int x:L)legalBIT[x]=1;
+  int classRank[17];std::fill(classRank,classRank+17,99);const char*ord=getenv("ROW_CLASS_ORDER");
+ if(ord){for(int t=0;ord[t];t++){assert(ord[t]>='2'&&ord[t]<='7');int v=ord[t]-'0';assert(classRank[v]==99);classRank[v]=t;}for(int z:d)assert(classRank[z]!=99);}
+
+@NMF_END

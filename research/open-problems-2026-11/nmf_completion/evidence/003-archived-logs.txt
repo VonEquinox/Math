@@ -1,0 +1,2775 @@
+NMF plain-text source / data volume: archived-logs
+@NMF_TEXT	["anchor_minor_ratio_qa.log",0,167]
+PASS 2304 two-leaf partial data patterns; 2820 direct exact reconstructions; 202 genuinely incomparable residual pairs; 729 projective triples including zero entries.
+
+@NMF_END
+@NMF_TEXT	["anchored_single_compare.log",0,461]
+explicit arcs (0-based) ((1, 0), (2, 0), (0, 3), (0, 4), (6, 0), (1, 2), (3, 1), (4, 1), (5, 1), (1, 6), (3, 2), (2, 4), (2, 5), (6, 2), (4, 3), (3, 5), (6, 3), (5, 4), (4, 6), (5, 6)) seeded search trial 565
+PASS 128 ordered partitions by independent cycle-DFS; infeasible; all 20 arc-column deletions and anchor deletion yield explicit rational NMF2; full data observations 47
+PASS 180 nonconstant-anchor, mixed ratio, tied, rational exact-construction cases
+
+@NMF_END
+@NMF_TEXT	["audit_m43_final_11x9.log",0,876]
+790 55554433333 665555443 native-transpose 908 new nodes 4624464 old nodes 79543930
+3445 66444433333 666654433 native-transpose 2285 new nodes 2535826 old nodes 32638658
+296 55444444333 655555444 native-transpose 303 new nodes 5664879 old nodes 108388625
+320 55444444333 755555443 native-transpose 3903 new nodes 8564135 old nodes 40013616
+2264 65544433333 666554443 native-transpose 1523 new nodes 2514810 old nodes 129040576
+1966 65444443333 665555443 native-transpose 920 new nodes 11094445 old nodes 132940834
+1970 65444443333 666554443 native-transpose 1520 new nodes 17647806 old nodes 44044917
+PASS: same seven full words, new nodes 52646365 opposite-shore original unbounded nodes 566611156 zero shapes
+PASS last canonical #1966 another original tree in base orientation: 12506849 zero shapes
+PASS another transpose order for #1966: 1033133762 true nodes, zero shapes
+
+@NMF_END
+@NMF_TEXT	["bench_actual_critical43.log",0,1126]
+case 9x9 40 9x9_40_227_d4_m8 87 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 87 certified 0 asks 87 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+case 9x9 112 9x9_112_1541_d4_m8 756 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 756 certified 0 asks 756 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+case 9x9 113 9x9_113_1541_d4_m8 321 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 321 certified 0 asks 321 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+case 9x9 188 9x9_188_1541_d4_m8 46 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 46 certified 0 asks 46 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+case 10x9 1084 fresh 0 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 0 certified 0 asks 0 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+case 9x9 2585 fresh 0 new real-neighborhood proof 0 independently established by old NMF pipeline 0 masks 0 certified 0 asks 0 timeouts-return-unknown 0 reasons 0 0 0 0 0 0 0 0
+
+@NMF_END
+@NMF_TEXT	["bench_paid_matching43.log",0,5553]
+9x9_335_228_d4_m8 348 paid config (1, 1) proved, gain (17, 17) physical masks 348 proved 17 gives up 6 clauses 111224 paid single/pairs/triples 18123 0 0
+9x9_335_228_d4_m8 348 paid config (1, 2) proved, gain (342, 325) physical masks 348 proved 342 gives up 0 clauses 290838 paid single/pairs/triples 18123 38793 0
+9x9_335_228_d4_m8 348 paid config (1, 3) proved, gain (342, 0) physical masks 348 proved 342 gives up 0 clauses 290838 paid single/pairs/triples 18123 38793 0
+9x9_335_228_d4_m8 348 paid config (2, 3) proved, gain (348, 6) physical masks 348 proved 348 gives up 0 clauses 11946660 paid single/pairs/triples 18643 155674 1934741
+PASS full data independent original pipeline 9x9_335_228_d4_m8 348
+9x9_327_737_d4_m8 178 paid config (1, 1) proved, gain (0, 0) physical masks 178 proved 0 gives up 1 clauses 49221 paid single/pairs/triples 6648 0 0
+9x9_327_737_d4_m8 178 paid config (1, 2) proved, gain (175, 175) physical masks 178 proved 175 gives up 0 clauses 169288 paid single/pairs/triples 6648 24652 0
+9x9_327_737_d4_m8 178 paid config (1, 3) proved, gain (175, 0) physical masks 178 proved 175 gives up 0 clauses 169288 paid single/pairs/triples 6648 24652 0
+9x9_327_737_d4_m8 178 paid config (2, 3) proved, gain (178, 3) physical masks 178 proved 178 gives up 0 clauses 5963714 paid single/pairs/triples 6650 54057 980258
+PASS full data independent original pipeline 9x9_327_737_d4_m8 178
+9x9_718_537_d4_m8 84 paid config (1, 1) proved, gain (27, 27) physical masks 84 proved 27 gives up 0 clauses 31042 paid single/pairs/triples 6563 0 0
+9x9_718_537_d4_m8 84 paid config (1, 2) proved, gain (84, 57) physical masks 84 proved 84 gives up 0 clauses 58363 paid single/pairs/triples 6563 6967 0
+9x9_718_537_d4_m8 84 paid config (1, 3) proved, gain (84, 0) physical masks 84 proved 84 gives up 0 clauses 58363 paid single/pairs/triples 6563 6967 0
+9x9_718_537_d4_m8 84 paid config (2, 3) proved, gain (84, 0) physical masks 84 proved 84 gives up 0 clauses 2589994 paid single/pairs/triples 7431 73921 419348
+PASS full data independent original pipeline 9x9_718_537_d4_m8 84
+9x9_534_537_d4_m8 63 paid config (1, 1) proved, gain (6, 6) physical masks 63 proved 6 gives up 0 clauses 19827 paid single/pairs/triples 3529 0 0
+9x9_534_537_d4_m8 63 paid config (1, 2) proved, gain (63, 57) physical masks 63 proved 63 gives up 0 clauses 52084 paid single/pairs/triples 3529 7675 0
+9x9_534_537_d4_m8 63 paid config (1, 3) proved, gain (63, 0) physical masks 63 proved 63 gives up 0 clauses 52084 paid single/pairs/triples 3529 7675 0
+9x9_534_537_d4_m8 63 paid config (2, 3) proved, gain (63, 0) physical masks 63 proved 63 gives up 0 clauses 2025152 paid single/pairs/triples 3698 39245 342880
+PASS full data independent original pipeline 9x9_534_537_d4_m8 63
+9x9_713_537_d4_m8 57 paid config (1, 1) proved, gain (10, 10) physical masks 57 proved 10 gives up 0 clauses 20186 paid single/pairs/triples 3922 0 0
+9x9_713_537_d4_m8 57 paid config (1, 2) proved, gain (57, 47) physical masks 57 proved 57 gives up 0 clauses 42883 paid single/pairs/triples 3922 5698 0
+9x9_713_537_d4_m8 57 paid config (1, 3) proved, gain (57, 0) physical masks 57 proved 57 gives up 0 clauses 42883 paid single/pairs/triples 3922 5698 0
+9x9_713_537_d4_m8 57 paid config (2, 3) proved, gain (57, 0) physical masks 57 proved 57 gives up 0 clauses 1926901 paid single/pairs/triples 4324 42418 310239
+PASS full data independent original pipeline 9x9_713_537_d4_m8 57
+9x9_477_1738_d4_m8 51 paid config (1, 1) proved, gain (6, 6) physical masks 51 proved 6 gives up 2 clauses 18689 paid single/pairs/triples 3214 0 0
+9x9_477_1738_d4_m8 51 paid config (1, 2) proved, gain (51, 45) physical masks 51 proved 51 gives up 0 clauses 42230 paid single/pairs/triples 3214 5515 0
+9x9_477_1738_d4_m8 51 paid config (1, 3) proved, gain (51, 0) physical masks 51 proved 51 gives up 0 clauses 42230 paid single/pairs/triples 3214 5515 0
+9x9_477_1738_d4_m8 51 paid config (2, 3) proved, gain (51, 0) physical masks 51 proved 51 gives up 0 clauses 1797689 paid single/pairs/triples 3454 35948 262933
+PASS full data independent original pipeline 9x9_477_1738_d4_m8 51
+9x9_112_1541_d4_m8 756 paid config (1, 1) proved, gain (0, 0) physical masks 756 proved 0 gives up 8 clauses 340694 paid single/pairs/triples 40248 0 0
+9x9_112_1541_d4_m8 756 paid config (1, 2) proved, gain (740, 740) physical masks 756 proved 740 gives up 4 clauses 791719 paid single/pairs/triples 40248 92624 0
+9x9_112_1541_d4_m8 756 paid config (1, 3) proved, gain (740, 0) physical masks 756 proved 740 gives up 4 clauses 791719 paid single/pairs/triples 40248 92624 0
+9x9_112_1541_d4_m8 756 paid config (2, 3) proved, gain (755, 15) physical masks 756 proved 755 gives up 0 clauses 50078518 paid single/pairs/triples 40786 388358 4233986
+PASS full data independent original pipeline 9x9_112_1541_d4_m8 755
+9x9_113_1541_d4_m8 321 paid config (1, 1) proved, gain (0, 0) physical masks 321 proved 0 gives up 2 clauses 141581 paid single/pairs/triples 19732 0 0
+9x9_113_1541_d4_m8 321 paid config (1, 2) proved, gain (313, 313) physical masks 321 proved 313 gives up 0 clauses 297884 paid single/pairs/triples 19732 34147 0
+9x9_113_1541_d4_m8 321 paid config (1, 3) proved, gain (313, 0) physical masks 321 proved 313 gives up 0 clauses 297884 paid single/pairs/triples 19732 34147 0
+9x9_113_1541_d4_m8 321 paid config (2, 3) proved, gain (321, 8) physical masks 321 proved 321 gives up 0 clauses 17979335 paid single/pairs/triples 20099 175843 1720084
+PASS full data independent original pipeline 9x9_113_1541_d4_m8 321
+
+@NMF_END
+@NMF_TEXT	["bench_shared_critical43.log",0,2430]
+9x9_335_228_d4_m8 old raw full-shapes 348 base signed 0 simultaneous signed 15 strict extra via actual lower-star pullback 15 actual shapes 348 universally proved 15 critical stages 1320 bounded SAT nodes 5262 giveup-as-possible 0 reduced clauses 90537 transported XORs 12117
+example original column masks 178 356 424 464 59 481 334 220 471
+9x9_327_737_d4_m8 old raw full-shapes 178 base signed 0 simultaneous signed 0 strict extra via actual lower-star pullback 0 actual shapes 178 universally proved 0 critical stages 488 bounded SAT nodes 2821 giveup-as-possible 0 reduced clauses 46224 transported XORs 4731
+9x9_718_537_d4_m8 old raw full-shapes 84 base signed 0 simultaneous signed 3 strict extra via actual lower-star pullback 3 actual shapes 84 universally proved 3 critical stages 300 bounded SAT nodes 993 giveup-as-possible 0 reduced clauses 22171 transported XORs 3447
+example original column masks 336 448 420 184 482 119 489 350 414
+9x9_534_537_d4_m8 old raw full-shapes 63 base signed 0 simultaneous signed 2 strict extra via actual lower-star pullback 2 actual shapes 63 universally proved 2 critical stages 227 bounded SAT nodes 933 giveup-as-possible 0 reduced clauses 17128 transported XORs 2425
+example original column masks 392 344 480 110 342 434 436 411 237
+9x9_713_537_d4_m8 old raw full-shapes 57 base signed 0 simultaneous signed 0 strict extra via actual lower-star pullback 0 actual shapes 57 universally proved 0 critical stages 178 bounded SAT nodes 776 giveup-as-possible 0 reduced clauses 15225 transported XORs 1962
+9x9_477_1738_d4_m8 old raw full-shapes 51 base signed 0 simultaneous signed 6 strict extra via actual lower-star pullback 6 actual shapes 51 universally proved 6 critical stages 105 bounded SAT nodes 1105 giveup-as-possible 1 reduced clauses 13811 transported XORs 1424
+example original column masks 224 344 424 464 309 206 310 235 478
+9x9_112_1541_d4_m8 old raw full-shapes 756 base signed 0 simultaneous signed 0 strict extra via actual lower-star pullback 0 actual shapes 756 universally proved 0 critical stages 756 bounded SAT nodes 21202 giveup-as-possible 0 reduced clauses 217810 transported XORs 6418
+9x9_113_1541_d4_m8 old raw full-shapes 321 base signed 0 simultaneous signed 0 strict extra via actual lower-star pullback 0 actual shapes 321 universally proved 0 critical stages 321 bounded SAT nodes 8090 giveup-as-possible 0 reduced clauses 85862 transported XORs 3391
+
+@NMF_END
+@NMF_TEXT	["build_chargedcover43_native.log",0,145]
+chargedcover43 bb3a09e969b674940189acb58e912fe6f8bd2a72b0a8c54dde473477bd151722 67ad2baff75dc6a7868acfecdb9ce66e6d87c1c45916c86a9da14feda2a62ec1
+
+@NMF_END
+@NMF_TEXT	["build_doublehub43_native.log",0,142]
+doublehub43 0e19d36976c13c9b54e995e84b77cb0668d22d2fcf67a41c9db4aabe890a8e52 0c98ecbfc51e8bf8a871838397f2bca67cd1a88b2b630c6d3b584344f0f4eed8
+
+@NMF_END
+@NMF_TEXT	["build_hyphub43_native.log",0,139]
+hyphub43 de42f401de75e498a8ef55810165138badc535b99fade8d2ce30f1093cd36452 5424e760ac4456d48b79e033cd9e70fd8e6ecc60f05c0c156c1caf6eda9458a3
+
+@NMF_END
+@NMF_TEXT	["build_private_payer43_native.log",0,142]
+privpayer43 7d57bde57cbf5a148723d3e65ee90876603fb876b4e3fe6165d31a6f3cffb004 8e07bac556b86a8af533547798a5ee9ec65e0b0c168abb217f30fa6149ec4885
+
+@NMF_END
+@NMF_TEXT	["cactus14_exact.log",0,130]
+PASS 14 binary original observations; explicit four-term factors; all 117649 three-coordinate nonempty row-support masks excluded
+
+@NMF_END
+@NMF_TEXT	["case7_groups.log",0,81]
+shapes 171 xor-signs 14849933312 tree nodes 203 propagated complete 0 terminal 0
+
+@NMF_END
+@NMF_TEXT	["cayley_mark_equality.log",0,278]
+2 2 8 (None, 1, 1)
+2 3 11 (None, 0, 0)
+3 2 11 (None, 1, 2)
+3 3 15 (None, 3, 8)
+3 4 19 (None, 1, 2)
+4 3 19 (None, 2, 3)
+4 4 24 (None, 23, 32)
+4 5 29 (None, 2, 3)
+5 3 23 (None, 28, 35)
+5 4 29 (None, 36, 51)
+5 5 35 (None, 65, 110)
+6 5 41 (None, 440, 594)
+6 6 48 (None, 2499, 3341)
+
+@NMF_END
+@NMF_TEXT	["certify_shared_removed43.log",0,382]
+10x9_7653.words side,S,shared,spare= ('row', (0, 1, 2, 3, 4, 6), [0, 1, 2, 3], 0) columns [423, 603, 760, 220, 804, 904, 912, 864, 960]
+10x9_7653.words side,S,shared,spare= ('row', (0, 1, 2, 3, 4, 6), [0, 1, 2, 3], 0) columns [679, 347, 732, 248, 804, 904, 912, 864, 960]
+PASS two canonical whole shapes removed; explicit magnitude-independent rank-eight witness for every signing.
+
+@NMF_END
+@NMF_TEXT	["check_forest14_cert.log",0,135]
+PASS: 3969 nonempty side-pairs, 11 maximal supplies, 4 minimal layer covers, cost>=7/2; 2 layer requests packed into 7 labels exactly.
+
+@NMF_END
+@NMF_TEXT	["complex_budget_partitions.log",0,343]
+PASS scalar activation histories + full exact partition frontier 50068
+PASS all ternary 3x3 observations and both ranks [39366, 21160]
+PASS actual block-sharp data, proof-based rank and closure failure 468
+PASS exact Gaussian-rational factors on adversarial-format and random allowed data 120 actual observations 684 maximum activated width 2
+
+@NMF_END
+@NMF_TEXT	["core9_stats.log",0,81]
+3+ chain/leaf core tests: 692 total, 0 no extra star, 0 one extra star, 692 left
+
+@NMF_END
+@NMF_TEXT	["coupled43_lazy_probe.log",0,250]
+9 9 visits 188129 leaves 0 paritysurvivorleaves 0 parityorbits 0 PAIRCORE-prunes 1521 ORDER4-prunes 9185 disj5reject 727 disj5inferred 20225 coupled-pruned 12066 coupled-tested 40035 coupled-open 2839 prefix seen 0 visited 0 id 0 mod 0 degcases 4851
+
+@NMF_END
+@NMF_TEXT	["cyclic_source_balanced.log",0,885]
+PASS 15 rows 7 obs/column; triangular real lower 4 single closed-form integer factors upper 13 entries 105
+PASS 35 rows 11 obs/column; triangular real lower 6 single closed-form integer factors upper 19 entries 385
+PASS 63 rows 15 obs/column; triangular real lower 8 single closed-form integer factors upper 25 entries 945
+PASS 143 rows 23 obs/column; triangular real lower 12 single closed-form integer factors upper 37 entries 3289
+PASS 255 rows 31 obs/column; triangular real lower 16 single closed-form integer factors upper 49 entries 7905
+PASS 575 rows 47 obs/column; triangular real lower 24 single closed-form integer factors upper 73 entries 27025
+PASS 1023 rows 63 obs/column; triangular real lower 32 single closed-form integer factors upper 97 entries 64449
+PASS 1763 rows 83 obs/column; triangular real lower 42 single closed-form integer factors upper 127 entries 146329
+
+@NMF_END
+@NMF_TEXT	["cyclic_source_capacity.log",0,486]
+PASS exact free-source saturation (every target row and column checked) 144 circulants; 15912 target cones
+PASS positive-rational two-budget dual after exact zero rejection 120 circulants, 15060 target cones; alphabet {0,1/3,1}.
+d 7 both-original-cones lower 15 upper 19
+d 8 both-original-cones lower 19 upper 24
+d 9 both-original-cones lower 24 upper 29
+d 12 both-original-cones lower 41 upper 48
+d 16 both-original-cones lower 71 upper 80
+d 20 both-original-cones lower 109 upper 120
+
+@NMF_END
+@NMF_TEXT	["cyclic_source_rank_upper.log",0,1212]
+PASS t,z 3 3 n,d 15 7 matching color counts [5, 5] actual rank upper 18 proved estimate 34 observed integer products checked 105
+PASS t,z 4 4 n,d 24 9 matching color counts [6, 6] actual rank upper 22 proved estimate 44 observed integer products checked 216
+PASS t,z 5 5 n,d 35 11 matching color counts [7, 7] actual rank upper 26 proved estimate 54 observed integer products checked 385
+PASS t,z 7 7 n,d 63 15 matching color counts [9, 9] actual rank upper 34 proved estimate 74 observed integer products checked 945
+PASS t,z 11 11 n,d 143 23 matching color counts [13, 13] actual rank upper 50 proved estimate 114 observed integer products checked 3289
+PASS t,z 15 15 n,d 255 31 matching color counts [17, 17] actual rank upper 66 proved estimate 154 observed integer products checked 7905
+PASS t,z 22 25 n,d 597 48 matching color counts [48, 48] actual rank upper 142 proved estimate 236 observed integer products checked 28656
+PASS t,z 31 31 n,d 1023 63 matching color counts [33, 33] actual rank upper 130 proved estimate 314 observed integer products checked 64449
+PASS t,z 41 42 n,d 1805 84 matching color counts [43, 43] actual rank upper 170 proved estimate 418 observed integer products checked 151620
+
+@NMF_END
+@NMF_TEXT	["doubly_small_gap.log",0,737]
+t 2 rows 185 cols 260 observations 775 maxdeg 5 3 floor(log2(1/witness_error)) 32 binary exponent expected 4 wrong entries 1
+t 4 rows 257 cols 362 observations 1079 maxdeg 5 3 floor(log2(1/witness_error)) 43 binary exponent expected 16 wrong entries 1
+t 8 rows 389 cols 550 observations 1639 maxdeg 5 3 floor(log2(1/witness_error)) 283 binary exponent expected 256 wrong entries 1
+t 12 rows 509 cols 722 observations 2151 maxdeg 5 3 floor(log2(1/witness_error)) 4123 binary exponent expected 4096 wrong entries 1
+t 16 rows 629 cols 894 observations 2663 maxdeg 5 3 floor(log2(1/witness_error)) 65563 binary exponent expected 65536 wrong entries 1
+PASS: one fixed near-one alphabet of 27 rational values independent of t, including t=16.
+
+@NMF_END
+@NMF_TEXT	["elementary_range_replay_0947.log",0,878]
+r 16 K>= 94 not excluded at next budget: [(18, 18), (18, 19)]
+r 17 K>= 101 not excluded at next budget: [(19, 19)]
+r 18 K>= 108 not excluded at next budget: [(20, 20)]
+r 19 K>= 116 not excluded at next budget: [(21, 21), (21, 22), (22, 22)]
+r 20 K>= 124 not excluded at next budget: [(22, 22)]
+r 21 K>= 132 not excluded at next budget: [(23, 23)]
+r 22 K>= 140 not excluded at next budget: [(24, 24)]
+r 23 K>= 148 not excluded at next budget: [(25, 25)]
+r 24 K>= 157 not excluded at next budget: [(26, 26)]
+r 25 K>= 166 not excluded at next budget: [(27, 27)]
+r 26 K>= 175 not excluded at next budget: [(28, 28)]
+r 27 K>= 184 not excluded at next budget: [(29, 29)]
+r 28 K>= 193 not excluded at next budget: [(30, 30)]
+r 29 K>= 202 not excluded at next budget: [(31, 31)]
+r 30 K>= 212 not excluded at next budget: [(32, 32)]
+PASS independent elementary exact-degree bound 16..30
+
+@NMF_END
+@NMF_TEXT	["five_forest_table.log",0,284]
+label templates after axis symmetry 45630 distinct strict/weak pairs 45630
+rich count 1 orbits 2 certified 2 labelled good 15
+rich count 2 orbits 7 certified 4 labelled good 85
+rich count 3 orbits 22 certified 7 labelled good 215
+rich count 4 orbits 69 certified 11 labelled good 485
+
+@NMF_END
+@NMF_TEXT	["five_rational_replay.log",0,314]
+label templates after axis symmetry 45630 distinct strict/weak pairs 45630
+PASS real rational factor multiplications: 900 five-row inputs, 30600 columns, 64800 specified entries; rich types [(7, 7, 11, 11), (7, 11, 19, 28), (7, 7, 7, 11), (7, 11, 11, 28)] pivot histogram {0: 611, 1: 262, 2: 27} max power T=2^ 12
+
+@NMF_END
+@NMF_TEXT	["five_wide_suffix.log",0,154]
+all ordered chain-deletion representatives after normalized incomparable columns 63905; all-five weak-layer failures incl duplicates 4; labelled unique 4
+
+@NMF_END
+@NMF_TEXT	["five_wide_tail_audit.log",0,234]
+PASS all critical signatures: [(7, 5, 3, 4, 2, 3), (6, 4, 3, 3, 2, 3), (7, 5, 0, 7, 2, 0), (6, 4, 0, 6, 2, 0)] (bulk,axes,zero,positive,layer,inner); checked all 220 wide entries and 220 independent binary row-pair private-axis tests
+
+@NMF_END
+@NMF_TEXT	["fiveforest_case9.log",0,72]
+6 tested, 0 remaining without peel, 0 remaining after one optional peel
+
+@NMF_END
+@NMF_TEXT	["fiveforest_hard.log",0,74]
+83 tested, 11 remaining without peel, 8 remaining after one optional peel
+
+@NMF_END
+@NMF_TEXT	["fixed_wide_rational_qc.log",0,265]
+PASS fixed-wide rational construction: 359 whole wide matrices including every s=3,h=4 dense split; 267108 positive/zero pair interpolation tests; {'row stars': 96, 'sparse rows': 43, 'dense+layer2': 25, 'dense+layer3': 92, 'dense+layer4': 50, 'sparse height': 53}
+
+@NMF_END
+@NMF_TEXT	["forest4_table.log",0,672]
+weak labels 149 two-mask families 152118
+projected pair states 4540
+sign-universal seed antichain (0,) 7 7
+FOREST4 (0,) 549
+sign-universal seed antichain (0, 0) 28 13
+FOREST4 (0, 0) 521
+sign-universal seed antichain (0, 1) 49 49
+FOREST4 (0, 1) 245
+sign-universal seed antichain (0, 0, 0) 74 1
+FOREST4 (0, 0, 0) 513
+sign-universal seed antichain (0, 0, 1) 193 76
+FOREST4 (0, 0, 1) 243
+FOREST4 (0, 1, 2) 0
+sign-universal seed antichain (0, 0, 0, 0) 101 1
+FOREST4 (0, 0, 0, 0) 513
+sign-universal seed antichain (0, 0, 0, 1) 456 1
+FOREST4 (0, 0, 0, 1) 243
+sign-universal seed antichain (0, 0, 1, 1) 663 1
+FOREST4 (0, 0, 1, 1) 243
+FOREST4 (0, 0, 1, 2) 0
+FOREST4 (0, 1, 2, 3) 0
+
+@NMF_END
+@NMF_TEXT	["forest_component_lp14.log",0,582]
+slots/rectangle palettes/local minimal covers: [1, 2, 3, 4, 5, 8, 16, 32, 64] 11 4
+exact optimum 7/2
+layer types [(Fraction(1, 2), (2, 5, 8, 16, 32, 64)), (Fraction(1, 2), (3, 4, 8, 16, 32, 64))]
+global label classes [(Fraction(1, 2), (2, 32)), (Fraction(1, 2), (3,)), (Fraction(1, 2), (4, 16)), (Fraction(1, 2), (5,)), (Fraction(1, 2), (8, 32)), (Fraction(1, 2), (8, 64)), (Fraction(1, 2), (16, 64))]
+dual {1: Fraction(1, 1), 2: Fraction(1, 2), 3: Fraction(1, 1), 4: Fraction(1, 2), 5: Fraction(1, 1), 8: Fraction(1, 2), 16: Fraction(1, 2), 32: Fraction(1, 2), 64: Fraction(1, 2)}
+
+@NMF_END
+@NMF_TEXT	["forest_joint_hall.log",0,162]
+PASS all labeled positive-edge trees n<=5, all ternary single-column demands 31764 feasible 21141
+PASS independent integral circulations on 3500 weighted forests
+
+@NMF_END
+@NMF_TEXT	["four_wide_sign.log",0,102]
+all 3268760 incomparable nonzero col patterns 1055944 hard orbits 0 exact blind antichains 0 failed 0
+
+@NMF_END
+@NMF_TEXT	["high_girth_two_cells.log",0,210]
+PASS independently measured co-observation girth >=4,7,10; exact factors criterion equals brute NAE in 24 YES and 15 NO cases; no duplicated row pair, maximum row degree 3, all columns have exactly two entries
+
+@NMF_END
+@NMF_TEXT	["joint_pivot_gordan.log",0,357]
+PASS two_by_three impossible proof nodes 13 searched 13
+PASS all_nine possible proof nodes 1 searched 10
+PASS missing_corner impossible proof nodes 42 searched 42
+PASS zero_already_blocks possible proof nodes 1 searched 1
+PASS unblockable impossible proof nodes 1 searched 0
+PASS independent 3500 exact 2D systems against exhaustive integer cone directions
+
+@NMF_END
+@NMF_TEXT	["last112_forest_protocol.log",0,337]
+facts 43 seed verified partition clauses 4093 restored 0
+step 0 literal positive model 5304542192411 new partitions [(0, 16, 0, (1, 2, 16, 32, 64, 140, 256)), (0, 32, 0, (1, 2, 16, 32, 64, 128, 268))] seconds 0.049
+PASS UNSAT, complete finite forest protocol proof of this original mask 2 additional partitions 4095 clauses 406104 chars
+
+@NMF_END
+@NMF_TEXT	["lin2_9c3_col.log",0,49]
+all-shape conflict coloring: 382/382 remainder 0
+
+@NMF_END
+@NMF_TEXT	["lin2_9c3_gen.log",0,229]
+9 9 visits 239441 leaves 779 paritysurvivorleaves 779 parityorbits 382 PAIRCORE-prunes 56 ORDER4-prunes 5493 lin2-calls 180489 lin2-reject 667 lin2-units 6909 lin2-binary 298269 disj5reject 3640 disj5inferred 111440 degcases 465
+
+@NMF_END
+@NMF_TEXT	["long_chain_exact.log",0,129]
+PASS all finite sign/boundary-support combinations, rational witnesses checked: 32384 separate necessary boundary failures: 3968
+
+@NMF_END
+@NMF_TEXT	["m43_kernel36_check.log",0,229]
+10x10 10x10 3 3 excluded 0; TOTAL 3 3 excluded 0 excluded raw IDs []
+10x9 10x9 1291 1291 excluded 0; TOTAL 1291 1291 excluded 0 excluded raw IDs []
+9x9 9x9 762 762 excluded 0; TOTAL 762 762 excluded 0 excluded raw IDs []
+TOTAL 0
+
+@NMF_END
+@NMF_TEXT	["m43_marked_joint_check.log",0,239]
+10x10 10x10 3 3 removed 0; TOTAL 3 3 removed 0 excluded raw IDs []
+10x9 10x9 1291 1291 removed 0; TOTAL 1291 1291 removed 0 excluded raw IDs []
+9x9 9x9 762 762 removed 0; TOTAL 762 762 removed 0 excluded raw IDs []
+TOTAL excl still-open 0
+
+@NMF_END
+@NMF_TEXT	["m44_deleted_stacks.log",0,348]
+9 9 10585 10585 10585 delta 0
+9 10 27423 27423 27370 delta 53
+9 11 26107 26107 25740 delta 367
+9 12 16932 16932 14413 delta 2519
+10 10 17259 17259 17208 delta 51
+10 11 30546 30546 29518 delta 1028
+10 12 5499 5499 5245 delta 254
+11 11 10193 10193 9240 delta 953
+TOTAL before 144544 after stack 144544 after distinguished degrees 139319 dimensions 8
+
+@NMF_END
+@NMF_TEXT	["m44_highrow_score.log",0,379]
+9 9 10585 10585 removed 0
+9 10 27423 27423 removed 0
+9 11 26107 26107 removed 0
+9 12 17808 16932 removed 876
+9 13 455 0 removed 455
+10 10 17259 17259 removed 0
+10 11 30546 30546 removed 0
+10 12 10702 5499 removed 5203
+10 13 0 0 removed 0
+11 11 11562 10193 removed 1369
+11 12 792 0 removed 792
+11 13 0 0 removed 0
+12 12 0 0 removed 0
+TOTAL 153239 144544 removed 8695 dimensions 8
+
+@NMF_END
+@NMF_TEXT	["m44_marked_joint.log",0,247]
+9x9 10585 10585 removed 0
+9x10 27370 27370 removed 0
+9x11 25740 25740 removed 0
+9x12 14413 14395 removed 18
+10x10 17208 17208 removed 0
+10x11 29518 29518 removed 0
+10x12 5245 5245 removed 0
+11x11 9240 9240 removed 0
+TOTAL 139319 139301 removed 18
+
+@NMF_END
+@NMF_TEXT	["m44_preliminary_dimensions.log",0,502]
+9x9 25878 contains degree 8: 21507
+9x10 63343 contains degree 8: 50331
+9x11 62091 contains degree 8: 47624
+9x12 48040 contains degree 8: 37510
+9x13 9588 contains degree 8: 9112
+10x10 37824 contains degree 8: 28517
+10x11 70396 contains degree 8: 51446
+10x12 36796 contains degree 8: 30340
+10x13 1683 contains degree 8: 1683
+11x11 29814 contains degree 8: 21698
+11x12 11147 contains degree 8: 10247
+11x13 66 contains degree 8: 66
+12x12 153 contains degree 8: 152
+TOTAL after initial raw structure 396819
+
+@NMF_END
+@NMF_TEXT	["m44_starstack.log",0,341]
+9 9 25878 10585 7957
+9 10 63343 27423 19502
+9 11 62091 26107 17670
+9 12 48040 17808 12370
+9 13 9588 455 455
+10 10 37824 17259 11537
+10 11 70396 30546 19630
+10 12 36796 10702 8569
+10 13 1683 0 0
+11 11 29814 11562 7507
+11 12 11147 792 792
+11 13 66 0 0
+12 12 153 0 0
+TOTAL 396819 153239 removed 243580 remaining dimensions 10 thin alone 159011
+
+@NMF_END
+@NMF_TEXT	["m44_thin_star_budget.log",0,325]
+9 9 25878 11476 8848
+9 10 63343 28863 20942
+9 11 62091 27203 18766
+9 12 48040 18660 13222
+9 13 9588 1009 1009
+10 10 37824 17628 11906
+10 11 70396 30878 19962
+10 12 36796 10940 8807
+10 13 1683 0 0
+11 11 29814 11562 7507
+11 12 11147 792 792
+11 13 66 0 0
+12 12 153 0 0
+TOTAL 396819 159011 removed 237808 remaining dimensions 10
+
+@NMF_END
+@NMF_TEXT	["marked_pair_r8_43.log",0,94]
+9x9 748 748 excluded 0
+10x9 1219 1219 excluded 0
+TOTAL 1967 1967 excluded 0
+
+excluded keys []
+
+@NMF_END
+@NMF_TEXT	["marked_pair_r9_48.log",0,1248]
+10x10 3 3 excluded 0
+10x11 8 8 excluded 0
+10x12 14 0 excluded 14
+11x11 10 10 excluded 0
+TOTAL 35 21 excluded 14
+
+excluded keys [(10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 4, 4, 4, 4, 4, 4, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 4, 4, 3, 3, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 4, 4), (5, 5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 4, 4, 4, 4, 4, 4, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 4, 4, 3, 3, 3, 3, 3)), (10, 12, (5, 5, 5, 5, 5, 5, 5, 5, 5, 3), (5, 5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3))]
+
+@NMF_END
+@NMF_TEXT	["matching_deficit4_replay.log",0,337]
+matching 4 shape-combos/literal hardest-family audits [45, 204057]
+matching 5 shape-combos/literal hardest-family audits [50, 690761]
+matching 6 shape-combos/literal hardest-family audits [21, 956737]
+matching 7 shape-combos/literal hardest-family audits [4, 674749]
+four Ls 5 (30856, 56, 58)
+four Ls 6 (406, 28, 12)
+four Ls 7 (0, 0, 1)
+
+@NMF_END
+@NMF_TEXT	["nmf_rank9_halfhour_clock.log",0,0]
+
+@NMF_END
+@NMF_TEXT	["nmf_recovery_native_1227.log",0,142]
+ready durable binary r8_43post
+ready durable binary sig8groups
+ready durable binary r8_43gen_fanwindow
+ready durable binary r8_43gen_exterior
+
+@NMF_END
+@NMF_TEXT	["nmf_recovery_ready_1227.log",0,79]
+two frontiers x two genuine engines submitted 2026-11-29 04:28:38.410823+00:00
+
+@NMF_END
+@NMF_TEXT	["nmf_restore_1227.log",0,94]
+PASS offline archive/manifest SHA verification 126 capsules, 36512 incremental files restored
+
+@NMF_END
+@NMF_TEXT	["one_reference_border.log",0,435]
+PASS: 1074 strictly positive-observation diamond endpoints, all 26 data and 48 completed cells checked using fractions.
+PASS 24 exact LP orders at cap, 24 below; locked delta 1/64
+PASS 24 exact LP orders at cap, 24 below; locked delta 1/83
+PASS 24 exact LP orders at cap, 24 below; locked delta 1/100
+PASS 24 exact LP orders at cap, 24 below; locked delta 1/133
+raw soft δ 1/64 at sat below unsat
+raw soft δ 1/100 at sat below unsat
+
+@NMF_END
+@NMF_TEXT	["one_reference_contrast.log",0,297]
+PASS all 1024 labelled simple graphs on 5 vertices at six exact rational contrasts; 6144 feasibility comparisons, 51820 two-observation rational rows matched, 582 critical rank-two instances with hidden zero; chain capacities [('6/5', 8), ('3/2', 4), ('8/5', 4), ('17/10', 3), ('2', 3), ('3', 2)]
+
+@NMF_END
+@NMF_TEXT	["one_reference_soft_chain.log",0,159]
+PASS 320 SAT, 160 UNSAT exact rational linear feasibility comparisons, plus 160 explicit chains; t=2..21 including critical and strict neighboring slab minima
+
+@NMF_END
+@NMF_TEXT	["one_wide_column_verify.log",0,159]
+PASS universal integer layer placement for r=2..12; explicit rational row+column fits 404 cases and 4261 pairs, including all-zero and sparse special columns.
+
+@NMF_END
+@NMF_TEXT	["order4hard.log",0,63]
+692 all input 644 after no star 410 after optional single star
+
+@NMF_END
+@NMF_TEXT	["ordered4table_final.log",0,286]
+distinct templates 13576 undominated 106
+triple pattern () universal 706/729
+triple pattern (0,) universal 530/729
+triple pattern (0, 0, 0, 0, 0, 0, 0) universal 513/729
+triple pattern (0, 1) universal 243/729
+triple pattern (0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1) universal 243/729
+
+@NMF_END
+@NMF_TEXT	["pair_rank5_194.log",0,236]
+initial {'trial': 736281, 'triangle-pair-match': 23930, 'at-least-five-allowed': 1650} ; distinct remaining allowed pools CacheInfo(hits=880, misses=770, maxsize=None, currsize=770) ; 0 embeddings of the 11 directed rows in nonempty B5
+
+@NMF_END
+@NMF_TEXT	["pair_threshold4_replay.log",0,396]
+Direct rank4 injection search prefix counts [1, 15, 160, 768, 3108, 4752, 4056, 0]
+Independent all unordered support families (Counter({'too-many-comparabilities': 6343, 'disjoint-same-stars': 60}), Counter({'alternating4+edge': 24, 'alternating6': 8}))
+PASS: 28 binary pair columns cannot fit rank 4; all <=27 pair columns fit by 7-vertex Sperner-layer argument; threshold in observed cells 55.
+
+@NMF_END
+@NMF_TEXT	["paircore_case3_col.log",0,51]
+all-shape conflict coloring: 1108/1108 remainder 0
+
+@NMF_END
+@NMF_TEXT	["paircore_case3_gen.log",0,121]
+9 9 visits 243633 leaves 2236 paritysurvivorleaves 2236 parityorbits 1108 PAIRCORE-prunes 56 TETRA-prunes 0 degcases 465
+
+@NMF_END
+@NMF_TEXT	["parallel_star_independent_0949.log",0,508]
+16 94 [(18, 18)]
+17 101 [(19, 19)]
+18 109 [(20, 20)]
+19 117 [(21, 21)]
+20 125 [(22, 22)]
+21 133 [(23, 23)]
+22 142 [(24, 24)]
+23 151 [(25, 25)]
+24 160 [(26, 26)]
+25 169 [(27, 27)]
+26 178 [(28, 28)]
+27 187 [(29, 29)]
+28 197 [(30, 30)]
+29 207 [(31, 31)]
+30 217 [(32, 32)]
+31 227 [(33, 33)]
+32 237 [(34, 34)]
+33 247 [(35, 35)]
+34 258 [(36, 36)]
+35 269 [(37, 37)]
+36 280 [(38, 38)]
+37 291 [(39, 39)]
+38 302 [(40, 40)]
+39 313 [(41, 41)]
+40 325 [(42, 42)]
+PASS multiplicity DP for whole lower-bound sequence 16..40
+
+@NMF_END
+@NMF_TEXT	["parallel_star_range_0948.log",0,1264]
+r 16 K>= 94 remaining at 95 [(18, 18)]
+r 17 K>= 101 remaining at 102 [(19, 19)]
+r 18 K>= 109 remaining at 110 [(20, 20)]
+r 19 K>= 117 remaining at 118 [(21, 21)]
+r 20 K>= 125 remaining at 126 [(22, 22)]
+r 21 K>= 133 remaining at 134 [(23, 23)]
+r 22 K>= 142 remaining at 143 [(24, 24)]
+r 23 K>= 151 remaining at 152 [(25, 25)]
+r 24 K>= 160 remaining at 161 [(26, 26)]
+r 25 K>= 169 remaining at 170 [(27, 27)]
+r 26 K>= 178 remaining at 179 [(28, 28)]
+r 27 K>= 187 remaining at 188 [(29, 29)]
+r 28 K>= 197 remaining at 198 [(30, 30)]
+r 29 K>= 207 remaining at 208 [(31, 31)]
+r 30 K>= 217 remaining at 218 [(32, 32)]
+r 31 K>= 227 remaining at 228 [(33, 33)]
+r 32 K>= 237 remaining at 238 [(34, 34)]
+r 33 K>= 247 remaining at 248 [(35, 35)]
+r 34 K>= 258 remaining at 259 [(36, 36)]
+r 35 K>= 269 remaining at 270 [(37, 37)]
+r 36 K>= 280 remaining at 281 [(38, 38)]
+r 37 K>= 291 remaining at 292 [(39, 39)]
+r 38 K>= 302 remaining at 303 [(40, 40)]
+r 39 K>= 313 remaining at 314 [(41, 41)]
+r 40 K>= 325 remaining at 326 [(42, 42)]
+PASS family of simultaneous parallel-star lower bounds: [0, 2, 5, 9, 14, 20, 27, 35, 42, 48, 54, 60, 66, 73, 80, 87, 94, 101, 109, 117, 125, 133, 142, 151, 160, 169, 178, 187, 197, 207, 217, 227, 237, 247, 258, 269, 280, 291, 302, 313, 325]
+
+@NMF_END
+@NMF_TEXT	["partial_full_psd_helly.log",0,320]
+PASS all binary/hole matrices [tested, explicit Eisenstein singular fit, observed triangular full-rank witness] [20412, 19554, 858] sharp adversarial masks 64
+PASS rational-amplitude cone maximum-support vs enumeration [tested, feasible, Helly obstructions] [300, 163, 137] longest cascade 2 largest irreducible minor 4
+
+@NMF_END
+@NMF_TEXT	["positive13_final.log",0,841]
+rank 13 budget 103 profiles 0 {}
+rank 13 budget 104 profiles 0 {}
+rank 13 budget 105 profiles 0 {}
+rank 13 budget 106 profiles 0 {}
+rank 13 budget 107 profiles 0 {}
+rank 13 budget 108 profiles 0 {}
+rank 13 budget 109 profiles 0 {}
+rank 13 budget 110 profiles 0 {}
+rank 13 budget 111 profiles 0 {}
+rank 13 budget 112 profiles 0 {}
+rank 13 budget 113 profiles 0 {}
+rank 13 budget 114 profiles 0 {}
+rank 13 budget 115 profiles 0 {}
+rank 13 budget 116 profiles 0 {}
+rank 13 budget 117 profiles 39431 {'overlap': 1076, 'cut': 2968, 'nonfaces': 76, 'leaf': 17134, 'capacity': 1, 'sparse-d2': 8, 'components': 4, 'small': 18153, 'sparse-orders': 3, 'pivot-merge': 8}
+summary 13 39431 {'overlap': 1076, 'cut': 2968, 'nonfaces': 76, 'leaf': 17134, 'capacity': 1, 'sparse-d2': 8, 'components': 4, 'small': 18153, 'sparse-orders': 3, 'pivot-merge': 8}
+
+@NMF_END
+@NMF_TEXT	["positive14.log",0,973]
+rank 14 budget 118 profiles 0 {}
+rank 14 budget 119 profiles 0 {}
+rank 14 budget 120 profiles 0 {}
+rank 14 budget 121 profiles 0 {}
+rank 14 budget 122 profiles 0 {}
+rank 14 budget 123 profiles 0 {}
+rank 14 budget 124 profiles 0 {}
+rank 14 budget 125 profiles 0 {}
+rank 14 budget 126 profiles 0 {}
+rank 14 budget 127 profiles 0 {}
+rank 14 budget 128 profiles 0 {}
+rank 14 budget 129 profiles 0 {}
+rank 14 budget 130 profiles 0 {}
+rank 14 budget 131 profiles 0 {}
+rank 14 budget 132 profiles 8 {'overlap': 3, 'cut': 4, 'unresolved': 1}
+rank 14 budget 133 profiles 308969 {'overlap': 22001, 'cut': 88936, 'nonfaces': 876, 'capacity': 32, 'leaf': 89989, 'components': 11, 'sparse-d2': 29, 'small': 106820, 'sparse-orders': 14, 'unresolved': 110, 'pivot-merge': 151}
+summary 14 308977 {'overlap': 22004, 'cut': 88940, 'unresolved': 111, 'nonfaces': 876, 'capacity': 32, 'leaf': 89989, 'components': 11, 'sparse-d2': 29, 'small': 106820, 'sparse-orders': 14, 'pivot-merge': 151}
+
+@NMF_END
+@NMF_TEXT	["positive14_closed.log",0,117]
+totals 111 first stage {} new [((132, 'aggregate'), 1), ((133, 'aggregate'), 99), ((133, 'local'), 11)] unresolved 0
+
+@NMF_END
+@NMF_TEXT	["positive14_full.log",0,840]
+budget 118 profiles 0 residuals 0
+budget 119 profiles 0 residuals 0
+budget 120 profiles 0 residuals 0
+budget 121 profiles 0 residuals 0
+budget 122 profiles 0 residuals 0
+budget 123 profiles 0 residuals 0
+budget 124 profiles 0 residuals 0
+budget 125 profiles 0 residuals 0
+budget 126 profiles 0 residuals 0
+budget 127 profiles 0 residuals 0
+budget 128 profiles 0 residuals 0
+budget 129 profiles 0 residuals 0
+budget 130 profiles 0 residuals 0
+budget 131 profiles 0 residuals 0
+budget 132 profiles 8 residuals 0
+budget 133 profiles 308969 residuals 0
+totals 308977 first stage {'overlap': 22004, 'cut': 88940, 'nonfaces': 876, 'capacity': 32, 'leaf': 89989, 'components': 11, 'sparse-d2': 29, 'small': 106820, 'sparse-orders': 14, 'pivot-merge': 151} new [((132, 'aggregate'), 1), ((133, 'aggregate'), 99), ((133, 'local'), 11)] unresolved 0
+
+@NMF_END
+@NMF_TEXT	["positive15_149_verified.log",0,1396]
+checked 134  Counter()
+checked 135  Counter()
+checked 136 residual/charge/split/triples 0 0 0 0 ;15 136 degree-pairs 0 mask-joins 0 Counter()
+checked 137 residual/charge/split/triples 0 0 0 0 ;15 137 degree-pairs 0 mask-joins 0 Counter()
+checked 138 residual/charge/split/triples 0 0 0 0 ;15 138 degree-pairs 0 mask-joins 0 Counter()
+checked 139 residual/charge/split/triples 0 0 0 0 ;15 139 degree-pairs 0 mask-joins 0 Counter()
+checked 140 residual/charge/split/triples 0 0 0 0 ;15 140 degree-pairs 0 mask-joins 0 Counter()
+checked 141 residual/charge/split/triples 0 0 0 0 ;15 141 degree-pairs 0 mask-joins 0 Counter()
+checked 142 residual/charge/split/triples 0 0 0 0 ;15 142 degree-pairs 0 mask-joins 0 Counter()
+checked 143 residual/charge/split/triples 0 0 0 0 ;15 143 degree-pairs 0 mask-joins 0 Counter()
+checked 144 residual/charge/split/triples 0 0 0 0 ;15 144 degree-pairs 0 mask-joins 0 Counter()
+checked 145 residual/charge/split/triples 0 0 0 0 ;15 145 degree-pairs 0 mask-joins 0 Counter()
+checked 146 residual/charge/split/triples 0 0 0 0 ;15 146 degree-pairs 0 mask-joins 0 Counter()
+checked 147 residual/charge/split/triples 0 0 0 0 ;15 147 degree-pairs 0 mask-joins 0 Counter()
+checked 148 residual/charge/split/triples 0 0 0 0 ;15 148 degree-pairs 0 mask-joins 0 Counter()
+checked 149 residual/charge/split/triples 0 342 0 0 ;15 149 degree-pairs 342 mask-joins 316 Counter()
+
+@NMF_END
+@NMF_TEXT	["positive15_full_replay.log",0,2665]
+134: D<2; no candidate
+135: D<2; no candidate
+COMPLETE 15 136 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 137 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 138 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 139 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 140 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 141 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 142 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 143 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 144 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 145 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 146 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 147 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 148 degree-pairs 0 group-joins 0 residual/charge/split/triples 0 0 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 149 degree-pairs 342 group-joins 316 residual/charge/split/triples 0 342 0 0
+REST COMPLETE 0 residual/leaf/sparse/capacity/overlap/cut/component 0 0 0 0 0 0 0
+COMPLETE 15 150 degree-pairs 4026353 group-joins 1225718 residual/charge/split/triples 140576 3044739 516355 324683
+REST COMPLETE 140576 residual/leaf/sparse/capacity/overlap/cut/component 0 117608 22968 0 0 0 0
+PASS strict-positive-only K_+(15)=150, 134..150 budgets all closed; rank-16 anchor at 151.
+
+@NMF_END
+@NMF_TEXT	["positive15_independent_counts.log",0,1627]
+149 dimensions 17 17 1
+149 dimensions 18 18 1
+149 dimensions 19 21 1
+149 dimensions 19 22 2
+149 dimensions 20 20 1
+149 dimensions 20 21 4
+149 dimensions 20 22 21
+149 dimensions 20 23 63
+149 dimensions 21 21 52
+149 dimensions 21 22 78
+149 dimensions 21 23 19
+149 dimensions 22 22 99
+149 TOTAL 342
+150 dimensions 16 16 820655
+150 dimensions 16 17 90327
+150 dimensions 16 18 94535
+150 dimensions 16 19 84750
+150 dimensions 16 20 21179
+150 dimensions 16 21 27441
+150 dimensions 16 22 20684
+150 dimensions 16 23 15060
+150 dimensions 16 24 1112
+150 dimensions 16 25 927
+150 dimensions 16 26 188
+150 dimensions 17 17 968
+150 dimensions 17 18 2519
+150 dimensions 17 19 3282
+150 dimensions 17 20 274
+150 dimensions 17 21 593
+150 dimensions 17 22 559
+150 dimensions 17 23 950
+150 dimensions 17 24 419
+150 dimensions 17 25 1202
+150 dimensions 18 18 1988
+150 dimensions 18 19 5428
+150 dimensions 18 20 1136
+150 dimensions 18 21 2570
+150 dimensions 18 22 4501
+150 dimensions 18 23 12121
+150 dimensions 18 24 8149
+150 dimensions 18 25 247
+150 dimensions 18 26 1
+150 dimensions 19 19 4082
+150 dimensions 19 20 4748
+150 dimensions 19 21 17145
+150 dimensions 19 22 41637
+150 dimensions 19 23 93677
+150 dimensions 19 24 34195
+150 dimensions 19 25 94
+150 dimensions 20 20 11106
+150 dimensions 20 21 92896
+150 dimensions 20 22 186410
+150 dimensions 20 23 323187
+150 dimensions 20 24 14901
+150 dimensions 20 25 6
+150 dimensions 21 21 183675
+150 dimensions 21 22 522238
+150 dimensions 21 23 549678
+150 dimensions 21 24 1886
+150 dimensions 22 22 311460
+150 dimensions 22 23 335386
+150 dimensions 22 24 28
+150 dimensions 23 23 74153
+150 TOTAL 4026353
+
+@NMF_END
+@NMF_TEXT	["positive15_slow_final.log",0,159]
+PASS independently ordered original positive budget generation: 4,026,695 classes across 134..150; all 41 last cases resolved: {'six-triples': 1, 'joint': 40}
+
+@NMF_END
+@NMF_TEXT	["positive15_slow_stage.log",0,5116]
+budget 134 profiles 0 residuals 0
+budget 135 profiles 0 residuals 0
+budget 136 profiles 0 residuals 0
+budget 137 profiles 0 residuals 0
+budget 138 profiles 0 residuals 0
+budget 139 profiles 0 residuals 0
+budget 140 profiles 0 residuals 0
+budget 141 profiles 0 residuals 0
+budget 142 profiles 0 residuals 0
+budget 143 profiles 0 residuals 0
+budget 144 profiles 0 residuals 0
+budget 145 profiles 0 residuals 0
+budget 146 profiles 0 residuals 0
+budget 147 profiles 0 residuals 0
+budget 148 profiles 0 residuals 0
+budget 149 profiles 342 residuals 0
+unresolved 150 16 16 16 16 11 11 11 11 11 11 11 11 5 5 5 5 5 5 16 16 11 11 11 11 11 11 11 11 5 5 5 5 5 5
+unresolved 150 20 20 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6
+unresolved 150 20 20 9 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 6 6 6 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 6 6 6 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 6 6 6 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+unresolved 150 20 20 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 6 6 6 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 8 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 6 6
+unresolved 150 20 20 9 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 6 6 6 6 9 9 9 9 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 6
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+unresolved 150 20 20 9 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 6 6 6 6 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6
+unresolved 150 20 20 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 6 6 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 20 20 9 9 9 9 9 9 9 7 7 7 7 7 7 7 7 7 6 6 6 6 9 9 9 9 9 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 21 21 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 21 21 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 21 21 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 8 8 8 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+unresolved 150 21 21 12 12 12 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4 12 12 12 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4
+unresolved 150 21 21 12 12 12 12 11 11 11 11 10 4 4 4 4 4 4 4 4 4 4 4 4 12 12 12 12 11 11 11 11 10 4 4 4 4 4 4 4 4 4 4 4 4
+unresolved 150 21 21 12 12 12 12 11 11 11 11 10 4 4 4 4 4 4 4 4 4 4 4 4 12 12 12 11 11 11 11 11 11 4 4 4 4 4 4 4 4 4 4 4 4
+budget 150 profiles 4026353 residuals 41
+totals 4026695 first stage {'cut': 2423491, 'overlap': 426638, 'nonfaces': 13674, 'capacity': 594, 'leaf': 466752, 'small': 688383, 'sparse-d2': 569, 'components': 21, 'sparse-orders': 868, 'pivot-merge': 3120} new [((149, 'aggregate'), 4), ((150, 'aggregate'), 2105), ((150, 'local'), 435)] unresolved 41
+
+@NMF_END
+@NMF_TEXT	["positive15compact_gen.log",0,4495]
+pool 16 2306271
+pool 17 1765005
+pool 18 2321396
+pool 19 2725908
+pool 20 543605
+pool 21 430282
+pool 22 317540
+pool 23 220504
+pool 24 4016
+pool 25 1586
+pool 26 560
+pool 27 0
+pool 28 0
+pool 29 0
+dims 16 16 candidates 820655 cumulative 820655 unresolved 121110
+dims 16 17 candidates 90327 cumulative 910982 unresolved 121110
+dims 16 18 candidates 94535 cumulative 1005517 unresolved 121223
+dims 16 19 candidates 84750 cumulative 1090267 unresolved 127677
+dims 16 20 candidates 21179 cumulative 1111446 unresolved 136488
+dims 16 21 candidates 27441 cumulative 1138887 unresolved 140576
+dims 16 22 candidates 20684 cumulative 1159571 unresolved 140576
+dims 16 23 candidates 15060 cumulative 1174631 unresolved 140576
+dims 16 24 candidates 1112 cumulative 1175743 unresolved 140576
+dims 16 25 candidates 927 cumulative 1176670 unresolved 140576
+dims 16 26 candidates 188 cumulative 1176858 unresolved 140576
+dims 17 17 candidates 968 cumulative 1177826 unresolved 140576
+dims 17 18 candidates 2519 cumulative 1180345 unresolved 140576
+dims 17 19 candidates 3282 cumulative 1183627 unresolved 140576
+dims 17 20 candidates 274 cumulative 1183901 unresolved 140576
+dims 17 21 candidates 593 cumulative 1184494 unresolved 140576
+dims 17 22 candidates 559 cumulative 1185053 unresolved 140576
+dims 17 23 candidates 950 cumulative 1186003 unresolved 140576
+dims 17 24 candidates 419 cumulative 1186422 unresolved 140576
+dims 17 25 candidates 1202 cumulative 1187624 unresolved 140576
+dims 17 26 candidates 0 cumulative 1187624 unresolved 140576
+dims 18 18 candidates 1988 cumulative 1189612 unresolved 140576
+dims 18 19 candidates 5428 cumulative 1195040 unresolved 140576
+dims 18 20 candidates 1136 cumulative 1196176 unresolved 140576
+dims 18 21 candidates 2570 cumulative 1198746 unresolved 140576
+dims 18 22 candidates 4501 cumulative 1203247 unresolved 140576
+dims 18 23 candidates 12121 cumulative 1215368 unresolved 140576
+dims 18 24 candidates 8149 cumulative 1223517 unresolved 140576
+dims 18 25 candidates 247 cumulative 1223764 unresolved 140576
+dims 18 26 candidates 1 cumulative 1223765 unresolved 140576
+dims 19 19 candidates 4082 cumulative 1227847 unresolved 140576
+dims 19 20 candidates 4748 cumulative 1232595 unresolved 140576
+dims 19 21 candidates 17145 cumulative 1249740 unresolved 140576
+dims 19 22 candidates 41637 cumulative 1291377 unresolved 140576
+dims 19 23 candidates 93677 cumulative 1385054 unresolved 140576
+dims 19 24 candidates 34195 cumulative 1419249 unresolved 140576
+dims 19 25 candidates 94 cumulative 1419343 unresolved 140576
+dims 19 26 candidates 0 cumulative 1419343 unresolved 140576
+dims 20 20 candidates 11106 cumulative 1430449 unresolved 140576
+dims 20 21 candidates 92896 cumulative 1523345 unresolved 140576
+dims 20 22 candidates 186410 cumulative 1709755 unresolved 140576
+dims 20 23 candidates 323187 cumulative 2032942 unresolved 140576
+dims 20 24 candidates 14901 cumulative 2047843 unresolved 140576
+dims 20 25 candidates 6 cumulative 2047849 unresolved 140576
+dims 20 26 candidates 0 cumulative 2047849 unresolved 140576
+dims 21 21 candidates 183675 cumulative 2231524 unresolved 140576
+dims 21 22 candidates 522238 cumulative 2753762 unresolved 140576
+dims 21 23 candidates 549678 cumulative 3303440 unresolved 140576
+dims 21 24 candidates 1886 cumulative 3305326 unresolved 140576
+dims 21 25 candidates 0 cumulative 3305326 unresolved 140576
+dims 21 26 candidates 0 cumulative 3305326 unresolved 140576
+dims 22 22 candidates 311460 cumulative 3616786 unresolved 140576
+dims 22 23 candidates 335386 cumulative 3952172 unresolved 140576
+dims 22 24 candidates 28 cumulative 3952200 unresolved 140576
+dims 22 25 candidates 0 cumulative 3952200 unresolved 140576
+dims 22 26 candidates 0 cumulative 3952200 unresolved 140576
+dims 23 23 candidates 74153 cumulative 4026353 unresolved 140576
+dims 23 24 candidates 0 cumulative 4026353 unresolved 140576
+dims 23 25 candidates 0 cumulative 4026353 unresolved 140576
+dims 23 26 candidates 0 cumulative 4026353 unresolved 140576
+dims 24 24 candidates 0 cumulative 4026353 unresolved 140576
+dims 24 25 candidates 0 cumulative 4026353 unresolved 140576
+dims 24 26 candidates 0 cumulative 4026353 unresolved 140576
+dims 25 25 candidates 0 cumulative 4026353 unresolved 140576
+dims 25 26 candidates 0 cumulative 4026353 unresolved 140576
+dims 26 26 candidates 0 cumulative 4026353 unresolved 140576
+COMPLETE 15 150 degree-pairs 4026353 group-joins 1225718 residual/charge/split/triples 140576 3044739 516355 324683
+
+@NMF_END
+@NMF_TEXT	["positive15compact_rest.log",0,96]
+REST COMPLETE 140576 residual/leaf/sparse/capacity/overlap/cut/component 0 117608 22968 0 0 0 0
+
+@NMF_END
+@NMF_TEXT	["positive_cycles_replay.log",0,213]
+a 2/3 cover lift terms 3 rank<=2 False
+a 1 cover lift terms 3 rank<=2 False
+a 7/3 cover lift terms 3 rank<=2 True
+all unicyclic 3x3 three-way numeric cases (2-SAT vs full 4096 two-factor support assignments) 4896
+
+@NMF_END
+@NMF_TEXT	["positive_degreepeels12.log",0,1143]
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 3 12 0 1 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 4 18 0 0 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 5 25 0 1 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 6 33 0 4 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 7 42 1 5 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 8 52 4 19 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 9 63 19 49 0
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 10 75 118 218 0
+unresolved-pair 11 88 [12, 9, 9, 9, 9, 9, 9, 9, 4, 3, 3, 3] [12, 9, 9, 9, 8, 8, 8, 8, 8, 3, 3, 3]
+unresolved-pair 11 88 [12, 12, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4] [12, 12, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4]
+unresolved-pair 11 88 [9, 9, 9, 9, 9, 9, 9, 9, 4, 4, 4, 4] [12, 8, 8, 8, 8, 8, 8, 8, 8, 3, 3, 3, 3]
+unresolved-pair 11 88 [9, 9, 9, 9, 9, 9, 9, 9, 4, 3, 3, 3, 3] [9, 9, 9, 9, 8, 8, 8, 8, 8, 3, 3, 3, 3]
+unresolved-pair 11 88 [8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4] [8, 8, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4]
+rank,upper,small-star-orbits,leaf-shore-orbits,unresolved 11 88 667 881 10
+
+@NMF_END
+@NMF_TEXT	["positive_groups13.log",0,508]
+3 12 count 1 cases {'leaf': 1} unresolved 0
+4 18 count 0 cases {} unresolved 0
+5 25 count 1 cases {'leaf': 1} unresolved 0
+6 33 count 4 cases {'leaf': 4} unresolved 0
+7 42 count 6 cases {'small': 1, 'leaf': 5} unresolved 0
+8 52 count 23 cases {'leaf': 19, 'small': 4} unresolved 0
+9 63 count 68 cases {'leaf': 49, 'small': 19} unresolved 0
+10 75 count 336 cases {'leaf': 218, 'small': 118} unresolved 0
+11 88 count 1558 cases {'overlap': 6, 'components': 1, 'leaf': 881, 'small': 667, 'cut': 3} unresolved 0
+
+@NMF_END
+@NMF_TEXT	["positive_margin6_replay.log",0,1235]
+matching t / generated / all-good or 2-rich / ordinary star-covered / undominated anchor lists (ordinary only)
+3 68 56 12 3027
+4 211 119 92 1432
+5 325 176 149 498
+6 261 199 61 97
+7 92 82 2 0
+8 21 20 0 0
+9 4 4 0 0
+10 1 1 0 0
+exceptional families {'one four-edge path': 5, 'two four-edge paths': 1, 'six-edge special': 4}
+  7 ((1, 2, 3), (1, 1), (1, 3), (1, 3))
+  8 ((1, 2, 3), (1, 3), (1, 3), (1, 3))
+  6 ((1, 2, 3), (1, 2, 3), (1, 3))
+  7 ((1, 2, 3), (1, 2, 7), (1, 3))
+  7 ((1, 2, 3), (1, 3, 5), (1, 3))
+  7 ((1, 2, 3), (1, 3, 6), (1, 3))
+  7 ((1, 2, 3, 5), (1, 3), (1, 3))
+  7 ((1, 2, 4, 7), (1, 3), (1, 3))
+  7 ((1, 2, 5, 6), (1, 3), (1, 3))
+  7 ((3, 5, 6), (1, 3), (1, 3))
+cheap blockers: core / literal input types / maximum missing endpoint deficit (1, 2, 3) 1 1
+cheap blockers: core / literal input types / maximum missing endpoint deficit (1, 2, 3, 5) 2 1
+cheap blockers: core / literal input types / maximum missing endpoint deficit (1, 2, 4, 7) 7 2
+cheap blockers: core / literal input types / maximum missing endpoint deficit (1, 2, 5, 6) 5 1
+cheap blockers: core / literal input types / maximum missing endpoint deficit (3, 5, 6) 3 1
+two four-edge paths, allowed up to 2 cross zeros: strongest patterns / failures (144, 0)
+
+@NMF_END
+@NMF_TEXT	["positive_rank2_incidence.log",0,1307]
+gates eta 1/10 row-sparse False dims/obs/maxrow/maxcol/alphabet 58 128 356 68 3 26
+ETR-INV eta 1/10 row-sparse False dims/obs/maxrow/maxcol/alphabet 74 168 480 88 3 34
+symbolic eta 1/10 row-sparse False dims/obs/maxrow/maxcol/alphabet 74 168 480 88 3 34
+gates eta 1/10 row-sparse True dims/obs/maxrow/maxcol/alphabet 948 1908 5696 7 3 27
+ETR-INV eta 1/10 row-sparse True dims/obs/maxrow/maxcol/alphabet 1304 2628 7860 7 3 35
+symbolic eta 1/10 row-sparse True dims/obs/maxrow/maxcol/alphabet 1304 2628 7860 7 3 35
+gates eta 1/100000000000000000000 row-sparse False dims/obs/maxrow/maxcol/alphabet 58 128 356 68 3 26
+ETR-INV eta 1/100000000000000000000 row-sparse False dims/obs/maxrow/maxcol/alphabet 74 168 480 88 3 34
+symbolic eta 1/100000000000000000000 row-sparse False dims/obs/maxrow/maxcol/alphabet 74 168 480 88 3 34
+gates eta 1/100000000000000000000 row-sparse True dims/obs/maxrow/maxcol/alphabet 948 1908 5696 7 3 27
+ETR-INV eta 1/100000000000000000000 row-sparse True dims/obs/maxrow/maxcol/alphabet 1304 2628 7860 7 3 35
+symbolic eta 1/100000000000000000000 row-sparse True dims/obs/maxrow/maxcol/alphabet 1304 2628 7860 7 3 35
+PASS: original incidences, clone calibration, positive witnesses, exact rational products and [1,1+eta] for every observed entry; no feasibility inference from tests.
+
+@NMF_END
+@NMF_TEXT	["positive_rank2_local_copy.log",0,295]
+eta 1/10 full rational factors dims 833 1180 obs 3516 maxdeg 5 3
+eta 1/10 no witness needed dims 833 1180 obs 3516 maxdeg 5 3
+eta 1/100000000000000000000 full rational factors dims 833 1180 obs 3516 maxdeg 5 3
+eta 1/100000000000000000000 no witness needed dims 833 1180 obs 3516 maxdeg 5 3
+PASS
+
+@NMF_END
+@NMF_TEXT	["positive_rank3_etr.log",0,183]
+eta 1/10 dimensions 245 781 observed 3069 max-column 4 rational factor check PASS
+eta 1/100000000000000000000 dimensions 245 781 observed 3069 max-column 4 rational factor check PASS
+
+@NMF_END
+@NMF_TEXT	["positive_refined12.log",0,1302]
+3 12 certificates by reason {'leaf': 1} unresolved 0
+4 18 certificates by reason {} unresolved 0
+5 25 certificates by reason {'leaf': 1} unresolved 0
+6 33 certificates by reason {'leaf': 4} unresolved 0
+7 42 certificates by reason {'small': 1, 'leaf': 5} unresolved 0
+8 52 certificates by reason {'leaf': 19, 'small': 4} unresolved 0
+9 63 certificates by reason {'leaf': 49, 'small': 19} unresolved 0
+10 75 certificates by reason {'leaf': 218, 'small': 118} unresolved 0
+11 88 certificates by reason {'overlap': 6, 'components': 1, 'leaf': 881, 'small': 667, 'cut': 3} unresolved 0
+formal remaining 12 102 [10, 10, 10, 10, 10, 10, 10, 10, 10, 3, 3, 3, 3] [10, 10, 10, 10, 10, 10, 10, 10, 10, 3, 3, 3, 3]
+formal remaining 12 102 [13, 10, 10, 10, 10, 10, 9, 9, 9, 3, 3, 3, 3] [10, 10, 10, 10, 10, 10, 10, 10, 10, 3, 3, 3, 3]
+formal remaining 12 102 [13, 10, 10, 10, 10, 10, 9, 9, 9, 3, 3, 3, 3] [13, 10, 10, 10, 10, 10, 9, 9, 9, 3, 3, 3, 3]
+formal remaining 12 102 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6] [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+formal remaining 12 102 [7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+12 102 certificates by reason {'cut': 60, 'overlap': 50, 'leaf': 3450, 'components': 1, 'small': 2878} unresolved 5
+
+@NMF_END
+@NMF_TEXT	["positive_six_row_rank3_witness.log",0,199]
+PASS all 80 one-test deletions as positive-observation rank3 rational factorizations; 7 full tables rank4; ALL cells positive, 6 fixed rows, 7 permanent + N test cols, near ranks checked to <=1/N^2.
+
+@NMF_END
+@NMF_TEXT	["positive_thresholds_fast10.log",0,509]
+rank cells formal-degree-pairs labelled-row-masks unresolved 3 12 1 1 0
+PASS 3 12
+PASS 4 18
+rank cells formal-degree-pairs labelled-row-masks unresolved 5 25 1 1 0
+PASS 5 25
+rank cells formal-degree-pairs labelled-row-masks unresolved 6 33 4 4 0
+PASS 6 33
+rank cells formal-degree-pairs labelled-row-masks unresolved 7 42 6 5 0
+PASS 7 42
+rank cells formal-degree-pairs labelled-row-masks unresolved 8 52 23 113 0
+PASS 8 52
+rank cells formal-degree-pairs labelled-row-masks unresolved 9 63 68 4646 0
+PASS 9 63
+
+@NMF_END
+@NMF_TEXT	["positive_thresholds_run8.log",0,423]
+rank cells formal-degree-pairs labelled-row-masks unresolved 3 12 1 1 0
+PASS 3 12
+PASS 4 18
+rank cells formal-degree-pairs labelled-row-masks unresolved 5 25 1 1 0
+PASS 5 25
+rank cells formal-degree-pairs labelled-row-masks unresolved 6 33 4 4 0
+PASS 6 33
+rank cells formal-degree-pairs labelled-row-masks unresolved 7 42 6 5 0
+PASS 7 42
+rank cells formal-degree-pairs labelled-row-masks unresolved 8 52 23 113 0
+PASS 8 52
+
+@NMF_END
+@NMF_TEXT	["positive_tw2_exact.log",0,331]
+PASS eps 1/8 T=2^10 positive counts 38 max factor bit lengths 47 50 all observed exact on perturbed matrix
+PASS eps 1/256 T=2^25 positive counts 38 max factor bit lengths 117 125 all observed exact on perturbed matrix
+PASS eps 1/65536 T=2^49 positive counts 38 max factor bit lengths 229 245 all observed exact on perturbed matrix
+
+@NMF_END
+@NMF_TEXT	["qa_49_1257_occupancy_independent.log",0,157]
+463 [(False, {'full_seven_type': 5347})]
+472 [(False, {'full_seven_type': 20735})]
+509 [(True, {'full_seven_type': 65}), (False, {'full_seven_type': 3189})]
+
+@NMF_END
+@NMF_TEXT	["qa_49_1257_triple_new415.log",0,41]
+415 [(False, {'full_seven_type': 4160})]
+
+@NMF_END
+@NMF_TEXT	["qa_49_1327_changed_external.log",0,302]
+triple all fresh [411, 459, 514, 515, 520, 521] new independent targets [459]
+459 [(False, {'full_seven_type': 5347})]
+external all fresh [463, 467, 504] new independent targets [463]
+463 [(False, {'full_seven_type': 16682})]
+PASS fresh changed three-arm and exact external occupancy certificates 1327
+
+@NMF_END
+@NMF_TEXT	["qa_49_1357_changed_external.log",0,213]
+triple all fresh [411, 458, 513, 514, 519, 520] new independent targets []
+external all fresh [462, 466, 503] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1357
+
+@NMF_END
+@NMF_TEXT	["qa_49_1427_changed_external.log",0,213]
+triple all fresh [411, 458, 513, 514, 519, 520] new independent targets []
+external all fresh [462, 466, 503] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1427
+
+@NMF_END
+@NMF_TEXT	["qa_49_1457_changed_external.log",0,213]
+triple all fresh [411, 458, 512, 513, 518, 519] new independent targets []
+external all fresh [462, 466, 502] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1457
+
+@NMF_END
+@NMF_TEXT	["qa_49_1527_changed_external.log",0,213]
+triple all fresh [411, 458, 512, 513, 518, 519] new independent targets []
+external all fresh [462, 466, 502] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1527
+
+@NMF_END
+@NMF_TEXT	["qa_49_1557_changed_external.log",0,213]
+triple all fresh [411, 458, 512, 513, 518, 519] new independent targets []
+external all fresh [462, 466, 502] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1557
+
+@NMF_END
+@NMF_TEXT	["qa_49_1627_changed_external.log",0,208]
+triple all fresh [410, 509, 510, 515, 516] new independent targets []
+external all fresh [459, 463, 499] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1627
+
+@NMF_END
+@NMF_TEXT	["qa_49_1657_changed_external.log",0,208]
+triple all fresh [410, 509, 510, 515, 516] new independent targets []
+external all fresh [459, 463, 499] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1657
+
+@NMF_END
+@NMF_TEXT	["qa_49_1727_changed_external.log",0,208]
+triple all fresh [409, 508, 509, 514, 515] new independent targets []
+external all fresh [458, 462, 498] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1727
+
+@NMF_END
+@NMF_TEXT	["qa_49_1757_changed_external.log",0,208]
+triple all fresh [407, 506, 507, 512, 513] new independent targets []
+external all fresh [456, 460, 496] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1757
+
+@NMF_END
+@NMF_TEXT	["qa_49_1827_changed_external.log",0,208]
+triple all fresh [406, 504, 505, 510, 511] new independent targets []
+external all fresh [454, 458, 494] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1827
+
+@NMF_END
+@NMF_TEXT	["qa_49_1857_changed_external.log",0,257]
+triple all fresh [404, 501, 502, 507, 508] new independent targets []
+external all fresh [376, 452, 456, 491] new independent targets [376]
+376 [(False, {'full_seven_type': 7381})]
+PASS fresh changed three-arm and exact external occupancy certificates 1857
+
+@NMF_END
+@NMF_TEXT	["qa_49_1927_changed_external.log",0,208]
+triple all fresh [402, 498, 499, 504] new independent targets []
+external all fresh [375, 449, 453, 488] new independent targets []
+PASS fresh changed three-arm and exact external occupancy certificates 1927
+
+@NMF_END
+@NMF_TEXT	["qa_49_513_extshape.log",0,74]
+513 [(True, {'full_seven_type': 65}), (False, {'full_seven_type': 3189})]
+
+@NMF_END
+@NMF_TEXT	["qa_49_519_independent.log",0,101]
+independent physical column53/secondary pairs for 519 (False, Counter({'partition': 56, 'arms': 6}))
+
+@NMF_END
+@NMF_TEXT	["qa_49_crossed_thin_sign_1627.log",0,888]
+full original directed thin degrees 0 False formula bytes 3557480 b1cb8cd6fe2f5c965746fe68fa932496712b2f7926f33b4cde7e775eeccf2012
+0 unsat secs 9.6
+full original directed thin degrees 1 False formula bytes 3557480 c952a560c7080cbfd68d6042e4527873e908ece23a5e3eaf3835735b7b434875
+1 unsat secs 8.8
+full original directed thin degrees 2 False formula bytes 3557480 58d0db51a42c9342a37a437a81ef8f35bb1f5da6ef32342403ec2e73072d9e7f
+2 unsat secs 8.2
+full original directed thin degrees 4 False formula bytes 3557480 65430967bb18c2f1aa455c18588be61aa1af0ac334035a2f127647d227bbb1a7
+4 unsat secs 8.0
+full original directed thin degrees 5 False formula bytes 3557480 ac7c5ae03f1c715006a82aa7845d16c6bc6c33f7be925ec1502d53a422c282a9
+5 unsat secs 9.1
+full original directed thin degrees 8 False formula bytes 3557480 66a93b0370039eb5b32a1db49754393d459a44b09c81ab7b1d4c5d46e366f1a3
+8 unsat secs 7.6
+
+@NMF_END
+@NMF_TEXT	["qa_49_secondary_1157.log",0,1360]
+reject 1 273 {'arm': 18, 'arm_pass': 2}
+reject 1 400 {'arm': 39, 'arm_pass': 3}
+reject 1 402 {'arm': 39, 'arm_pass': 3}
+reject 1 403 {'arm': 39, 'arm_pass': 4}
+reject 1 428 {'arm': 18, 'arm_pass': 8}
+reject 1 433 {'arm': 27, 'arm_pass': 11}
+reject 1 479 {'arm': 34, 'arm_pass': 6}
+reject 1 484 {'arm': 18, 'arm_pass': 2}
+reject 1 500 {'arm': 34, 'arm_pass': 6}
+reject 1 505 {'arm': 49, 'arm_pass': 11}
+reject 1 506 {'arm': 39, 'arm_pass': 4}
+reject 1 509 {'arm': 34, 'arm_pass': 12}
+reject 1 511 {'arm': 24, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 512 {'arm': 24, 'arm_pass': 6, 'flow_pass': 6}
+reject 1 513 {'arm': 24, 'arm_pass': 5, 'flow_pass': 5}
+reject 1 519 {'arm': 56, 'arm_pass': 6, 'flow_pass': 2}
+reject 1 521 {'arm': 56, 'arm_pass': 5}
+reject 1 522 {'arm': 56, 'arm_pass': 2}
+reject 1 523 {'arm': 56, 'arm_pass': 8}
+reject 1 528 {'arm': 56, 'arm_pass': 11}
+reject 1 545 {'arm': 27, 'arm_pass': 1}
+reject 1 553 {'arm': 25, 'arm_pass': 3}
+reject 1 556 {'arm': 25, 'arm_pass': 6}
+reject 1 557 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 558 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+reject 1 559 {'arm': 25, 'arm_pass': 2, 'flow_pass': 2}
+RESULT 1 tested 110 dedup 26 by size [((10, 10), 19), ((10, 11), 7)] ids [273, 400, 402, 403, 428, 433, 479, 484, 500, 505, 506, 509, 511, 512, 513, 519, 521, 522, 523, 528, 545, 553, 556, 557, 558, 559]
+
+@NMF_END
+@NMF_TEXT	["qa_actual1766_joint_pay.log",0,214]
+roots 21 raw 2^n=2097152
+PASS exhaustive 2097152 unique xor words, all-row/col numeric pairwise-consistency survivors 238 physical target candidates requiring >=3 and having strict charge proof 0 largest minimum 0
+
+@NMF_END
+@NMF_TEXT	["qa_actual_critical43.log",0,318]
+Verified {'fooling:min': 14298, 'fooling:mixed': 2387, 'fooling:chain': 560, 'forest:yes': 103, 'forest:not': 409, 'small:yes': 800} masks 18557 certified 903 asks 18557 timeouts-return-unknown 81 reasons 18 834 51 0 0 0 0 0
+PASS all exact lower constructions, complete rank-one 3x3 universality and zero/empty shores
+
+@NMF_END
+@NMF_TEXT	["qa_actual_private_payer_1827.log",0,512]
+PASS tested orientation counts = 32768 total distinct canonical degree pairs = 127 still-open degrees containing this family = 14 labelled signed masks among them = 8304 cut 1827
+all actual square degree ids [350, 464, 494, 495, 659, 660, 701, 702, 896, 902, 1466, 1484, 1520, 1871]
+example orientation 30 id 495 degrees ((7, 6, 5, 5, 5, 4, 4, 4, 3), (7, 6, 5, 5, 5, 4, 4, 4, 3)) count of that degree= 384 new positives 2
+++??00000
++0+?0????
+0++?0????
+000+0????
+????+0000
+??00?+000
+??00??+00
+??00???+0
+??00????+
+
+@NMF_END
+@NMF_TEXT	["qa_actual_private_payer_1857.log",0,506]
+PASS tested orientation counts = 32768 total distinct canonical degree pairs = 127 still-open degrees containing this family = 13 labelled signed masks among them = 7512 cut 1857
+all actual square degree ids [350, 464, 494, 495, 659, 660, 701, 702, 896, 902, 1466, 1520, 1871]
+example orientation 30 id 495 degrees ((7, 6, 5, 5, 5, 4, 4, 4, 3), (7, 6, 5, 5, 5, 4, 4, 4, 3)) count of that degree= 384 new positives 2
+++??00000
++0+?0????
+0++?0????
+000+0????
+????+0000
+??00?+000
+??00??+00
+??00???+0
+??00????+
+
+@NMF_END
+@NMF_TEXT	["qa_actual_source_charged43_1827.log",0,1523]
+true masks 10 9 910 2 privpayer43 13680 0 23661  4
+true masks 10 9 910 2 chargedcover43 13680 0 23351 3790/22197/170713/22936/2458/6825/41/313 5
+PASS old full physical prefix census + monotonicity 10 9 910 2
+true masks 10 9 304 1 privpayer43 10678 0 307879  58
+true masks 10 9 304 1 chargedcover43 10678 0 305528 84087/568248/4636378/591461/144357/163047/2260/10723 73
+PASS old full physical prefix census + monotonicity 10 9 304 1
+true masks 10 9 890 1 privpayer43 40883 0 119011  13
+true masks 10 9 890 1 chargedcover43 40883 0 118694 24048/155508/1227423/147540/9037/35727/169/780 17
+PASS old full physical prefix census + monotonicity 10 9 890 1
+true masks 10 9 309 3 privpayer43 9871 0 113598  19
+true masks 10 9 309 3 chargedcover43 9871 0 113276 26096/170171/1342873/147899/26956/28901/572/3369 24
+PASS old full physical prefix census + monotonicity 10 9 309 3
+true masks 10 9 988 2 privpayer43 29507 0 373914  41
+true masks 10 9 988 2 chargedcover43 29507 0 370208 64556/429914/3355396/387147/46133/87608/1524/5646 54
+PASS old full physical prefix census + monotonicity 10 9 988 2
+true masks 10 9 496 7 privpayer43 8141 0 58887  9
+true masks 10 9 496 7 chargedcover43 8141 0 57984 16895/107897/999918/107295/14178/36133/395/2015 13
+PASS old full physical prefix census + monotonicity 10 9 496 7
+true masks 10 9 1766 3 privpayer43 32621 0 76344  11
+true masks 10 9 1766 3 chargedcover43 32621 0 76111 28047/174852/1275997/145851/12500/23102/162/669 14
+PASS old full physical prefix census + monotonicity 10 9 1766 3
+
+@NMF_END
+@NMF_TEXT	["qa_actual_source_privpayer43_1827.log",0,1319]
+true masks 10 9 910 2 rectcone43 13680 0 23661  3
+true masks 10 9 910 2 privpayer43 13680 0 23661 3797/26/123/0/0 4
+PASS old full physical prefix census + monotonicity 10 9 910 2
+true masks 9 9 495 7 rectcone43 202858 0 408990  32
+true masks 9 9 495 7 privpayer43 202858 0 377312 53271/337431/3067154/19990/2782 35
+PASS old full physical prefix census + monotonicity 9 9 495 7
+true masks 10 9 890 1 rectcone43 40883 0 119021  13
+true masks 10 9 890 1 privpayer43 40883 0 119011 24076/1821/8168/130/18 13
+PASS old full physical prefix census + monotonicity 10 9 890 1
+true masks 9 9 350 5 rectcone43 14909 0 93414  13
+true masks 9 9 350 5 privpayer43 14909 0 90750 21130/148426/1335800/10280/975 15
+PASS old full physical prefix census + monotonicity 9 9 350 5
+true masks 10 9 988 2 rectcone43 29507 0 373929  40
+true masks 10 9 988 2 privpayer43 29507 0 373914 64979/5159/22097/245/38 38
+PASS old full physical prefix census + monotonicity 10 9 988 2
+true masks 9 9 494 2 rectcone43 45804 0 64227  6
+true masks 9 9 494 2 privpayer43 45804 0 60431 8028/49473/409541/3191/477 6
+PASS old full physical prefix census + monotonicity 9 9 494 2
+true masks 9 9 659 9 rectcone43 45804 0 10301  2
+true masks 9 9 659 9 privpayer43 45804 0 9854 438/2423/18769/141/41 2
+PASS old full physical prefix census + monotonicity 9 9 659 9
+
+@NMF_END
+@NMF_TEXT	["qa_actual_sources_doublehub43.log",0,1294]
+true masks 10 9 910 2 chargedcover43 13680 0 23351  4
+true masks 10 9 910 2 doublehub43 13680 0 23351 3749/3/3/0 4
+PASS old full physical prefix census + monotonicity 10 9 910 2
+true masks 9 9 495 7 chargedcover43 202858 0 377312  35
+true masks 9 9 495 7 doublehub43 202858 0 374031 50382/12304/157101/2353 38
+PASS old full physical prefix census + monotonicity 9 9 495 7
+true masks 10 9 890 1 chargedcover43 40883 0 118694  13
+true masks 10 9 890 1 doublehub43 40883 0 118694 23879/114/208/0 13
+PASS old full physical prefix census + monotonicity 10 9 890 1
+true masks 9 9 350 5 chargedcover43 14909 0 90750  15
+true masks 9 9 350 5 doublehub43 14909 0 90317 20147/3601/44992/1458 15
+PASS old full physical prefix census + monotonicity 9 9 350 5
+true masks 10 9 988 2 chargedcover43 29507 0 370208  41
+true masks 10 9 988 2 doublehub43 29507 0 370208 63032/397/597/1 46
+PASS old full physical prefix census + monotonicity 10 9 988 2
+true masks 9 9 494 2 chargedcover43 45804 0 60431  5
+true masks 9 9 494 2 doublehub43 45804 0 59570 7536/2083/25194/393 6
+PASS old full physical prefix census + monotonicity 9 9 494 2
+true masks 9 9 659 9 chargedcover43 45804 0 9854  2
+true masks 9 9 659 9 doublehub43 45804 0 9844 397/75/829/11 2
+PASS old full physical prefix census + monotonicity 9 9 659 9
+
+@NMF_END
+@NMF_TEXT	["qa_actual_tree_unsigned43.log",0,1204]
+real 9x9_89_3337_d4_m8 0 157 ca042c06382c unsat 52 0.676
+real 9x9_89_3337_d4_m8 1 157 855f0925a451 unsat 58 0.826
+real 9x9_89_3337_d4_m8 2 157 34ab786d6037 unsat 72 0.742
+real 9x9_89_3337_d4_m8 3 157 abec6955ce4a unsat 76 0.916
+real 9x9_89_3337_d4_m8 4 157 294ce89a0ae5 unsat 62 0.746
+real 9x9_89_3337_d4_m8 5 157 812518c84e0b unsat 50 0.64
+real 9x9_89_3337_d4_m8 6 157 713003e9faa8 unsat 72 0.827
+real 9x9_89_3337_d4_m8 7 157 b3a4a9267ec1 unsat 54 0.595
+real 9x9_89_3337_d4_m8 8 157 b77927006898 unsat 58 0.68
+real 9x9_89_3337_d4_m8 9 157 b81162a5a9a4 unsat 60 0.892
+real 9x9_89_3337_d4_m8 10 157 6a997fc00824 unsat 62 0.661
+real 9x9_89_3337_d4_m8 11 157 f7d95f4cc5f3 unsat 38 0.436
+real 9x9_89_3337_d4_m8 12 157 7b05214c1be8 unsat 58 0.607
+real 9x9_89_3337_d4_m8 13 157 4b03b4e006a7 unsat 62 0.928
+real 9x9_89_3337_d4_m8 14 157 1e6341bc45cd unsat 46 0.522
+real 9x9_89_3337_d4_m8 15 157 e61104c7d87a unsat 60 0.456
+real 9x9_89_3337_d4_m8 16 157 506325f00f42 unsat 64 0.63
+real 9x9_89_3337_d4_m8 17 157 a5f0e541cba8 unsat 86 0.625
+real 9x9_89_3337_d4_m8 18 157 a25cf0ab4c20 unsat 70 0.439
+real 9x9_89_3337_d4_m8 19 157 ddbb733a5004 unsat 64 0.408
+real 9x9_495_3737_d4_m8 0 1 2de16386a8de unsat 136 1.231
+
+@NMF_END
+@NMF_TEXT	["qa_acyclic_pair_gap.log",0,184]
+PASS all n=2..40 exact positive observation reconstruction 85280 including general nonnegative r=2, row-scaled binary ceil(log2(n+1)), all acyclic arbitrary-left-support ceil((n+1)/2)
+
+@NMF_END
+@NMF_TEXT	["qa_all_sign_ordered43_h4_93.log",0,7802]
+real unsigned 4 0 340 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 4 1 249 sat new ordered-essential False rules 15 all rational cells 0
+real unsigned 4 2 223 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 3 217 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 4 4 200 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 5 192 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 6 167 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 4 7 131 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 8 130 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 9 112 sat new ordered-essential False rules 8 all rational cells 0
+real unsigned 4 10 107 sat new ordered-essential False rules 5 all rational cells 0
+real unsigned 4 11 102 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 12 98 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 13 93 sat new ordered-essential False rules 12 all rational cells 0
+real unsigned 4 14 90 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 15 88 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 16 84 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 17 81 sat new ordered-essential False rules 6 all rational cells 0
+real unsigned 4 18 79 sat new ordered-essential False rules 12 all rational cells 0
+real unsigned 4 19 72 sat new ordered-essential False rules 7 all rational cells 0
+real unsigned 4 20 70 sat new ordered-essential False rules 6 all rational cells 0
+real unsigned 4 21 70 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 22 65 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 23 56 sat new ordered-essential False rules 14 all rational cells 0
+real unsigned 4 24 56 sat new ordered-essential False rules 8 all rational cells 0
+real unsigned 4 25 55 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 26 54 sat new ordered-essential False rules 5 all rational cells 0
+real unsigned 4 27 51 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 28 50 sat new ordered-essential False rules 8 all rational cells 0
+real unsigned 4 29 46 sat new ordered-essential False rules 6 all rational cells 0
+real unsigned 4 30 44 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 4 31 43 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 32 41 sat new ordered-essential False rules 4 all rational cells 0
+real unsigned 4 33 40 sat new ordered-essential False rules 4 all rational cells 0
+real unsigned 4 34 39 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 35 36 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 36 35 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 37 27 sat new ordered-essential False rules 6 all rational cells 0
+real unsigned 4 38 24 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 39 23 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 40 22 sat new ordered-essential False rules 7 all rational cells 0
+real unsigned 4 41 21 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 42 21 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 43 21 sat new ordered-essential False rules 5 all rational cells 0
+real unsigned 4 44 18 sat new ordered-essential False rules 4 all rational cells 0
+real unsigned 4 45 16 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 46 15 sat new ordered-essential False rules 12 all rational cells 0
+real unsigned 4 47 15 sat new ordered-essential False rules 8 all rational cells 0
+real unsigned 4 48 13 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 49 10 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 4 50 9 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 51 8 sat new ordered-essential False rules 13 all rational cells 0
+real unsigned 4 52 8 sat new ordered-essential False rules 4 all rational cells 0
+real unsigned 4 53 8 sat new ordered-essential False rules 7 all rational cells 0
+real unsigned 4 54 8 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 55 5 sat new ordered-essential False rules 10 all rational cells 0
+real unsigned 4 56 5 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 57 4 sat new ordered-essential False rules 5 all rational cells 0
+real unsigned 4 58 4 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 4 59 4 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 60 3 sat new ordered-essential False rules 16 all rational cells 0
+real unsigned 4 61 3 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 62 3 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 63 3 unsat new ordered-essential True rules 11 all rational cells 151
+real unsigned 4 64 2 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 65 2 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 66 2 sat new ordered-essential False rules 6 all rational cells 0
+real unsigned 4 67 2 sat new ordered-essential False rules 13 all rational cells 0
+real unsigned 4 68 2 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 4 69 2 sat new ordered-essential False rules 22 all rational cells 0
+real unsigned 4 70 2 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 71 2 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 72 2 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 73 1 unsat new ordered-essential True rules 17 all rational cells 231
+real unsigned 4 74 1 unsat new ordered-essential True rules 5 all rational cells 81
+real unsigned 4 75 1 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 76 1 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 77 1 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 4 78 1 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 79 1 sat new ordered-essential False rules 14 all rational cells 0
+real unsigned 4 80 1 unsat new ordered-essential True rules 5 all rational cells 71
+real unsigned 4 81 1 sat new ordered-essential False rules 14 all rational cells 0
+real unsigned 4 82 1 sat new ordered-essential False rules 8 all rational cells 0
+real unsigned 4 85 1 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 86 1 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 87 1 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 88 1 sat new ordered-essential False rules 0 all rational cells 0
+real unsigned 4 89 1 sat new ordered-essential False rules 14 all rational cells 0
+real unsigned 4 90 1 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 4 91 1 sat new ordered-essential False rules 1 all rational cells 0
+real unsigned 4 92 1 sat new ordered-essential False rules 3 all rational cells 0
+real unsigned 4 93 1 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 4 94 1 sat new ordered-essential False rules 2 all rational cells 0
+PASS real complete universal ground count Counter({'sat': 89, 'unsat': 4}) / tested 93
+
+@NMF_END
+@NMF_TEXT	["qa_all_sign_ordered43_h5_180.log",0,15527]
+real unsigned 5 0 54 sat new ordered-essential False rules 42 all rational cells 0
+real unsigned 5 1 53 unsat new ordered-essential True rules 42 all rational cells 852
+real unsigned 5 2 47 unsat new ordered-essential True rules 32 all rational cells 654
+real unsigned 5 3 46 unsat new ordered-essential True rules 54 all rational cells 1090
+real unsigned 5 4 44 unsat new ordered-essential True rules 56 all rational cells 1150
+real unsigned 5 5 40 sat new ordered-essential False rules 44 all rational cells 0
+real unsigned 5 6 40 unsat new ordered-essential True rules 43 all rational cells 874
+real unsigned 5 7 40 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 8 39 sat new ordered-essential False rules 51 all rational cells 0
+real unsigned 5 9 36 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 10 35 unsat new ordered-essential True rules 36 all rational cells 725
+real unsigned 5 11 34 sat new ordered-essential False rules 47 all rational cells 0
+real unsigned 5 12 33 sat new ordered-essential False rules 45 all rational cells 0
+real unsigned 5 13 33 sat new ordered-essential False rules 29 all rational cells 0
+real unsigned 5 14 32 sat new ordered-essential False rules 31 all rational cells 0
+real unsigned 5 15 32 unsat new ordered-essential True rules 40 all rational cells 827
+real unsigned 5 16 31 unsat new ordered-essential True rules 38 all rational cells 779
+real unsigned 5 17 31 unsat new ordered-essential True rules 27 all rational cells 548
+real unsigned 5 18 31 unsat new ordered-essential True rules 37 all rational cells 749
+real unsigned 5 19 30 sat new ordered-essential False rules 28 all rational cells 0
+real unsigned 5 20 30 sat new ordered-essential False rules 26 all rational cells 0
+real unsigned 5 21 30 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 22 30 unsat new ordered-essential True rules 35 all rational cells 708
+real unsigned 5 23 29 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 5 24 29 sat new ordered-essential False rules 42 all rational cells 0
+real unsigned 5 25 29 unsat new ordered-essential True rules 33 all rational cells 678
+real unsigned 5 26 29 unsat new ordered-essential True rules 48 all rational cells 981
+real unsigned 5 27 29 unsat new ordered-essential True rules 40 all rational cells 820
+real unsigned 5 28 28 sat new ordered-essential False rules 21 all rational cells 0
+real unsigned 5 29 28 unsat new ordered-essential True rules 35 all rational cells 722
+real unsigned 5 30 28 unsat new ordered-essential True rules 28 all rational cells 566
+real unsigned 5 31 27 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 32 26 unsat new ordered-essential True rules 27 all rational cells 549
+real unsigned 5 33 26 sat new ordered-essential False rules 31 all rational cells 0
+real unsigned 5 34 26 sat new ordered-essential False rules 23 all rational cells 0
+real unsigned 5 35 26 sat new ordered-essential False rules 18 all rational cells 0
+real unsigned 5 36 26 unsat new ordered-essential True rules 50 all rational cells 1036
+real unsigned 5 37 26 sat new ordered-essential False rules 29 all rational cells 0
+real unsigned 5 38 26 unsat new ordered-essential True rules 48 all rational cells 980
+real unsigned 5 39 25 sat new ordered-essential False rules 30 all rational cells 0
+real unsigned 5 40 24 unsat new ordered-essential True rules 34 all rational cells 691
+real unsigned 5 41 24 unsat new ordered-essential True rules 32 all rational cells 631
+real unsigned 5 42 24 unsat new ordered-essential True rules 19 all rational cells 382
+real unsigned 5 43 24 sat new ordered-essential False rules 16 all rational cells 0
+real unsigned 5 44 23 sat new ordered-essential False rules 42 all rational cells 0
+real unsigned 5 45 23 sat new ordered-essential False rules 18 all rational cells 0
+real unsigned 5 46 23 unsat new ordered-essential True rules 45 all rational cells 922
+real unsigned 5 47 23 sat new ordered-essential False rules 37 all rational cells 0
+real unsigned 5 48 23 unsat new ordered-essential True rules 45 all rational cells 951
+real unsigned 5 49 23 sat new ordered-essential False rules 23 all rational cells 0
+real unsigned 5 50 22 sat new ordered-essential False rules 18 all rational cells 0
+real unsigned 5 51 22 sat new ordered-essential False rules 18 all rational cells 0
+real unsigned 5 52 22 sat new ordered-essential False rules 24 all rational cells 0
+real unsigned 5 53 22 unsat new ordered-essential True rules 37 all rational cells 747
+real unsigned 5 54 22 sat new ordered-essential False rules 15 all rational cells 0
+real unsigned 5 55 22 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 56 22 sat new ordered-essential False rules 42 all rational cells 0
+real unsigned 5 57 21 sat new ordered-essential False rules 24 all rational cells 0
+real unsigned 5 58 21 sat new ordered-essential False rules 22 all rational cells 0
+real unsigned 5 59 21 sat new ordered-essential False rules 4 all rational cells 0
+real unsigned 5 60 20 unsat new ordered-essential True rules 43 all rational cells 886
+real unsigned 5 61 20 unsat new ordered-essential True rules 30 all rational cells 605
+real unsigned 5 62 20 sat new ordered-essential False rules 22 all rational cells 0
+real unsigned 5 63 20 unsat new ordered-essential True rules 51 all rational cells 1039
+real unsigned 5 64 20 unsat new ordered-essential True rules 32 all rational cells 659
+real unsigned 5 65 20 sat new ordered-essential False rules 17 all rational cells 0
+real unsigned 5 66 20 unsat new ordered-essential True rules 24 all rational cells 492
+real unsigned 5 67 20 sat new ordered-essential False rules 24 all rational cells 0
+real unsigned 5 68 20 sat new ordered-essential False rules 48 all rational cells 0
+real unsigned 5 69 20 sat new ordered-essential False rules 2 all rational cells 0
+real unsigned 5 70 19 unsat new ordered-essential True rules 44 all rational cells 892
+real unsigned 5 71 19 unsat new ordered-essential True rules 46 all rational cells 949
+real unsigned 5 72 19 unsat new ordered-essential True rules 31 all rational cells 623
+real unsigned 5 73 19 unsat new ordered-essential True rules 46 all rational cells 938
+real unsigned 5 74 19 unsat new ordered-essential True rules 45 all rational cells 824
+real unsigned 5 75 18 unsat new ordered-essential True rules 16 all rational cells 324
+real unsigned 5 76 18 unsat new ordered-essential True rules 38 all rational cells 766
+real unsigned 5 77 18 sat new ordered-essential False rules 41 all rational cells 0
+real unsigned 5 78 18 unsat new ordered-essential True rules 44 all rational cells 905
+real unsigned 5 79 18 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 80 18 sat new ordered-essential False rules 19 all rational cells 0
+real unsigned 5 81 18 unsat new ordered-essential True rules 51 all rational cells 1025
+real unsigned 5 82 18 sat new ordered-essential False rules 32 all rational cells 0
+real unsigned 5 83 18 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 84 17 unsat new ordered-essential True rules 29 all rational cells 586
+real unsigned 5 85 17 sat new ordered-essential False rules 31 all rational cells 0
+real unsigned 5 86 17 unsat new ordered-essential True rules 58 all rational cells 1182
+real unsigned 5 87 17 sat new ordered-essential False rules 46 all rational cells 0
+real unsigned 5 88 17 sat new ordered-essential False rules 37 all rational cells 0
+real unsigned 5 89 17 unsat new ordered-essential True rules 33 all rational cells 672
+real unsigned 5 90 16 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 5 91 16 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 5 92 16 unsat new ordered-essential True rules 29 all rational cells 601
+real unsigned 5 93 16 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 5 94 16 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 95 16 unsat new ordered-essential True rules 39 all rational cells 793
+real unsigned 5 96 16 sat new ordered-essential False rules 29 all rational cells 0
+real unsigned 5 97 16 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 5 98 16 unsat new ordered-essential True rules 33 all rational cells 670
+real unsigned 5 99 16 sat new ordered-essential False rules 32 all rational cells 0
+real unsigned 5 100 16 sat new ordered-essential False rules 26 all rational cells 0
+real unsigned 5 101 16 unsat new ordered-essential True rules 30 all rational cells 545
+real unsigned 5 102 16 unsat new ordered-essential True rules 36 all rational cells 732
+real unsigned 5 103 16 unsat new ordered-essential True rules 39 all rational cells 792
+real unsigned 5 104 16 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 5 105 16 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 106 16 sat new ordered-essential False rules 26 all rational cells 0
+real unsigned 5 107 15 unsat new ordered-essential True rules 22 all rational cells 444
+real unsigned 5 108 15 sat new ordered-essential False rules 80 all rational cells 0
+real unsigned 5 109 15 unsat new ordered-essential True rules 46 all rational cells 933
+real unsigned 5 110 15 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 111 15 sat new ordered-essential False rules 30 all rational cells 0
+real unsigned 5 112 15 sat new ordered-essential False rules 43 all rational cells 0
+real unsigned 5 113 14 unsat new ordered-essential True rules 41 all rational cells 831
+real unsigned 5 114 14 unsat new ordered-essential True rules 29 all rational cells 586
+real unsigned 5 115 14 unsat new ordered-essential True rules 35 all rational cells 705
+real unsigned 5 116 14 sat new ordered-essential False rules 36 all rational cells 0
+real unsigned 5 117 14 unsat new ordered-essential True rules 38 all rational cells 776
+real unsigned 5 118 14 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 5 119 14 unsat new ordered-essential True rules 42 all rational cells 848
+real unsigned 5 120 14 sat new ordered-essential False rules 25 all rational cells 0
+real unsigned 5 121 14 unsat new ordered-essential True rules 50 all rational cells 906
+real unsigned 5 122 14 unsat new ordered-essential True rules 27 all rational cells 549
+real unsigned 5 123 14 sat new ordered-essential False rules 17 all rational cells 0
+real unsigned 5 124 14 sat new ordered-essential False rules 35 all rational cells 0
+real unsigned 5 125 14 sat new ordered-essential False rules 37 all rational cells 0
+real unsigned 5 126 14 sat new ordered-essential False rules 37 all rational cells 0
+real unsigned 5 127 14 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 5 128 13 sat new ordered-essential False rules 53 all rational cells 0
+real unsigned 5 129 13 unsat new ordered-essential True rules 32 all rational cells 645
+real unsigned 5 130 13 unsat new ordered-essential True rules 50 all rational cells 1006
+real unsigned 5 131 13 sat new ordered-essential False rules 15 all rational cells 0
+real unsigned 5 132 13 unsat new ordered-essential True rules 35 all rational cells 716
+real unsigned 5 133 13 unsat new ordered-essential True rules 45 all rational cells 928
+real unsigned 5 134 13 sat new ordered-essential False rules 28 all rational cells 0
+real unsigned 5 135 13 unsat new ordered-essential True rules 44 all rational cells 900
+real unsigned 5 136 13 unsat new ordered-essential True rules 52 all rational cells 1053
+real unsigned 5 137 13 unsat new ordered-essential True rules 6 all rational cells 126
+real unsigned 5 138 13 unsat new ordered-essential True rules 36 all rational cells 721
+real unsigned 5 139 13 unsat new ordered-essential True rules 29 all rational cells 601
+real unsigned 5 140 13 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 141 13 unsat new ordered-essential True rules 36 all rational cells 737
+real unsigned 5 142 13 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 143 13 sat new ordered-essential False rules 11 all rational cells 0
+real unsigned 5 144 13 unsat new ordered-essential True rules 41 all rational cells 825
+real unsigned 5 145 13 sat new ordered-essential False rules 9 all rational cells 0
+real unsigned 5 146 13 unsat new ordered-essential True rules 40 all rational cells 821
+real unsigned 5 147 13 unsat new ordered-essential True rules 41 all rational cells 845
+real unsigned 5 148 13 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 5 149 13 unsat new ordered-essential True rules 38 all rational cells 776
+real unsigned 5 150 13 unsat new ordered-essential True rules 41 all rational cells 843
+real unsigned 5 151 13 sat new ordered-essential False rules 24 all rational cells 0
+real unsigned 5 152 13 sat new ordered-essential False rules 25 all rational cells 0
+real unsigned 5 153 12 sat new ordered-essential False rules 47 all rational cells 0
+real unsigned 5 154 12 unsat new ordered-essential True rules 43 all rational cells 867
+real unsigned 5 155 12 sat new ordered-essential False rules 40 all rational cells 0
+real unsigned 5 156 12 sat new ordered-essential False rules 42 all rational cells 0
+real unsigned 5 157 12 unsat new ordered-essential True rules 49 all rational cells 1012
+real unsigned 5 158 12 unsat new ordered-essential True rules 31 all rational cells 627
+real unsigned 5 159 12 sat new ordered-essential False rules 27 all rational cells 0
+real unsigned 5 160 12 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 161 12 sat new ordered-essential False rules 14 all rational cells 0
+real unsigned 5 162 12 unsat new ordered-essential True rules 71 all rational cells 1298
+real unsigned 5 163 12 unsat new ordered-essential True rules 46 all rational cells 855
+real unsigned 5 164 12 sat new ordered-essential False rules 26 all rational cells 0
+real unsigned 5 165 12 sat new ordered-essential False rules 17 all rational cells 0
+real unsigned 5 166 12 unsat new ordered-essential True rules 56 all rational cells 1016
+real unsigned 5 167 12 sat new ordered-essential False rules 15 all rational cells 0
+real unsigned 5 168 12 sat new ordered-essential False rules 20 all rational cells 0
+real unsigned 5 169 11 sat new ordered-essential False rules 51 all rational cells 0
+real unsigned 5 170 11 sat new ordered-essential False rules 51 all rational cells 0
+real unsigned 5 171 11 sat new ordered-essential False rules 48 all rational cells 0
+real unsigned 5 172 11 unsat new ordered-essential True rules 11 all rational cells 227
+real unsigned 5 173 11 sat new ordered-essential False rules 21 all rational cells 0
+real unsigned 5 174 11 unsat new ordered-essential True rules 50 all rational cells 1018
+real unsigned 5 175 11 sat new ordered-essential False rules 24 all rational cells 0
+real unsigned 5 176 11 sat new ordered-essential False rules 39 all rational cells 0
+real unsigned 5 177 11 sat new ordered-essential False rules 37 all rational cells 0
+real unsigned 5 178 11 sat new ordered-essential False rules 47 all rational cells 0
+real unsigned 5 179 11 unsat new ordered-essential True rules 36 all rational cells 732
+PASS real complete universal ground count Counter({'sat': 99, 'unsat': 81}) / tested 180
+
+@NMF_END
+@NMF_TEXT	["qa_all_sign_ordered43_h6_100.log",0,8861]
+real unsigned 6 0 18 unsat new ordered-essential True rules 102 all rational cells 2480
+real unsigned 6 1 16 unsat new ordered-essential True rules 39 all rational cells 950
+real unsigned 6 5 13 unsat new ordered-essential True rules 90 all rational cells 2009
+real unsigned 6 7 13 unsat new ordered-essential True rules 75 all rational cells 1820
+real unsigned 6 8 13 unsat new ordered-essential True rules 63 all rational cells 1536
+real unsigned 6 11 12 unsat new ordered-essential True rules 122 all rational cells 2960
+real unsigned 6 12 12 unsat new ordered-essential True rules 101 all rational cells 2448
+real unsigned 6 14 12 unsat new ordered-essential True rules 76 all rational cells 1847
+real unsigned 6 15 12 unsat new ordered-essential True rules 105 all rational cells 2559
+real unsigned 6 16 11 sat new ordered-essential False rules 47 all rational cells 0
+real unsigned 6 18 11 unsat new ordered-essential True rules 81 all rational cells 1966
+real unsigned 6 22 11 unsat new ordered-essential True rules 141 all rational cells 3421
+real unsigned 6 23 11 unsat new ordered-essential True rules 79 all rational cells 1914
+real unsigned 6 24 11 unsat new ordered-essential True rules 58 all rational cells 1412
+real unsigned 6 25 11 unsat new ordered-essential True rules 80 all rational cells 1965
+real unsigned 6 26 11 unsat new ordered-essential True rules 82 all rational cells 1988
+real unsigned 6 27 10 unsat new ordered-essential True rules 112 all rational cells 2508
+real unsigned 6 28 10 unsat new ordered-essential True rules 72 all rational cells 1606
+real unsigned 6 30 10 unsat new ordered-essential True rules 59 all rational cells 1322
+real unsigned 6 33 10 unsat new ordered-essential True rules 88 all rational cells 2140
+real unsigned 6 36 10 unsat new ordered-essential True rules 86 all rational cells 2088
+real unsigned 6 37 10 unsat new ordered-essential True rules 41 all rational cells 1001
+real unsigned 6 38 10 unsat new ordered-essential True rules 79 all rational cells 1921
+real unsigned 6 40 9 unsat new ordered-essential True rules 76 all rational cells 1845
+real unsigned 6 41 9 unsat new ordered-essential True rules 43 all rational cells 1047
+real unsigned 6 42 9 unsat new ordered-essential True rules 65 all rational cells 1584
+real unsigned 6 43 9 unsat new ordered-essential True rules 116 all rational cells 2810
+real unsigned 6 45 9 unsat new ordered-essential True rules 80 all rational cells 1941
+real unsigned 6 46 9 unsat new ordered-essential True rules 46 all rational cells 1121
+real unsigned 6 49 9 unsat new ordered-essential True rules 61 all rational cells 1486
+real unsigned 6 52 9 unsat new ordered-essential True rules 90 all rational cells 2194
+real unsigned 6 53 8 unsat new ordered-essential True rules 145 all rational cells 3517
+real unsigned 6 55 8 unsat new ordered-essential True rules 72 all rational cells 1752
+real unsigned 6 56 8 unsat new ordered-essential True rules 44 all rational cells 1074
+real unsigned 6 57 8 unsat new ordered-essential True rules 84 all rational cells 2046
+real unsigned 6 58 8 unsat new ordered-essential True rules 96 all rational cells 2158
+real unsigned 6 59 8 unsat new ordered-essential True rules 80 all rational cells 1941
+real unsigned 6 60 8 unsat new ordered-essential True rules 54 all rational cells 1313
+real unsigned 6 61 8 unsat new ordered-essential True rules 145 all rational cells 3521
+real unsigned 6 62 8 unsat new ordered-essential True rules 119 all rational cells 2892
+real unsigned 6 64 8 unsat new ordered-essential True rules 72 all rational cells 1751
+real unsigned 6 65 8 unsat new ordered-essential True rules 109 all rational cells 2647
+real unsigned 6 66 8 unsat new ordered-essential True rules 93 all rational cells 2261
+real unsigned 6 67 8 unsat new ordered-essential True rules 79 all rational cells 1920
+real unsigned 6 68 8 unsat new ordered-essential True rules 104 all rational cells 2525
+real unsigned 6 69 8 unsat new ordered-essential True rules 106 all rational cells 2575
+real unsigned 6 70 8 unsat new ordered-essential True rules 91 all rational cells 2205
+real unsigned 6 71 8 unsat new ordered-essential True rules 83 all rational cells 2025
+real unsigned 6 73 8 unsat new ordered-essential True rules 125 all rational cells 3033
+real unsigned 6 74 8 unsat new ordered-essential True rules 94 all rational cells 2276
+real unsigned 6 76 8 unsat new ordered-essential True rules 65 all rational cells 1583
+real unsigned 6 77 8 sat new ordered-essential False rules 72 all rational cells 0
+real unsigned 6 79 8 unsat new ordered-essential True rules 60 all rational cells 1455
+real unsigned 6 81 7 unsat new ordered-essential True rules 122 all rational cells 2752
+real unsigned 6 82 7 unsat new ordered-essential True rules 87 all rational cells 1945
+real unsigned 6 85 7 unsat new ordered-essential True rules 114 all rational cells 2770
+real unsigned 6 86 7 unsat new ordered-essential True rules 117 all rational cells 2835
+real unsigned 6 88 7 sat new ordered-essential False rules 95 all rational cells 0
+real unsigned 6 89 7 unsat new ordered-essential True rules 112 all rational cells 2717
+real unsigned 6 90 7 unsat new ordered-essential True rules 53 all rational cells 1289
+real unsigned 6 92 7 unsat new ordered-essential True rules 115 all rational cells 2794
+real unsigned 6 95 7 unsat new ordered-essential True rules 88 all rational cells 2136
+real unsigned 6 98 7 unsat new ordered-essential True rules 79 all rational cells 1921
+real unsigned 6 100 7 unsat new ordered-essential True rules 114 all rational cells 2770
+real unsigned 6 101 7 unsat new ordered-essential True rules 141 all rational cells 3421
+real unsigned 6 102 7 unsat new ordered-essential True rules 113 all rational cells 2741
+real unsigned 6 104 7 unsat new ordered-essential True rules 79 all rational cells 1914
+real unsigned 6 107 7 unsat new ordered-essential True rules 60 all rational cells 1461
+real unsigned 6 108 7 unsat new ordered-essential True rules 118 all rational cells 2877
+real unsigned 6 109 7 unsat new ordered-essential True rules 165 all rational cells 4015
+real unsigned 6 110 7 unsat new ordered-essential True rules 149 all rational cells 3623
+real unsigned 6 111 7 unsat new ordered-essential True rules 132 all rational cells 3200
+real unsigned 6 112 7 unsat new ordered-essential True rules 79 all rational cells 1914
+real unsigned 6 113 7 unsat new ordered-essential True rules 85 all rational cells 2062
+real unsigned 6 114 7 unsat new ordered-essential True rules 90 all rational cells 2181
+real unsigned 6 115 7 unsat new ordered-essential True rules 72 all rational cells 1754
+real unsigned 6 116 7 unsat new ordered-essential True rules 68 all rational cells 1644
+real unsigned 6 117 7 unsat new ordered-essential True rules 77 all rational cells 1875
+real unsigned 6 118 7 unsat new ordered-essential True rules 121 all rational cells 2935
+real unsigned 6 123 7 unsat new ordered-essential True rules 96 all rational cells 2334
+real unsigned 6 124 7 unsat new ordered-essential True rules 62 all rational cells 1516
+real unsigned 6 125 7 unsat new ordered-essential True rules 64 all rational cells 1559
+real unsigned 6 126 7 unsat new ordered-essential True rules 60 all rational cells 1454
+real unsigned 6 127 7 unsat new ordered-essential True rules 39 all rational cells 952
+real unsigned 6 128 7 unsat new ordered-essential True rules 38 all rational cells 927
+real unsigned 6 131 7 unsat new ordered-essential True rules 114 all rational cells 2762
+real unsigned 6 132 7 unsat new ordered-essential True rules 42 all rational cells 1023
+real unsigned 6 133 7 unsat new ordered-essential True rules 137 all rational cells 3328
+real unsigned 6 134 7 unsat new ordered-essential True rules 103 all rational cells 2501
+real unsigned 6 135 7 unsat new ordered-essential True rules 75 all rational cells 1854
+real unsigned 6 136 7 unsat new ordered-essential True rules 58 all rational cells 1414
+real unsigned 6 137 7 unsat new ordered-essential True rules 48 all rational cells 1171
+real unsigned 6 138 7 unsat new ordered-essential True rules 43 all rational cells 1052
+real unsigned 6 139 7 unsat new ordered-essential True rules 160 all rational cells 3883
+real unsigned 6 141 6 unsat new ordered-essential True rules 141 all rational cells 3166
+real unsigned 6 142 6 unsat new ordered-essential True rules 66 all rational cells 1457
+real unsigned 6 144 6 unsat new ordered-essential True rules 57 all rational cells 1272
+real unsigned 6 145 6 unsat new ordered-essential True rules 50 all rational cells 1124
+real unsigned 6 148 6 unsat new ordered-essential True rules 111 all rational cells 2704
+real unsigned 6 149 6 unsat new ordered-essential True rules 89 all rational cells 2167
+PASS real complete universal ground count Counter({'unsat': 97, 'sat': 3}) / tested 100
+
+@NMF_END
+@NMF_TEXT	["qa_all_sign_ordered43_h6_next210.log",0,18572]
+real unsigned 6 150 6 unsat new ordered-essential True rules 48 all rational cells 1169
+real unsigned 6 151 6 unsat new ordered-essential True rules 80 all rational cells 1939
+real unsigned 6 152 6 unsat new ordered-essential True rules 103 all rational cells 2492
+real unsigned 6 153 6 unsat new ordered-essential True rules 66 all rational cells 1604
+real unsigned 6 154 6 unsat new ordered-essential True rules 93 all rational cells 2267
+real unsigned 6 155 6 unsat new ordered-essential True rules 93 all rational cells 2073
+real unsigned 6 159 6 unsat new ordered-essential True rules 153 all rational cells 3710
+real unsigned 6 160 6 unsat new ordered-essential True rules 97 all rational cells 2349
+real unsigned 6 161 6 unsat new ordered-essential True rules 55 all rational cells 1337
+real unsigned 6 162 6 unsat new ordered-essential True rules 71 all rational cells 1727
+real unsigned 6 163 6 unsat new ordered-essential True rules 109 all rational cells 2648
+real unsigned 6 164 6 unsat new ordered-essential True rules 92 all rational cells 2234
+real unsigned 6 165 6 sat new ordered-essential False rules 38 all rational cells 0
+real unsigned 6 167 6 sat new ordered-essential False rules 82 all rational cells 0
+real unsigned 6 168 6 unsat new ordered-essential True rules 138 all rational cells 3361
+real unsigned 6 170 6 unsat new ordered-essential True rules 91 all rational cells 2208
+real unsigned 6 172 6 unsat new ordered-essential True rules 84 all rational cells 2038
+real unsigned 6 173 6 unsat new ordered-essential True rules 57 all rational cells 1379
+real unsigned 6 174 6 unsat new ordered-essential True rules 80 all rational cells 1946
+real unsigned 6 177 6 unsat new ordered-essential True rules 90 all rational cells 2188
+real unsigned 6 179 6 unsat new ordered-essential True rules 127 all rational cells 3087
+real unsigned 6 180 6 unsat new ordered-essential True rules 77 all rational cells 1879
+real unsigned 6 181 6 unsat new ordered-essential True rules 52 all rational cells 1261
+real unsigned 6 182 6 unsat new ordered-essential True rules 53 all rational cells 1189
+real unsigned 6 183 6 unsat new ordered-essential True rules 119 all rational cells 2885
+real unsigned 6 184 6 unsat new ordered-essential True rules 110 all rational cells 2671
+real unsigned 6 185 6 sat new ordered-essential False rules 148 all rational cells 0
+real unsigned 6 186 6 unsat new ordered-essential True rules 184 all rational cells 4452
+real unsigned 6 187 6 unsat new ordered-essential True rules 54 all rational cells 1313
+real unsigned 6 189 6 unsat new ordered-essential True rules 83 all rational cells 2019
+real unsigned 6 191 6 unsat new ordered-essential True rules 80 all rational cells 1940
+real unsigned 6 194 6 sat new ordered-essential False rules 92 all rational cells 0
+real unsigned 6 195 6 unsat new ordered-essential True rules 91 all rational cells 2204
+real unsigned 6 202 6 unsat new ordered-essential True rules 51 all rational cells 1245
+real unsigned 6 203 6 unsat new ordered-essential True rules 106 all rational cells 2574
+real unsigned 6 204 6 unsat new ordered-essential True rules 43 all rational cells 1048
+real unsigned 6 205 6 unsat new ordered-essential True rules 76 all rational cells 1844
+real unsigned 6 206 6 unsat new ordered-essential True rules 113 all rational cells 2747
+real unsigned 6 207 6 unsat new ordered-essential True rules 58 all rational cells 1410
+real unsigned 6 208 6 sat new ordered-essential False rules 63 all rational cells 0
+real unsigned 6 209 6 unsat new ordered-essential True rules 142 all rational cells 3446
+real unsigned 6 211 6 sat new ordered-essential False rules 137 all rational cells 0
+real unsigned 6 212 6 unsat new ordered-essential True rules 101 all rational cells 2459
+real unsigned 6 213 6 unsat new ordered-essential True rules 87 all rational cells 2109
+real unsigned 6 214 6 unsat new ordered-essential True rules 82 all rational cells 1983
+real unsigned 6 217 6 unsat new ordered-essential True rules 56 all rational cells 1359
+real unsigned 6 219 6 unsat new ordered-essential True rules 103 all rational cells 2501
+real unsigned 6 220 6 unsat new ordered-essential True rules 136 all rational cells 3291
+real unsigned 6 221 6 unsat new ordered-essential True rules 100 all rational cells 2424
+real unsigned 6 222 6 unsat new ordered-essential True rules 81 all rational cells 1964
+real unsigned 6 223 6 unsat new ordered-essential True rules 71 all rational cells 1730
+real unsigned 6 224 6 unsat new ordered-essential True rules 56 all rational cells 1363
+real unsigned 6 226 6 unsat new ordered-essential True rules 102 all rational cells 2476
+real unsigned 6 227 6 unsat new ordered-essential True rules 76 all rational cells 1846
+real unsigned 6 231 6 unsat new ordered-essential True rules 46 all rational cells 1119
+real unsigned 6 232 6 unsat new ordered-essential True rules 38 all rational cells 926
+real unsigned 6 233 6 unsat new ordered-essential True rules 74 all rational cells 1800
+real unsigned 6 234 6 unsat new ordered-essential True rules 154 all rational cells 3747
+real unsigned 6 235 6 unsat new ordered-essential True rules 71 all rational cells 1723
+real unsigned 6 237 6 unsat new ordered-essential True rules 42 all rational cells 1026
+real unsigned 6 238 6 unsat new ordered-essential True rules 80 all rational cells 1938
+real unsigned 6 239 6 unsat new ordered-essential True rules 97 all rational cells 2347
+real unsigned 6 240 6 unsat new ordered-essential True rules 122 all rational cells 2959
+real unsigned 6 241 6 unsat new ordered-essential True rules 83 all rational cells 2024
+real unsigned 6 242 6 unsat new ordered-essential True rules 81 all rational cells 1969
+real unsigned 6 243 6 sat new ordered-essential False rules 134 all rational cells 0
+real unsigned 6 244 6 unsat new ordered-essential True rules 137 all rational cells 3327
+real unsigned 6 245 6 unsat new ordered-essential True rules 66 all rational cells 1607
+real unsigned 6 246 6 unsat new ordered-essential True rules 90 all rational cells 2193
+real unsigned 6 247 6 unsat new ordered-essential True rules 75 all rational cells 1823
+real unsigned 6 248 6 unsat new ordered-essential True rules 55 all rational cells 1340
+real unsigned 6 249 6 unsat new ordered-essential False rules 37 all rational cells 898
+real unsigned 6 250 6 unsat new ordered-essential True rules 46 all rational cells 1122
+real unsigned 6 251 6 unsat new ordered-essential True rules 42 all rational cells 1024
+real unsigned 6 252 6 unsat new ordered-essential True rules 94 all rational cells 2284
+real unsigned 6 253 6 unsat new ordered-essential False rules 88 all rational cells 2133
+real unsigned 6 254 6 unsat new ordered-essential True rules 84 all rational cells 2049
+real unsigned 6 256 5 unsat new ordered-essential True rules 90 all rational cells 2026
+real unsigned 6 259 5 unsat new ordered-essential True rules 89 all rational cells 2167
+real unsigned 6 260 5 unsat new ordered-essential True rules 77 all rational cells 1723
+real unsigned 6 266 5 unsat new ordered-essential True rules 28 all rational cells 630
+real unsigned 6 267 5 unsat new ordered-essential True rules 42 all rational cells 1022
+real unsigned 6 268 5 unsat new ordered-essential True rules 73 all rational cells 1776
+real unsigned 6 270 5 unsat new ordered-essential True rules 66 all rational cells 1609
+real unsigned 6 271 5 unsat new ordered-essential True rules 100 all rational cells 2431
+real unsigned 6 272 5 unsat new ordered-essential True rules 126 all rational cells 3063
+real unsigned 6 273 5 unsat new ordered-essential True rules 173 all rational cells 4199
+real unsigned 6 274 5 unsat new ordered-essential True rules 177 all rational cells 4289
+real unsigned 6 275 5 unsat new ordered-essential True rules 211 all rational cells 5098
+real unsigned 6 276 5 unsat new ordered-essential True rules 124 all rational cells 3005
+real unsigned 6 277 5 unsat new ordered-essential True rules 115 all rational cells 2791
+real unsigned 6 278 5 unsat new ordered-essential True rules 86 all rational cells 2085
+real unsigned 6 279 5 unsat new ordered-essential True rules 84 all rational cells 2040
+real unsigned 6 280 5 unsat new ordered-essential True rules 105 all rational cells 2557
+real unsigned 6 282 5 unsat new ordered-essential True rules 41 all rational cells 999
+real unsigned 6 285 5 unsat new ordered-essential False rules 38 all rational cells 926
+real unsigned 6 286 5 unsat new ordered-essential True rules 88 all rational cells 2136
+real unsigned 6 287 5 unsat new ordered-essential True rules 57 all rational cells 1384
+real unsigned 6 288 5 unsat new ordered-essential True rules 66 all rational cells 1600
+real unsigned 6 290 5 unsat new ordered-essential True rules 65 all rational cells 1577
+real unsigned 6 291 5 unsat new ordered-essential True rules 56 all rational cells 1361
+real unsigned 6 292 5 unsat new ordered-essential True rules 77 all rational cells 1873
+real unsigned 6 293 5 unsat new ordered-essential True rules 95 all rational cells 2315
+real unsigned 6 299 5 unsat new ordered-essential True rules 148 all rational cells 3599
+real unsigned 6 300 5 unsat new ordered-essential True rules 77 all rational cells 1871
+real unsigned 6 301 5 unsat new ordered-essential True rules 91 all rational cells 2198
+real unsigned 6 302 5 unsat new ordered-essential True rules 102 all rational cells 2469
+real unsigned 6 303 5 unsat new ordered-essential True rules 83 all rational cells 2021
+real unsigned 6 304 5 unsat new ordered-essential True rules 92 all rational cells 2222
+real unsigned 6 305 5 unsat new ordered-essential True rules 76 all rational cells 1845
+real unsigned 6 306 5 unsat new ordered-essential True rules 90 all rational cells 2180
+real unsigned 6 307 5 unsat new ordered-essential True rules 51 all rational cells 1241
+real unsigned 6 308 5 unsat new ordered-essential True rules 88 all rational cells 2133
+real unsigned 6 310 5 unsat new ordered-essential True rules 66 all rational cells 1604
+real unsigned 6 313 5 unsat new ordered-essential True rules 31 all rational cells 754
+real unsigned 6 314 5 unsat new ordered-essential False rules 56 all rational cells 1360
+real unsigned 6 315 5 unsat new ordered-essential True rules 70 all rational cells 1695
+real unsigned 6 316 5 unsat new ordered-essential True rules 57 all rational cells 1281
+real unsigned 6 319 5 unsat new ordered-essential True rules 53 all rational cells 1297
+real unsigned 6 320 5 unsat new ordered-essential True rules 82 all rational cells 1992
+real unsigned 6 321 5 unsat new ordered-essential True rules 81 all rational cells 1977
+real unsigned 6 322 5 unsat new ordered-essential True rules 91 all rational cells 2209
+real unsigned 6 324 5 unsat new ordered-essential True rules 72 all rational cells 1608
+real unsigned 6 325 5 sat new ordered-essential False rules 66 all rational cells 0
+real unsigned 6 326 5 unsat new ordered-essential True rules 95 all rational cells 2301
+real unsigned 6 328 5 unsat new ordered-essential True rules 138 all rational cells 3354
+real unsigned 6 329 5 sat new ordered-essential False rules 119 all rational cells 0
+real unsigned 6 330 5 unsat new ordered-essential True rules 77 all rational cells 1873
+real unsigned 6 332 5 unsat new ordered-essential True rules 64 all rational cells 1551
+real unsigned 6 333 5 unsat new ordered-essential True rules 100 all rational cells 2428
+real unsigned 6 334 5 unsat new ordered-essential True rules 104 all rational cells 2525
+real unsigned 6 335 5 unsat new ordered-essential True rules 88 all rational cells 2136
+real unsigned 6 336 5 unsat new ordered-essential True rules 51 all rational cells 1232
+real unsigned 6 337 5 unsat new ordered-essential True rules 91 all rational cells 2210
+real unsigned 6 338 5 unsat new ordered-essential True rules 70 all rational cells 1703
+real unsigned 6 340 5 unsat new ordered-essential True rules 46 all rational cells 1123
+real unsigned 6 341 5 unsat new ordered-essential True rules 59 all rational cells 1453
+real unsigned 6 342 5 unsat new ordered-essential True rules 89 all rational cells 2167
+real unsigned 6 343 5 unsat new ordered-essential True rules 88 all rational cells 2135
+real unsigned 6 344 5 unsat new ordered-essential True rules 57 all rational cells 1391
+real unsigned 6 345 5 unsat new ordered-essential True rules 48 all rational cells 1160
+real unsigned 6 346 5 unsat new ordered-essential True rules 84 all rational cells 2030
+real unsigned 6 347 5 unsat new ordered-essential True rules 101 all rational cells 2442
+real unsigned 6 348 5 unsat new ordered-essential True rules 104 all rational cells 2518
+real unsigned 6 349 5 unsat new ordered-essential True rules 76 all rational cells 1848
+real unsigned 6 350 5 unsat new ordered-essential False rules 61 all rational cells 1487
+real unsigned 6 351 5 unsat new ordered-essential True rules 59 all rational cells 1434
+real unsigned 6 352 5 unsat new ordered-essential True rules 36 all rational cells 881
+real unsigned 6 353 5 unsat new ordered-essential True rules 37 all rational cells 906
+real unsigned 6 354 5 unsat new ordered-essential True rules 40 all rational cells 973
+real unsigned 6 355 5 unsat new ordered-essential False rules 25 all rational cells 609
+real unsigned 6 356 5 unsat new ordered-essential True rules 92 all rational cells 2232
+real unsigned 6 357 5 unsat new ordered-essential True rules 63 all rational cells 1530
+real unsigned 6 358 5 unsat new ordered-essential True rules 144 all rational cells 3503
+real unsigned 6 359 5 unsat new ordered-essential True rules 95 all rational cells 2303
+real unsigned 6 360 5 unsat new ordered-essential True rules 66 all rational cells 1604
+real unsigned 6 361 5 unsat new ordered-essential True rules 46 all rational cells 1120
+real unsigned 6 362 5 unsat new ordered-essential True rules 28 all rational cells 682
+real unsigned 6 363 5 unsat new ordered-essential True rules 98 all rational cells 2377
+real unsigned 6 364 5 unsat new ordered-essential True rules 100 all rational cells 2427
+real unsigned 6 365 5 unsat new ordered-essential True rules 66 all rational cells 1601
+real unsigned 6 366 5 unsat new ordered-essential True rules 95 all rational cells 2298
+real unsigned 6 367 5 unsat new ordered-essential False rules 76 all rational cells 1838
+real unsigned 6 368 5 unsat new ordered-essential False rules 37 all rational cells 894
+real unsigned 6 369 5 unsat new ordered-essential False rules 55 all rational cells 1337
+real unsigned 6 371 5 unsat new ordered-essential True rules 66 all rational cells 1604
+real unsigned 6 372 5 sat new ordered-essential False rules 120 all rational cells 0
+real unsigned 6 373 5 sat new ordered-essential False rules 40 all rational cells 0
+real unsigned 6 374 5 unsat new ordered-essential True rules 43 all rational cells 1053
+real unsigned 6 375 5 unsat new ordered-essential False rules 75 all rational cells 1815
+real unsigned 6 376 5 unsat new ordered-essential True rules 65 all rational cells 1580
+real unsigned 6 377 5 unsat new ordered-essential True rules 71 all rational cells 1745
+real unsigned 6 378 5 unsat new ordered-essential True rules 135 all rational cells 3281
+real unsigned 6 379 5 unsat new ordered-essential False rules 54 all rational cells 1310
+real unsigned 6 380 5 unsat new ordered-essential True rules 50 all rational cells 1218
+real unsigned 6 381 5 unsat new ordered-essential True rules 51 all rational cells 1242
+real unsigned 6 382 5 unsat new ordered-essential True rules 65 all rational cells 1572
+real unsigned 6 383 5 unsat new ordered-essential True rules 60 all rational cells 1467
+real unsigned 6 384 5 unsat new ordered-essential True rules 60 all rational cells 1455
+real unsigned 6 385 5 unsat new ordered-essential True rules 33 all rational cells 807
+real unsigned 6 386 5 unsat new ordered-essential True rules 58 all rational cells 1409
+real unsigned 6 387 5 unsat new ordered-essential True rules 103 all rational cells 2501
+real unsigned 6 388 5 unsat new ordered-essential True rules 107 all rational cells 2597
+real unsigned 6 389 5 unsat new ordered-essential True rules 68 all rational cells 1651
+real unsigned 6 390 5 unsat new ordered-essential True rules 47 all rational cells 1146
+real unsigned 6 391 5 unsat new ordered-essential True rules 93 all rational cells 2256
+real unsigned 6 392 5 unsat new ordered-essential True rules 109 all rational cells 2650
+real unsigned 6 394 5 unsat new ordered-essential True rules 157 all rational cells 3835
+real unsigned 6 395 5 unsat new ordered-essential True rules 65 all rational cells 1582
+real unsigned 6 396 5 unsat new ordered-essential True rules 47 all rational cells 1146
+real unsigned 6 397 5 unsat new ordered-essential True rules 86 all rational cells 2088
+real unsigned 6 398 5 unsat new ordered-essential True rules 41 all rational cells 999
+real unsigned 6 399 5 unsat new ordered-essential False rules 31 all rational cells 757
+real unsigned 6 400 5 unsat new ordered-essential True rules 153 all rational cells 3712
+real unsigned 6 401 5 unsat new ordered-essential True rules 80 all rational cells 1944
+real unsigned 6 402 5 unsat new ordered-essential True rules 58 all rational cells 1409
+real unsigned 6 403 5 unsat new ordered-essential True rules 66 all rational cells 1596
+real unsigned 6 404 5 unsat new ordered-essential True rules 85 all rational cells 2102
+real unsigned 6 405 5 unsat new ordered-essential True rules 89 all rational cells 2193
+real unsigned 6 406 5 unsat new ordered-essential True rules 66 all rational cells 1604
+real unsigned 6 407 5 unsat new ordered-essential True rules 66 all rational cells 1602
+real unsigned 6 408 5 unsat new ordered-essential True rules 79 all rational cells 1919
+real unsigned 6 409 5 unsat new ordered-essential True rules 81 all rational cells 1965
+real unsigned 6 410 5 unsat new ordered-essential True rules 74 all rational cells 1802
+real unsigned 6 411 5 unsat new ordered-essential True rules 86 all rational cells 2079
+real unsigned 6 412 5 unsat new ordered-essential False rules 65 all rational cells 1578
+real unsigned 6 413 5 unsat new ordered-essential True rules 61 all rational cells 1485
+real unsigned 6 414 5 unsat new ordered-essential True rules 71 all rational cells 1724
+real unsigned 6 415 5 unsat new ordered-essential True rules 116 all rational cells 2833
+real unsigned 6 416 5 unsat new ordered-essential True rules 88 all rational cells 2132
+PASS real complete universal ground count Counter({'unsat': 199, 'sat': 11}) / tested 210
+
+@NMF_END
+@NMF_TEXT	["qa_anchor_dag_original43.log",0,265]
+two anchored directions rescue honest previous hard sign 4 23 [[1, 2], [2, 1]]
+two anchored directions rescue honest previous hard sign 4 65 [[7, 6], [7, 6]]
+PASS honest exact signed hard sample Counter({(4, False): 39, (5, False): 8, (4, True): 2, (6, False): 1})
+
+@NMF_END
+@NMF_TEXT	["qa_anchor_lower_hull.log",0,132]
+PASS independent rational two-source interval vs lower-hull for 9200 deletions; mixed-only three-row example; 21 grid constructions
+
+@NMF_END
+@NMF_TEXT	["qa_anchor_strict_gap43.log",0,232]
+complete zero/one/two/three paid-row-column removals, both possible orientations {0: [1, 4, 4], 1: [13, 4, 5], 2: [78, 4, 6], 3: [286, 4, 7]} overall minimum 4 3-fooling examples [((0, 1), (1, 5), (3, 8)), ((1, 5), (2, 3), (3, 7))]
+
+@NMF_END
+@NMF_TEXT	["qa_atlas2_original43_diff.log",0,1082]
+9x9 18 737 320 25 exterior nodes 70237 survivors 266 secs 21.8
+9x9 18 737 320 25 prefixatlas2 nodes 70237 survivors 231 secs 29.1
+PASS all actually suppressed original obstacles own a full-ground prefix certificate 35
+9x9 335 228 128 3 exterior nodes 71057 survivors 0 secs 12.5
+9x9 335 228 128 3 prefixatlas2 nodes 69220 survivors 0 secs 13.3
+PASS all actually suppressed original obstacles own a full-ground prefix certificate 0
+9x9 108 1541 128 3 exterior nodes 140984 survivors 1 secs 62.2
+9x9 108 1541 128 3 prefixatlas2 nodes 140984 survivors 1 secs 64.5
+PASS all actually suppressed original obstacles own a full-ground prefix certificate 0
+9x9 112 1541 128 0 exterior nodes 59779 survivors 7 secs 30.1
+9x9 112 1541 128 0 prefixatlas2 nodes 59776 survivors 7 secs 28.9
+PASS all actually suppressed original obstacles own a full-ground prefix certificate 0
+9x9 21 1541 128 7 exterior nodes 348455 survivors 16 secs 164.5
+9x9 21 1541 128 7 prefixatlas2 nodes 348455 survivors 16 secs 176.2
+PASS all actually suppressed original obstacles own a full-ground prefix certificate 0
+
+@NMF_END
+@NMF_TEXT	["qa_atlas43_v1_full_ground.log",0,248]
+true universal template bank 4 142 79 3
+true universal template bank 5 2360 1710 10
+true universal template bank 6 0 0 0
+true universal template bank 7 222072 190898 13
+PASS 104/104 actual ground conditions UNSAT; exact expanded byte table 1541768
+
+@NMF_END
+@NMF_TEXT	["qa_atlas43_v2_full_ground.log",0,667]
+actual original joint-label signed proof bank 150
+actual original joint-label signed proof bank 300
+actual original joint-label signed proof bank 450
+actual original joint-label signed proof bank 600
+actual original joint-label signed proof bank 750
+all physical signed records verified 893 80b5cca2b7a690b0cebca848b8773a3c43b2519cff576d76d9f52b703f436ee7
+true universal template bank 4 142 79 3
+true universal template bank 5 4112 2881 10
+true universal template bank 6 174380 113498 13
+true universal template bank 7 1204936 1019512 15
+PASS final signed ground proofs then subshadow bank 893 9088152 d41c1c10b3ac075df6f2af1e40bdbea0610483d87bf11f8d0fa9ca82ae4c6913
+
+@NMF_END
+@NMF_TEXT	["qa_binary_three_sparse_rank_ladder.log",0,212]
+PASS full graph matrices 174 exact coefficient evaluations 163124 fractional dual constraints on all candidate row supports 18072 independent global Boolean optima 52 triangle ladder (9, 10, Fraction(21, 2), 11)
+
+@NMF_END
+@NMF_TEXT	["qa_bordered_rank2_closed_cost.log",0,239]
+PASS exact minimax capacity 3812 branch-threshold independent checks, rational optima 734 irrational optima 16
+sharp two-block 5x5: Q,H,L,HL = 9/10 27/10 9/20 243/200 ; all 25 strictly positive cells generated with 3 terms, <=2 impossible
+
+@NMF_END
+@NMF_TEXT	["qa_bordered_rank2_fixed_anchor.log",0,169]
+PASS exact rational folded intervals vs independent signed Bellman–Ford; tests 1736 feasible 1404 infeasible 332 joint-only failures 191 completed cells checked 80782
+
+@NMF_END
+@NMF_TEXT	["qa_bordered_ref_direct_minors.log",0,154]
+PASS independent 5x5 entrywise nonnegative real-feasibility UNSAT: 9 missing entries and 100 exact 3x3 minors, no guessed corner, signs, or factor gauge.
+
+@NMF_END
+@NMF_TEXT	["qa_bordered_virtual_zero_cycles.log",0,470]
+virtual-only quadratic tolerance boundary z**2 - 17*z/6 + 4/3 (132/59, 179/80)
+sharp witness degree 2 critical cells 15 nonrational-only PASS
+sharp witness degree 3 critical cells 13 nonrational-only PASS
+sharp witness degree 4 critical cells 19 nonrational-only PASS
+5-square full unknown corner NO; direct NMF reference unknown
+PASS virtual-zero univariate cells 477 across 69 random rational inputs; direct nonnegative factors YES 59 NO 10 timeouts 0 (never counted)
+
+@NMF_END
+@NMF_TEXT	["qa_build_original_path43_1857.log",0,152]
+No original sharp rank-eight embedding within this restricted first-fooling-set construction; not an impossibility assertion. eligible configurations 0
+
+@NMF_END
+@NMF_TEXT	["qa_build_rectcone43_native.log",0,147]
+rectcone43 built 2b9cc2f0e4cdcefdaa44cf0ff412cffa3761b8d2198449a69c4990c27c1251ed f0ec39f9f139eb6f2d8e1609d543105b2cde105ebbb17a7deac2f67359fad129
+
+@NMF_END
+@NMF_TEXT	["qa_build_scaffold43.log",0,93]
+frozen square pairs 285 SHA 6b60b0b4c21cd58ea0fbb4150ced6269f6ae8aba66a5b73e0c550223b95df92e
+
+@NMF_END
+@NMF_TEXT	["qa_charged_donor_cover43.log",0,177]
+PASS 1102 true physical support/relabel/control snapshots tested with every prefix. Old pair/hole-only charged criterion 880 new extra 220 full non-detections 2 preterminal 984
+
+@NMF_END
+@NMF_TEXT	["qa_compare_native_nested_shear43.log",0,930]
+real true-residue geometry 9x9 18 737 320 25 exterior visits 70237 real emitted 266 seconds 20.3
+real true-residue geometry 9x9 18 737 320 25 shear visits 70237 real emitted 266 seconds 21.1
+all actual suppressed physical masks 0 {}
+real true-residue geometry 9x9 335 228 128 3 exterior visits 71057 real emitted 0 seconds 10.4
+real true-residue geometry 9x9 335 228 128 3 shear visits 70853 real emitted 0 seconds 10.6
+all actual suppressed physical masks 0 {}
+real true-residue geometry 9x9 108 1541 128 3 exterior visits 140984 real emitted 1 seconds 46.5
+real true-residue geometry 9x9 108 1541 128 3 shear visits 140984 real emitted 1 seconds 67.0
+all actual suppressed physical masks 0 {}
+real true-residue geometry 9x9 21 1541 128 7 exterior visits 348455 real emitted 16 seconds 128.6
+real true-residue geometry 9x9 21 1541 128 7 shear visits 348352 real emitted 16 seconds 171.4
+all actual suppressed physical masks 0 {}
+
+@NMF_END
+@NMF_TEXT	["qa_compare_orderfast_original43.log",0,650]
+18 ('prefixatlas2', 70237, 231, 22.1)
+18 ('orderedfast', 70237, 117, 22.7)
+PASS complete original subbranch hereditary certified drops 18 114 depth visits saved 0
+335 ('prefixatlas2', 69220, 0, 12.2)
+335 ('orderedfast', 61432, 0, 10.5)
+PASS complete original subbranch hereditary certified drops 335 0 depth visits saved 7788
+108 ('prefixatlas2', 140984, 1, 51.3)
+108 ('orderedfast', 140984, 0, 59.8)
+PASS complete original subbranch hereditary certified drops 108 1 depth visits saved 0
+112 ('prefixatlas2', 59776, 7, 30.3)
+112 ('orderedfast', 59613, 4, 24.7)
+PASS complete original subbranch hereditary certified drops 112 3 depth visits saved 163
+
+@NMF_END
+@NMF_TEXT	["qa_compare_scaffold43_original.log",0,1798]
+real degree 10x9 304 unclipped physical shard 0 128 ['orderedfast', 10678, 356244, 0, 0] sec 79.6
+real degree 10x9 304 unclipped physical shard 0 128 ['scaffold43', 10678, 124436, 0, 36904] sec 23.0
+PASS same entire original physical prefix numeration; visits saved 231808 terminal masks newly closed 0
+real degree 10x9 309 unclipped physical shard 1 128 ['orderedfast', 9871, 322312, 0, 0] sec 45.4
+real degree 10x9 309 unclipped physical shard 1 128 ['scaffold43', 9871, 203457, 0, 42948] sec 26.0
+PASS same entire original physical prefix numeration; visits saved 118855 terminal masks newly closed 0
+real degree 9x9 42 unclipped physical shard 0 128 ['orderedfast', 51415, 76946, 76, 0] sec 15.8
+real degree 9x9 42 unclipped physical shard 0 128 ['scaffold43', 51415, 65514, 38, 8894] sec 10.7
+PASS same entire original physical prefix numeration; visits saved 11432 terminal masks newly closed 38
+real degree 10x9 496 unclipped physical shard 0 128 ['orderedfast', 8141, 222401, 0, 0] sec 33.9
+real degree 10x9 496 unclipped physical shard 0 128 ['scaffold43', 8141, 23330, 0, 3710] sec 3.7
+PASS same entire original physical prefix numeration; visits saved 199071 terminal masks newly closed 0
+real degree 10x9 324 unclipped physical shard 3 128 ['orderedfast', 23512, 278159, 0, 0] sec 43.8
+real degree 10x9 324 unclipped physical shard 3 128 ['scaffold43', 23512, 264412, 0, 16452] sec 42.6
+PASS same entire original physical prefix numeration; visits saved 13747 terminal masks newly closed 0
+real degree 9x9 63 unclipped physical shard 0 128 ['orderedfast', 61841, 66034, 37, 0] sec 16.0
+real degree 9x9 63 unclipped physical shard 0 128 ['scaffold43', 61841, 61032, 29, 4801] sec 10.1
+PASS same entire original physical prefix numeration; visits saved 5002 terminal masks newly closed 8
+
+@NMF_END
+@NMF_TEXT	["qa_coupled_shear_original43_h6.log",0,433]
+new coupled row+column capacity restores 6 312 5 28 9
+new coupled row+column capacity restores 6 800 3 11 11
+new coupled row+column capacity restores 6 859 3 10 9
+new coupled row+column capacity restores 6 1551 2 7 4
+new coupled row+column capacity restores 6 1613 2 6 6
+complete unsigned original prefix results with row+column repairs 6 160 Counter({('sat', True): 89, ('sat', False): 60, ('unsat', False): 6, ('unsat', True): 5})
+
+@NMF_END
+@NMF_TEXT	["qa_coupled_shear_original43_independent.log",0,302]
+PASS independent raw-mask column/row guard, all-sign SMT and physical numerical rank-preserving inverse: sources 5 source occurrences 15 joint nonnested recipes 39 exact known-cell recoveries 2979 multiple-target column restorations 0 physical source indices {312: 5, 800: 3, 859: 3, 1551: 2, 1613: 2}
+
+@NMF_END
+@NMF_TEXT	["qa_covered_pivot43.log",0,244]
+PASS full signed completions 120000; truly every star-then-pivot blocked 72117 (no exclusions, all inferred parities true); complete fixed-sign iff 27197; direct two-star covers 623170; actual prefix rejections 11406 extra sign inferences 7611
+
+@NMF_END
+@NMF_TEXT	["qa_cyclic_sparse_dictionary.log",0,58]
+no cyclic-only specimen in search; no impossibility claim
+
+@NMF_END
+@NMF_TEXT	["qa_degree_signed_q4_43.log",0,3732]
+actual original degree (not input masks) numeric 10 9 2 (5, 5, 5, 4, 4, 4, 4, 4, 4, 4) (6, 5, 5, 5, 5, 5, 4, 4, 4) score slack 70 joint symbolic status/time/bytes/digest ('unknown', 14.63, 621661, 'c57bbdd3eca90e48f283ab1418312a89c74b48ce14504807a0bd7345422aebb7')
+actual original degree (not input masks) numeric 10 9 3 (5, 5, 5, 4, 4, 4, 4, 4, 4, 4) (6, 5, 5, 5, 5, 5, 5, 4, 3) score slack 72 joint symbolic status/time/bytes/digest ('unknown', 14.6, 630267, '132f2ae9d81ff51852a958ce63cd74ef85b6f83dc9785b29440917c90ece087b')
+actual original degree (not input masks) numeric 10 9 100 (5, 5, 5, 5, 4, 4, 4, 4, 4, 3) (6, 5, 5, 5, 5, 5, 4, 4, 4) score slack 72 joint symbolic status/time/bytes/digest ('unknown', 14.52, 617256, '36ce0bdca01a9dac4a67a8bdae4737c19ad459be3f0033c4077164381cc674ac')
+actual original degree (not input masks) numeric 10 9 6 (5, 5, 5, 4, 4, 4, 4, 4, 4, 4) (6, 6, 5, 5, 5, 5, 4, 4, 3) score slack 73 joint symbolic status/time/bytes/digest ('unknown', 14.54, 617240, 'eef243670417a2e8851ee7c77021a86c07bff5c066fc3c34c67957443558b1cd')
+actual original degree (not input masks) numeric 10 9 103 (5, 5, 5, 5, 4, 4, 4, 4, 4, 3) (6, 6, 5, 5, 5, 4, 4, 4, 4) score slack 73 joint symbolic status/time/bytes/digest ('unknown', 14.51, 610229, 'cf4ee464f9833009aa9d4195c65eea7d87c0900ef78cf65752f20577bef1a926')
+actual original degree (not input masks) numeric 10 9 884 (6, 5, 5, 4, 4, 4, 4, 4, 4, 3) (6, 5, 5, 5, 5, 5, 4, 4, 4) score slack 73 joint symbolic status/time/bytes/digest ('unknown', 14.58, 612448, '54b88bd9f0a692ae90691502ee3c820022c4eab2a3f5e9b9affeb5dc18323895')
+actual original degree (not input masks) numeric 10 9 123 (5, 5, 5, 5, 4, 4, 4, 4, 4, 3) (7, 5, 5, 5, 5, 4, 4, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.63, 608696, '34df3359885be421927d1266a842ccea12c916bbeda590dc3aa7121de3dc286d')
+actual original degree (not input masks) numeric 10 9 101 (5, 5, 5, 5, 4, 4, 4, 4, 4, 3) (6, 5, 5, 5, 5, 5, 5, 4, 3) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.59, 620398, 'b348ceaf60d009f1de7fd835eca483bf6fe8b95f4a3c90770caf0b0a1f2b3d53')
+actual original degree (not input masks) numeric 10 9 107 (5, 5, 5, 5, 4, 4, 4, 4, 4, 3) (6, 6, 6, 5, 4, 4, 4, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.58, 604096, 'd1e8aba2bd08e7ecc25329d5a9eaf99cee036f4d9b62542647a03c41e2cf093b')
+actual original degree (not input masks) numeric 10 9 198 (5, 5, 5, 5, 5, 4, 4, 4, 3, 3) (6, 5, 5, 5, 5, 5, 4, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.61, 613992, '80533a062fa945e94fd02fbb539cd01e62a404974d54d954eb5214251f450f0b')
+actual original degree (not input masks) numeric 10 9 887 (6, 5, 5, 4, 4, 4, 4, 4, 4, 3) (6, 6, 5, 5, 5, 4, 4, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.65, 604126, '98e52ffbb0536def2febdde9c9d6645cf85119b29fda152dfeaceaac3d134dee')
+actual original degree (not input masks) numeric 10 9 980 (6, 5, 5, 5, 4, 4, 4, 4, 3, 3) (5, 5, 5, 5, 5, 5, 5, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.69, 613333, '8329f4c33aad6fd72b6b772da8387ee7b768f169d73ff07af57e64f501a6df70')
+actual original degree (not input masks) numeric 10 9 1766 (6, 6, 4, 4, 4, 4, 4, 4, 4, 3) (6, 5, 5, 5, 5, 5, 4, 4, 4) score slack 74 joint symbolic status/time/bytes/digest ('unknown', 14.68, 608115, '3f7e63e479b84a4ef50438eb055a22874fb516f08a155e1e7e724c8f9cfdab02')
+actual original degree (not input masks) numeric 10 9 810 (6, 5, 4, 4, 4, 4, 4, 4, 4, 4) (7, 5, 5, 5, 5, 5, 4, 4, 3) score slack 75 joint symbolic status/time/bytes/digest ('unknown', 14.68, 615777, 'f4f915cafc55f7d8b192839f79e40fe93d181318f54d144c804ff98b9438823e')
+
+@NMF_END
+@NMF_TEXT	["qa_disjoint_cone43.log",0,1753]
+(142, 294, 464, 480, 345, 233, 118, 440, 471) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(180, 312, 464, 480, 395, 115, 333, 206, 502) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(417, 60, 456, 464, 121, 230, 358, 410, 471) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(404, 360, 480, 47, 199, 409, 410, 372, 371) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(11, 13, 279, 295, 203, 118, 188, 249, 462) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(13, 22, 103, 167, 59, 283, 203, 476, 492) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(13, 38, 279, 199, 91, 155, 299, 252, 492) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(13, 38, 87, 151, 283, 299, 203, 252, 492) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(3, 15, 307, 93, 181, 110, 186, 461, 462) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(9, 15, 199, 115, 181, 286, 302, 459, 252) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+(9, 15, 87, 103, 179, 398, 316, 459, 252) complete-row protocol + disjoint cones unsat additional plans 8 new sign models 1 strictly surviving target None
+DONE count 11 {'unsat': 11}
+
+@NMF_END
+@NMF_TEXT	["qa_disjoint_cone_independent43.log",0,1706]
+PASS full generic prime failure with/without extra universal-scale partitions (142, 294, 464, 480, 345, 233, 118, 440, 471) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (180, 312, 464, 480, 395, 115, 333, 206, 502) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (417, 60, 456, 464, 121, 230, 358, 410, 471) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (404, 360, 480, 47, 199, 409, 410, 372, 371) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (11, 13, 279, 295, 203, 118, 188, 249, 462) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (13, 22, 103, 167, 59, 283, 203, 476, 492) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (13, 38, 279, 199, 91, 155, 299, 252, 492) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (13, 38, 87, 151, 283, 299, 203, 252, 492) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (3, 15, 307, 93, 181, 110, 186, 461, 462) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (9, 15, 199, 115, 181, 286, 302, 459, 252) explicit recipes 8
+PASS full generic prime failure with/without extra universal-scale partitions (9, 15, 87, 103, 179, 398, 316, 459, 252) explicit recipes 8
+PASS 11 immutable sign-families, independently built whole partitions, 88 disjoint-source plans and 440 exact rational-scale constructions on aligned models
+
+@NMF_END
+@NMF_TEXT	["qa_doublehub_bounded43.log",0,143]
+PASS physical/relabel and fixed controls 235 old arbitrary single-star 220 new strictly two-hub-only 1 true non-detections 14 before final 221
+
+@NMF_END
+@NMF_TEXT	["qa_edgeprefix_real43.log",0,134]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 322797 1377 7
+
+@NMF_END
+@NMF_TEXT	["qa_existential_scaffold_original49_1657.log",0,183]
+363 global existential anchor unsat secs 13.0
+390 global existential anchor unsat secs 10.0
+391 global existential anchor unsat secs 8.3
+392 global existential anchor unsat secs 15.1
+
+@NMF_END
+@NMF_TEXT	["qa_fast_order_lookup43.log",0,149]
+PASS direct row/column incidence including stale unformed rows, both early and late policies 8970 all actual cached keys 29304 true 1448 false 27856
+
+@NMF_END
+@NMF_TEXT	["qa_five_forest.log",0,136]
+PASS all 32768 5x3 masks and 180000 random 5xn masks, accepted 58543; 18000 9-row touched/visible exhaustive comparisons, accepted 2922
+
+@NMF_END
+@NMF_TEXT	["qa_fixed_four_symbols_rank2_extension.log",0,1460]
+degree 2 true observed entries 15 independent forced cell polynomial x**2 - 3*x + 1
+degree 3 true observed entries 19 independent forced cell polynomial 11*x**3 - 22*x**2 + 12*x - 2
+degree 4 true observed entries 23 independent forced cell polynomial irreducible finite field generator
+degree 5 true observed entries 27 independent forced cell polynomial irreducible finite field generator
+degree 6 true observed entries 31 independent forced cell polynomial irreducible finite field generator
+degree 7 true observed entries 35 independent forced cell polynomial irreducible finite field generator
+degree 8 true observed entries 39 independent forced cell polynomial irreducible finite field generator
+degree 9 true observed entries 43 independent forced cell polynomial irreducible finite field generator
+degree 10 true observed entries 47 independent forced cell polynomial irreducible finite field generator
+degree 11 true observed entries 51 independent forced cell polynomial irreducible finite field generator
+degree 12 true observed entries 55 independent forced cell polynomial irreducible finite field generator
+degree 13 true observed entries 59 independent forced cell polynomial irreducible finite field generator
+degree 14 true observed entries 63 independent forced cell polynomial irreducible finite field generator
+PASS exact field 507 known-cell checks plus independently derived forced cell irreducibility and exact reciprocal root magnitude
+
+@NMF_END
+@NMF_TEXT	["qa_forest_compression_gap.log",0,186]
+PASS exact cover-kernel match vs independent rational Bell partition 320 mixed signed rational tables; 1798 rank-saving thresholds; 144 graph reductions tested with exact optimum alpha.
+
+@NMF_END
+@NMF_TEXT	["qa_forest_merge_protocol.log",0,129]
+PASS 800 prime-data exact rational Bell-partition optima vs forest DP, plus impossible and specially balanced positive 6-cycles.
+
+@NMF_END
+@NMF_TEXT	["qa_freeze_additional_anchor43.log",0,616]
+PASS independent source families Counter({'rational_tied_cells': 4574, 'new6': 199, 'essential6': 186, 'newtied': 15, 'essentialtied': 15})
+multi-deletion orbit layer 4 sources 3 enumerated 26270 distinct keys 3676 degree words 31
+multi-deletion orbit layer 5 sources 12 enumerated 128580 distinct keys 59373 degree words 29
+multi-deletion orbit layer 6 sources 199 enumerated 998436 distinct keys 657642 degree words 23
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+PASS final new source second stage 214 5766256 78b5b69827239bd571b4c6bbba2468773bf20b91a87cdce058f945e7b211bc4f
+
+@NMF_END
+@NMF_TEXT	["qa_freeze_heldout_ordered43.log",0,296]
+frozen BEFORE reading new coverage; nontraining archives by sizes Counter({(9, 9): 88, (10, 9): 6}) raw eligible Counter({(9, 9): 173034, (10, 9): 9}) heldout per fixed digest Counter({(9, 9): 2145, (10, 9): 9}) ordered sample SHA a4a7f70939d49a0d0f6616746a58b36e85dd944e67a495e69a247fa64c8b1ceb
+
+@NMF_END
+@NMF_TEXT	["qa_freeze_ordered_multi43_core.log",0,1159]
+PASS independently regenerated full signed source formulas {4: 4, 6: 97} strict using ordered row directions 101 rational known entries 206059
+multi-deletion orbit layer 4 sources 4 enumerated 260 distinct keys 66 degree words 7
+multi-deletion orbit layer 5 sources 0 enumerated 0 distinct keys 0 degree words 0
+multi-deletion orbit layer 6 sources 129 enumerated 63216 distinct keys 46321 degree words 11
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+true universal template bank 4 252 66 7
+true universal template bank 5 0 0 0
+true universal template bank 6 63156 46321 11
+true universal template bank 7 0 0 0
+multi-deletion orbit layer 4 sources 4 enumerated 31960 distinct keys 1521 degree words 31
+multi-deletion orbit layer 5 sources 0 enumerated 0 distinct keys 0 degree words 0
+multi-deletion orbit layer 6 sources 129 enumerated 644976 distinct keys 408740 degree words 23
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+PASS 1-deletion equality against Python; cumulative higher deletion bank SHA 05d1a8f949dba50adb2da2a420225a3c1e78212a2d0f48ab0311bbce62f32f3d length 3282584
+
+@NMF_END
+@NMF_TEXT	["qa_freeze_ordered_multi43_ext5.log",0,1195]
+PASS independently regenerated full signed source formulas {4: 4, 6: 97, 5: 81} strict using ordered row directions 182 rational known entries 268944
+multi-deletion orbit layer 4 sources 4 enumerated 260 distinct keys 66 degree words 7
+multi-deletion orbit layer 5 sources 81 enumerated 10948 distinct keys 6500 degree words 11
+multi-deletion orbit layer 6 sources 129 enumerated 63216 distinct keys 46321 degree words 11
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+true universal template bank 4 252 66 7
+true universal template bank 5 10944 6500 11
+true universal template bank 6 63156 46321 11
+true universal template bank 7 0 0 0
+multi-deletion orbit layer 4 sources 4 enumerated 31960 distinct keys 1521 degree words 31
+multi-deletion orbit layer 5 sources 81 enumerated 863236 distinct keys 164133 degree words 35
+multi-deletion orbit layer 6 sources 129 enumerated 644976 distinct keys 408740 degree words 23
+multi-deletion orbit layer 7 sources 0 enumerated 0 distinct keys 0 degree words 0
+PASS 1-deletion equality against Python; cumulative higher deletion bank SHA f43b1103d4bcbad1f68c02ef677f5db4db467dcc6efa70d231878cb734be8f25 length 4595928
+
+@NMF_END
+@NMF_TEXT	["qa_freeze_shear_supplement43.log",0,409]
+All-source physical UNSAT: {'nested': 3, 'coupled': 10, 'portfolio': 6, 'self_scaled': 13} total unique 32 actual incidences 150
+true universal template bank 4 0 0 0
+true universal template bank 5 0 0 0
+true universal template bank 6 13908 11480 11
+true universal template bank 7 0 0 0
+PASS compact supplemental shadow table SHA256 da170abecdd6b06e1376d927d185e2315e55d0bf239d9909a4092497b606ee4e bytes 91992
+
+@NMF_END
+@NMF_TEXT	["qa_frontier_real43.log",0,1358]
+11x9 4256 old/new visits 3247 3221 exactly same canonical words 0
+11x9 9935 old/new visits 11145 11072 exactly same canonical words 0
+11x9 8344 old/new visits 46754 46697 exactly same canonical words 0
+9x11 9968 old/new visits 23749 18074 exactly same canonical words 0
+9x11 10371 old/new visits 50084 47508 exactly same canonical words 0
+9x11 10139 old/new visits 108151 84890 exactly same canonical words 0
+9x9 3534 old/new visits 15859 14815 exactly same canonical words 0
+9x9 1834 old/new visits 26226 26018 exactly same canonical words 0
+9x9 2245 old/new visits 40464 40460 exactly same canonical words 0
+9x9 1175 old/new visits 9186 9164 exactly same canonical words 2
+9x9 2393 old/new visits 12882 12860 exactly same canonical words 2
+10x9 9679 old/new visits 3759 3752 exactly same canonical words 0
+10x9 6630 old/new visits 10797 10775 exactly same canonical words 0
+10x9 11775 old/new visits 29600 29535 exactly same canonical words 0
+10x9 7279 old/new visits 30241 30240 exactly same canonical words 1
+10x9 7653 old/new visits 36284 36284 exactly same canonical words 2
+10x10 3689 old/new visits 16005 15746 exactly same canonical words 0
+10x10 3740 old/new visits 30416 17851 exactly same canonical words 0
+10x10 1324 old/new visits 56598 56544 exactly same canonical words 0
+PASS all preselected uncapped canonical streams matched byte-for-byte
+
+@NMF_END
+@NMF_TEXT	["qa_frozen_atlas_native43.log",0,279]
+PASS actual rank-nine fooling examples: 299354 explicit source subpatterns both orientations cannot match a low-rank proof
+CALIBRATION original unsigned masks 17170 proven by current early entire cylinders up to transpose and one-cell subshadows 750 first h4/h5/h6/h7 6/89/0/655
+
+@NMF_END
+@NMF_TEXT	["qa_frozen_atlas_native43_v2.log",0,285]
+PASS actual rank-nine fooling examples: 369892 explicit source subpatterns both orientations cannot match a low-rank proof
+CALIBRATION original unsigned masks 17170 proven by current early entire cylinders up to transpose and one-cell subshadows 4973 first h4/h5/h6/h7 6/115/2956/1896
+
+@NMF_END
+@NMF_TEXT	["qa_full_actual_ind_tree43_89.log",0,10163]
+true unsigned 0 157 unsat independent unsat physical trees 52
+true unsigned 1 157 unsat independent unsat physical trees 58
+true unsigned 2 157 unsat independent unsat physical trees 72
+true unsigned 3 157 unsat independent unsat physical trees 76
+true unsigned 4 157 unsat independent unsat physical trees 62
+true unsigned 5 157 unsat independent unsat physical trees 50
+true unsigned 6 157 unsat independent unsat physical trees 72
+true unsigned 7 157 unsat independent unsat physical trees 54
+true unsigned 8 157 unsat independent unsat physical trees 58
+true unsigned 9 157 unsat independent unsat physical trees 60
+true unsigned 10 157 unsat independent unsat physical trees 62
+true unsigned 11 157 unsat independent unsat physical trees 38
+true unsigned 12 157 unsat independent unsat physical trees 58
+true unsigned 13 157 unsat independent unsat physical trees 62
+true unsigned 14 157 unsat independent unsat physical trees 46
+true unsigned 15 157 unsat independent unsat physical trees 60
+true unsigned 16 157 unsat independent unsat physical trees 64
+true unsigned 17 157 unsat independent unsat physical trees 86
+true unsigned 18 157 unsat independent unsat physical trees 70
+true unsigned 19 157 unsat independent unsat physical trees 64
+true unsigned 20 157 unsat independent unsat physical trees 82
+true unsigned 21 157 unsat independent unsat physical trees 80
+true unsigned 22 157 unsat independent unsat physical trees 76
+true unsigned 23 157 unsat independent unsat physical trees 52
+true unsigned 24 157 unsat independent unsat physical trees 54
+true unsigned 25 157 unsat independent unsat physical trees 88
+true unsigned 26 157 unsat independent unsat physical trees 70
+true unsigned 27 157 unsat independent unsat physical trees 86
+true unsigned 28 157 unsat independent unsat physical trees 92
+true unsigned 29 157 unsat independent unsat physical trees 56
+true unsigned 30 157 unsat independent unsat physical trees 110
+true unsigned 31 157 unsat independent unsat physical trees 88
+true unsigned 32 157 unsat independent unsat physical trees 52
+true unsigned 33 157 unsat independent unsat physical trees 76
+true unsigned 34 157 unsat independent unsat physical trees 90
+true unsigned 35 157 unsat independent unsat physical trees 88
+true unsigned 36 157 unsat independent unsat physical trees 82
+true unsigned 37 157 unsat independent unsat physical trees 84
+true unsigned 38 157 unsat independent unsat physical trees 80
+true unsigned 39 157 unsat independent unsat physical trees 106
+true unsigned 40 157 unsat independent unsat physical trees 86
+true unsigned 41 157 unsat independent unsat physical trees 70
+true unsigned 42 157 unsat independent unsat physical trees 48
+true unsigned 43 157 unsat independent unsat physical trees 32
+true unsigned 44 157 unsat independent unsat physical trees 102
+true unsigned 45 157 unsat independent unsat physical trees 68
+true unsigned 46 157 unsat independent unsat physical trees 82
+true unsigned 47 157 unsat independent unsat physical trees 66
+true unsigned 48 157 unsat independent unsat physical trees 80
+true unsigned 49 157 unsat independent unsat physical trees 92
+true unsigned 50 157 unsat independent unsat physical trees 58
+true unsigned 51 157 unsat independent unsat physical trees 68
+true unsigned 52 157 unsat independent unsat physical trees 84
+true unsigned 53 157 unsat independent unsat physical trees 100
+true unsigned 54 157 unsat independent unsat physical trees 90
+true unsigned 55 157 unsat independent unsat physical trees 76
+true unsigned 56 157 unsat independent unsat physical trees 50
+true unsigned 57 157 unsat independent unsat physical trees 46
+true unsigned 58 157 unsat independent unsat physical trees 50
+true unsigned 59 157 unsat independent unsat physical trees 72
+true unsigned 60 157 unsat independent unsat physical trees 84
+true unsigned 61 157 unsat independent unsat physical trees 86
+true unsigned 62 157 unsat independent unsat physical trees 66
+true unsigned 63 157 unsat independent unsat physical trees 62
+true unsigned 64 157 unsat independent unsat physical trees 76
+true unsigned 65 157 unsat independent unsat physical trees 68
+true unsigned 66 157 unsat independent unsat physical trees 112
+true unsigned 67 157 unsat independent unsat physical trees 100
+true unsigned 68 157 unsat independent unsat physical trees 64
+true unsigned 69 157 unsat independent unsat physical trees 88
+true unsigned 70 157 unsat independent unsat physical trees 80
+true unsigned 71 157 unsat independent unsat physical trees 96
+true unsigned 72 157 unsat independent unsat physical trees 94
+true unsigned 73 157 unsat independent unsat physical trees 108
+true unsigned 74 157 unsat independent unsat physical trees 70
+true unsigned 75 157 unsat independent unsat physical trees 32
+true unsigned 76 157 unsat independent unsat physical trees 78
+true unsigned 77 157 unsat independent unsat physical trees 56
+true unsigned 78 157 unsat independent unsat physical trees 66
+true unsigned 79 157 unsat independent unsat physical trees 92
+true unsigned 80 157 unsat independent unsat physical trees 64
+true unsigned 81 157 unsat independent unsat physical trees 76
+true unsigned 82 157 unsat independent unsat physical trees 46
+true unsigned 83 157 unsat independent unsat physical trees 96
+true unsigned 84 157 unsat independent unsat physical trees 66
+true unsigned 85 157 unsat independent unsat physical trees 92
+true unsigned 86 157 unsat independent unsat physical trees 98
+true unsigned 87 157 unsat independent unsat physical trees 58
+true unsigned 88 157 unsat independent unsat physical trees 60
+true unsigned 89 157 unsat independent unsat physical trees 72
+true unsigned 90 157 unsat independent unsat physical trees 70
+true unsigned 91 157 unsat independent unsat physical trees 80
+true unsigned 92 157 unsat independent unsat physical trees 78
+true unsigned 93 157 unsat independent unsat physical trees 62
+true unsigned 94 157 unsat independent unsat physical trees 78
+true unsigned 95 157 unsat independent unsat physical trees 72
+true unsigned 96 157 unsat independent unsat physical trees 108
+true unsigned 97 157 unsat independent unsat physical trees 86
+true unsigned 98 157 unsat independent unsat physical trees 84
+true unsigned 99 157 unsat independent unsat physical trees 98
+true unsigned 100 157 unsat independent unsat physical trees 92
+true unsigned 101 157 unsat independent unsat physical trees 88
+true unsigned 102 157 unsat independent unsat physical trees 80
+true unsigned 103 157 unsat independent unsat physical trees 32
+true unsigned 104 157 unsat independent unsat physical trees 100
+true unsigned 105 157 unsat independent unsat physical trees 92
+true unsigned 106 157 unsat independent unsat physical trees 86
+true unsigned 107 157 unsat independent unsat physical trees 72
+true unsigned 108 157 unsat independent unsat physical trees 72
+true unsigned 109 157 unsat independent unsat physical trees 114
+true unsigned 110 157 unsat independent unsat physical trees 122
+true unsigned 111 157 unsat independent unsat physical trees 82
+true unsigned 112 157 unsat independent unsat physical trees 94
+true unsigned 113 157 unsat independent unsat physical trees 84
+true unsigned 114 157 unsat independent unsat physical trees 68
+true unsigned 115 157 unsat independent unsat physical trees 76
+true unsigned 116 157 unsat independent unsat physical trees 102
+true unsigned 117 157 unsat independent unsat physical trees 90
+true unsigned 118 157 unsat independent unsat physical trees 116
+true unsigned 119 157 unsat independent unsat physical trees 60
+true unsigned 120 157 unsat independent unsat physical trees 72
+true unsigned 121 157 unsat independent unsat physical trees 70
+true unsigned 122 157 unsat independent unsat physical trees 44
+true unsigned 123 157 unsat independent unsat physical trees 56
+true unsigned 124 157 unsat independent unsat physical trees 114
+true unsigned 125 157 unsat independent unsat physical trees 28
+true unsigned 126 157 unsat independent unsat physical trees 50
+true unsigned 127 157 unsat independent unsat physical trees 48
+true unsigned 128 157 unsat independent unsat physical trees 30
+true unsigned 129 157 unsat independent unsat physical trees 62
+true unsigned 130 157 unsat independent unsat physical trees 88
+true unsigned 131 157 unsat independent unsat physical trees 82
+true unsigned 132 157 unsat independent unsat physical trees 36
+true unsigned 133 157 unsat independent unsat physical trees 64
+true unsigned 134 157 unsat independent unsat physical trees 100
+true unsigned 135 157 unsat independent unsat physical trees 56
+true unsigned 136 157 unsat independent unsat physical trees 76
+true unsigned 137 157 unsat independent unsat physical trees 80
+true unsigned 138 157 unsat independent unsat physical trees 48
+true unsigned 139 157 unsat independent unsat physical trees 80
+true unsigned 140 157 unsat independent unsat physical trees 78
+true unsigned 141 157 unsat independent unsat physical trees 74
+true unsigned 142 157 unsat independent unsat physical trees 50
+true unsigned 143 157 unsat independent unsat physical trees 114
+true unsigned 144 157 unsat independent unsat physical trees 98
+true unsigned 145 157 unsat independent unsat physical trees 76
+true unsigned 146 157 unsat independent unsat physical trees 78
+true unsigned 147 157 unsat independent unsat physical trees 70
+true unsigned 148 157 unsat independent unsat physical trees 82
+true unsigned 149 157 unsat independent unsat physical trees 68
+true unsigned 150 157 unsat independent unsat physical trees 84
+true unsigned 151 157 unsat independent unsat physical trees 106
+true unsigned 152 157 unsat independent unsat physical trees 54
+true unsigned 153 157 unsat independent unsat physical trees 106
+true unsigned 154 157 unsat independent unsat physical trees 78
+true unsigned 155 157 unsat independent unsat physical trees 60
+true unsigned 156 157 unsat independent unsat physical trees 54
+FINAL genuine unsigneds 157 result {'unsat': 157} exact branch portfolios validated 157 total witness trees 11694 seconds 176.0 source digest b07daca3d14b8fa754c9988efdff1b6246b182ee3f6cdfd705deab57d8988c40
+
+@NMF_END
+@NMF_TEXT	["qa_full_shear_portfolio43_h6_150.log",0,795]
+NEW verified full signed physical cylinder independent root proof 6 72 physical count 8 old/ordered/non-nested 49 24 0
+NEW verified full signed physical cylinder independent root proof 6 83 physical count 7 old/ordered/non-nested 34 25 0
+NEW verified full signed physical cylinder independent root proof 6 119 physical count 7 old/ordered/non-nested 56 24 0
+NEW verified full signed physical cylinder independent root proof 6 146 physical count 6 old/ordered/non-nested 46 26 0
+NEW verified full signed physical cylinder independent root proof 6 190 physical count 6 old/ordered/non-nested 51 25 2
+NEW verified full signed physical cylinder independent root proof 6 216 physical count 6 old/ordered/non-nested 53 25 0
+PASS prior families excludes 64 tested 150 Counter({'sat': 144, 'unsat': 6})
+
+@NMF_END
+@NMF_TEXT	["qa_hyp_hub43.log",0,172]
+PASS 65 correlated partial-sign domains+their proposed unit constraints directly checked on 108 discarded complete sign assignments native stops 4 fixed literal outputs 13
+
+@NMF_END
+@NMF_TEXT	["qa_hypertree_marking.log",0,196]
+PASS fixed incidence hypertrees, root-DP arbitrary scopes + independent actual rational LP 700 good 210 bad 490 max width 4 closed Hall-triangle special exactly vs complete marking recursion 1000
+
+@NMF_END
+@NMF_TEXT	["qa_hyphub43_true_sources.log",0,1231]
+true masks 9 9 495 7 doublehub43 202858 0 374031  31
+true masks 9 9 495 7 hyphub43 202858 0 373675 3753/20266/475/164 39
+PASS old full physical prefix census + monotonicity 9 9 495 7
+true masks 9 9 701 7 doublehub43 82878 0 51509  5
+true masks 9 9 701 7 hyphub43 82878 0 51382 615/3224/101/30 5
+PASS old full physical prefix census + monotonicity 9 9 701 7
+true masks 9 9 702 5 doublehub43 189110 0 119124  11
+true masks 9 9 702 5 hyphub43 189110 0 118957 2689/14364/468/67 11
+PASS old full physical prefix census + monotonicity 9 9 702 5
+true masks 9 9 89 3 doublehub43 41032 45 142199  50
+true masks 9 9 89 3 hyphub43 41032 44 139716 37121/204808/4074/1196 53
+PASS old full physical prefix census + monotonicity 9 9 89 3
+true masks 10 9 988 2 doublehub43 29507 0 370208  54
+true masks 10 9 988 2 hyphub43 29507 0 370208 0/0/0/0 53
+PASS old full physical prefix census + monotonicity 10 9 988 2
+true masks 9 9 494 2 doublehub43 45804 0 59570  5
+true masks 9 9 494 2 hyphub43 45804 0 59561 93/502/6/9 6
+PASS old full physical prefix census + monotonicity 9 9 494 2
+true masks 9 9 659 9 doublehub43 45804 0 9844  2
+true masks 9 9 659 9 hyphub43 45804 0 9844 13/60/3/2 2
+PASS old full physical prefix census + monotonicity 9 9 659 9
+
+@NMF_END
+@NMF_TEXT	["qa_independent_crossed_thin49_1627_full.log",0,554]
+actual opposite-axis pattern 0 0 arm orbits 0 0 stages {} left 0
+actual opposite-axis pattern 0 1 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 0 2 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 1 1 arm orbits 4 4 stages {} left 0
+actual opposite-axis pattern 1 2 arm orbits 4 4 stages {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0
+actual opposite-axis pattern 2 2 arm orbits 4 4 stages {} left 0
+DONE independent physical front 1 {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0
+
+@NMF_END
+@NMF_TEXT	["qa_independent_crossed_thin49_1627_no5.log",0,554]
+actual opposite-axis pattern 0 0 arm orbits 0 0 stages {} left 0
+actual opposite-axis pattern 0 1 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 0 2 arm orbits 0 8 stages {} left 0
+actual opposite-axis pattern 1 1 arm orbits 4 4 stages {} left 0
+actual opposite-axis pattern 1 2 arm orbits 4 4 stages {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0
+actual opposite-axis pattern 2 2 arm orbits 4 4 stages {} left 0
+DONE independent physical front 0 {'physical_boundary': 4, 'three_complete_line_comparisons': 4} left 0
+
+@NMF_END
+@NMF_TEXT	["qa_independent_whole_sorted49_1657.log",0,7671]
+old global geometric classes 488 0 2 unsat 6.8
+old global geometric classes 488 1 2 unsat 9.9
+WHOLE SORTED GLOBAL 488 EXCLUDED ['unsat', 'unsat']
+old global geometric classes 445 0 3 unsat 4.8
+old global geometric classes 445 1 3 unsat 9.0
+old global geometric classes 445 2 3 unsat 8.1
+WHOLE SORTED GLOBAL 445 EXCLUDED ['unsat', 'unsat', 'unsat']
+old global geometric classes 265 0 6 unsat 4.7
+old global geometric classes 265 1 6 unsat 5.1
+old global geometric classes 265 2 6 unsat 4.6
+old global geometric classes 265 3 6 unsat 5.7
+old global geometric classes 265 4 6 unsat 6.2
+old global geometric classes 265 5 6 unsat 6.7
+WHOLE SORTED GLOBAL 265 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 375 0 7 unsat 6.5
+old global geometric classes 375 1 7 unsat 4.3
+old global geometric classes 375 2 7 unsat 3.6
+old global geometric classes 375 3 7 unsat 4.0
+old global geometric classes 375 4 7 unsat 6.3
+old global geometric classes 375 5 7 unsat 4.4
+old global geometric classes 375 6 7 unknown 13.9
+WHOLE SORTED GLOBAL 375 OPEN ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unknown']
+old global geometric classes 376 0 7 unsat 5.9
+old global geometric classes 376 1 7 unsat 6.2
+old global geometric classes 376 2 7 unsat 4.6
+old global geometric classes 376 3 7 unsat 5.8
+old global geometric classes 376 4 7 unsat 5.2
+old global geometric classes 376 5 7 unsat 6.3
+old global geometric classes 376 6 7 unsat 6.1
+WHOLE SORTED GLOBAL 376 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 379 0 10 unsat 7.3
+old global geometric classes 379 1 10 unsat 8.6
+old global geometric classes 379 2 10 unsat 5.3
+old global geometric classes 379 3 10 unsat 4.4
+old global geometric classes 379 4 10 unsat 3.6
+old global geometric classes 379 5 10 unsat 5.9
+old global geometric classes 379 6 10 unsat 4.5
+old global geometric classes 379 7 10 unsat 5.0
+old global geometric classes 379 8 10 unsat 4.4
+old global geometric classes 379 9 10 unsat 3.9
+WHOLE SORTED GLOBAL 379 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 487 0 2 unsat 4.4
+old global geometric classes 487 1 2 unsat 4.6
+WHOLE SORTED GLOBAL 487 EXCLUDED ['unsat', 'unsat']
+old global geometric classes 264 0 6 unsat 4.8
+old global geometric classes 264 1 6 unsat 3.2
+old global geometric classes 264 2 6 unsat 3.3
+old global geometric classes 264 3 6 unsat 3.4
+old global geometric classes 264 4 6 unsat 5.7
+old global geometric classes 264 5 6 unknown 13.4
+WHOLE SORTED GLOBAL 264 OPEN ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unknown']
+old global geometric classes 268 0 6 unsat 12.7
+old global geometric classes 268 1 6 unsat 8.5
+old global geometric classes 268 2 6 unsat 4.0
+old global geometric classes 268 3 6 unsat 4.7
+old global geometric classes 268 4 6 unsat 6.7
+old global geometric classes 268 5 6 unsat 7.0
+WHOLE SORTED GLOBAL 268 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 380 0 14 unsat 4.4
+old global geometric classes 380 1 14 unsat 6.3
+old global geometric classes 380 2 14 unsat 4.5
+old global geometric classes 380 3 14 unsat 3.7
+old global geometric classes 380 4 14 unsat 4.0
+old global geometric classes 380 5 14 unknown 14.6
+old global geometric classes 380 6 14 unsat 5.0
+old global geometric classes 380 7 14 unsat 5.9
+old global geometric classes 380 8 14 unsat 5.4
+old global geometric classes 380 9 14 unsat 4.8
+old global geometric classes 380 10 14 unknown 13.9
+old global geometric classes 380 11 14 unsat 4.7
+old global geometric classes 380 12 14 unsat 4.8
+old global geometric classes 380 13 14 unsat 6.9
+WHOLE SORTED GLOBAL 380 OPEN ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unknown', 'unsat', 'unsat', 'unsat', 'unsat', 'unknown', 'unsat', 'unsat', 'unsat']
+old global geometric classes 383 0 14 unsat 12.0
+old global geometric classes 383 1 14 unsat 4.8
+old global geometric classes 383 2 14 unknown 13.6
+old global geometric classes 383 3 14 unknown 13.9
+old global geometric classes 383 4 14 unknown 14.7
+old global geometric classes 383 5 14 unknown 14.1
+old global geometric classes 383 6 14 unsat 5.5
+old global geometric classes 383 7 14 unsat 8.0
+old global geometric classes 383 8 14 unsat 7.7
+old global geometric classes 383 9 14 unsat 8.1
+old global geometric classes 383 10 14 unsat 8.9
+old global geometric classes 383 11 14 unknown 14.1
+old global geometric classes 383 12 14 unsat 6.5
+old global geometric classes 383 13 14 unknown 14.3
+WHOLE SORTED GLOBAL 383 OPEN ['unsat', 'unsat', 'unknown', 'unknown', 'unknown', 'unknown', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unknown', 'unsat', 'unknown']
+old global geometric classes 384 0 10 unsat 6.7
+old global geometric classes 384 1 10 unsat 9.0
+old global geometric classes 384 2 10 unsat 4.2
+old global geometric classes 384 3 10 unsat 4.8
+old global geometric classes 384 4 10 unsat 5.4
+old global geometric classes 384 5 10 unsat 5.0
+old global geometric classes 384 6 10 unsat 6.2
+old global geometric classes 384 7 10 unsat 5.8
+old global geometric classes 384 8 10 unsat 4.7
+old global geometric classes 384 9 10 unsat 8.4
+WHOLE SORTED GLOBAL 384 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 333 0 6 unknown 13.3
+old global geometric classes 333 1 6 unknown 13.4
+old global geometric classes 333 2 6 unsat 3.7
+old global geometric classes 333 3 6 unsat 5.4
+old global geometric classes 333 4 6 unsat 9.2
+old global geometric classes 333 5 6 unsat 7.8
+WHOLE SORTED GLOBAL 333 OPEN ['unknown', 'unknown', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 459 0 12 unsat 4.5
+old global geometric classes 459 1 12 unsat 4.2
+old global geometric classes 459 2 12 unsat 4.4
+old global geometric classes 459 3 12 unsat 5.9
+old global geometric classes 459 4 12 unsat 8.3
+old global geometric classes 459 5 12 unsat 6.4
+old global geometric classes 459 6 12 unsat 4.7
+old global geometric classes 459 7 12 unsat 6.6
+old global geometric classes 459 8 12 unsat 3.7
+old global geometric classes 459 9 12 unsat 5.5
+old global geometric classes 459 10 12 unsat 5.1
+old global geometric classes 459 11 12 unsat 7.2
+WHOLE SORTED GLOBAL 459 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 460 0 12 unsat 4.6
+old global geometric classes 460 1 12 unsat 5.5
+old global geometric classes 460 2 12 unsat 6.8
+old global geometric classes 460 3 12 unsat 6.3
+old global geometric classes 460 4 12 unsat 7.0
+old global geometric classes 460 5 12 unsat 8.9
+old global geometric classes 460 6 12 unsat 8.4
+old global geometric classes 460 7 12 unsat 8.3
+old global geometric classes 460 8 12 unsat 4.2
+old global geometric classes 460 9 12 unsat 4.4
+old global geometric classes 460 10 12 unsat 7.2
+old global geometric classes 460 11 12 unsat 7.5
+WHOLE SORTED GLOBAL 460 EXCLUDED ['unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+old global geometric classes 489 0 8 unsat 6.6
+old global geometric classes 489 1 8 unknown 14.4
+old global geometric classes 489 2 8 unsat 4.9
+old global geometric classes 489 3 8 unsat 4.9
+old global geometric classes 489 4 8 unsat 7.8
+old global geometric classes 489 5 8 unsat 4.8
+old global geometric classes 489 6 8 unsat 4.8
+old global geometric classes 489 7 8 unsat 5.0
+WHOLE SORTED GLOBAL 489 OPEN ['unsat', 'unknown', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat', 'unsat']
+
+@NMF_END
+@NMF_TEXT	["qa_joint_future43.log",0,148]
+PASS real fully pair-intersecting witnesses 30189 of 150000 prefixes; 6274 independent exhaustively enumerated tiny suffixes, 5293 sound rejections
+
+@NMF_END
+@NMF_TEXT	["qa_joint_minor_order43.log",0,168]
+PASS joint row-column minor order: four-factor circuit found and 3000 random integer matrices, 127274 supplied strict minors; all closure-derived cross products exact.
+
+@NMF_END
+@NMF_TEXT	["qa_joint_private_prefix4.log",0,295]
+fixed root universal prefixes 4 31 Counter({'unproved_sat': 32}) Counter({'unproved_sat': 3515})
+fixed root universal prefixes 4 63 Counter({'unproved_sat': 64}) Counter({'unproved_sat': 4027})
+DONE 4 10000 Counter({'unproved_sat': 93, 'forest': 2}) Counter({'unproved_sat': 4065, 'forest': 2})
+
+@NMF_END
+@NMF_TEXT	["qa_joint_private_prefix5.log",0,1623]
+fixed root universal prefixes 5 31 Counter({'unproved_sat': 32}) Counter({'unproved_sat': 1107})
+fixed root universal prefixes 5 63 Counter({'unproved_sat': 64}) Counter({'unproved_sat': 1845})
+fixed root universal prefixes 5 95 Counter({'unproved_sat': 95, 'dedicated': 1}) Counter({'unproved_sat': 2400, 'dedicated': 20})
+fixed root universal prefixes 5 127 Counter({'unproved_sat': 125, 'dedicated': 3}) Counter({'unproved_sat': 2846, 'dedicated': 50})
+fixed root universal prefixes 5 159 Counter({'unproved_sat': 157, 'dedicated': 3}) Counter({'unproved_sat': 3255, 'dedicated': 50})
+fixed root universal prefixes 5 191 Counter({'unproved_sat': 189, 'dedicated': 3}) Counter({'unproved_sat': 3616, 'dedicated': 50})
+fixed root universal prefixes 5 223 Counter({'unproved_sat': 221, 'dedicated': 3}) Counter({'unproved_sat': 3930, 'dedicated': 50})
+fixed root universal prefixes 5 255 Counter({'unproved_sat': 252, 'dedicated': 4}) Counter({'unproved_sat': 4209, 'dedicated': 59})
+fixed root universal prefixes 5 287 Counter({'unproved_sat': 283, 'dedicated': 5}) Counter({'unproved_sat': 4461, 'dedicated': 67})
+fixed root universal prefixes 5 319 Counter({'unproved_sat': 313, 'dedicated': 7}) Counter({'unproved_sat': 4679, 'dedicated': 82})
+fixed root universal prefixes 5 351 Counter({'unproved_sat': 344, 'dedicated': 8}) Counter({'unproved_sat': 4896, 'dedicated': 89})
+fixed root universal prefixes 5 383 Counter({'unproved_sat': 374, 'dedicated': 10}) Counter({'unproved_sat': 5077, 'dedicated': 101})
+DONE 5 384 Counter({'unproved_sat': 374, 'dedicated': 10}) Counter({'unproved_sat': 5077, 'dedicated': 101})
+
+@NMF_END
+@NMF_TEXT	["qa_jointscore_real43.log",0,131]
+PASS actual uncapped subset outputs; cases,orig nodes,new nodes,contradictory prefixes,old canonical removed: 19 561447 330415 0 5
+
+@NMF_END
+@NMF_TEXT	["qa_k8_thin_scaffold_1657.log",0,64]
+preliminary certified conditions at true degree level [] size 0
+
+@NMF_END
+@NMF_TEXT	["qa_last112_independent.log",0,209]
+PASS immutable shape (7, 11, 115, 179, 205, 206, 316, 349, 430) all Bell-generated seed partitions 424 distinct sufficient strategy blockers 4093 root SAT True seed+each triple SAT [True, True] both SAT False
+
+@NMF_END
+@NMF_TEXT	["qa_live_1327_cones43.log",0,4621]
+9x9_18_737_d4_m8 0 / 12872 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_18_737_d4_m8 3217 / 12872 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_18_737_d4_m8 6435 / 12872 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_18_737_d4_m8 9653 / 12872 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_18_737_d4_m8 12871 / 12872 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_21_231_d4_m8 0 / 1644 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_21_231_d4_m8 410 / 1644 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_21_231_d4_m8 821 / 1644 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_21_231_d4_m8 1232 / 1644 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_21_231_d4_m8 1643 / 1644 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_88_537_d4_m8 0 / 1631 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_88_537_d4_m8 407 / 1631 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_88_537_d4_m8 815 / 1631 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_88_537_d4_m8 1222 / 1631 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_88_537_d4_m8 1630 / 1631 initial 1-star forest sat after strict cones unsat rounds 1 proofs 8
+9x9_132_1741_d4_m8 0 / 449 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_132_1741_d4_m8 112 / 449 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_132_1741_d4_m8 224 / 449 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_132_1741_d4_m8 336 / 449 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_132_1741_d4_m8 448 / 449 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_538_537_d4_m8 0 / 168 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_538_537_d4_m8 41 / 168 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_538_537_d4_m8 83 / 168 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_538_537_d4_m8 125 / 168 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_538_537_d4_m8 167 / 168 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_384_232_d4_m8 0 / 124 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_384_232_d4_m8 30 / 124 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_384_232_d4_m8 61 / 124 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_384_232_d4_m8 92 / 124 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_384_232_d4_m8 123 / 124 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_107_1541_d4_m8 0 / 26 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_107_1541_d4_m8 6 / 26 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_107_1541_d4_m8 12 / 26 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_107_1541_d4_m8 18 / 26 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_107_1541_d4_m8 25 / 26 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_442_737_d4_m8 0 / 24 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_442_737_d4_m8 5 / 24 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_442_737_d4_m8 11 / 24 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_442_737_d4_m8 17 / 24 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_442_737_d4_m8 23 / 24 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_336_232_d4_m8 0 / 14 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_336_232_d4_m8 3 / 14 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_336_232_d4_m8 6 / 14 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+9x9_336_232_d4_m8 9 / 14 initial 1-star forest sat after strict cones unsat rounds 1 proofs 8
+9x9_336_232_d4_m8 13 / 14 initial 1-star forest unsat after strict cones unsat rounds 0 proofs 0
+PASS actual 43-cell masks from nine degree types OPEN at certified 13:27 cut, 45 precommitted specimen protocol results Counter({('unsat', 'unsat'): 43, ('sat', 'unsat'): 2}) NOT a degree-word closure
+
+@NMF_END
