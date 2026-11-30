@@ -1,0 +1,12 @@
+{"m":2396163,"T":[0,12,15,18,1,21],"status":"open","visited":13838,"counts":{"sharedGamma":12961,"ok":877},"choices":130,"five":[[6,5],[13,2],[23,13],[24,16],[25,3],[29,14]]}
+{"m":2396163,"T":[0,18,21,12,1,15],"status":"open","visited":13045,"counts":{"sharedGamma":12261,"ok":784},"choices":138,"five":[[6,5],[13,2],[23,13],[24,16],[25,3],[29,14]]}
+{"m":266849,"T":[0,5,12,6,9,18],"status":"closed","visited":4512,"counts":{"sharedGamma":3907,"ok":605},"choices":74,"five":null}
+{"m":266849,"T":[0,5,12,18,9,6],"status":"open","visited":499,"counts":{"sharedGamma":472,"ok":27},"choices":104,"five":[[1,15],[29,3],[15,1],[25,12],[19,17],[14,4]]}
+{"m":266849,"T":[0,6,12,9,18,5],"status":"closed","visited":13433,"counts":{"sharedGamma":12084,"ok":1349},"choices":88,"five":null}
+{"m":37458,"T":[1,9,15,4,6,12],"status":"open","visited":14987,"counts":{"ok":983,"sharedGamma":14004},"choices":137,"five":[[5,14],[21,8],[7,5],[14,13],[19,7],[8,11]]}
+{"m":44292,"T":[2,8,13,15,10,11],"status":"closed","visited":27679,"counts":{"sharedGamma":25063,"ok":2616},"choices":112,"five":null}
+{"m":44292,"T":[2,11,13,8,10,15],"status":"open","visited":5302,"counts":{"sharedGamma":4882,"ok":420},"choices":112,"five":[[23,17],[19,3],[4,11],[24,18],[6,2],[18,13]]}
+{"m":44292,"T":[2,13,15,8,11,10],"status":"closed","visited":29292,"counts":{"sharedGamma":26667,"ok":2625},"choices":112,"five":null}
+{"m":44296,"T":[3,10,11,15,8,13],"status":"open","visited":31329,"counts":{"ok":2575,"sharedGamma":28754},"choices":126,"five":[[9,14],[19,15],[0,12],[12,0],[4,2],[24,1]]}
+{"m":263648,"T":[5,7,18,10,8,6],"status":"closed","visited":9210,"counts":{"sharedGamma":8158,"ok":1052},"choices":94,"five":null}
+{"trace":{"open":6,"models":163126,"closed":5}}

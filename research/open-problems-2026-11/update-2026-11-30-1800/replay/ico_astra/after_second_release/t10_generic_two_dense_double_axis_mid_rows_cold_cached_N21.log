@@ -1,0 +1,33 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 21 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 1 width 20 N 21 spare 0 shared endpoints 13 b reps 5
+actual labelled W inventory 2 width 20 N 21 spare 2 shared endpoints 14 b reps 3
+actual labelled W inventory 3 width 22 N 21 spare 0 shared endpoints 12 b reps 2
+all abstract profiles at this N 2304
+input exact coupled physical candidates 18920
+remaining chart roles 18000 nodes 2071 exact Bareiss calls 32353 live 0
+remaining chart roles 17000 nodes 4123 exact Bareiss calls 39911 live 0
+remaining chart roles 16000 nodes 6197 exact Bareiss calls 43102 live 0
+remaining chart roles 15000 nodes 8705 exact Bareiss calls 48217 live 0
+remaining chart roles 14000 nodes 11010 exact Bareiss calls 48315 live 0
+remaining chart roles 13000 nodes 13319 exact Bareiss calls 48373 live 0
+remaining chart roles 12000 nodes 15401 exact Bareiss calls 48527 live 0
+remaining chart roles 11000 nodes 17687 exact Bareiss calls 48844 live 0
+remaining chart roles 10000 nodes 20117 exact Bareiss calls 51614 live 0
+remaining chart roles 9000 nodes 22389 exact Bareiss calls 58577 live 0
+remaining chart roles 8000 nodes 24621 exact Bareiss calls 58935 live 0
+remaining chart roles 7000 nodes 26949 exact Bareiss calls 59847 live 0
+remaining chart roles 6000 nodes 29163 exact Bareiss calls 59929 live 0
+remaining chart roles 5000 nodes 31323 exact Bareiss calls 59985 live 0
+remaining chart roles 4000 nodes 33489 exact Bareiss calls 60009 live 0
+remaining chart roles 3000 nodes 35599 exact Bareiss calls 60009 live 0
+remaining chart roles 2000 nodes 37749 exact Bareiss calls 60009 live 0
+remaining chart roles 1000 nodes 40711 exact Bareiss calls 60347 live 0
+remaining chart roles 0 nodes 48465 exact Bareiss calls 62896 live 0
+inventory 0 candidates 72 live 0
+inventory 1 candidates 36 live 0
+inventory 2 candidates 32 live 0
+inventory 3 candidates 18780 live 0
+total recursive nodes 48467 exact rank checks 62896 Hall calls 40861 live terminal 0

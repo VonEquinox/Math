@@ -1,0 +1,13 @@
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+real graph inventory class 20 19 selected shared 14 extra 0 b reps 3
+real graph inventory class 20 20 selected shared 14 extra 1 b reps 3
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 9
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 5
+real graph inventory class 20 21 selected shared 14 extra 2 b reps 3
+real graph inventory class 22 21 selected shared 12 extra 0 b reps 2
+total physical inventories 6
+checked support only joint legal physical singleton assignments 1621974
+19,0:1289232 20,1:68736 21,0:94426 21,2:169580 
+joint raw support and physical wildcard Hall survivors 1816 19,0:740 21,0:1068 21,2:8 

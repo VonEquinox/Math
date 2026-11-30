@@ -1,0 +1,8 @@
+n 30 parallel support subspace 7 local relation rank 25
+one true row impossible 25252872 33184 23 0 17
+one true row impossible 25252872 33184 24 0 17
+one true row impossible 25252872 33184 24 0 17
+one true row impossible 25252872 33184 31 0 17
+survives pointwise coefficient cones 44581380 33184 23 0 moving False
+survives pointwise coefficient cones 44581380 33184 31 0 moving False
+exact physical seven-point extension + one possible extra slack ray {'profiles': 9, 'no true physical extra': 3, 'exact slack coefficient cone fails': 4, 'live': 2} remaining [(44581380, 33184, 23, (541184, 8929284, 10502656, 36176388, 41943044, 44040192), 0), (44581380, 33184, 31, (541184, 8929284, 10502656, 36176388, 41943044, 44040192), 0)]

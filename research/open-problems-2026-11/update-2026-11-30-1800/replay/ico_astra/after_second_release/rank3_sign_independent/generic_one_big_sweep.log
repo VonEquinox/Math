@@ -1,0 +1,12 @@
+physical width atlas induced max five by minimum width {20: [0, 0, 1, 2, 4, 5], 22: [0, 0, 1, 2, 4, 5], 26: [0, 0, 1, 2, 4, 5], 28: [0, 0, 1, 2, 4, 5], 30: [0, 0, 1, 2, 3, 4]}
+single kernel 0 critical angular coords [Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 1)] allowed sign panels 972
+single kernel 1 critical angular coords [Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 1)] allowed sign panels 972
+single kernel 2 critical angular coords [Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 1)] allowed sign panels 972
+single kernel 3 critical angular coords [Fraction(-2, 1), Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 1)] allowed sign panels 972
+complete non-root external pairs 3888
+layer 0 roots 10 comps 1 filters 972 144 0 0 0 0 max N 0 N retained
+layer 1 roots 9 comps 62 filters 186372 32952 300 0 0 0 max N 0 N retained
+layer 2 roots 9 comps 24 filters 73548 11682 582 426 0 0 max N 17 N retained
+layer 3 roots 8 comps 600 filters 1120860 219084 10056 5718 720 516 max N 21 N retained 19:384 20:108 21:24
+layer 4 roots 8 comps 3888 filters 2685636 595572 7668 1608 228 0 max N 20 N retained
+layer 5 roots 7 comps 11040 filters 4301424 1026702 40428 15618 8226 5826 max N 24 N retained 19:252 20:1908 21:960 22:1518 23:780 24:408

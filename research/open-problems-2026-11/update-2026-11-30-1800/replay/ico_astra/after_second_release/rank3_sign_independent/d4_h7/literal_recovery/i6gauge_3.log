@@ -1,0 +1,7 @@
+two-gauge 1000 passed 140 cached 1134 dead 860 short 0 Hall 0 removed 0
+two-gauge 2000 passed 596 cached 2587 dead 1399 short 0 Hall 0 removed 10
+two-gauge 3000 passed 1239 cached 4195 dead 1751 short 0 Hall 0 removed 16
+two-gauge 4000 passed 1850 cached 5797 dead 2132 short 0 Hall 0 removed 23
+two-gauge 5000 passed 2585 cached 7524 dead 2389 short 0 Hall 0 removed 37
+two-gauge 6000 passed 2800 cached 8734 dead 3173 short 0 Hall 0 removed 41
+PASS finite paired-exterior exact gauge relaxation 25078 total pairs, shard 6269 (chart duplicates 244736 -> 114946), output 2868 ; cache 9070, dead 3374, short 0, global Hall 0, removed individual 41, iterations 6297

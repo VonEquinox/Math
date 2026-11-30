@@ -1,0 +1,12 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+n 30 parallel support subspace 7 local relation rank 25
+W20 7 shape block 3277 targets [2, 4, 6, 7, 8, 13, 14, 19, 20] rank hist {4: 34, 3: 1} number of rectangles 1
+W20 7 shape block 3725 targets [2, 6, 7, 8, 9, 13, 14, 19, 25] rank hist {4: 32, 3: 3} number of rectangles 3
+W20 7 shape block 3853 targets [2, 5, 7, 8, 9, 14, 19, 25, 26] rank hist {4: 34, 3: 1} number of rectangles 1
+W20 7 shape block 12657 targets [3, 10, 16, 20, 22, 24, 26, 27, 28] rank hist {4: 34, 3: 1} number of rectangles 1
+W20 7 shape block 3726 targets [2, 6, 7, 9, 11, 13, 17, 19, 25] rank hist {4: 34, 3: 1} number of rectangles 1
+W20 7 shape block 12530 targets [3, 4, 10, 11, 16, 23, 24, 28, 29] rank hist {4: 34, 3: 1} number of rectangles 1
+W20 7 shape block 12658 targets [3, 10, 16, 22, 23, 24, 27, 28, 29] rank hist {4: 32, 3: 3} number of rectangles 3
+W20 7 shape block 13106 targets [3, 5, 16, 17, 22, 23, 27, 28, 29] rank hist {4: 34, 3: 1} number of rectangles 1
+positive-projective rectangle distribution among the eight true 7-point blocks {1: 6, 3: 2} rank<3 {}

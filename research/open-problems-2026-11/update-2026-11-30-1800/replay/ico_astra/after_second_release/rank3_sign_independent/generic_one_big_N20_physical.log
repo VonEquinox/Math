@@ -1,0 +1,55 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+shared endpoint selections at total budget 20/21 [(16383, 20)]
+b 0 bigsets 723 squares 2
+pass b 0 chart 0 counts 2 3132 2940 96 dfs 96 live 0
+pass b 0 chart 20 counts 42 65772 61740 1056 dfs 1056 live 0
+pass b 0 chart 40 counts 82 128412 120540 2016 dfs 2016 live 0
+pass b 0 chart 60 counts 122 191052 179340 2400 dfs 2400 live 0
+pass b 0 chart 80 counts 162 253692 238140 3744 dfs 3744 live 0
+pass b 0 chart 100 counts 202 321004 301548 6988 dfs 7036 live 0
+pass b 0 chart 120 counts 242 383644 360348 7852 dfs 7900 live 0
+pass b 0 chart 140 counts 282 446284 419148 8812 dfs 8860 live 0
+pass b 0 chart 160 counts 322 508924 477948 10348 dfs 10396 live 0
+pass b 0 chart 180 counts 362 571564 536748 11404 dfs 11452 live 0
+pass b 0 chart 200 counts 402 634204 595548 12652 dfs 12700 live 0
+pass b 0 chart 220 counts 442 696844 654348 14572 dfs 14620 live 0
+pass b 0 chart 240 counts 482 764156 717756 18118 dfs 18214 live 0
+pass b 0 chart 260 counts 522 826796 776556 18502 dfs 18598 live 0
+pass b 0 chart 280 counts 562 889436 835356 19462 dfs 19558 live 0
+pass b 0 chart 300 counts 602 956748 898764 21580 dfs 21730 live 0
+b 2 bigsets 597 squares 0
+pass b 2 chart 0 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 20 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 40 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 60 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 80 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 100 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 120 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 140 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 160 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 180 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 200 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 220 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 240 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 260 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 280 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 2 chart 300 counts 622 995076 935076 25116 dfs 25338 live 0
+b 3 bigsets 543 squares 0
+pass b 3 chart 0 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 20 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 40 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 60 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 80 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 100 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 120 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 140 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 160 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 180 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 200 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 220 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 240 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 260 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 280 counts 622 995076 935076 25116 dfs 25338 live 0
+pass b 3 chart 300 counts 622 995076 935076 25116 dfs 25338 live 0
+DONE one-spare N20 physical counts 622 995076 935076 25116 dfs 25338 live 0

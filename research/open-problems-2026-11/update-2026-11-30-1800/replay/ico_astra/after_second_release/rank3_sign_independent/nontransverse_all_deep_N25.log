@@ -1,0 +1,65 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 25 spare 0 shared endpoints 10 b reps 10
+actual labelled W inventory 1 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 2 width 20 N 25 spare 0 shared endpoints 9 b reps 6
+actual labelled W inventory 3 width 20 N 25 spare 0 shared endpoints 10 b reps 10
+actual labelled W inventory 4 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 5 width 20 N 25 spare 1 shared endpoints 10 b reps 4
+actual labelled W inventory 6 width 20 N 25 spare 0 shared endpoints 11 b reps 5
+actual labelled W inventory 7 width 20 N 25 spare 0 shared endpoints 10 b reps 7
+actual labelled W inventory 8 width 20 N 25 spare 0 shared endpoints 10 b reps 7
+actual labelled W inventory 9 width 20 N 25 spare 1 shared endpoints 10 b reps 7
+actual labelled W inventory 10 width 20 N 25 spare 2 shared endpoints 11 b reps 8
+actual labelled W inventory 11 width 20 N 25 spare 0 shared endpoints 11 b reps 8
+actual labelled W inventory 12 width 20 N 25 spare 0 shared endpoints 11 b reps 8
+actual labelled W inventory 13 width 20 N 25 spare 1 shared endpoints 11 b reps 8
+actual labelled W inventory 14 width 20 N 25 spare 2 shared endpoints 12 b reps 9
+actual labelled W inventory 15 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 16 width 20 N 25 spare 0 shared endpoints 10 b reps 5
+actual labelled W inventory 17 width 20 N 25 spare 1 shared endpoints 11 b reps 11
+actual labelled W inventory 18 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 19 width 20 N 25 spare 2 shared endpoints 12 b reps 6
+actual labelled W inventory 20 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 21 width 20 N 25 spare 0 shared endpoints 10 b reps 3
+actual labelled W inventory 22 width 20 N 25 spare 1 shared endpoints 11 b reps 7
+actual labelled W inventory 23 width 20 N 25 spare 2 shared endpoints 12 b reps 4
+actual labelled W inventory 24 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 25 width 20 N 25 spare 0 shared endpoints 11 b reps 7
+actual labelled W inventory 26 width 20 N 25 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 27 width 20 N 25 spare 1 shared endpoints 11 b reps 11
+actual labelled W inventory 28 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 29 width 20 N 25 spare 0 shared endpoints 11 b reps 8
+actual labelled W inventory 30 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 31 width 20 N 25 spare 2 shared endpoints 12 b reps 12
+actual labelled W inventory 32 width 20 N 25 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 33 width 20 N 25 spare 1 shared endpoints 12 b reps 12
+actual labelled W inventory 34 width 20 N 25 spare 0 shared endpoints 11 b reps 7
+actual labelled W inventory 35 width 20 N 25 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 36 width 20 N 25 spare 1 shared endpoints 11 b reps 7
+actual labelled W inventory 37 width 20 N 25 spare 3 shared endpoints 12 b reps 8
+actual labelled W inventory 38 width 20 N 25 spare 2 shared endpoints 12 b reps 8
+actual labelled W inventory 39 width 20 N 25 spare 4 shared endpoints 13 b reps 9
+actual labelled W inventory 40 width 20 N 25 spare 1 shared endpoints 12 b reps 6
+actual labelled W inventory 41 width 20 N 25 spare 0 shared endpoints 12 b reps 9
+actual labelled W inventory 42 width 20 N 25 spare 0 shared endpoints 12 b reps 4
+actual labelled W inventory 43 width 20 N 25 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 44 width 20 N 25 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 45 width 20 N 25 spare 3 shared endpoints 13 b reps 9
+actual labelled W inventory 46 width 20 N 25 spare 2 shared endpoints 12 b reps 2
+actual labelled W inventory 47 width 20 N 25 spare 4 shared endpoints 13 b reps 5
+actual labelled W inventory 48 width 20 N 25 spare 6 shared endpoints 14 b reps 3
+actual labelled W inventory 49 width 22 N 25 spare 0 shared endpoints 9 b reps 6
+actual labelled W inventory 50 width 22 N 25 spare 0 shared endpoints 10 b reps 7
+actual labelled W inventory 51 width 22 N 25 spare 0 shared endpoints 10 b reps 5
+actual labelled W inventory 52 width 22 N 25 spare 0 shared endpoints 10 b reps 3
+actual labelled W inventory 53 width 22 N 25 spare 1 shared endpoints 10 b reps 5
+actual labelled W inventory 54 width 22 N 25 spare 0 shared endpoints 10 b reps 7
+actual labelled W inventory 55 width 22 N 25 spare 2 shared endpoints 11 b reps 7
+actual labelled W inventory 56 width 22 N 25 spare 0 shared endpoints 11 b reps 3
+actual labelled W inventory 57 width 22 N 25 spare 4 shared endpoints 12 b reps 2
+actual labelled W inventory 58 width 26 N 25 spare 0 shared endpoints 14 b reps 5
+actual labelled W inventory 59 width 26 N 25 spare 0 shared endpoints 14 b reps 3
+exact support shared raw row boxes, chart/role keys 10080 feasible role Hall assignments 10080 coupled nodes 131880 live 0
+final physical spectra 0 -- 0 -- 0 -- 0 -- 0

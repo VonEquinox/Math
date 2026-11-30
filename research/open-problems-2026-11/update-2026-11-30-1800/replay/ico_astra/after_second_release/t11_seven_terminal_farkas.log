@@ -1,0 +1,3 @@
+n 30 parallel support subspace 7 local relation rank 25
+sparse numeric Farkas direction size 8 binding columns 135
+PASS exact terminal Farkas: source inputs independent reverse golden basis, literals 8 untrimmed nonnegative variables 138 positive LHS coefficients 3 negative RHS pair (Fraction(-1, 1), Fraction(0, 1))

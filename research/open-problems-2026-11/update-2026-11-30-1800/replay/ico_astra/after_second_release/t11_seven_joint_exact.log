@@ -1,0 +1,6 @@
+n 30 parallel support subspace 7 local relation rank 25
+terminal joint source affine variables 44581380 23 30
+terminal exact joint positivity 44581380 23 free 3 linear nonnegative rows 132
+terminal joint source affine variables 44581380 31 30
+terminal exact joint positivity 44581380 31 free 3 linear nonnegative rows 132
+joint exact Qphi fixed six facet calibration {'infeasible nonnegative joint': 2} remaining []

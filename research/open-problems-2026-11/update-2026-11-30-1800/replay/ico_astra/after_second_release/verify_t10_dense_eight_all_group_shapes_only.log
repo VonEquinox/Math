@@ -1,0 +1,5 @@
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+n 30 parallel support subspace 7 local relation rank 25
+real W20/W22 metric-ge8 gains {(20, 'labelled paired forms'): 60, (20, 'structural compatible eight'): 60, (20, 'coflow-legal source families'): 60, (22, 'labelled paired forms'): 60, (22, 'structural compatible eight'): 60, (22, 'coflow-legal source families'): 60} records 120
+actual all-shared W26 conservative records 8280 total 8400 {(20, 'labelled paired forms'): 60, (20, 'structural compatible eight'): 60, (20, 'coflow-legal source families'): 60, (22, 'labelled paired forms'): 60, (22, 'structural compatible eight'): 60, (22, 'coflow-legal source families'): 60, (26, 'labelled paired forms'): 28980, (26, 'structural compatible eight'): 9108, (26, 'coflow-legal source families'): 8280}

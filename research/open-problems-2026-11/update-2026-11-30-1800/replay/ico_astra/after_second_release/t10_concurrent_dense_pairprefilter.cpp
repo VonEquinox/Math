@@ -1,0 +1,281 @@
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <map>
+#include <set>
+#include <cassert>
+#include <numeric>
+#include <cstdint>
+using namespace std;using B=uint32_t;
+int pc(B x){return __builtin_popcount(x);}int fst(B x){return __builtin_ctz(x);}
+struct Ch{int N,id,s[4],a[10],cap[21];B sup[21],ok[16];};
+struct Opt{B m,nodes,av;int k,e;};
+B K[30],G[30],Gi[30],Ap[30],An[30],Cols[30],Inv[22];int U[30];
+int N,d,w,idx,n0,ne;const B FULL=(1u<<30)-1;
+B flood(B m,int a){B x=1u<<a,t=0;while(t!=x){t=x;for(B y=m;y;y&=y-1)if(K[fst(y)]&t)x|=K[fst(y)];}return x;}
+bool pure(B x){for(B y=x;y;y&=y-1){int a=fst(y);if(K[a]&~flood(x^(1u<<a),U[a]))return false;}return true;}
+bool square(B u,int b){
+ B z=1u<<b;
+ for(B L=u;L;L&=L-1){
+  int p=fst(L);if(pc(G[p])!=2||!(G[p]&z))continue;B x=G[p]^z;
+  for(B R=L&(L-1);R;R&=R-1){
+   int q=fst(R);if(pc(G[q])!=2||!(G[q]&z)||G[p]==G[q])continue;B y=G[q]^z;
+   B T=u^((1u<<p)|(1u<<q));
+   for(B A=T;A;A&=A-1){
+    int r=fst(A);if(pc(G[r])!=2||!(G[r]&x)||(G[r]&z))continue;B v=G[r]^x;
+    if(!v||v==y)continue;
+    for(B C=T^(1u<<r);C;C&=C-1){
+     int s=fst(C);if(G[s]!=(v|y))continue;
+     B off=T^((1u<<r)|(1u<<s));
+     if(!off||(Gi[fst(off)]&z))return true;
+    }
+   }
+  }
+ }
+ return false;
+}
+int need(B f,int b,int s){
+ B T=0,H=0;for(B x=f;x;x&=x-1){int i=fst(x);T|=G[i];if(pc(G[i])==2)H|=1u<<i;}
+ B om=~(1u<<b);
+ if(pc(T&om)<=s)return 0;
+ for(B x=H;d>0&&x;x&=x-1){
+  int i=fst(x);B g=0;for(B y=f^(1u<<i);y;y&=y-1)g|=G[fst(y)];
+  if(pc(g&om)+1<=s)return 1;
+ }
+ for(B x=H;d>=2&&x;x&=x-1)for(B y=x&(x-1);y;y&=y-1){
+  int i=fst(x),j=fst(y);B g=0;for(B z=f^(1u<<i)^(1u<<j);z;z&=z-1)g|=G[fst(z)];
+  if(pc(g&om)+2<=s)return 2;
+ }
+ return d+1;
+}
+ 
+B trim(B x,B d){
+ B y=x^1;while(x!=y){y=x;for(B q=FULL^d;q;q&=q-1){int j=fst(q);if(!(x&Ap[j]))x&=~An[j];if(!(x&An[j]))x&=~Ap[j];}}
+ for(B q=d;q;q&=q-1){int j=fst(q);if(!(x&(Ap[j]|An[j])))return 0;}
+ return x;
+}
+bool augment(int r,const vector<B>&C,int*p,B&seen){
+ for(B x=C[r]&~seen;x;x&=x-1){
+  int j=fst(x);if(seen>>j&1)continue;seen|=1u<<j;
+  if(p[j]<0||augment(p[j],C,p,seen)){p[j]=r;return true;}
+ }
+ return false;
+}
+bool match(const vector<B>&C){
+ if(C.size()>unsigned(N))return false;
+ int p[21];fill(p,p+N,-1);
+ vector<int> I(C.size());for(unsigned i=0;i<I.size();i++)I[i]=i;
+ sort(I.begin(),I.end(),[&](int a,int b){return pc(C[a])<pc(C[b]);});
+ for(int j:I){B seen=0;if(!augment(j,C,p,seen))return false;}
+ return true;
+}
+vector<vector<int>> parts[16];
+void buildparts(int M,int j,vector<int>&A,vector<vector<int>>&C){
+ if(!M){if(!A.empty())C.push_back(A);return;}
+ int e=fst(M);B r=1u<<e;B V=M^r;
+ for(B b=V;;b=(b-1)&V){
+  A.push_back(r|b);buildparts(V^b,j+1,A,C);A.pop_back();if(!b)break;
+ }
+}
+bool search(const vector<vector<vector<B>>>&P, int z, int spare,vector<B>&M){
+ if(z==(int)P.size())return match(M);
+ // If partial bipartite constraints already impossible, future can't help.
+ if(!match(M))return false;
+ for(const auto&a:P[z]){
+  int r=a.size()-1;if(r>spare)continue;
+  for(B d:a)M.push_back(d);
+  if(search(P,z+1,spare-r,M))return true;
+  M.resize(M.size()-a.size());
+ }
+ return false;
+}
+long long cct=0,live=0;map<pair<int,int>,long long>CC,SS;
+bool test(const Ch&h,int b,B c,array<Opt,3> fo,B Fadv){
+ B FA[4]={fo[0].m,fo[1].m,fo[2].m,c},AA[10],U0[10];
+ for(int i=0;i<10;i++){
+  AA[i]=0;for(int k=0;k<4;k++)if(!(h.a[i]>>k&1))AA[i]|=FA[k];
+  U0[i]=trim(~0u,AA[i]);if(!U0[i])return false;
+ }
+ B inv[22]={},reqs[16]={};
+ for(int j=0;j<30;j++)for(B t=Gi[j]|(pc(G[j])==1?G[j]:0);t;t&=t-1)inv[fst(t)]|=1u<<j;
+ int must=8;for(int i=0;i<3;i++)if(h.s[i]==3)must|=1<<i;
+ for(int j=0;j<N;j++)for(int k=0;k<16;k++)if(((h.cap[j]&must)&k)==(h.cap[j]&must))reqs[k]|=1u<<j;
+ int positions[22]={};for(int j=0;j<n0;j++)for(int i=0;i<4;i++)if(inv[j]&FA[i])positions[j]|=1<<i;
+ B CC[22]={};
+ auto sup_test=[&](const B r,bool exact){
+  B rr[10];
+  for(int s=0;s<10;s++)rr[s]=trim(r&U0[s],AA[s]);
+  B e=0;
+  for(int j=0;j<N;j++){
+   bool ok=true;B u=0;
+   for(B t=h.sup[j];t;t&=t-1){
+    int i=fst(t);u|=rr[i];if(!rr[i]){ok=false;break;}
+   }
+   if(ok&&(!exact||!(r&~u)))e|=1u<<j;
+  }
+  return e;
+ };
+ for(int i=0;i<n0;i++)if(i!=b){CC[i]=sup_test(Inv[i],i<ne)&reqs[positions[i]];if(!CC[i])return false;}
+ vector<B> EX{0};
+ for(B x=Fadv;d>0&&x;x&=x-1){
+  B a=x&-x;EX.push_back(a);
+  for(B y=x&(x-1);d>=2&&y;y&=y-1)EX.push_back(a|(y&-y));
+ }
+ for(B ex:EX){
+  {
+   vector<B>M;bool ok=true;int req[22]={};
+   for(int i=0;i<4;i++){
+    for(B t=FA[i];t;t&=t-1){
+     int j=fst(t);
+     if(ex>>j&1){
+      B q=sup_test(Cols[j],false)&h.ok[1<<i]&reqs[1<<i];if(!q){ok=false;break;}M.push_back(q);
+     }else for(B m=G[j];m;m&=m-1)req[fst(m)]|=1<<i;
+    }
+    if(!ok)break;
+   }
+   if(ok){
+    int spare=d-pc(ex);
+    vector<vector<vector<B>>> W;
+    for(int j=0;j<n0;j++)if(j!=b){
+     if(j>=ne||pc(req[j])<=1||!spare){
+      B u=CC[j]&h.ok[req[j]];if(!u){ok=false;break;}M.push_back(u);
+     }else{
+      vector<vector<B>> A;
+      for(const auto&p:parts[req[j]]){
+       if(p.size()>unsigned(spare+1))continue;
+       vector<B>V;
+       for(int a:p)if(B u=CC[j]&h.ok[a])V.push_back(u);else break;
+       if(V.size()==p.size())A.push_back(V);
+      }
+      if(A.empty()){ok=false;break;}
+      sort(A.begin(),A.end(),[](auto&a,auto&b){return a.size()<b.size();});
+      W.push_back(A);
+     }
+    }
+    if(ok){
+     sort(W.begin(),W.end(),[](auto&a,auto&b){return a.size()<b.size();});
+     if(search(W,0,spare,M))return true;
+    }
+   }
+  }
+ }
+ return false;
+}
+
+using W=uint64_t;
+struct Prof{W comp,bridge;};
+map<B,Prof> pro;
+struct MaskBasis{
+ array<array<long long,6>,6> b{};
+ void push(B p){
+  array<long long,6>x{};for(int i=0;i<6;i++)x[i]=p>>i&1;
+  for(int i=0;i<6;i++)if(x[i]){
+   if(!b[i][i]){b[i]=x;return;}
+   for(int k=i+1;k<6;k++)x[k]=x[k]*b[i][i]-b[i][k]*x[i];
+   x[i]=0;
+   long long d=0;
+   for(int k=i+1;k<6;k++)d=std::gcd(d,x[k]);
+   if(d>1)for(int k=i+1;k<6;k++)x[k]/=d;
+  }
+ }
+ bool has(B p){
+  array<long long,6>x{};for(int i=0;i<6;i++)x[i]=p>>i&1;
+  for(int i=0;i<6;i++)if(x[i]){
+   if(!b[i][i])return false;
+   for(int k=i+1;k<6;k++)x[k]=x[k]*b[i][i]-b[i][k]*x[i];
+   x[i]=0;
+   long long d=0;
+   for(int k=i+1;k<6;k++)d=std::gcd(d,x[k]);
+   if(d>1)for(int k=i+1;k<6;k++)x[k]/=d;
+  }return true;
+ }
+};
+Prof profile(B q){
+ W s=0,t=0;B left=63;
+ while(left){int v=fst(left);B g=flood(q,v);s|=1ull<<g;left&=~g;}
+ for(B x=q;x;x&=x-1){int j=fst(x);B g=flood(q^(1u<<j),U[j]);if(K[j]&~g)t|=1ull<<g;}
+ return {s,t};
+}
+map<pair<W,W>,bool> memo;
+bool common(B a,B b,B c){
+ auto [x,y]=pro[a];auto [u,v]=pro[b];auto [r,s]=pro[c];
+ W p=x|u|r,q=y|v|s;
+ if(!q)return true;
+ auto j=memo.find({p,q});if(j!=memo.end())return j->second;
+ MaskBasis M;
+ for(W w=p;w;w&=w-1)M.push(__builtin_ctzll(w));
+ for(W w=q;w;w&=w-1)if(M.has(__builtin_ctzll(w)))return memo[{p,q}]=false;
+ return memo[{p,q}]=true;
+}
+long long early=0;
+void run(const Ch&h,const vector<B>&F,const vector<int>&B0){
+ vector<B> pairs;
+ bool mix=false;for(int j=0;j<h.N;j++)if(!(h.sup[j]&~7u)){mix=true;break;}
+ int wbits=0;for(int i=0;i<3;i++)if(h.s[i]==3)wbits|=1<<i;
+ for(int i=0;i<30;i++)for(int j=i+1;j<30;j++)if(K[i]==K[j])pairs.push_back((1u<<i)|(1u<<j));
+ assert(pairs.size()==15);
+ for(int b:B0)for(B c:pairs){
+  int sc=need(c,b,h.s[3]);if(sc>d)continue;
+  B small=K[fst(c)];
+  array<vector<Opt>,3>O;
+  for(B x:F){
+   int k=pc(x);if(x&c)continue;
+   B node=0,avail=0;for(B y=x;y;y&=y-1){int j=fst(y);node|=K[j];avail|=Gi[j]|(pc(G[j])==1?G[j]:0);}
+   bool sq=square(x,b);
+   for(int i=0;i<3;i++){
+    int n=h.s[i];
+    if(k>min(5,n+1)||(k>n&&!sq))continue;
+    int t=need(x,b,n);if(t+sc>d)continue;
+    O[i].push_back({x,node,avail,k,t});
+   }
+  }
+  for(auto a:O[0])for(auto y:O[1]){
+   if(a.m&y.m||a.e+y.e+sc>d)continue;
+   if(mix&&(wbits&3)==3&&pc(a.av&y.av&((1u<<ne)-1))<2)continue;
+   for(auto z:O[2]){
+    if((a.m|y.m)&z.m||a.e+y.e+z.e+sc>d||((a.nodes|y.nodes|z.nodes|small)!=63))continue;
+    if(mix){
+     B vv[]={a.av,y.av,z.av};int q=pc(wbits);
+     if(q>=2){
+      B f=(1u<<ne)-1;
+      for(int i=0;i<3;i++)if(wbits>>i&1)f&=vv[i];
+      if(pc(f)<2)continue;
+      bool hold=true;for(int i=0;i<3;i++)if(!(wbits>>i&1)&&!(f&vv[i]))hold=false;
+      if(!hold)continue;
+     }else if(q==1){
+      int i=fst(wbits),j=(i+1)%3,k=(i+2)%3;
+      if(d==0){
+       if(pc(vv[i])<2||!(vv[i]&vv[j])||!(vv[i]&vv[k]))continue;
+      }else if(!(vv[i]&(vv[j]|vv[k])&((1u<<ne)-1)))continue;
+     }else if(!((vv[0]&vv[1])|(vv[0]&vv[2])|(vv[1]&vv[2])))continue;
+    }
+    ++early;
+    if(!common(a.m,y.m,z.m))continue;
+    CC[{N,d}]++;cct++;B Fadv=0;
+    for(B t=a.m|y.m|z.m|c;t;t&=t-1)if(pc(G[fst(t)])==2)Fadv|=1u<<fst(t);
+    if(!test(h,b,c,{a,y,z},Fadv))continue;
+    SS[{N,d}]++;live++;
+    cout<<idx<<" "<<w<<" "<<N<<" "<<d<<" "<<h.id<<" "<<b<<" "<<c<<" "<<a.m<<" "<<y.m<<" "<<z.m<<" "<<sc<<" "<<a.e<<" "<<y.e<<" "<<z.e<<"\n";
+   }
+  }
+ }
+}
+int main(){
+ for(int m=1;m<16;m++){vector<int>A;buildparts(m,0,A,parts[m]);}
+ int n;cin>>n;vector<Ch>C(n);
+ for(auto&a:C){
+  cin>>a.N>>a.id;for(int&b:a.s)cin>>b;for(int&b:a.a)cin>>b;
+  for(int i=0;i<a.N;i++)cin>>a.sup[i];for(int i=0;i<a.N;i++)cin>>a.cap[i];
+  for(int m=0;m<16;m++){a.ok[m]=0;for(int j=0;j<a.N;j++)if((a.cap[j]&m)==m)a.ok[m]|=1u<<j;}
+ }
+ for(int i=0;i<30;i++){int a,b;cin>>a>>b;K[i]=1u<<a|1u<<b;U[i]=a;}
+ cin>>n;vector<B>F(n);for(B&i:F){cin>>i;pro[i]=profile(i);}assert(n==8011);for(B&i:Ap)cin>>i;for(B&i:An)cin>>i;for(B&i:Cols)cin>>i;
+ cin>>n;for(idx=0;idx<n;idx++){
+  int m;cin>>w>>N>>d>>n0>>ne>>m;vector<int>B0(m);for(int&i:B0)cin>>i;for(B&i:G)cin>>i;for(B&i:Gi)cin>>i;for(int i=0;i<n0;i++)cin>>Inv[i];
+  for(auto&a:C)if(a.N==N)run(a,F,B0);
+ }
+ cerr<<"checked realistic physical coflow "<<early<<" then "<<cct<<"\n";
+ for(auto [p,n]:CC)cerr<<p.first<<","<<p.second<<":"<<n<<" ";cerr<<"\n";
+ cerr<<"joint raw support and physical wildcard Hall survivors "<<live<<" ";for(auto [p,n]:SS)cerr<<p.first<<","<<p.second<<":"<<n<<" ";cerr<<"\n";
+}

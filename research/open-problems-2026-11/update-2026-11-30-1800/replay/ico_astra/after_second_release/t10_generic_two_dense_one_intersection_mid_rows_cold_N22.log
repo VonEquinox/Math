@@ -1,0 +1,14 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 22 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 1 width 20 N 22 spare 1 shared endpoints 13 b reps 9
+actual labelled W inventory 2 width 20 N 22 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 3 width 20 N 22 spare 1 shared endpoints 13 b reps 5
+actual labelled W inventory 4 width 20 N 22 spare 3 shared endpoints 14 b reps 3
+actual labelled W inventory 5 width 22 N 22 spare 1 shared endpoints 12 b reps 2
+all abstract profiles at this N 802
+input exact coupled physical candidates 2894
+inventory 0 candidates 24 live 0
+inventory 5 candidates 2870 live 0
+total recursive nodes 28036 exact rank checks 660220 Hall calls 26903 live terminal 0

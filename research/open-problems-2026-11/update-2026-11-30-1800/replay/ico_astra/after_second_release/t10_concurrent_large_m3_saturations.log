@@ -1,0 +1,8 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+all exact chart W20 W22 geometry caps {(22, 6): {7}, (22, 7): {9}, (22, 8): {11}, (20, 6): {7}, (20, 7): {9}, (20, 8): {11}}
+eight-shape saturated profile (4, 3, 3, 2) physical families 0
+eight-shape saturated profile (3, 3, 4, 2) physical families 0
+source saturation counters {'true pure T, common groups attempted': 49520}
+remaining after width and saturated physical coflow {(19, 'capacity-7'): 90, (19, 'saturation-8'): 76, (19, 'remaining'): 39, (20, 'capacity-7'): 24, (20, 'remaining'): 24, (21, 'capacity-7'): 16, (21, 'remaining'): 8}

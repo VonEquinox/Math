@@ -1,0 +1,111 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 23 spare 0 shared endpoints 11 b reps 8
+actual labelled W inventory 1 width 20 N 23 spare 0 shared endpoints 12 b reps 9
+actual labelled W inventory 2 width 20 N 23 spare 0 shared endpoints 12 b reps 6
+actual labelled W inventory 3 width 20 N 23 spare 0 shared endpoints 12 b reps 4
+actual labelled W inventory 4 width 20 N 23 spare 0 shared endpoints 12 b reps 12
+actual labelled W inventory 5 width 20 N 23 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 6 width 20 N 23 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 7 width 20 N 23 spare 2 shared endpoints 13 b reps 9
+actual labelled W inventory 8 width 20 N 23 spare 1 shared endpoints 13 b reps 9
+actual labelled W inventory 9 width 20 N 23 spare 0 shared endpoints 12 b reps 2
+actual labelled W inventory 10 width 20 N 23 spare 2 shared endpoints 13 b reps 5
+actual labelled W inventory 11 width 20 N 23 spare 4 shared endpoints 14 b reps 3
+actual labelled W inventory 12 width 22 N 23 spare 0 shared endpoints 11 b reps 7
+actual labelled W inventory 13 width 22 N 23 spare 2 shared endpoints 12 b reps 2
+all abstract profiles at this N 957
+done inventory 0 N=23 b 9 physical capacities 1944 live 0
+done inventory 0 N=23 b 6 physical capacities 8181 live 0
+done inventory 0 N=23 b 5 physical capacities 11643 live 0
+done inventory 0 N=23 b 4 physical capacities 12399 live 0
+done inventory 0 N=23 b 3 physical capacities 13965 live 0
+done inventory 0 N=23 b 2 physical capacities 16017 live 0
+done inventory 0 N=23 b 1 physical capacities 18045 live 0
+done inventory 0 N=23 b 0 physical capacities 28533 live 0
+done inventory 1 N=23 b 10 physical capacities 30369 live 0
+done inventory 1 N=23 b 7 physical capacities 35256 live 0
+done inventory 1 N=23 b 6 physical capacities 38016 live 0
+done inventory 1 N=23 b 5 physical capacities 38772 live 0
+done inventory 1 N=23 b 4 physical capacities 38772 live 0
+done inventory 1 N=23 b 3 physical capacities 40338 live 0
+done inventory 1 N=23 b 2 physical capacities 42390 live 0
+done inventory 1 N=23 b 1 physical capacities 44310 live 0
+done inventory 1 N=23 b 0 physical capacities 53610 live 0
+done inventory 2 N=23 b 10 physical capacities 54420 live 0
+done inventory 2 N=23 b 8 physical capacities 54582 live 0
+done inventory 2 N=23 b 6 physical capacities 62715 live 0
+done inventory 2 N=23 b 3 physical capacities 63093 live 0
+done inventory 2 N=23 b 2 physical capacities 63930 live 0
+done inventory 2 N=23 b 0 physical capacities 66909 live 0
+done inventory 3 N=23 b 6 physical capacities 76389 live 0
+done inventory 3 N=23 b 3 physical capacities 77037 live 0
+done inventory 3 N=23 b 2 physical capacities 77685 live 0
+done inventory 3 N=23 b 0 physical capacities 80733 live 0
+done inventory 4 N=23 b 11 physical capacities 82272 live 0
+done inventory 4 N=23 b 10 physical capacities 83352 live 0
+done inventory 4 N=23 b 9 physical capacities 84972 live 0
+done inventory 4 N=23 b 8 physical capacities 86916 live 0
+done inventory 4 N=23 b 7 physical capacities 97245 live 0
+done inventory 4 N=23 b 6 physical capacities 105114 live 0
+done inventory 4 N=23 b 5 physical capacities 105546 live 0
+done inventory 4 N=23 b 4 physical capacities 105978 live 0
+done inventory 4 N=23 b 3 physical capacities 107382 live 0
+done inventory 4 N=23 b 2 physical capacities 109488 live 0
+done inventory 4 N=23 b 1 physical capacities 112992 live 0
+done inventory 4 N=23 b 0 physical capacities 115746 live 0
+done inventory 5 N=23 b 9 physical capacities 122334 live 0
+done inventory 5 N=23 b 8 physical capacities 142746 live 0
+done inventory 5 N=23 b 5 physical capacities 161532 live 0
+done inventory 5 N=23 b 4 physical capacities 162828 live 0
+done inventory 5 N=23 b 3 physical capacities 168444 live 0
+done inventory 5 N=23 b 2 physical capacities 174411 live 0
+done inventory 5 N=23 b 1 physical capacities 185010 live 0
+done inventory 5 N=23 b 0 physical capacities 224556 live 0
+done inventory 6 N=23 b 9 physical capacities 224772 live 0
+done inventory 6 N=23 b 8 physical capacities 225528 live 0
+done inventory 6 N=23 b 5 physical capacities 233442 live 0
+done inventory 6 N=23 b 4 physical capacities 233874 live 0
+done inventory 6 N=23 b 3 physical capacities 234090 live 0
+done inventory 6 N=23 b 2 physical capacities 234090 live 0
+done inventory 6 N=23 b 1 physical capacities 236148 live 0
+done inventory 6 N=23 b 0 physical capacities 238380 live 0
+done inventory 7 N=23 b 10 physical capacities 254580 live 0
+done inventory 7 N=23 b 9 physical capacities 309087 live 0
+done inventory 7 N=23 b 6 physical capacities 403044 live 0
+done inventory 7 N=23 b 5 physical capacities 411954 live 0
+done inventory 7 N=23 b 4 physical capacities 415950 live 0
+done inventory 7 N=23 b 3 physical capacities 429774 live 0
+done inventory 7 N=23 b 2 physical capacities 445218 live 0
+done inventory 7 N=23 b 1 physical capacities 478146 live 0
+done inventory 7 N=23 b 0 physical capacities 579186 live 0
+done inventory 8 N=23 b 12 physical capacities 584478 live 0
+done inventory 8 N=23 b 9 physical capacities 590904 live 0
+done inventory 8 N=23 b 6 physical capacities 627426 live 0
+done inventory 8 N=23 b 5 physical capacities 633744 live 0
+done inventory 8 N=23 b 4 physical capacities 638334 live 0
+done inventory 8 N=23 b 3 physical capacities 641358 live 0
+done inventory 8 N=23 b 2 physical capacities 642870 live 0
+done inventory 8 N=23 b 1 physical capacities 653514 live 0
+done inventory 8 N=23 b 0 physical capacities 688599 live 0
+done inventory 9 N=23 b 2 physical capacities 688599 live 0
+done inventory 9 N=23 b 0 physical capacities 691791 live 0
+done inventory 10 N=23 b 4 physical capacities 695031 live 0
+done inventory 10 N=23 b 3 physical capacities 712527 live 0
+done inventory 10 N=23 b 2 physical capacities 726567 live 0
+done inventory 10 N=23 b 1 physical capacities 767802 live 0
+done inventory 10 N=23 b 0 physical capacities 850821 live 0
+done inventory 11 N=23 b 3 physical capacities 901365 live 0
+done inventory 11 N=23 b 2 physical capacities 950397 live 0
+done inventory 11 N=23 b 0 physical capacities 1239327 live 0
+done inventory 12 N=23 b 8 physical capacities 1239975 live 0
+done inventory 12 N=23 b 7 physical capacities 1240191 live 0
+done inventory 12 N=23 b 4 physical capacities 1241055 live 0
+done inventory 12 N=23 b 3 physical capacities 1241055 live 0
+done inventory 12 N=23 b 2 physical capacities 1241271 live 0
+done inventory 12 N=23 b 1 physical capacities 1257297 live 189
+done inventory 12 N=23 b 0 physical capacities 1298439 live 351
+done inventory 13 N=23 b 2 physical capacities 1308807 live 351
+done inventory 13 N=23 b 0 physical capacities 1689282 live 621
+final physical spectra 822760 -- 1689282 -- 1689282 -- 1689282 -- 621

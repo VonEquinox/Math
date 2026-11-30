@@ -1,0 +1,19 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+all exact chart W20 W22 geometry caps {(22, 6): {7}, (22, 7): {9}, (22, 8): {11}, (20, 6): {7}, (20, 7): {9}, (20, 8): {11}}
+actual width saturation inventories by W {20: (6, 3), 22: (10, 2)}
+actual saturated layouts W,t,sh 20 1 (4, 3, 1, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 1 (3, 4, 1, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 1 (3, 4, 1, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 1 (4, 3, 1, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 1 (3, 4, 2, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 1 (4, 3, 2, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 22 1 (4, 3, 1, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 22 1 (3, 4, 1, 1) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 2 (3, 4, 1, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 2 (4, 3, 1, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 2 (3, 3, 1, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 20 2 (3, 3, 2, 2) physical 0 unique roles 0
+actual saturated layouts W,t,sh 22 2 (3, 3, 1, 2) physical 0 unique roles 0
+finished widths with saturated-8 cut {(1, 19, 'closed8'): 1458, (1, 19, 'left'): 810, (1, 20, 'closed8'): 401, (1, 20, 'left'): 870, (1, 21, 'closed8'): 995, (1, 21, 'left'): 556, (1, 22, 'closed8'): 376, (1, 22, 'left'): 347, (1, 23, 'left'): 281, (1, 24, 'left'): 87, (1, 25, 'left'): 13, (1, 26, 'left'): 2, (2, 19, 'closed8'): 391, (2, 19, 'left'): 485, (2, 20, 'closed8'): 88, (2, 20, 'left'): 191, (2, 21, 'closed8'): 73, (2, 21, 'left'): 190, (2, 22, 'closed8'): 29, (2, 22, 'left'): 50, (2, 23, 'left'): 54, (2, 24, 'left'): 4, (2, 25, 'left'): 2} remaining 3942

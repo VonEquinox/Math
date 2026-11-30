@@ -1,0 +1,27 @@
+n 30 parallel support subspace 7 local relation rank 25
+one exact live small quad 6598704 589827 carriers [(2, (30, 51, 120, 135, 204, 225)), (3, (30, 51, 120, 135, 204, 225))]
+Q(phi) explicit 5×5 nonzero height minor 2 5 [['15118284881920', '24464133718016']]
+Q(phi) explicit 5×5 nonzero height minor 3 5 [['15118284881920', '24464133718016']]
+independent original 8+4 coplanar proof: {'pair': 40, 'carrier': 52, 'physical pair with carrier': 16, 'inconsistent': 7, 'empty box': 7, 'mandatory is forced zero': 1, 'live': 1, 'independent diagram exact height exclusion': 2} remaining []
+PASS independent complete pure actual 8+4, with actual whole-W cases excluded by rank7
+n 30 parallel support subspace 7 local relation rank 25
+independent native planes: 720 coplanar seven sets, zero pure
+reversed order distinct unpermuted seven/eight chart masks 99
+explicit total seven 2035800 pure 380520 pure H3 reps 3316 real hull with permitted source embeddings total 145 disjoint small4 mask pairs 197715 simultaneous support survivors 112
+n 30 parallel support subspace 7 local relation rank 25
+n 30 parallel support subspace 7 local relation rank 25
+PASS all 112 proper geometries checked by independent exact small gauges: {('live', 'live'): 5, ('affine inconsistency', 'inconsistent'): 77, ('box empty', 'empty box'): 15} same canonically distinct terminal carriers (nine with product cut labels) 6
+PASS complete no-affine-prefilter physical support route, canonical earlier final charts identical
+n 30 parallel support subspace 7 local relation rank 25
+physical eighth rejection 17388048 negative original row [(2, (Fraction(19, 352), Fraction(-3, 88)))] not strictly positive known facet []
+actual private col12 overfills col14 in row17 25252872 23 unique raw facet mask 25231360 required (Fraction(8, 1), Fraction(8, 1)) capacity (8, 4)
+actual private col12 overfills col14 in row17 25252872 24 unique raw facet mask 25231360 required (Fraction(8, 1), Fraction(8, 1)) capacity (8, 4)
+unknown triangular source loses literal row17 on zero row (4, (17,))
+actual private col12 overfills col14 in row17 25252872 24 unique raw facet mask 25231360 required (Fraction(8, 1), Fraction(8, 1)) capacity (8, 4)
+actual private col12 overfills col14 in row17 25252872 31 unique raw facet mask 25231360 required (Fraction(8, 1), Fraction(8, 1)) capacity (8, 4)
+physical eighth rejection 25711120 negative original row [(8, (Fraction(19, 352), Fraction(-3, 88)))] not strictly positive known facet []
+physical eighth rejection 42492420 negative original row [(23, (Fraction(1, 40), Fraction(-3, 160)))] not strictly positive known facet []
+PASS independent compact physical exclusions of all six carrier orbits {'impossible eighth ray: wrong physical slacks': 3, 'one private raw coefficient overfills': 4, 'independent terminal Farkas covers': 2}
+n 30 parallel support subspace 7 local relation rank 25
+PASS exact terminal Farkas: source inputs independent reverse golden basis, literals 8 untrimmed nonnegative variables 138 positive LHS coefficients 3 negative RHS pair (Fraction(-1, 1), Fraction(0, 1))
+PASS genuine 8+4 and 7+4 both excluded, completing the scoped t=11 s=2 branch

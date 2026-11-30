@@ -1,0 +1,6 @@
+n 30 parallel support subspace 7 local relation rank 25
+one exact live small quad 6598704 589827 carriers [(2, (30, 51, 120, 135, 204, 225)), (3, (30, 51, 120, 135, 204, 225))]
+Q(phi) explicit 5×5 nonzero height minor 2 5 [['15118284881920', '24464133718016']]
+Q(phi) explicit 5×5 nonzero height minor 3 5 [['15118284881920', '24464133718016']]
+independent original 8+4 coplanar proof: {'pair': 40, 'carrier': 52, 'physical pair with carrier': 16, 'inconsistent': 7, 'empty box': 7, 'mandatory is forced zero': 1, 'live': 1, 'independent diagram exact height exclusion': 2} remaining []
+PASS independent complete pure actual 8+4, with actual whole-W cases excluded by rank7

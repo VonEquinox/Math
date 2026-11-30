@@ -1,0 +1,23 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 21 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 1 width 20 N 21 spare 0 shared endpoints 13 b reps 5
+actual labelled W inventory 2 width 20 N 21 spare 2 shared endpoints 14 b reps 3
+actual labelled W inventory 3 width 22 N 21 spare 0 shared endpoints 12 b reps 2
+all abstract profiles at this N 783
+done inventory 0 N=21 b 0 physical capacities 504 live 0
+done inventory 0 N=21 b 1 physical capacities 614 live 0
+done inventory 0 N=21 b 2 physical capacities 802 live 0
+done inventory 0 N=21 b 3 physical capacities 886 live 0
+done inventory 0 N=21 b 4 physical capacities 910 live 0
+done inventory 0 N=21 b 5 physical capacities 974 live 0
+done inventory 0 N=21 b 6 physical capacities 1180 live 0
+done inventory 0 N=21 b 9 physical capacities 1470 live 0
+done inventory 0 N=21 b 10 physical capacities 2054 live 0
+done inventory 1 N=21 b 0 physical capacities 2344 live 0
+done inventory 1 N=21 b 1 physical capacities 2546 live 0
+done inventory 1 N=21 b 2 physical capacities 2850 live 0
+done inventory 1 N=21 b 3 physical capacities 2922 live 0
+done inventory 1 N=21 b 4 physical capacities 2978 live 0
+done inventory 2 N=21 b 0 physical capacities 9088 live 0

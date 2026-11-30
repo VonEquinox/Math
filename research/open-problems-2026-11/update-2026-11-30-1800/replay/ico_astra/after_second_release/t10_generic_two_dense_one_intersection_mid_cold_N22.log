@@ -1,0 +1,47 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 22 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 1 width 20 N 22 spare 1 shared endpoints 13 b reps 9
+actual labelled W inventory 2 width 20 N 22 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 3 width 20 N 22 spare 1 shared endpoints 13 b reps 5
+actual labelled W inventory 4 width 20 N 22 spare 3 shared endpoints 14 b reps 3
+actual labelled W inventory 5 width 22 N 22 spare 1 shared endpoints 12 b reps 2
+all abstract profiles at this N 802
+done inventory 0 N=22 b 9 physical capacities 2484 live 0
+done inventory 0 N=22 b 8 physical capacities 11809 live 0
+done inventory 0 N=22 b 5 physical capacities 20234 live 0
+done inventory 0 N=22 b 4 physical capacities 22052 live 0
+done inventory 0 N=22 b 3 physical capacities 24028 live 0
+done inventory 0 N=22 b 2 physical capacities 27298 live 0
+done inventory 0 N=22 b 1 physical capacities 31574 live 0
+done inventory 0 N=22 b 0 physical capacities 44012 live 24
+done inventory 1 N=22 b 10 physical capacities 56500 live 24
+done inventory 1 N=22 b 9 physical capacities 86332 live 24
+done inventory 1 N=22 b 6 physical capacities 130118 live 24
+done inventory 1 N=22 b 5 physical capacities 140848 live 24
+done inventory 1 N=22 b 4 physical capacities 145288 live 24
+done inventory 1 N=22 b 3 physical capacities 154012 live 24
+done inventory 1 N=22 b 2 physical capacities 165987 live 24
+done inventory 1 N=22 b 1 physical capacities 185018 live 24
+done inventory 1 N=22 b 0 physical capacities 229330 live 24
+done inventory 2 N=22 b 12 physical capacities 231934 live 24
+done inventory 2 N=22 b 9 physical capacities 236234 live 24
+done inventory 2 N=22 b 6 physical capacities 246760 live 24
+done inventory 2 N=22 b 5 physical capacities 249000 live 24
+done inventory 2 N=22 b 4 physical capacities 250750 live 24
+done inventory 2 N=22 b 3 physical capacities 252250 live 24
+done inventory 2 N=22 b 2 physical capacities 253520 live 24
+done inventory 2 N=22 b 1 physical capacities 257142 live 24
+done inventory 2 N=22 b 0 physical capacities 268669 live 24
+done inventory 3 N=22 b 4 physical capacities 274385 live 24
+done inventory 3 N=22 b 3 physical capacities 280325 live 24
+done inventory 3 N=22 b 2 physical capacities 288821 live 24
+done inventory 3 N=22 b 1 physical capacities 311783 live 24
+done inventory 3 N=22 b 0 physical capacities 351123 live 24
+done inventory 4 N=22 b 3 physical capacities 395973 live 24
+done inventory 4 N=22 b 2 physical capacities 467949 live 24
+done inventory 4 N=22 b 0 physical capacities 686573 live 24
+done inventory 5 N=22 b 2 physical capacities 706907 live 24
+done inventory 5 N=22 b 0 physical capacities 885877 live 2894
+final physical spectra 250002 -- 885877 -- 885877 -- 885877 -- 2894

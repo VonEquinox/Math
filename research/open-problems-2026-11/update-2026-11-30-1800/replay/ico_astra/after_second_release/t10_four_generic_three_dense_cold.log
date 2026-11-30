@@ -1,0 +1,66 @@
+root cycles + 3-terminal rooted forests (no determinant census for circuits) {'all root sign charts': 24516, 'side-safe': 3894, 'local short': 714} {11: 42, 12: 60, 13: 252, 14: 72, 15: 204, 16: 12, 17: 72} max 17
+ten roots actual singleton permitted Counter({'all': 972, 'side': 144, 'local': 60}) Counter({13: 24, 15: 12, 11: 12, 14: 12}) max 15
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+root9=0 level=0:913116 root9=0 level=1:177312 root9=0 level=2:740 root9=1 level=0:9164 root9=2 level=0:366952 
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+real graph inventory class 20 20 selected shared 14 extra 1 b reps 3
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 9
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 5
+real graph inventory class 20 21 selected shared 14 extra 2 b reps 3
+real graph inventory class 22 21 selected shared 12 extra 0 b reps 2
+total physical inventories 5
+checked support only joint legal physical singleton assignments 332742
+20,1:68736 21,0:94426 21,2:169580 
+joint raw support and physical wildcard Hall survivors 1076 21,0:1068 21,2:8 
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+real graph inventory class 20 19 selected shared 14 extra 0 b reps 3
+real graph inventory class 20 20 selected shared 14 extra 1 b reps 3
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 9
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 5
+real graph inventory class 20 21 selected shared 14 extra 2 b reps 3
+real graph inventory class 22 21 selected shared 12 extra 0 b reps 2
+total physical inventories 6
+inventory 0 candidates 740 live 0
+inventory 2 candidates 12 live 0
+inventory 3 candidates 6 live 0
+inventory 4 candidates 8 live 0
+inventory 5 candidates 1050 live 0
+total recursive nodes 4164 exact rank checks 288779 Hall calls 2608 live terminal 0
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+real graph inventory class 20 19 selected shared 14 extra 0 b reps 3
+real graph inventory class 20 20 selected shared 14 extra 1 b reps 3
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 9
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 5
+real graph inventory class 20 21 selected shared 14 extra 2 b reps 3
+real graph inventory class 22 21 selected shared 12 extra 0 b reps 2
+total physical inventories 6
+checked support only joint legal physical singleton assignments 1621974
+19,0:1289232 20,1:68736 21,0:94426 21,2:169580 
+joint raw support and physical wildcard Hall survivors 1816 19,0:740 21,0:1068 21,2:8 
+n 30 parallel support subspace 7 local relation rank 25
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+exact residual chart dedup (N,#root9 flag) {(19, 0): 97, (20, 0): 16, (21, 0): 1, (19, 1): 2, (19, 2): 96}
+real graph inventory class 20 19 selected shared 14 extra 0 b reps 3
+real graph inventory class 20 20 selected shared 14 extra 1 b reps 3
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 9
+real graph inventory class 20 21 selected shared 13 extra 0 b reps 5
+real graph inventory class 20 21 selected shared 14 extra 2 b reps 3
+real graph inventory class 22 21 selected shared 12 extra 0 b reps 2
+total physical inventories 6
+inventory 0 candidates 740 live 0
+inventory 2 candidates 12 live 0
+inventory 3 candidates 6 live 0
+inventory 4 candidates 8 live 0
+inventory 5 candidates 1050 live 0
+total recursive nodes 11771 exact rank checks 347517 Hall calls 6417 live terminal 0
+PASS literal first Hall families exactly coincide 740+1076; both whole raw-domain continuations zero
+PASS four generic true normals with three actual dense receivers, t10,s3

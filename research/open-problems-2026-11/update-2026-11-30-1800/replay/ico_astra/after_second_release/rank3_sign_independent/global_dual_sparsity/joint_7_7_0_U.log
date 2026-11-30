@@ -1,0 +1,4 @@
+joint H3 physical failure-quartet reps 34
+whole original support minimal, ranks 7 7 vars/clauses 455651 1470504
+/workspace/scratch/210b4827bb10/ico_astra/after_second_release/rank3_sign_independent/global_dual_sparsity/run_joint.sh: line 10:    69 Killed                  "$R/ico_mining/external/Cadical/build/cadical" -q -t 280 "$T/fixture.cnf" "$T/proof.drat" > "$T/log"
+7 7 0 OPEN 137

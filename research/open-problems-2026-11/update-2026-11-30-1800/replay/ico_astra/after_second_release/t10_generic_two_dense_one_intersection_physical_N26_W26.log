@@ -1,0 +1,20 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 26 N 26 spare 0 shared endpoints 13 b reps 13
+actual labelled W inventory 1 width 26 N 26 spare 0 shared endpoints 13 b reps 13
+actual labelled W inventory 2 width 26 N 26 spare 1 shared endpoints 14 b reps 5
+actual labelled W inventory 3 width 26 N 26 spare 0 shared endpoints 13 b reps 13
+actual labelled W inventory 4 width 26 N 26 spare 1 shared endpoints 14 b reps 3
+all abstract profiles at this N 2
+inventory 0 N=26 chart 6194 small 164 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 0 N=26 chart 6195 small 328 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 1 N=26 chart 6194 small 492 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 1 N=26 chart 6195 small 656 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 2 N=26 chart 6194 small 744 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 2 N=26 chart 6195 small 832 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 3 N=26 chart 6194 small 996 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 3 N=26 chart 6195 small 1160 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 4 N=26 chart 6194 small 1214 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 4 N=26 chart 6195 small 1268 coflow triples 0 full-cap 0 row prematch 0 live 0
+final physical spectra 1268 -- 0 -- 0 -- 0 -- 0

@@ -1,0 +1,7 @@
+n 30 parallel support subspace 7 local relation rank 25
+literal graph records and all 14 b roots; no orbit pruning {'individual group capacities pass': 1512, 'whole set local count passes': 2994048} remaining 2994048
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/after_second_release/verify_t10_four_singleton_saturated_inventory.py", line 79, in <module>
+    assert not remain
+           ^^^^^^^^^^
+AssertionError

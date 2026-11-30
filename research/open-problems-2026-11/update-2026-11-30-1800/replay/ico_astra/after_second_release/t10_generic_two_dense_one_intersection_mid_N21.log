@@ -1,0 +1,28 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 21 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 1 width 20 N 21 spare 0 shared endpoints 13 b reps 5
+actual labelled W inventory 2 width 20 N 21 spare 2 shared endpoints 14 b reps 3
+actual labelled W inventory 3 width 22 N 21 spare 0 shared endpoints 12 b reps 2
+all abstract profiles at this N 1814
+done inventory 0 N=21 b 0 physical capacities 3712 live 6
+done inventory 0 N=21 b 1 physical capacities 5321 live 8
+done inventory 0 N=21 b 2 physical capacities 7083 live 8
+done inventory 0 N=21 b 3 physical capacities 8988 live 8
+done inventory 0 N=21 b 4 physical capacities 9778 live 8
+done inventory 0 N=21 b 5 physical capacities 11101 live 8
+done inventory 0 N=21 b 6 physical capacities 15166 live 14
+done inventory 0 N=21 b 9 physical capacities 18433 live 14
+done inventory 0 N=21 b 10 physical capacities 21992 live 14
+done inventory 1 N=21 b 0 physical capacities 25363 live 20
+done inventory 1 N=21 b 1 physical capacities 27912 live 20
+done inventory 1 N=21 b 2 physical capacities 30533 live 20
+done inventory 1 N=21 b 3 physical capacities 33338 live 20
+done inventory 1 N=21 b 4 physical capacities 34332 live 20
+done inventory 2 N=21 b 0 physical capacities 74776 live 26
+done inventory 2 N=21 b 2 physical capacities 98230 live 26
+done inventory 2 N=21 b 3 physical capacities 116644 live 26
+done inventory 3 N=21 b 0 physical capacities 135454 live 381
+done inventory 3 N=21 b 2 physical capacities 139668 live 381
+final physical spectra 233783 -- 139668 -- 139668 -- 139668 -- 381

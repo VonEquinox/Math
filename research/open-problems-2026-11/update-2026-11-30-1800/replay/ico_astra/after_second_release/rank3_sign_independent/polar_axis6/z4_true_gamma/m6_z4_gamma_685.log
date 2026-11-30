@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/210b4827bb10/ico_astra/after_second_release/rank3_sign_independent/polar_axis6/z4_true_gamma/right7_m5_native_cnf.py", line 308, in <module>
+    for i,T in enumerate(F):add(-k,-R[i][x],*T)
+                                    ~^^^
+IndexError: list index out of range

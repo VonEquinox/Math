@@ -1,0 +1,235 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 24 spare 0 shared endpoints 10 b reps 4
+actual labelled W inventory 1 width 20 N 24 spare 0 shared endpoints 10 b reps 7
+actual labelled W inventory 2 width 20 N 24 spare 1 shared endpoints 11 b reps 8
+actual labelled W inventory 3 width 20 N 24 spare 0 shared endpoints 11 b reps 8
+actual labelled W inventory 4 width 20 N 24 spare 1 shared endpoints 12 b reps 9
+actual labelled W inventory 5 width 20 N 24 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 6 width 20 N 24 spare 1 shared endpoints 12 b reps 6
+actual labelled W inventory 7 width 20 N 24 spare 0 shared endpoints 11 b reps 7
+actual labelled W inventory 8 width 20 N 24 spare 1 shared endpoints 12 b reps 4
+actual labelled W inventory 9 width 20 N 24 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 10 width 20 N 24 spare 0 shared endpoints 11 b reps 11
+actual labelled W inventory 11 width 20 N 24 spare 1 shared endpoints 12 b reps 12
+actual labelled W inventory 12 width 20 N 24 spare 0 shared endpoints 12 b reps 12
+actual labelled W inventory 13 width 20 N 24 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 14 width 20 N 24 spare 0 shared endpoints 11 b reps 7
+actual labelled W inventory 15 width 20 N 24 spare 2 shared endpoints 12 b reps 8
+actual labelled W inventory 16 width 20 N 24 spare 1 shared endpoints 12 b reps 8
+actual labelled W inventory 17 width 20 N 24 spare 3 shared endpoints 13 b reps 9
+actual labelled W inventory 18 width 20 N 24 spare 0 shared endpoints 12 b reps 6
+actual labelled W inventory 19 width 20 N 24 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 20 width 20 N 24 spare 0 shared endpoints 12 b reps 8
+actual labelled W inventory 21 width 20 N 24 spare 2 shared endpoints 13 b reps 9
+actual labelled W inventory 22 width 20 N 24 spare 1 shared endpoints 12 b reps 2
+actual labelled W inventory 23 width 20 N 24 spare 3 shared endpoints 13 b reps 5
+actual labelled W inventory 24 width 20 N 24 spare 5 shared endpoints 14 b reps 3
+actual labelled W inventory 25 width 22 N 24 spare 0 shared endpoints 10 b reps 5
+actual labelled W inventory 26 width 22 N 24 spare 1 shared endpoints 11 b reps 7
+actual labelled W inventory 27 width 22 N 24 spare 3 shared endpoints 12 b reps 2
+all abstract profiles at this N 108
+done inventory 0 N=24 b 0 physical capacities 0 live 0
+done inventory 0 N=24 b 1 physical capacities 720 live 0
+done inventory 0 N=24 b 2 physical capacities 720 live 0
+done inventory 0 N=24 b 3 physical capacities 720 live 0
+done inventory 1 N=24 b 0 physical capacities 2880 live 480
+done inventory 1 N=24 b 1 physical capacities 2880 live 480
+done inventory 1 N=24 b 2 physical capacities 2880 live 480
+done inventory 1 N=24 b 3 physical capacities 2880 live 480
+done inventory 1 N=24 b 4 physical capacities 3600 live 480
+done inventory 1 N=24 b 5 physical capacities 3600 live 480
+done inventory 1 N=24 b 8 physical capacities 3600 live 480
+done inventory 2 N=24 b 0 physical capacities 10200 live 480
+done inventory 2 N=24 b 1 physical capacities 12000 live 480
+done inventory 2 N=24 b 2 physical capacities 12000 live 480
+done inventory 2 N=24 b 3 physical capacities 12000 live 480
+done inventory 2 N=24 b 4 physical capacities 12000 live 480
+done inventory 2 N=24 b 5 physical capacities 14400 live 480
+done inventory 2 N=24 b 6 physical capacities 16560 live 480
+done inventory 2 N=24 b 9 physical capacities 16560 live 480
+done inventory 3 N=24 b 0 physical capacities 18720 live 480
+done inventory 3 N=24 b 1 physical capacities 18720 live 480
+done inventory 3 N=24 b 2 physical capacities 18720 live 480
+done inventory 3 N=24 b 3 physical capacities 18720 live 480
+done inventory 3 N=24 b 4 physical capacities 18720 live 480
+done inventory 3 N=24 b 5 physical capacities 19440 live 480
+done inventory 3 N=24 b 6 physical capacities 19440 live 480
+done inventory 3 N=24 b 9 physical capacities 19440 live 480
+done inventory 4 N=24 b 0 physical capacities 24480 live 480
+done inventory 4 N=24 b 1 physical capacities 25920 live 480
+done inventory 4 N=24 b 2 physical capacities 25920 live 480
+done inventory 4 N=24 b 3 physical capacities 25920 live 480
+done inventory 4 N=24 b 4 physical capacities 25920 live 480
+done inventory 4 N=24 b 5 physical capacities 25920 live 480
+done inventory 4 N=24 b 6 physical capacities 27840 live 480
+done inventory 4 N=24 b 7 physical capacities 29640 live 480
+done inventory 4 N=24 b 10 physical capacities 29640 live 480
+done inventory 5 N=24 b 0 physical capacities 30480 live 480
+done inventory 5 N=24 b 1 physical capacities 31080 live 480
+done inventory 5 N=24 b 2 physical capacities 31080 live 480
+done inventory 5 N=24 b 3 physical capacities 31080 live 480
+done inventory 5 N=24 b 4 physical capacities 31080 live 480
+done inventory 5 N=24 b 5 physical capacities 31800 live 480
+done inventory 5 N=24 b 6 physical capacities 33480 live 480
+done inventory 5 N=24 b 7 physical capacities 33480 live 480
+done inventory 5 N=24 b 8 physical capacities 33480 live 480
+done inventory 5 N=24 b 9 physical capacities 33480 live 480
+done inventory 5 N=24 b 10 physical capacities 33480 live 480
+done inventory 6 N=24 b 0 physical capacities 36240 live 480
+done inventory 6 N=24 b 2 physical capacities 36240 live 480
+done inventory 6 N=24 b 3 physical capacities 36240 live 480
+done inventory 6 N=24 b 6 physical capacities 40800 live 480
+done inventory 6 N=24 b 8 physical capacities 40800 live 480
+done inventory 6 N=24 b 10 physical capacities 40800 live 480
+done inventory 7 N=24 b 0 physical capacities 41760 live 480
+done inventory 7 N=24 b 1 physical capacities 42480 live 480
+done inventory 7 N=24 b 2 physical capacities 42480 live 480
+done inventory 7 N=24 b 3 physical capacities 42480 live 480
+done inventory 7 N=24 b 4 physical capacities 42480 live 480
+done inventory 7 N=24 b 5 physical capacities 42480 live 480
+done inventory 7 N=24 b 8 physical capacities 44040 live 480
+done inventory 8 N=24 b 0 physical capacities 46920 live 480
+done inventory 8 N=24 b 2 physical capacities 46920 live 480
+done inventory 8 N=24 b 3 physical capacities 46920 live 480
+done inventory 8 N=24 b 6 physical capacities 50880 live 480
+done inventory 9 N=24 b 0 physical capacities 53880 live 480
+done inventory 9 N=24 b 1 physical capacities 53880 live 480
+done inventory 9 N=24 b 2 physical capacities 53880 live 480
+done inventory 9 N=24 b 3 physical capacities 53880 live 480
+done inventory 9 N=24 b 4 physical capacities 53880 live 480
+done inventory 9 N=24 b 5 physical capacities 53880 live 480
+done inventory 9 N=24 b 6 physical capacities 55800 live 480
+done inventory 9 N=24 b 9 physical capacities 55800 live 480
+done inventory 10 N=24 b 0 physical capacities 55800 live 480
+done inventory 10 N=24 b 1 physical capacities 56520 live 480
+done inventory 10 N=24 b 2 physical capacities 56520 live 480
+done inventory 10 N=24 b 3 physical capacities 56520 live 480
+done inventory 10 N=24 b 4 physical capacities 56520 live 480
+done inventory 10 N=24 b 5 physical capacities 57240 live 480
+done inventory 10 N=24 b 6 physical capacities 58920 live 600
+done inventory 10 N=24 b 7 physical capacities 58920 live 600
+done inventory 10 N=24 b 8 physical capacities 58920 live 600
+done inventory 10 N=24 b 9 physical capacities 58920 live 600
+done inventory 10 N=24 b 10 physical capacities 58920 live 600
+done inventory 11 N=24 b 0 physical capacities 60120 live 600
+done inventory 11 N=24 b 1 physical capacities 61920 live 600
+done inventory 11 N=24 b 2 physical capacities 61920 live 600
+done inventory 11 N=24 b 3 physical capacities 61920 live 600
+done inventory 11 N=24 b 4 physical capacities 61920 live 600
+done inventory 11 N=24 b 5 physical capacities 61920 live 600
+done inventory 11 N=24 b 6 physical capacities 67080 live 600
+done inventory 11 N=24 b 7 physical capacities 73080 live 600
+done inventory 11 N=24 b 8 physical capacities 74400 live 600
+done inventory 11 N=24 b 9 physical capacities 74400 live 600
+done inventory 11 N=24 b 10 physical capacities 74400 live 600
+done inventory 11 N=24 b 11 physical capacities 74400 live 600
+done inventory 12 N=24 b 0 physical capacities 76320 live 600
+done inventory 12 N=24 b 1 physical capacities 76320 live 600
+done inventory 12 N=24 b 2 physical capacities 76320 live 600
+done inventory 12 N=24 b 3 physical capacities 76320 live 600
+done inventory 12 N=24 b 4 physical capacities 76320 live 600
+done inventory 12 N=24 b 5 physical capacities 76320 live 600
+done inventory 12 N=24 b 6 physical capacities 76320 live 600
+done inventory 12 N=24 b 7 physical capacities 76560 live 600
+done inventory 12 N=24 b 8 physical capacities 77280 live 600
+done inventory 12 N=24 b 9 physical capacities 77280 live 600
+done inventory 12 N=24 b 10 physical capacities 77280 live 600
+done inventory 12 N=24 b 11 physical capacities 77280 live 600
+done inventory 13 N=24 b 0 physical capacities 77280 live 600
+done inventory 13 N=24 b 1 physical capacities 77760 live 600
+done inventory 13 N=24 b 2 physical capacities 77760 live 600
+done inventory 13 N=24 b 3 physical capacities 77760 live 600
+done inventory 13 N=24 b 4 physical capacities 77760 live 600
+done inventory 13 N=24 b 5 physical capacities 77760 live 600
+done inventory 13 N=24 b 8 physical capacities 78960 live 600
+done inventory 13 N=24 b 9 physical capacities 78960 live 600
+done inventory 14 N=24 b 0 physical capacities 79920 live 600
+done inventory 14 N=24 b 1 physical capacities 80520 live 600
+done inventory 14 N=24 b 2 physical capacities 80520 live 600
+done inventory 14 N=24 b 3 physical capacities 80520 live 600
+done inventory 14 N=24 b 4 physical capacities 81480 live 600
+done inventory 14 N=24 b 7 physical capacities 81480 live 600
+done inventory 14 N=24 b 8 physical capacities 81480 live 600
+done inventory 15 N=24 b 0 physical capacities 94440 live 600
+done inventory 15 N=24 b 1 physical capacities 99360 live 600
+done inventory 15 N=24 b 2 physical capacities 99360 live 600
+done inventory 15 N=24 b 3 physical capacities 99360 live 600
+done inventory 15 N=24 b 4 physical capacities 99360 live 600
+done inventory 15 N=24 b 5 physical capacities 104880 live 600
+done inventory 15 N=24 b 8 physical capacities 110520 live 600
+done inventory 15 N=24 b 9 physical capacities 110520 live 600
+done inventory 16 N=24 b 0 physical capacities 113520 live 600
+done inventory 16 N=24 b 1 physical capacities 115920 live 600
+done inventory 16 N=24 b 2 physical capacities 115920 live 600
+done inventory 16 N=24 b 3 physical capacities 115920 live 600
+done inventory 16 N=24 b 4 physical capacities 115920 live 600
+done inventory 16 N=24 b 5 physical capacities 120360 live 600
+done inventory 16 N=24 b 8 physical capacities 120360 live 600
+done inventory 16 N=24 b 9 physical capacities 120360 live 600
+done inventory 17 N=24 b 0 physical capacities 138720 live 600
+done inventory 17 N=24 b 1 physical capacities 146880 live 600
+done inventory 17 N=24 b 2 physical capacities 146880 live 600
+done inventory 17 N=24 b 3 physical capacities 146880 live 600
+done inventory 17 N=24 b 4 physical capacities 146880 live 600
+done inventory 17 N=24 b 5 physical capacities 146880 live 600
+done inventory 17 N=24 b 6 physical capacities 166080 live 600
+done inventory 17 N=24 b 9 physical capacities 176280 live 600
+done inventory 17 N=24 b 10 physical capacities 176280 live 600
+done inventory 18 N=24 b 0 physical capacities 176760 live 600
+done inventory 18 N=24 b 2 physical capacities 176760 live 600
+done inventory 18 N=24 b 3 physical capacities 176760 live 600
+done inventory 18 N=24 b 6 physical capacities 178440 live 600
+done inventory 18 N=24 b 8 physical capacities 178440 live 600
+done inventory 18 N=24 b 9 physical capacities 178440 live 600
+done inventory 19 N=24 b 0 physical capacities 180000 live 600
+done inventory 19 N=24 b 1 physical capacities 180000 live 600
+done inventory 19 N=24 b 2 physical capacities 180000 live 600
+done inventory 19 N=24 b 3 physical capacities 180000 live 600
+done inventory 19 N=24 b 4 physical capacities 180000 live 600
+done inventory 19 N=24 b 5 physical capacities 180000 live 600
+done inventory 19 N=24 b 8 physical capacities 180000 live 600
+done inventory 19 N=24 b 11 physical capacities 180000 live 600
+done inventory 20 N=24 b 0 physical capacities 180720 live 600
+done inventory 20 N=24 b 1 physical capacities 180720 live 600
+done inventory 20 N=24 b 2 physical capacities 180720 live 600
+done inventory 20 N=24 b 3 physical capacities 180720 live 600
+done inventory 20 N=24 b 4 physical capacities 180720 live 600
+done inventory 20 N=24 b 5 physical capacities 181920 live 600
+done inventory 20 N=24 b 8 physical capacities 181920 live 600
+done inventory 20 N=24 b 11 physical capacities 181920 live 600
+done inventory 21 N=24 b 0 physical capacities 193680 live 600
+done inventory 21 N=24 b 1 physical capacities 198240 live 600
+done inventory 21 N=24 b 2 physical capacities 198240 live 600
+done inventory 21 N=24 b 3 physical capacities 198240 live 600
+done inventory 21 N=24 b 4 physical capacities 198240 live 600
+done inventory 21 N=24 b 5 physical capacities 198240 live 600
+done inventory 21 N=24 b 6 physical capacities 208200 live 600
+done inventory 21 N=24 b 9 physical capacities 208200 live 600
+done inventory 21 N=24 b 12 physical capacities 208200 live 600
+done inventory 22 N=24 b 0 physical capacities 209880 live 600
+done inventory 22 N=24 b 2 physical capacities 209880 live 600
+done inventory 23 N=24 b 0 physical capacities 228840 live 600
+done inventory 23 N=24 b 1 physical capacities 239280 live 600
+done inventory 23 N=24 b 2 physical capacities 239280 live 600
+done inventory 23 N=24 b 3 physical capacities 239280 live 600
+done inventory 23 N=24 b 4 physical capacities 239280 live 600
+done inventory 24 N=24 b 0 physical capacities 275520 live 600
+done inventory 24 N=24 b 2 physical capacities 275520 live 600
+done inventory 24 N=24 b 3 physical capacities 275520 live 600
+done inventory 25 N=24 b 0 physical capacities 281040 live 600
+done inventory 25 N=24 b 2 physical capacities 281040 live 600
+done inventory 25 N=24 b 3 physical capacities 281040 live 600
+done inventory 25 N=24 b 5 physical capacities 281040 live 600
+done inventory 25 N=24 b 8 physical capacities 281040 live 600
+done inventory 26 N=24 b 0 physical capacities 308040 live 600
+done inventory 26 N=24 b 1 physical capacities 322440 live 600
+done inventory 26 N=24 b 2 physical capacities 322440 live 600
+done inventory 26 N=24 b 3 physical capacities 322440 live 600
+done inventory 26 N=24 b 4 physical capacities 322440 live 600
+done inventory 26 N=24 b 7 physical capacities 322440 live 600
+done inventory 26 N=24 b 8 physical capacities 322440 live 600
+done inventory 27 N=24 b 0 physical capacities 395040 live 600
+done inventory 27 N=24 b 2 physical capacities 395040 live 600
+final physical spectra 362448 -- 395040 -- 395040 -- 395040 -- 600

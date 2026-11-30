@@ -1,0 +1,71 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+distinct exact complete circuit+kernel scope abstract charts Counter({19: 204, 20: 60})
+literal seven-point dense saturation sets 8
+chart 263 N=20 base-coflow 53994 small pass 103236 live 0
+chart 262 N=20 base-coflow 72684 small pass 139352 live 0
+chart 261 N=20 base-coflow 91374 small pass 175420 live 0
+chart 260 N=20 base-coflow 110064 small pass 211480 live 0
+chart 259 N=20 base-coflow 164058 small pass 314716 live 0
+chart 258 N=20 base-coflow 218052 small pass 417952 live 0
+chart 257 N=20 base-coflow 272046 small pass 521188 live 0
+chart 256 N=20 base-coflow 326040 small pass 624424 live 0
+chart 255 N=20 base-coflow 380034 small pass 727660 live 0
+chart 254 N=20 base-coflow 398724 small pass 763720 live 0
+chart 253 N=20 base-coflow 417414 small pass 799836 live 0
+chart 252 N=20 base-coflow 436104 small pass 835896 live 0
+chart 251 N=20 base-coflow 454794 small pass 871964 live 0
+chart 250 N=20 base-coflow 473484 small pass 908008 live 0
+chart 249 N=20 base-coflow 492174 small pass 944052 live 0
+chart 248 N=20 base-coflow 510864 small pass 980104 live 0
+chart 247 N=20 base-coflow 529554 small pass 1016124 live 0
+chart 246 N=20 base-coflow 529554 small pass 1016124 live 0
+chart 245 N=20 base-coflow 548244 small pass 1052176 live 0
+chart 244 N=20 base-coflow 566934 small pass 1088196 live 0
+chart 243 N=20 base-coflow 585624 small pass 1124216 live 0
+chart 242 N=20 base-coflow 604314 small pass 1160268 live 0
+chart 241 N=20 base-coflow 623004 small pass 1196328 live 0
+chart 240 N=20 base-coflow 641694 small pass 1232396 live 0
+chart 239 N=20 base-coflow 660384 small pass 1268416 live 0
+chart 238 N=20 base-coflow 679074 small pass 1304460 live 0
+chart 237 N=20 base-coflow 697764 small pass 1340480 live 0
+chart 236 N=20 base-coflow 716454 small pass 1376500 live 0
+chart 235 N=20 base-coflow 716454 small pass 1376500 live 0
+chart 234 N=20 base-coflow 716454 small pass 1376500 live 0
+chart 233 N=20 base-coflow 770448 small pass 1479736 live 0
+chart 232 N=20 base-coflow 824442 small pass 1582972 live 0
+chart 231 N=20 base-coflow 878436 small pass 1686208 live 0
+chart 230 N=20 base-coflow 932430 small pass 1789444 live 0
+chart 229 N=20 base-coflow 986424 small pass 1892680 live 0
+chart 228 N=20 base-coflow 1025912 small pass 1968696 live 0
+chart 227 N=20 base-coflow 1065400 small pass 2044824 live 0
+chart 226 N=20 base-coflow 1104888 small pass 2120952 live 0
+chart 225 N=20 base-coflow 1144376 small pass 2197080 live 0
+chart 224 N=20 base-coflow 1183864 small pass 2273288 live 0
+chart 223 N=20 base-coflow 1223352 small pass 2349624 live 0
+chart 222 N=20 base-coflow 1242042 small pass 2385644 live 0
+chart 221 N=20 base-coflow 1260732 small pass 2421688 live 0
+chart 220 N=20 base-coflow 1279422 small pass 2457732 live 0
+chart 219 N=20 base-coflow 1298112 small pass 2493784 live 0
+chart 218 N=20 base-coflow 1298112 small pass 2493784 live 0
+chart 217 N=20 base-coflow 1298112 small pass 2493784 live 0
+chart 216 N=20 base-coflow 1316802 small pass 2529804 live 0
+chart 215 N=20 base-coflow 1335492 small pass 2565824 live 0
+chart 214 N=20 base-coflow 1354182 small pass 2601876 live 0
+chart 213 N=20 base-coflow 1372872 small pass 2637928 live 0
+chart 212 N=20 base-coflow 1391562 small pass 2673988 live 0
+chart 211 N=20 base-coflow 1410252 small pass 2710104 live 0
+chart 210 N=20 base-coflow 1428942 small pass 2746220 live 0
+chart 209 N=20 base-coflow 1447632 small pass 2782288 live 0
+chart 208 N=20 base-coflow 1447632 small pass 2782288 live 0
+chart 207 N=20 base-coflow 1501626 small pass 2885524 live 0
+chart 206 N=20 base-coflow 1520316 small pass 2921640 live 0
+chart 205 N=20 base-coflow 1539006 small pass 2957708 live 0
+chart 204 N=20 base-coflow 1557696 small pass 2993824 live 0
+checked shared common-flow profiles 1621384
+checked realistic physical coflow 50978496 then 1557696
+20,1:1557696 
+dedication prebranches 1740 weak branches dropped 0
+small-pair raw coupling calls 1557696 passes 2993824
+joint raw support and physical wildcard Hall survivors 0 

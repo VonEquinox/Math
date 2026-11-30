@@ -1,0 +1,11 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+all exact chart W20 W22 geometry caps {(22, 6): {7}, (22, 7): {9}, (22, 8): {11}, (20, 6): {7}, (20, 7): {9}, (20, 8): {11}}
+actual width saturation inventories by W {20: (6, 3), 22: (10, 2)}
+coflow-saturated actual shape roles 20 (3, 3, 4, 1) 0 {'tested strong physical partitions': 7000}
+coflow-saturated actual shape roles 20 (4, 3, 3, 1) 0 {'tested strong physical partitions': 2380}
+coflow-saturated actual shape roles 20 (3, 3, 3, 1) 0 {'tested strong physical partitions': 2380}
+coflow-saturated actual shape roles 20 (3, 3, 3, 2) 0 {'tested strong physical partitions': 15000}
+coflow-saturated actual shape roles 22 (3, 3, 3, 1) 0 {'tested strong physical partitions': 3780}
+M2 exact cuts {(19, '8 shape saturation'): 113, (19, 'left'): 114, (19, '≤7 shape cap'): 199, (20, '8 shape saturation'): 51, (20, 'left'): 98, (20, '≤7 shape cap'): 114, (21, '8 shape saturation'): 127, (21, 'left'): 77, (21, '≤7 shape cap'): 12, (22, '8 shape saturation'): 9, (22, 'left'): 39, (23, 'left'): 15} left 343

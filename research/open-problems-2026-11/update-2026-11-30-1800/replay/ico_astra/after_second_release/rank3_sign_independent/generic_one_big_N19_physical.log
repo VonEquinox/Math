@@ -1,0 +1,22 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+shared endpoint selections at total budget 20/21 [(16383, 20)]
+b 0 bigsets 164 squares 2
+pass b 0 chart 0 counts 2 72 72 0 dfs 0 live 0
+pass b 0 chart 20 counts 42 1040 1040 328 dfs 328 live 0
+pass b 0 chart 40 counts 2188 5620 5620 3642 dfs 5163 live 0
+pass b 0 chart 60 counts 2228 6428 6428 3806 dfs 5327 live 0
+pass b 0 chart 80 counts 3240 9316 9316 5384 dfs 7637 live 0
+b 2 bigsets 94 squares 0
+pass b 2 chart 0 counts 3250 9676 9676 5384 dfs 7637 live 0
+pass b 2 chart 20 counts 3250 9676 9676 5384 dfs 7637 live 0
+pass b 2 chart 40 counts 4472 11236 11236 6320 dfs 8573 live 0
+pass b 2 chart 60 counts 4472 11236 11236 6320 dfs 8573 live 0
+pass b 2 chart 80 counts 5036 11956 11956 6752 dfs 9005 live 0
+b 3 bigsets 30 squares 0
+pass b 3 chart 0 counts 5036 11956 11956 6752 dfs 9005 live 0
+pass b 3 chart 20 counts 5036 11956 11956 6752 dfs 9005 live 0
+pass b 3 chart 40 counts 5426 11956 11956 6752 dfs 9005 live 0
+pass b 3 chart 60 counts 5426 11956 11956 6752 dfs 9005 live 0
+pass b 3 chart 80 counts 5606 11956 11956 6752 dfs 9005 live 0
+DONE sharp N19 physical counts 5606 11956 11956 6752 dfs 9005 live 0

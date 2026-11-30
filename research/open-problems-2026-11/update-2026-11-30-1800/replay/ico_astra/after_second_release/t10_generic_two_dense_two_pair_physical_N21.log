@@ -1,0 +1,32 @@
+n 30 parallel support subspace 7 local relation rank 25
+physical slope W20 one verified H3 orbit 10 baseline inventory 20 b reps (0, 2, 3)
+complete physical coplanar sets size3/4/5 Counter({3: 4060, 4: 2235, 5: 1716})
+actual labelled W inventory 0 width 20 N 21 spare 0 shared endpoints 13 b reps 9
+actual labelled W inventory 1 width 20 N 21 spare 0 shared endpoints 13 b reps 5
+actual labelled W inventory 2 width 20 N 21 spare 2 shared endpoints 14 b reps 3
+actual labelled W inventory 3 width 22 N 21 spare 0 shared endpoints 12 b reps 2
+inventory 0 N=21 chart 54 small 2128 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 0 N=21 chart 55 small 4256 coflow triples 0 full-cap 0 row prematch 0 live 0
+inventory 0 N=21 chart 56 small 6384 coflow triples 6224 full-cap 6224 row prematch 6224 live 0
+inventory 0 N=21 chart 57 small 8512 coflow triples 6224 full-cap 6224 row prematch 6224 live 0
+inventory 0 N=21 chart 58 small 10640 coflow triples 43746 full-cap 43746 row prematch 43746 live 0
+inventory 0 N=21 chart 59 small 12768 coflow triples 81268 full-cap 81268 row prematch 81268 live 0
+inventory 1 N=21 chart 54 small 13776 coflow triples 81268 full-cap 81268 row prematch 81268 live 0
+inventory 1 N=21 chart 55 small 14784 coflow triples 81268 full-cap 81268 row prematch 81268 live 0
+inventory 1 N=21 chart 56 small 15792 coflow triples 83572 full-cap 83572 row prematch 83572 live 0
+inventory 1 N=21 chart 57 small 16800 coflow triples 83572 full-cap 83572 row prematch 83572 live 0
+inventory 1 N=21 chart 58 small 17808 coflow triples 99372 full-cap 99372 row prematch 99372 live 0
+inventory 1 N=21 chart 59 small 18816 coflow triples 115172 full-cap 115172 row prematch 115172 live 0
+inventory 2 N=21 chart 54 small 26784 coflow triples 115190 full-cap 115190 row prematch 115190 live 0
+inventory 2 N=21 chart 55 small 34752 coflow triples 115208 full-cap 115208 row prematch 115208 live 0
+inventory 2 N=21 chart 56 small 42720 coflow triples 137264 full-cap 137264 row prematch 137264 live 0
+inventory 2 N=21 chart 57 small 50688 coflow triples 137282 full-cap 137282 row prematch 137282 live 0
+inventory 2 N=21 chart 58 small 58656 coflow triples 266496 full-cap 266496 row prematch 266496 live 0
+inventory 2 N=21 chart 59 small 66624 coflow triples 395710 full-cap 395710 row prematch 395710 live 0
+inventory 3 N=21 chart 54 small 67472 coflow triples 395710 full-cap 395710 row prematch 395710 live 0
+inventory 3 N=21 chart 55 small 68320 coflow triples 395710 full-cap 395710 row prematch 395710 live 0
+inventory 3 N=21 chart 56 small 69168 coflow triples 397918 full-cap 397918 row prematch 397918 live 0
+inventory 3 N=21 chart 57 small 70016 coflow triples 397918 full-cap 397918 row prematch 397918 live 0
+inventory 3 N=21 chart 58 small 70864 coflow triples 419420 full-cap 419420 row prematch 419420 live 160
+inventory 3 N=21 chart 59 small 71712 coflow triples 440922 full-cap 440922 row prematch 440922 live 320
+final physical spectra 71712 -- 440922 -- 440922 -- 440922 -- 320
