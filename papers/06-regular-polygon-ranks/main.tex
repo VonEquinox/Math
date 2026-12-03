@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\xc}{\operatorname{xc}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+
+\title{Exact nonnegative ranks of regular polygons on three finite ranges}
+\author{}
+\date{December 2026}
+\hypersetup{pdftitle={Exact nonnegative ranks of regular polygons on three finite ranges}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give finite computer-assisted proofs that the real nonnegative
+ranks of regular polygon slack matrices are \(10\) for \(25\le n\le32\),
+\(11\) for \(37\le n\le48\), and \(12\) for \(58\le n\le64\).
+Bounds on plane sections of polytopes with nine and ten vertices
+handle most of the first two ranges. The remaining lower bounds use
+the cyclic support patterns of plane sections, incidences in vertex
+figures, and exact identities on regular grids. For the \(58\)-gon
+the final obstruction is a common visibility calculation over the
+facets of a three-neighborly predecessor, combined with exact
+exclusions for the marked vertex figures. The upper bounds come
+from the known reflection construction. We state the finite
+enumerations with their source and replay dependencies.
+\end{abstract}
+
+\section{Statement and scope}
+
+Let \(P_n\) be a regular \(n\)-gon. With unit vertex vectors and unit
+facet normals, a slack matrix is
+\begin{equation}\label{eq:slack}
+ (S_n)_{ij}=\cos(\pi/n)-\cos((2(i-j)+1)\pi/n),
+ \qquad 0\le i,j<n.
+\end{equation}
+The nonnegative rank \(\rank_+(S)\) is the least \(r\) for which
+\(S=UV\) with nonnegative real factors of inner dimension \(r\).
+Yannakakis's factorization theorem identifies \(\rank_+(S_n)\) with
+\(\xc(P_n)\), the least number of inequalities in a linear extension
+\cite{Yannakakis}. Positive row and column scalings preserve this rank.
+
+\begin{theorem}\label{thm:main}
+The following equalities hold for the regular \(n\)-gon.
+\[
+\begin{array}{@{}cc@{}}
+ \toprule
+ n&\rank_+(S_n)\\
+ \midrule
+ 25\le n\le32 & 10\\
+ 37\le n\le48 & 11\\
+ 58\le n\le64 & 12\\
+ \bottomrule
+\end{array}
+\]
+The computed lower bounds use the finite certificates cited below.
+\end{theorem}
+
+Fiorini, Rothvo{\ss} and Tiwary gave a logarithmic lift for regular
+polygons \cite{FRT}. Vandaele, Gillis and Glineur obtained a sharper upper
+bound and conjectured its equality with the nonnegative rank
+\cite{VGG}. Writing \(k=\lceil\log_2 n\rceil\), the proposed value is
+\[
+ B(n)=2k-\mathbf 1_{\{n\le 3\cdot2^{k-2}\}} .
+\]
+The bounds compiled by Engel, Kalinowski and Schymura
+\cite[Table~3]{EKS} already give \(10\) at \(n=31,32\) and
+leave \(25\le n\le30\) between \(9\) and \(10\). Theorem~\ref{thm:main}
+includes the two known values because the same upper-bound recipe and
+geometric lower bound apply throughout the first range.
+The general conjecture remains open. The archived exact claims for
+\(33\le n\le36\) await review of their separate complete support cover
+\cite{Archive}. The cases \(49\le n\le57\) are outside the theorem.
+
+\section{Reflection upper bounds}\label{sec:upper}
+
+Put \(\tau=\pi/n\). Regard a row as an odd multiple \(\theta\) of
+\(\tau\) and a column as an even multiple \(\phi\). Reflect all angles
+on one side of a line at angle \(\alpha\) in that line. If folded
+angles are denoted by primes, symmetry of cosine gives
+\[
+\begin{split}
+ \cos(\theta'-\phi')-\cos(\theta-\phi)
+ &=|\sin(\theta-\alpha)\sin(\phi-\alpha)|
+       -\sin(\theta-\alpha)\sin(\phi-\alpha)\\
+ &=2s_\theta^+s_\phi^-+2s_\theta^-s_\phi^+,
+\end{split}
+\]
+where \(s_\beta^\pm=\max\{\pm\sin(\beta-\alpha),0\}\).
+Thus the old slack is the folded slack plus two nonnegative outer
+products. Whenever the distinct column rays are
+\(0,2\tau,\ldots,2(m-1)\tau\), use \(\alpha=(m-1)\tau\) and fold
+toward the side containing the first ray. The distinct folded columns
+are \(0,2\tau,\ldots,2(\lceil m/2\rceil-1)\tau\). Rows remain odd
+multiples of \(\tau\), so every residual slack stays nonnegative.
+
+With at most four distinct columns left, write the residual matrix
+as one nonnegative outer product per remaining column type. The
+recurrence gives \(B(n)\) terms, as in \cite{VGG}. The archived script
+\texttt{literature\_exact\_fold.py} also verifies each entry in
+\(\mathbb Z[X]/(X^{2n}+1)\), evaluated at
+\(X=\exp(\pi\mathrm i/(2n))\). The sign decisions use integer angle
+indices. For \(n=58\) the four reflection axes in units of \(\tau\)
+are \(57,28,14,7\), after which there are four distinct columns.
+
+\section{Plane sections and limiting support}\label{sec:geometry}
+
+\begin{lemma}[Balanced sections]\label{lem:balance}
+Let \(P\) contain the origin in its interior and have a slack
+factorization of width \(r\). Either \(P\) or its polar is linearly
+equivalent to an interior plane section of a polytope with at most
+\(r\) vertices and dimension at most \(\lfloor (r+1)/2\rfloor\).
+\end{lemma}
+
+\begin{proof}
+Write \(P=\{x:a_i^\mathsf{T}x\le1\}\) with vertices \(v_j\), and
+take \(S_{ij}=1-a_i^\mathsf{T}v_j\). The affine spanning of both
+vertex sets gives \(\rank S=3\), and \(S^\mathsf{T}\) is slack for
+the polar. There is a convex combination \(\sum_i\lambda_i a_i=0\)
+with every \(\lambda_i>0\). To construct one, combine the average
+of the \(a_i\) with a small negative multiple of that average in
+the interior of \(P^\circ\). Hence \(\lambda^\mathsf{T}S=\mathbf
+1^\mathsf{T}\).
+
+Given \(S=UV\), discard any zero summands. The affine hull \(A\)
+of the columns of \(V\) lies in
+\(\{z:\lambda^\mathsf{T}Uz=1\}\), where the defining functional is
+strictly positive coordinatewise. The polytope \(A\cap\R^r_{\ge0}\)
+is bounded, has at most \(r\) facets, and has dimension at most
+\(\rank(V)-1\). Its image under \(U\) is exactly the affine slack
+image of \(P\). Indeed, the image consists of nonnegative vectors in
+the affine span of the original slack columns, and it contains
+each original slack column. Applying the argument to \(S^\mathsf{T}\)
+gives a lift of \(P^\circ\) of dimension at most \(\rank(U)-1\).
+Sylvester's inequality gives \(\rank(U)+\rank(V)\le r+3\).
+The smaller lift has dimension at most \(\lfloor(r+1)/2\rfloor\).
+Translate a relative interior point above the origin to zero.
+Under a linear projection \(\pi\), the polar of the image identifies
+with the intersection of the polar lift and \(\operatorname{im}\pi^\mathsf{T}\).
+Polarity therefore gives the claimed section.
+\end{proof}
+
+The polar of a regular polygon is regular up to rotation and
+uniform scaling. We use the term \emph{ambient polytope} for the
+polytope whose plane section is under consideration. For a generic
+simplicial \(d\)-dimensional ambient \(Q\), a transverse plane
+section has one corner for each crossed \((d-2)\)-face and one
+edge for each crossed facet. Here a face is crossed when the
+plane meets its relative interior. Take zero in the interior of
+both \(Q\) and its section, and write \(b_i\) for the images of
+ambient vertices in the quotient by the section plane. A crossed
+ridge has \(d-1\) vertices, and zero lies in the relative interior
+of the simplex on their \(b_i\). Its test is positive dependence.
+In quotient dimension three this is the four-cofactor sign test on
+the four labels of a ridge.
+
+The generic models cover degenerate sections by perturbation.
+Keep the plane fixed and perturb the ambient vertices. The origin
+ball persists, and for each \(\epsilon>0\) the new polytopes
+eventually lie between \((1-\epsilon)Q\) and \((1+\epsilon)Q\).
+Their plane sections converge in Hausdorff distance. The same holds
+for the planar polars, so disjoint exposing neighborhoods supply one
+approximate corner for each original corner and one approximate
+supporting edge for each original edge. These choices can be made
+to preserve cyclic order by using small disjoint neighborhoods of
+the original corners and edge interiors. The selected edges and
+corners need not exhaust the perturbed boundary.
+
+Each perturbed corner uses barycentric coordinates supported on its
+ridge \(T_j\). Each edge comes from an ambient facet \(F_i\).
+Evaluating the ambient slack on the ambient vertices gives a
+nonnegative row vector supported in the complement of \(F_i\)
+and multiplying by the barycentric coordinates gives the section
+slack. Thus the allowed latent labels in cell \((i,j)\) are
+\begin{equation}\label{eq:mask}
+ ([r]\setminus F_i)\cap T_j .
+\end{equation}
+Normalize the ambient facet constant to one around the common
+origin. The origin ball bounds all normalized facet normals, and
+the barycentric coordinates are bounded by one. Taking a subsequence
+fixes the finite support template, after which the factors have a
+convergent subsequence. The support masks are upper bounds on
+possible supports in the limit, so a permitted entry can vanish.
+Both polar assignments are included when using prescribed grid
+data. In the convention in which edge \(i\) meets vertices \(i,i+1\),
+the transpose uses the shift \((R'_i,C'_i)=(C_{i+1},R_i)\) on
+row and column masks.
+
+\begin{lemma}[Deletion]\label{lem:deletion}
+Suppose that \(N\) specified distinct exposed points lie on a
+transverse section of a generic \(d\)-polytope with \(r\) vertices,
+where the specified points are corners. Some single-vertex deletion
+retains at least \(\lceil (r-d+1)N/r\rceil\) of them.
+The same lower bound holds for the surviving specified extreme
+points of a section of an arbitrary ambient after taking limits.
+\end{lemma}
+
+\begin{proof}
+Each generic corner belongs to the simplex on its \(d-1\) ridge
+labels. After deleting any other label it remains in the section
+and its exposing functional still exposes it. Averaging over the
+\(r\) deletions gives the bound. In the original section choose
+distinct approximating generic corners, then pass to a subsequence
+with fixed deleted label and fixed set of retained marks. The
+retained limits belong to the section of the unperturbed deleted
+hull, by compactness of the simplex coefficients. That section is
+contained in the original section, so each retained strict extreme
+point is still exposed. In the applications the retained points
+span a polygon. The section has a lift with at most \(r-1\)
+inequalities by taking the simplex of barycentric coefficients of
+the remaining ambient vertices and imposing the affine equations
+for the section plane on their image.
+\end{proof}
+
+\section{The nine- and ten-vertex computations}\label{sec:small}
+
+\subsection{Necessary signs for a section}
+
+For a generic functional \(g\) on the quotient, color an ambient
+label by the sign of \(g(b_i)\). Each color induces a subcomplex of
+the simplicial boundary with Euler characteristic one. In fact,
+the intersection of the boundary with the open positive half-space
+is homeomorphic by radial projection to an open hemisphere.
+On each simplex, discard its negative-vertex barycentric coordinates
+and renormalize the positive ones. Linear interpolation gives a
+deformation retraction onto the positive induced subcomplex that
+agrees on common simplex faces. The negative case is identical.
+Moreover, each facet crossed in its relative interior must see
+both signs, since a positive combination of its quotient vectors
+is zero.
+
+In quotient dimension two, rotating a line through the origin
+for half a turn flips each sign once. The finite data are a
+projective circular ordering of the labels and an initial sign
+vector. For quotient dimension three, contract by one \(b_i\) at
+a time and apply the two-dimensional test on the other labels.
+On a cut in the contraction, both sign assignments at the removed
+label must pass the Euler test, by making small perturbations of
+the cut to either side. In testing whether a facet survives that
+cut, its labels other than the pivot must have both signs. Any
+real quotient supplies these local sweeps with a common table of
+triple-determinant signs. Thus one can join the finite sweep
+tables by equality on shared signs, intersect the compatible
+facet sets, evaluate the ridge cofactor signs, and read the
+cyclic support template.
+
+For testing a large section, one may join only the signs of
+triples that are faces of the ambient. If several sweeps have
+the same restricted sign assignment, one may take the union of
+their eligible facet sets. Both operations relax the constraints.
+Every true quotient still contributes compatible local records,
+and their common crossed facets survive the intersections. Every
+triple in a ridge remains in the retained sign set. An exhaustive
+failure of this relaxed join therefore excludes a true section.
+
+\subsection{The first range}
+
+With \(n\ge25\), the upper bound theorem \cite{McMullen} and
+Lemma~\ref{lem:balance} reduce a factorization of width at most
+nine to a four- or five-dimensional section of a nine-vertex
+ambient. At most eight ambient vertices give at most 20 candidate
+facets across all dimensions, and dimension at most three with
+nine vertices gives at most 14. The simplicial nine-vertex
+catalogues in dimensions four and five have 1,142 and 322 types
+respectively \cite{ABS,Fir4,FMM}. The integer realizations in the
+certificate are used to regenerate pairwise nonisomorphic facet
+sets of the published cardinalities. The realizations supply
+abstract source complexes. The quotient sweep ranges over possible
+directions and orders beyond any of those specific realizations.
+
+In dimension four, 262 source types have at least 25 facets.
+Two integer sweep checks both leave zero sections with at least
+25 corners. In dimension five, the local contraction and the
+sign join leave 8,190 qualifying type/table pairs with 25
+section corners and 12 with 26. Their cyclic templates give
+294 ordered support patterns of length 25 and four of length
+26, with no longer candidate. Therefore every polygon with at
+least 27 vertices has extension complexity at least ten.
+
+For \(n=25,26\) use the masks \eqref{eq:mask}. A positive cell
+must have a permitted label. If the same label is the sole
+permitted one at two positive cells \((i,j),(h,k)\), it has to
+equal the whole slack at each. The rank-one identity and
+nonnegativity then require
+\begin{equation}\label{eq:privateproduct}
+ S_{ij}S_{hk}\le S_{ik}S_{hj}.
+\end{equation}
+For \(n=25\) allow independent deletion of a row and a column of
+any 26-cycle, to include all limiting patterns. Of 149,900
+deletion and alignment choices, 149,190 have an empty positive
+support and 710 fail \eqref{eq:privateproduct}. For \(n=26\) the
+four templates give 208 alignments, of which 204 have an empty
+positive support and four fail \eqref{eq:privateproduct}. The checks
+use exact algebraic slack comparisons or certified rational
+intervals for strict inequalities. These are the finite inputs and
+outputs of \texttt{ROUND2\_EXACT\_25\_32.md} in the master archive
+\cite{Archive}. Section~\ref{sec:upper} supplies the ten-term upper
+bound for every size in the first range.
+
+\subsection{The second range and the 36-corner bound}
+
+The certificate proves that every polygon of extension complexity
+at most ten has at most 36 vertices. For dimension at most four
+the classical facet bound is already below 37. We will also need its
+stronger four-dimensional subcase, a bound of 32 corners for ten
+ambient vertices. In a simplicial four-polytope
+\(f_3=f_1-f_0\). A ten-vertex ambient with 33 section corners has
+at most two missing edges. Lemma~\ref{lem:deletion} with
+\((r,d)=(10,4)\) keeps at least 24 corners on nine ambient vertices.
+The old edges between retained labels are preserved by their
+exposing functionals, so the predecessor has at least 25 facets.
+The nine-vertex sweep at threshold 24 accepts two types with
+exactly 24 facets and no type with at least 25. This makes the
+retained configuration impossible.
+
+In dimension five, for a simplicial ambient with ten vertices
+and \(e\) missing edges, the Dehn--Sommerville relations give
+\(f_4=42-2e\). An ambient for a section with at least 37 corners
+has 38, 40 or 42 facets and hence a vertex joined to every other
+vertex. The complete finite overcover for that ambient can be
+generated without a classification of all five-polytopes on ten
+vertices. Send such a vertex to infinity in a chart exposing it
+alone, so the other nine project to the vertices of its
+four-dimensional figure. The facets omitting the distinguished
+vertex project to a regular triangulation of the figure. The
+pointed ambient is specified by this triangulation and the cone
+over the boundary from the distinguished vertex. The pulling
+triangulation of the figure is read from its facet sets, and all
+regular triangulations for a fixed realization are joined to
+it by flips \cite{Santos}. Therefore all actual ambient types
+occur among the outcomes of abstract internal flips from the
+pulling triangulation, taken for every classified four-dimensional
+figure. Exact relabelings and checks that each vertex link occurs in
+the smaller catalogues leave the following counts.
+\[
+\begin{array}{@{}rrrr@{}}
+ \toprule
+ \text{Facets}&\text{Link-compatible types}&
+ \text{After separate contractions}&\text{After relaxed join}\\
+ \midrule
+ 38&65{,}541&230&0\\
+ 40&133{,}881&33{,}062&0\\
+ 42&167{,}175&125{,}233&0\\
+ \bottomrule
+\end{array}
+\]
+The last test uses the shared sign table relaxation above and
+demands 37 jointly eligible facets. The regular cases
+\(37\le n\le48\) follow from this universal bound and the known
+upper bound. This argument uses the threshold-37 proof in
+\texttt{R3\_S33\_GEOMETRY.md}, independently of the archive's
+historical \(33\)--\(36\) metric branch.
+
+\section{Marked regular grids}\label{sec:marked}
+
+Apply Lemma~\ref{lem:balance} to any putative width-eleven lift
+with \(58\le n\le64\). Width ten is excluded by
+Section~\ref{sec:small}. Dimensions at most five with eleven
+vertices have at most 56 facets by the upper bound theorem. Thus
+the generic section to analyze has eleven ambient vertices in
+dimension six. Lemma~\ref{lem:deletion} gives a width-ten polygon
+with at least \(\lceil6n/11\rceil\) of the original grid vertices
+as actual extreme points. In particular this means 33 points at
+\(n=59\), 34 at \(n=61,62\), and 35 at \(n=63,64\). If more
+points are retained, keep any required number as marked points.
+The resulting polygon has at most 36 corners overall, with no
+position specified for its other corners.
+
+The width-ten geometric cover from the master archive contains
+all five critical ambient facet strata \(34,36,38,40,42\).
+They arise by the same distinguished-vertex reduction, since
+the five-dimensional ambient with a section of at least 33
+corners has at most four missing edges and hence at least two
+universal vertices. The 32-corner bound above rules out dimension
+four at the marked thresholds. Across the five strata the full
+cover uses 337,577 cycles of length at least 33, 23,374 of length
+at least 34, and 1,108 of length at least 35. Mark the prescribed
+number of corners in cyclic order, include both polar
+orientations, and include the omissions in the support template.
+If a proposed side between marked corners straddles an unmarked
+corner, its row can be ignored. For consecutive marks that are
+also consecutive in the generic cycle, their common side tends to
+the chord joining their two distinct limits. Thus all retained
+genuine rows have explicit slacks on the marked grid.
+
+There are two principal algebraic tests. First, four genuine
+entries in a \(2\times2\) array, all private to one latent label,
+must have determinant zero. If the two side rows are linear
+forms in homogeneous coordinates and the two column vectors
+are \(p_j,p_k\), that equality makes their restrictions to
+\(\operatorname{span}(p_j,p_k)\) linearly dependent. Consequently
+the two side lines and the chord through \(p_j,p_k\) are
+projectively concurrent. Write the grid indices as
+\(x_i=i+y_i\) with \(0=y_0\le y_1\le\cdots\le y_{m-1}\le n-m\),
+where \(m\) is the number of marks. The concurrence conditions
+constrain finitely many integer gaps, including the gaps around
+the closing edge. Exact cyclotomic tables can establish the
+allowed relative gaps even when the grid has even order.
+The candidate-generation step may use reduction at a prime with
+a primitive \(n\)th root. A necessary determinant identity is
+preserved by that map, and exact polynomial division by the
+cyclotomic polynomial checks which modular candidates are real
+concurrences.
+
+Second, for a latent label \(t\), write its contribution as
+\(A^t_{ij}=u_{it}v_{tj}\). On a private edge of the bipartite
+row-column graph it equals the full slack. An odd-length
+private path from row \(i\) to column \(j\) gives \(A^t_{ij}\)
+as the alternating product and quotient of its edge slacks,
+by canceling the factors at internal vertices. If all contributions
+to a cell can be determined, their sum must equal its slack.
+Two further rules are used after this first test. A cell equation
+allows subtraction of known contributions. A private nonzero
+pivot \((h,k)\) allows
+\[
+ A^t_{ij}=\frac{A^t_{ik}A^t_{hj}}{S_{hk}} .
+\]
+An independent symbolic checker verifies the subset of latent
+labels described by each derived expression and verifies that
+every division uses a nonzero private pivot. The slacks on a
+real row can be replaced, up to separate nonzero row and column
+factors, by the conic brackets
+\((z_j-z_i)(z_j-z_{i+1})\), where \(z_j=\zeta_n^{x_j}\) and the
+row joins \(i,i+1\). This follows by using the homogeneous conic
+model \((1,z,z^2)\) and evaluating a form that vanishes at both
+endpoints of the row. The identities are invariant under these
+rescalings. Every denominator is a product of nonzero brackets
+at distinct marks and remains nonzero under reduction at a
+primitive \(n\)th root in the chosen finite field. A modular
+failure of a necessary identity rules out that integer gap
+assignment. No real-valued factorization is assumed to descend
+to the finite field.
+
+The finite arithmetic can use a relaxation in which each
+identity sees only its explicitly involved marks. Bounds on all
+pairwise gaps start from the cyclic ordering and total slack
+\(n-m\). Enumerate the local integer tuples, normalize their
+local origins using rotation invariance, and replace the current
+pairwise bounds by the extrema attained by the compatible tuples.
+Triangle closure and splitting finite domains preserve every
+real solution. An empty local domain certifies incompatibility.
+In a complete check every remaining mask must have a certified
+failure, including cases left unresolved by cheaper tests.
+
+The \(n=59\) certificate enumerates 4,010,794 oriented marked
+selections and retains 15,840 distinct full masks after its
+geometric and exact angular tests. The independent equations-only
+replay rejects 15,267 by private paths, then the other 573 by
+typed identities. At \(n=61,62\), the 172,072 oriented selections
+give respectively 210 and 521 full masks after the angular
+test. All are contradicted by exact mixed-cell equations. At
+\(n=63,64\), 11,204 oriented choices give 4,361 angular systems.
+Only one at \(n=63\) and two at \(n=64\) survive the angular
+test. Every surviving source gives the same full 35-mark
+support pattern up to relabeling and the checked polar assignments.
+The final mixed-cell equations reject these patterns as well.
+These are the post-census certificates \texttt{R6\_S59.md},
+\texttt{R5\_S61\_62.md}, and \texttt{R5\_EXACT63\_64.md}.
+They separate all five marked cases at width eleven.
+
+\section{Incidences in the \(58\)- and \(60\)-gon cases}
+
+For a generic six-dimensional ambient \(Q\) as above, choose one
+approximating edge for each true regular edge. Let \(q_i\) be
+the number of these selected ambient facets through vertex \(i\),
+so \(\sum_i q_i=6n\). In the polar description, the facet of
+\(Q^\circ\) dual to vertex \(i\) has at most \(\deg(i)\) facets.
+Its projection onto the dual plane is contained in the polar
+of the section. Each chosen ambient facet through \(i\) gives
+a vertex of that projected subpolygon since its projection is an
+exposed vertex of the full planar polar. The projected faces are
+uniformly bounded by the ambient origin-ball bound. A convergent
+subsequence gives a limiting polygon still inside the full regular
+polar, where the distinct marked corners remain exposed. The bound
+\(\deg(i)\) on extension complexity holds in the limit. For example,
+choose rows and columns of slack matrices converging to the limiting
+facet and vertex data and normalize each nonzero factor column to
+sum one. The other factor is then bounded by the column sums of the
+slack matrix, and a subsequence gives the limiting factorization.
+
+For the local figure tests, the relevant mark counts exceed the
+number of regular grid vertices in a closed semicircle. The projected
+faces therefore contain a common planar origin ball for small
+perturbations. Translate a relative interior point of the dual facet
+above this origin to zero and apply the projection-polarity identity
+within its affine hull. This makes the projected polygon the
+\emph{polar} of a plane section of a polytope combinatorially equal to
+the vertex figure at \(i\). The metric test in this orientation
+keeps the corresponding source figure when it identifies equivalent
+support masks. The unrestricted free-mark tests use both orientations.
+
+For the \(58\)-grid the archive excludes 33 marked corners at
+width ten, by the complete width-ten cover and exact equations
+of Section~\ref{sec:marked}. Its post-census check uses 35,231
+full masks. Thus \(q_i\le32\). The two endpoints of a missing
+ambient edge would have degree at most nine and hence
+\(q_i\le26\), by the universal nine-facet bound. It would
+follow that \(6\cdot58\le2\cdot26+9\cdot32=340\), a contradiction.
+Hence the ambient graph is complete. Likewise the independent
+width-ten test at 34 marks on the \(60\)-grid gives
+\(q_i\le33\), so a missing edge would imply
+\(6\cdot60\le 2\cdot26+9\cdot33=349\). Its graph is complete as well.
+
+Call a triple \emph{missing} if it is not a two-dimensional
+face of this complete-graph ambient. Write \(E\) for the
+number of missing triples and \(h_i\) for their number through
+label \(i\). The ambient facet count and vertex-figure facet
+counts are
+\begin{equation}\label{eq:hollow}
+ F=77-E,\qquad f_i=42-2h_i .
+\end{equation}
+For the first formula the first four \(h\)-vector entries are
+\(1,5,15,35-E\), with \(f_2=\binom{11}{3}-E\).
+Dehn--Sommerville determines the other entries by symmetry.
+In the five-dimensional figure at \(i\) the \(h\)-vector starts
+with \(1,5,15-h_i\), since its missing edges correspond to
+missing triples through \(i\).
+
+\subsection{Reduction of the \(58\)-gon to 76 facets}\label{sec:only76}
+
+The sum \(\sum_i(32-q_i)=352-348=4\) implies at least seven
+labels with \(q_i=32\). The successive local marked exclusions in
+\texttt{R8\_S58\_NO\_CROSS.md},
+\texttt{R8\_S58\_MIN67.md}, and
+\texttt{R8\_S58\_MIN70.md} force \(f_i\ge40\) at such labels.
+Their inputs are the native marked-width tests on the stated
+complete vertex-figure strata, including the separate
+crosspolytopal-link exclusion. The 40-facet exclusion in
+\texttt{R9\_S58\_ONLY76.md} uses all 133,881 40-facet shapes of
+the pointed cover. Angular filtering of 9,221,543 marked choices
+produces 2,720 distinct full support classes, all rejected by
+exact mass or typed equations. Thus every \(q_i=32\) vertex has
+\(h_i=0\). All missing triples lie among at most four other
+vertices, so \(E\le4\).
+
+If \(E=3\) or \(4\), some one of the four labels belongs to
+three missing triples, and their three pairs in its figure form
+a triangle. The four labels must all have \(q_i=31\), by the
+deficit sum. The 77-type marked test in
+\texttt{R8\_S58\_AFTER71.md} excludes this 36-facet, 31-mark
+figure. If \(E=2\), the two missing triples must have a common
+edge, again on four labels with \(q_i=31\). The 75-facet
+certificate tests both possible figures at the two common labels
+against a common predecessor. Its 4,441,494 necessary visibility
+cuts supply a graph of possible pairs of 38-facet endpoint shapes.
+There is an explicit vertex set of 9,285 shapes meeting every
+edge of this graph. The post-census angular and mass tests refute
+the possibility of the required 31 marks for every selected
+shape. This rules out \(E=2\) in the absence of a 40-facet,
+32-mark figure.
+
+If \(E=0\), \(Q\) is three-neighborly on eleven vertices.
+The published enumeration used in \cite[Theorem~23(ii)]{Fir6}
+has 42,099 types. The embedded incidence atlas has 463,089
+vertex-figure occurrences. A list of 5,189 figure types, tested
+on their proper 32-mark configurations, fails every such
+configuration and covers at least five occurrences in every
+eleven-vertex type. Counting occurrences rather than distinct
+local types is essential. It leaves at most six labels with
+\(q_i=32\), a contradiction. Thus \(E=1\) and \(F=76\).
+The reduction uses \texttt{R9\_S58\_ONLY76.md} and its listed
+antecedents in the archived overlay.
+
+\subsection{The 76-facet obstruction at \(n=58\)}
+
+Write \(ABC\) for the unique missing triple. Its labels have
+40-facet figures and cannot have \(q_i=32\). Delete \(A\).
+The remaining ten vertices span dimension six and every triple
+is a face, because the old exposing functional still exposes
+that triple after deletion. This predecessor belongs to the
+three-neighborly 6-dimensional ten-vertex types of
+\cite[Theorem~23(i)]{Fir6}. The verified outer cover with 51
+seeds includes all 37 published types. Exact signs of affine
+determinants on seven labels can be recovered by the supporting
+facet equations and the necessary four-versus-four circuit
+condition on eight labels. The horizon check uses all 37
+consistent seed sign tables. A smaller signed part in an
+eight-label circuit would be a face by three-neighborliness,
+contradicting the intersection of the convex hulls of its two
+signed parts.
+
+The old polytope has 50 facets. Let \(V\) denote the facets
+visible from \(A\) upon reinsertion. The other old facets remain,
+and the new facets cone from \(A\) over the ridges between
+visible and invisible old facets. The figure at \(A\) has 40
+facets, so \(|V|=50+40-76=14\). No visible old facet contains
+the edge \(BC\). If both visibility signs occur around \(BC\),
+connectedness of its facet adjacency gives a separating ridge
+through \(BC\) and produces the forbidden face \(ABC\).
+If all were visible, the edge \(BC\) would disappear, since
+neither an invisible facet nor a separating ridge could carry it.
+
+For each old label \(j\), let \(v_j\) count visible facets
+through \(j\), and let \(e_j\) count adjacent pairs of visible
+facets whose common ridge contains \(j\). Its new facet degree
+is \(30+4v_j-2e_j\). Indeed \(30-v_j\) old facets remain and
+each removed facet through \(j\) supplies five candidate
+horizon ridges through \(j\), with each internal ridge counted
+twice. The required degrees are 40 at \(B,C\) and 42 elsewhere.
+The exact search splits \(V\) according to incidence with \(B\),
+joins their compatible degree counts, and checks the full
+facet list and the unique missing triple directly. It obtains
+3,705,994 rooted candidate cuts. The additional rank-two
+contraction test fixes each five-label span in turn in
+homogeneous coordinates. The sign word of the added
+apex must occur in a sector between old quotient directions,
+and every new supporting facet must have all other points
+on a common side. Enforcing just these requirements retains
+1,562,520 cuts.
+
+For each remaining cut form the eight 42-facet vertex figures
+at labels outside \(ABC\), and identify their full facet lists
+up to exact relabeling. The resulting multisets give 369,490
+distinct eight-figure obligations. There is a set of 9,105
+forbidden figure types meeting every obligation in at least
+two occurrences. The 5,189 earlier forbidden types are augmented
+by 3,916 new types, of which 25 already fail the preliminary
+marked sieve. The other new types lead to 622 full support
+classes. Exact private mass equations rule out 605, and verified
+typed equations rule out the other 17. The replay contains
+an independent literal facet-list bijection check for the horizon
+coverage. The multiplicity test on the eight-figure rows supplies
+at least two further labels with \(q_i<32\). This contradicts the
+existence of seven labels with \(q_i=32\) and proves the lower
+bound at \(n=58\). The source is \texttt{R9\_S58\_EXACT.md}.
+
+\subsection{The horizon obstruction at \(n=60\)}
+
+Here \(\sum_i(33-q_i)=3\), so at least eight labels have
+\(q_i=33\). For such a label the full support computation and
+arithmetic checks leave 236 possible vertex-figure types, all
+with 42 facets, tested in the required polar orientation.
+Hence none of the at least eight labels occurs in a missing
+triple, and \(E\in\{0,1\}\). If \(E=0\), delete any label
+with \(q_i<33\), which exists by the deficit sum. If \(E=1\),
+delete a member of the missing triple. The predecessor is
+three-neighborly on ten vertices in either case, and at least
+eight high labels remain.
+
+Discarding the facets containing the added label from each
+candidate high figure gives an allowed partial complex on the nine old
+neighbors. The facets in that list are the invisible old
+facets through the corresponding high label. Exhaustively embed
+these partial complexes in the predecessor's vertex figures using
+full facet lists. For an actual extension the eight embeddings
+must agree on visibility of all shared old facets. The number
+of visible facets is 15 if \(E=0\) and 14 if \(E=1\), by counting
+the 42 or 40 new facets through the added label. The \(E=1\)
+case also forbids visibility of any old facet through the other
+two missing-triple labels, by the same edge argument as above.
+The exact common-mask join on the 51 seeds visits 75,962
+states and has no complete assignment in either case.
+Together with the upper bound this gives 12 at \(n=60\).
+The source is \texttt{R8\_S60\_EXACT.md}.
+
+\section*{Certificate data and verification}
+
+The linked repository snapshot \cite{Archive} contains the
+source notes, exact checkers, input arrays and replay commands.
+The companion \texttt{README.md} specifies the pinned archives and
+distinguishes reconstruction of a finite cover from verification
+on a frozen cover. The proofs use the published classification
+cardinalities, the necessity of the stated geometric reductions,
+and checks of finite integer or algebraic data. A digest check
+establishes the identity of a data file. The mathematical checks
+are the separate enumeration, support and arithmetic stages
+specified in the companion.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABS}
+A.~Altshuler, J.~Bokowski, and L.~Steinberg,
+\emph{The classification of simplicial 4-polytopes with 9 vertices},
+Discrete Math.\ \textbf{31} (1980), 115--124.
+\href{https://doi.org/10.1016/0012-365X(80)90029-1}{DOI}.
+
+\bibitem{EKS}
+T.~Engel, T.~Kalinowski, and M.~Schymura,
+\emph{Computing lower bounds on the non-negative rank via SAT solvers},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.11950v1}{arXiv:2610.11950v1}.
+
+\bibitem{FRT}
+S.~Fiorini, T.~Rothvo{\ss}, and H.~R.~Tiwary,
+\emph{Extended formulations for polygons}, Discrete Comput.\ Geom.\
+\textbf{48} (2012), 658--668.
+\href{https://arxiv.org/abs/1107.0370}{arXiv:1107.0370}.
+
+\bibitem{Fir4}
+M.~Firsching,
+\emph{The complete enumeration of 4-polytopes and 3-spheres with
+nine vertices}.
+\href{https://arxiv.org/abs/1803.05205}{arXiv:1803.05205}.
+
+\bibitem{Fir6}
+M.~Firsching,
+\emph{Realizability and inscribability for simplicial polytopes via
+nonlinear optimization}.
+\href{https://arxiv.org/abs/1508.02531}{arXiv:1508.02531}.
+
+\bibitem{FMM}
+K.~Fukuda, H.~Miyata, and S.~Moriyama,
+\emph{Complete enumeration of small realizable oriented matroids}.
+\href{https://arxiv.org/abs/1204.0645}{arXiv:1204.0645}.
+
+\bibitem{McMullen}
+P.~McMullen,
+\emph{The maximum numbers of faces of a convex polytope},
+Mathematika \textbf{17} (1970), 179--184.
+
+\bibitem{Santos}
+F.~Santos,
+\emph{Geometric bistellar flips. The setting, the context and a construction}.
+\href{https://arxiv.org/abs/math/0601746}{arXiv:math/0601746}.
+
+\bibitem{VGG}
+A.~Vandaele, N.~Gillis, and F.~Glineur,
+\emph{On the linear extension complexity of regular \(n\)-gons},
+Linear Algebra Appl.\ \textbf{521} (2017), 217--239.
+\href{https://arxiv.org/abs/1505.08031}{arXiv:1505.08031}.
+
+\bibitem{Archive}
+\emph{Regular polygon rank proofs and certificates},
+frozen November 2026.
+\href{https://github.com/VonEquinox/Math/tree/85be6839926e0b1eec27618f212fba5f1f9d1f49}{Repository snapshot}.
+
+\bibitem{Yannakakis}
+M.~Yannakakis,
+\emph{Expressing combinatorial optimization problems by linear programs},
+J.\ Comput.\ Syst.\ Sci.\ \textbf{43} (1991), 441--466.
+\href{https://doi.org/10.1016/0022-0000(91)90024-Y}{DOI}.
+\end{thebibliography}
+\end{document}

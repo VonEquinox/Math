@@ -1,0 +1,784 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\labels}{[7]}
+\newcommand{\base}{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11}
+\newcommand{\cube}[2]{\href{\base/cube6/astra_cube6/#1}{#2}}
+\newcommand{\seven}[2]{\href{\base/update-2026-11-30/seven-dimensional/native/astra_max_plane/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+
+\title{Exact hyperplane covers of the punctured Boolean cube\\
+in dimensions six and seven}
+\author{}
+\date{December 2026}
+\hypersetup{pdftitle={Exact hyperplane covers of the punctured Boolean cube in dimensions six and seven}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(f(n,k)\) be the minimum number of affine hyperplanes in
+\(\R^n\), each avoiding the origin, that cover every other vertex of
+the Boolean cube at least \(k\) times. We determine \(f(6,k)\) for
+every positive \(k\). In particular \(f(6,11)=28\),
+\(f(6,31)=77\), and \(f(6,51)=125\), resolving three values left
+open by Das, Djaljapayan, Lin and Yu. The equality
+\(f(6,k)=\lceil49k/20\rceil\) holds for every \(k\ge32\) and fails
+at \(k=31\). We also prove \(f(7,7)=20\). The lower bounds use
+exact integer computations on real hyperplane traces, with
+Walsh congruences in dimension six and restrictions to actual
+subcubes in dimension seven. An accompanying file gives explicit
+covers for all six-dimensional values through \(51\) and for
+the seven-dimensional case.
+\end{abstract}
+
+\section{Results and notation}
+
+Write \(Q_n=\{0,1\}^n\), \(Q_n^*=Q_n\setminus\{0\}\), and
+\(H_n=\sum_{i=1}^n 1/i\). Every hyperplane in a cover is real,
+avoids the origin, and may occur with multiplicity. Its trace is
+its intersection with \(Q_n^*\). We count covers with multiplicity
+at each vertex and count repeated hyperplanes in the total size.
+Clifton and Huang proved the harmonic lower bound
+\(f(n,k)\ge\lceil kH_n\rceil\) \cite{CH}. Das et al.\ showed
+that it gives \(f(6,k)\) for \(k\ge16\) outside
+\(k\equiv11\pmod{20}\) and the five exceptions
+\(22,42,62,82,102\). They specifically isolated \(11,31,51\) in
+their discussion of the class \(11\bmod20\)
+\cite[Theorems 3 and 5, Section 4.1]{DDLY}.
+
+\begin{theorem}\label{thm:six}
+For every \(k\ge1\), put \(h(k)=\lceil49k/20\rceil\). Then
+\[
+ f(6,k)=h(k)+
+ \begin{cases}
+  3,& k=1,\\
+  2,& k\in\{2,4\},\\
+  1,& k\in\{3,5,6,8,10,11,13,15,22,31\},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+The least \(K\) such that \(f(6,k)=h(k)\) for every \(k\ge K\) is
+\(32\). The recurrence \(f(6,k+20)=f(6,k)+49\) also holds for
+all \(k\ge32\) and fails at \(31\).
+\end{theorem}
+
+\begin{theorem}\label{thm:seven}
+The sevenfold covering number in dimension seven is \(f(7,7)=20\).
+\end{theorem}
+
+Sections~\ref{sec:fourier}--\ref{sec:six-table} prove
+Theorem~\ref{thm:six}. Section~\ref{sec:seven} gives the geometric
+reduction and the finite certificate for Theorem~\ref{thm:seven}.
+The separate reproducibility guide specifies the exact proof inputs
+for each computer-assisted step.
+
+\section{Harmonic weights and finite real traces}
+
+For \(x\in Q_n^*\) of Hamming weight \(|x|\), define
+\[
+ w(x)=\frac{1}{|x|\binom{n}{|x|}},\qquad
+ w(T)=\sum_{x\in T}w(x).
+\]
+We use the bound \(w(T)\le1\) for the trace of every real hyperplane
+avoiding zero \cite{CH}. One proof normalizes the equation to
+\(\sum_i a_i x_i=1\). For a set of labels with sum \(1\), rotate
+each cyclic order of it at the first maximum among the proper
+prefix sums, including zero. The rotated order first reaches \(1\)
+at its last label. Appending the other labels in any order gives
+at least \((|x|-1)!(n-|x|)!\) full permutations for which this
+set is the first prefix of sum \(1\). These permutations are
+disjoint for different sets, which proves the bound.
+
+The weight of \(Q_n^*\) is \(H_n\). If \(M\) hyperplanes have
+cover multiplicity \(g(x)=k+e_x\) at every nonzero point, then
+\begin{equation}\label{eq:budget}
+ M-kH_n=\sum_{j=1}^{M}(1-w(T_j))+\sum_{x\in Q_n^*}w(x)e_x .
+\end{equation}
+Das et al.\ prove that weight one holds precisely when the
+normalized coefficients \(a_i\) are integers at most \(1\)
+and \(\sum_i a_i\ge1\). Every other trace has weight at most
+\(1-1/n\) \cite[Theorem 3]{DDLY}. Thus if \(M-kH_n<1/n\), all
+planes in a hypothetical \(M\)-plane cover have weight one.
+
+Set \(a_{n+1}=2-\sum_{i=1}^n a_i\).
+Then \(Q_n\) can be represented by complementary pairs
+\([S]=\{S,S^c\}\) of subsets of \([n+1]\), through the
+representative avoiding \(n+1\). The hyperplane hits \([S]\) if
+\(\sum_{i\in S}a_i=1\), a condition unchanged by taking the
+complement. The representation allows every permutation of the
+\(n+1\) labels. The trace \(C_{ij}\) with augmented normal
+\(e_i+e_j\) hits exactly those pairs separating \(i\) and \(j\).
+We call such a trace a \emph{cut}. A restriction obtained by
+identifying labels in each of \(b\) blocks is a copy of \(Q_{b-1}\).
+The normalized coefficient of a block is the sum of the
+coefficients in it. Thus each restricted equation has a valid
+real trace, possibly empty, and all cuts internal to a block
+disappear.
+
+When cut positions need not be preserved, any real trace can
+be enlarged to an inclusion-maximal one. If the hit vectors
+do not span \(\R^n\), prescribe value \(1\) at a Boolean point
+outside their span and solve this enlarged system of affine
+constraints on the normal. Iteration gives \(n\) independent
+hits, which uniquely determine the plane. Cramer's rule gives a
+primitive equation \(c\cdot x=d\), \(d>0\). For \(n=6\), the
+bordered Hadamard bound and expansion along a substituted
+all-ones column give \(d\le14\) and \(|c_i|\le6\).
+Checking candidate traces and rank modulo \(17\) is exact,
+since a nonzero \(6\times6\) Boolean determinant has
+absolute value at most \(14\). The
+\cube{small/CATALOGUES_ZH.md}{catalogue construction}
+gives \(223\,559\) labelled maximal traces and \(243\)
+orbits under the seven-label action. Its \(21\) cuts each
+hit \(32\) points. All other traces in the catalogue hit at
+most \(24\). For \(n=7\) we later use a separate normalization
+that preserves the cut graph before applying Cramer's rule.
+
+\section{Walsh obstructions in dimension six}\label{sec:fourier}
+
+\subsection{Character and surplus tables}
+
+In dimension six write \(b_i=1-a_i\) on the seven labels.
+The weight-one normals are all
+\(b\in\mathbb Z_{\ge0}^7\) with \(\sum b_i=5\), so there are
+\(\binom{11}{6}=462\) choices. Let \(h_b\) denote the indicator
+of the trace. Its value at \([S]\) is \(1\) exactly when
+\(b(S)=|S|-1\). Nonzero points have a unique smaller side of
+size \(1,2,\) or \(3\), whose weights multiplied by \(60\) are
+\(10,2,1\), respectively. For an even subset \(J\) of \([7]\),
+define
+\[
+ \widehat g(J)=\sum_{[S]}g([S])(-1)^{|J\cap S|}.
+\]
+The \(64\) even subsets give the \(64\) characters of
+\(\F_2^7/\langle\one\rangle\). In particular a nontrivial one
+sums to zero over all pairs, and \(\widehat{\one_{Q_6^*}}(J)=-1\).
+
+Write \(F_i=\widehat g([7]\setminus\{i\})\), with the argument
+appended when needed. Partitions in the following table record
+the positive entries of a vector \(b\). The entries follow by
+summing the character over the \(\sum_{j=1}^3\binom7j\)
+smaller sides and can also be regenerated from the original
+six-dimensional coordinates.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type \(b\) & \(F_i(h_b)\), according to \(b_i\) & Sum over \(i\)\\
+\midrule
+\(5\) & \(-6\) at the \(5\), \(-4\) elsewhere & \(-30\)\\
+\(4+1\) & \(-10\) at the \(1\), \(0\) elsewhere & \(-10\)\\
+\(3+2\) & \(-15\) at the \(3\), \(5\) at the \(2\), \(-5\) elsewhere & \(-35\)\\
+\(2+2+1\) & \(-20\) at the \(1\), \(0\) elsewhere & \(-20\)\\
+\(3+1+1,\ 2+1+1+1,\ 1+1+1+1+1\) & \(0\) at every label & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let \(s,d,q\) be the total multiplicities of surplus at singletons,
+pairs and triples. Write \(s_i,p_i,t_i\) for the corresponding
+incidence counts at label \(i\). If the cover uses only unit
+weights, \(10s+2d+q=60(M-kH_6)\) and
+\begin{align}
+ F_i(g)&=-k-s+d-q+2(s_i-p_i+t_i), \label{eq:fi}\\
+ -\sum_iF_i(g)&=7k+5s-3d+q. \label{eq:fisum}
+\end{align}
+For instance, a surplus pair contributes \(+1\) at missing labels
+and \(-1\) at its two labels. In types \(5\) and \(3+2\)
+let \(A,B\) be the total multiplicities, and let \(a_i^*\)
+be the number of \(5\)'s at \(i\). The table gives
+\[
+ F_i(g)\equiv-4A-2a_i^*-5B\pmod {10},\qquad
+ a_i^*+s_i-p_i+t_i\pmod5\text{ is independent of }i.
+\]
+
+\subsection{The elevenfold cover}
+
+A \(27\)-plane \(11\)-cover would have budget \(1/20\), so it
+would use only weight-one planes. Consequently \(s=0\), \(d=0\)
+or \(1\), and \(q=3-2d\). By \eqref{eq:fisum} and the
+table, \(30A\le80-5d\), so \(A\le2\). If \(d=1\), the seven
+numbers \(a_i^*+t_i-p_i\) lie between \(-1\) and \(3\), so
+congruence modulo \(5\) forces equality. Their sum is
+\(A+1\in\{1,2,3\}\), a contradiction. If \(d=0\), the seven
+numbers lie between \(0\) and \(5\) and sum to \(A+9\).
+A common residue \(1\) gives sum \(7\), while residues \(2,3,4\)
+give sum at least \(14\). A common residue \(0\) requires two
+entries equal to \(5\). Since \(t_i\le3\), this requires at
+least four planes of type \(5\), also a contradiction.
+
+Taking all seven cyclic shifts of each of
+\texttt{0000212}, \texttt{0011111}, \texttt{0101012}, and
+\texttt{0110111} gives \(28\) planes. Their coverage histogram
+on the nonzero vertices is
+\((11:28,\ 12:14,\ 13:14,\ 14:7)\). Hence \(f(6,11)=28\).
+
+\subsection{The common search for twenty-twofold and thirty-onefold covers}
+
+A \(54\)-plane \(22\)-cover or a \(76\)-plane \(31\)-cover would
+use only weight-one planes. Its scaled budget is \(6\) or \(3\),
+respectively. Thus \(s=0\) and \(q=6-2d\) or \(3-2d\).
+Enumerate all surplus pair and triple multisets under the
+seven-label action. For \(k=22\), the number of orbits at
+\(d=0,1,2,3\) is \(1307,615,105,8\). The orbit-size sums
+agree with \(\binom{20+d}{d}\binom{34+6-2d}{6-2d}\) in
+each case. For \(k=31\), the \(8\,505\) labelled patterns give
+\(17\) orbits. All later group reductions take orbits under
+the stabilizer of an already fixed pattern.
+
+The four types with nonzero sixth-order coefficients are
+chosen first. Write \(N_{41}\) and \(N_{221}\) for the
+multiplicities of types \(4+1\) and \(2+2+1\), and put
+\(Q_k=6\) for \(k=22\) and \(Q_k=3\) for \(k=31\).
+Their counts satisfy
+\begin{equation}\label{eq:high}
+ 30A+35B+10N_{41}+20N_{221}=7k+Q_k-5d .
+\end{equation}
+Use this bound and the congruence modulo \(5\) to enumerate all
+multiplicities of the \(5\) and \(3+2\) types at their actual
+label positions. Let \(H_0\) be the sum of their traces.
+For each label \(i\), the quantity
+\[
+ D_i=\big(F_i(H_0)-F_i(g)\big)/10
+\]
+must be a nonnegative integer. If \(\ell_i,u_i\) are the
+multiplicities of types \(4+1,2+2+1\) with the \(1\) at \(i\),
+enumerate all solutions of \(\ell_i+2u_i=D_i\).
+
+To place the \(4\)'s, view each as the head of an arc whose
+tail is its \(1\). Let \(\beta_{ij}\) be the parity of the
+total number of arcs on the undirected edge \(ij\). For a
+pair \(E\), evaluating the relevant second-order characters
+gives the \(4+1\) contribution
+\((1-\one_{i\in E})(2+4\one_{j\in E})\) from an arc
+\(i\to j\). The \(2+2+1\) contribution is congruent to
+\(4(1-\one_{i\in E})\pmod8\) with \(i\) its \(1\) label.
+All three types still unchosen have even-order coefficients
+of order two divisible by \(8\). It follows that the parity
+of the number \(c(E)\) of arcs into \(E\) from its complement
+is determined by
+\[
+ 4c(E)\equiv\widehat g(E)-\widehat H_0(E)
+       -2\sum_{i\notin E}D_i\pmod8.
+\]
+For \(E=\{i,j\}\), adding the tail counts at its endpoints
+gives \(\gamma_{ij}=c(E)+\ell_i+\ell_j
+\equiv\beta_{ij}+\deg_\beta(i)+\deg_\beta(j)\pmod2\).
+Thus \(\beta\) differs from \(\gamma\) by a cut in the edge
+space over \(\F_2\). Enumerate all \(64\) switches. For each
+one, enumerate all loop-free nonnegative arc multiplicities
+with the specified \(\ell_i\) and edge parities. Independently
+place the two \(2\)'s of each \(2+2+1\) plane away from its
+\(1\) label, allowing repeats. Every hypothetical cover
+specifies choices in each of these enumerations.
+
+Let \(H\) be the sum of the chosen high-order types. At order four
+the negative coefficients of the remaining types are multiples
+of \(8\). At order two their coefficients are also multiples of
+\(8\). Thus require integral residuals
+\begin{align*}
+ d_R&=\big(\widehat H(R^c)-\widehat g(R^c)\big)/8\ge0
+       &&(|R|=3),\\
+ b_E&=\big(\widehat H(E)-\widehat g(E)\big)/8
+       &&(|E|=2).
+\end{align*}
+For a \(3+1+1\) plane write \(y_{e,a}\) for its multiplicity,
+where \(e\) is the pair of \(1\)'s and \(a\) is the \(3\).
+Write \(z_R\) for the total multiplicity of \(2+1+1+1\)
+planes whose three \(1\)'s form \(R\). The order-four coefficient
+table gives
+\begin{equation}\label{eq:quartic}
+ d_R=\sum_{\substack{e\subset R\\|e|=2}}
+       \left(\sum_{a\notin e} y_{e,a}+y_{e,R\setminus e}\right)
+              +3z_R .
+\end{equation}
+The single label in \(R\setminus e\) is the second subscript
+in the last term. These are finite equations in nonnegative
+integers. For example, \(\sum_a y_{e,a}\le\min_{R\supset e}d_R\).
+The search chooses a triple and exhausts the remaining variables
+that contribute to it. Its remaining capacity must be divisible
+by \(3\). It then fixes those variables and recurses, so every
+solution of \eqref{eq:quartic} is represented.
+
+For each remaining allocation, fix any reference position
+for the \(2\) in each \(2+1+1+1\) plane. In the second-order
+residual on pairs, the vector for that plane is the edge
+vector of \(K_{R^c}\) minus twice the star of the chosen
+position. The type with five \(1\)'s contributes a multiple
+of \(4\) in every coordinate. After subtracting the known
+contributions and the references, the target vector must
+be even. Its half modulo \(2\) must lie in the span of
+the changes of star at triples where \(z_R>0\).
+This membership test is necessary for the original order-two
+equations, so failure is a certificate of impossibility.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\)& Surplus orbits & High-order cases &
+  Order-four allocations & After order two\\
+\midrule
+22 & \(2035\) & \(2594\) & 4 & 0\\
+31 & \(17\) & \(11\,234\) & 10 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite results use exact arithmetic. For each \(k\),
+the archive contains a comparison with a second switch recovery
+from order-four triangle equations. Its high-order output can be
+compared as multisets modulo the appropriate relabellings.
+The second lower search recomputes the character values of every
+individual column at the original Boolean points. The
+\cube{PROOF31_ZH.md}{31-fold proof record} and the
+\href{\base/max_plane/derivations/10-general-tools-01.md\#item-487fac6dde7c}{22-fold proof record}
+specify the finite outputs and certificate checks.
+
+For the \(77\)-plane construction take all cyclic shifts of
+\texttt{0000212}, \texttt{0001004}, \texttt{0011111},
+\texttt{0021101}, \texttt{0101012}, \texttt{0101102}, and \texttt{0110111}
+with respective multiplicities \(1,1,3,1,2,1,2\).
+For the \(55\)-plane construction take the \(S_5\times S_2\)
+orbits of \texttt{0000005}, \texttt{0000014}, \texttt{0000104},
+\texttt{0011111}, \texttt{0111101}, and \texttt{1111100}, with
+respective multiplicities \(1,1,1,1,3,1\) on each orbit member.
+Direct substitution proves \(f(6,31)=77\) and \(f(6,22)=55\)
+together with the lower bounds.
+
+\section{Closing the six-dimensional table}\label{sec:six-table}
+
+\paragraph{The two residue classes.}
+The \(49\)-plane block consisting of the cyclic shifts of
+\texttt{0001103}, \texttt{0002021}, \texttt{0011111},
+\texttt{0101012}, \texttt{0101102}, and \texttt{0110111}, with
+multiplicities \(1,1,2,1,1,1\), hits every nonzero vertex
+exactly \(20\) times. The two explicit systems
+\(\mathrm{cover}\text{-}42\) and \(\mathrm{cert}\text{-}51\)
+have \(103\) and \(125\) planes. Their nonzero-point
+histograms are \((42:61,45:2)\) and \((51:61,52:2)\).
+Adding copies of the \(49\)-plane block gives
+\[
+ f(6,42+20j)=103+49j,\qquad f(6,51+20j)=125+49j
+ \quad (j\ge0),
+\]
+since these sizes agree with the harmonic lower bound.
+Together with \(k=11,22,31\), this fills the gaps identified
+by Das et al.\ for \(k\ge16\), as well as their instance \(11\).
+The explicit constructions in the supplement cover all
+\(k=1,\ldots,51\). In particular the twenty \(k\)'s from
+\(32\) through \(51\), together with the \(49\)-plane block,
+give every upper bound above \(31\) directly.
+
+\paragraph{The small multiplicities.}
+The values for \(k=1,2,3\) are \(6,7,9\) by
+Alon--F\"uredi and Clifton--Huang \cite{AF,CH}.
+For \(k=7,9,12,14\), the harmonic lower bound and explicit
+constructions give the result. The fourfold case
+\(f(6,4)=12\) is covered by the
+\href{\base/clifton4/native/EXACT_F6_4_ZH.md}{fourfold certificate}
+and the companion manuscript. The remaining strict lower
+bounds use the following finite reductions.
+
+\begin{itemize}
+\item \emph{Five and six.} Use the complete real-trace catalogues
+  in dimensions five and six. In a hypothetical \(13\)-plane
+  fivefold cover or \(15\)-plane sixfold cover, at least one
+  enlarged trace is a cut by the \(24\)-point bound. Contract
+  that cut. In dimension five an exhaustive search on the
+  \(34\) allowable graph orbits gives no \(12\)-plane
+  fivefold cover, using \(2629\) maximal real traces, so the
+  \(13\)-plane six-dimensional candidate is impossible.
+  For sixfold coverage the corresponding enumeration in dimension
+  five gives \(24\) cover multisets of size \(14\) on
+  \(102\) graph orbits. Apply all six choices of the label
+  to be split, giving \(144\) envelopes.
+  A six-dimensional extension for a slot must have restricted
+  trace contained in the slot's five-dimensional envelope.
+  It must include all of the envelope's hits at vertices
+  covered exactly six times by the envelopes. Check
+  sixfold coverage where the split coordinate is zero and
+  fivefold elsewhere, using the designated cut for the remaining
+  hit. A slot with no available column fails. At each point,
+  if the number of available slots equals its remaining
+  demand, every such slot must hit it. Branch on all
+  choices for one slot until the demand fails or is met.
+  The \(144\) envelopes yield zero extensions over all
+  \(223\,559\) six-dimensional traces. This gives \(f(6,5)=14\)
+  and \(f(6,6)=16\).
+
+\item \emph{Eight.} With \(20\) planes a cut must occur. A repeated
+  cut would give at most \(18\) planes on a five-dimensional
+  restriction, fewer than \(\lceil8H_5\rceil=19\).
+  A partition into \(b\) blocks permits at most
+  \(20-\lceil8H_{b-1}\rceil\) internal cut edges. These tests and
+  the point-count bound leave \(681\) simple graph orbits.
+  Classify the noncuts by their three layer counts. The
+  scaled deficit budget is \(24\), so all layer frequency tuples
+  and all surplus budgets can be bounded before branching.
+  For a test function \(\varphi\), the set of possible sums of
+  column scores \(\langle\varphi,h\rangle\), with repetitions
+  according to the layer frequencies, must intersect the sum
+  set of the required baseline and the possible layer surplus
+  scores. There are \(588\) integer tests using Boolean characters
+  and lower-dimensional restrictions. The surviving \(1590\)
+  branches are exhausted with exact integer interval certificates.
+  The \cube{small8proof/PROOF8_ZH.md}{eightfold record}
+  provides the bitset bounds, the exact multiplier inequality,
+  and a replay that uses only the harmonic bound in lower
+  dimensions. The result is \(21\).
+
+\item \emph{Ten.} For a \(25\)-plane candidate the scaled budget is
+  \(30\). A Cramer catalogue check and character constraints
+  eliminate two nonunit traces and all single nonunit traces
+  of scaled weight at most \(44\). The surviving noncut
+  catalogue has \(1946\) labelled columns with at most one
+  from the five nonunit types. The proven value
+  \(f(5,10)=24\) excludes repeated cuts by contraction.
+  Sparse cut graphs are exhausted by order-two and order-four
+  equations on point degrees and pair incidences. For ten or
+  more cuts the integer search successively fixes six labels.
+  Each assignment of labels refines the plane classes and the
+  required point classes. A plane class splits into subclasses,
+  whose frequencies are enumerated over all weak compositions
+  of the old frequency. The total incidences supplied to
+  a point class must cover the sum of the demands of its
+  points. At the last level each individual point and column
+  is distinguished. The \cube{ten/PROOF10_ZH.md}{tenfold record}
+  covers cut counts \(0\) through \(21\), with all branches
+  closed. Taking all \(21\) cuts and five planes with a single
+  coefficient \(-4\) and six coefficients \(1\) gives a
+  \(26\)-plane upper bound. Use a different position for
+  \(-4\) in each of these five planes.
+
+\item \emph{Thirteen and fifteen.} The \(32\)-plane \(13\)-fold
+  candidate forces unit weights, so \(s=0\) and \(2d+q=9\).
+  Equation \eqref{eq:fi} and the
+  modulo \(5\) condition leave \(4713\) surplus orbits.
+  Both switch recoveries leave the same four high-order
+  cases. Only one solution of \eqref{eq:quartic} remains,
+  and it fails the order-two span test. At \(k=15\),
+  \(37\) planes have scaled budget \(15\). The exact six-dimensional
+  maximal catalogue has nonunit scaled weight at most \(48\).
+  The only possible nonunit weights in a \(37\)-plane cover
+  are therefore \(45,46,48\), with five labelled-orbit types
+  and at most one nonunit trace. In that case subtract its actual
+  incidences from the target, then use the unit-weight columns.
+  In the unit-weight case enumerate \(10s+2d+q=15\), applying
+  the sixth-order expressions and the pair-contraction parity
+  constraint before generating the triple multisets. Fixing the
+  undirected arc multiplicities and their tail counts determines
+  the complete \(4+1\) Walsh contribution, so realizable
+  orientations with these data can be merged. After all
+  order-four allocations, the order-two test eliminates the
+  final case. The
+  \href{\base/max_plane/derivations/10-general-tools-01.md\#item-3a58f2b0404a}{13-fold record}
+  and
+  \href{\base/max_plane/derivations/10-general-tools-01.md\#item-05bf565b5353}{15-fold record}
+  give the exact recurrence for surplus-orbit counts and the
+  checks for the compressed enumeration.
+\end{itemize}
+
+Thus the successive values for \(1\le k\le15\) are
+\[
+ 6,\ 7,\ 9,\ 12,\ 14,\ 16,\ 18,\ 21,\ 23,\ 26,\ 28,\ 30,\ 33,\ 35,\ 38 .
+\]
+Combining them with the residue classes and the harmonic lower
+bound proves Theorem~\ref{thm:six}. In particular
+\(f(6,51)-f(6,31)=48\), establishing the claimed sharp
+onset of the recurrence as well as the sharp onset of equality.
+
+\section{Sevenfold coverage in dimension seven}\label{sec:seven}
+
+The supplement lists a \(20\)-plane cover in the original seven
+coordinates. At multiplicities \(7,8,\ldots,14\) the histogram
+of its \(127\) nonzero points is
+\[
+ (53,21,35,6,6,3,2,1).
+\]
+Since \(7H_7=363/20\), the only size still to be excluded is
+\(19\). Equation~\eqref{eq:budget} gives total deficit at most
+\(17/20\). In particular all \(19\) traces are nonempty and each
+has weight at least \(3/20\).
+
+\subsection{Actual cuts and the graph range}
+
+In the eight-label representation, mark a cut only if an original
+trace is an entire \(64\)-point \(C_{ij}\). A repeated cut would
+leave at most \(17\) planes on its six-dimensional restriction,
+contrary to \(f(6,7)=18\). Contracting the three vertices of a
+triangle would leave at most \(16\) planes in dimension five.
+Here \(f(5,7)\ge17\): a \(16\)-plane candidate has deficit
+budget \(1/60\), forcing unit weights, although the smallest
+positive vertex weight is \(2/60\). A four-cycle would,
+on contraction of one edge, give a six-dimensional
+\(18\)-plane cover with a triangle of actual cuts.
+The \cube{triangle7proof/replay_triangles.py}{six-dimensional triangle certificate}
+excludes that configuration. It applies to original traces
+because enlarging other traces never removes a full cut.
+
+The cut graph \(G\) is therefore simple of girth at least five.
+Write \(p=|E(G)|\). No adjacent pair has a common neighbour,
+and a nonadjacent pair has at most one. Hence
+\[
+ \sum_v\binom{\deg_G(v)}2\le28-p,\qquad
+ \sum_v\deg_G(v)^2\le56,\qquad
+ (2p)^2\le 8\cdot56.
+\]
+In particular \(p\le10\). Another lower-dimensional
+certificate shows that a six-dimensional \(18\)-plane
+sevenfold cover has at least seven actual cuts. This identifies
+four forbidden seven-edge, eight-label graphs. Each has an edge
+whose endpoints have degree sum \(8\). Contracting that edge gives
+a six-leaf star in the six-dimensional graph, where another cut
+would repeat a cut or complete a triangle. The proof checks
+this restriction on actual traces. This step is one of the
+inputs of the archived
+\seven{SEVEN19_END_TO_END_SCOPE_AUDIT_ZH.md}{scope audit}.
+
+\subsection{Maximizing a trace while retaining its cut status}
+
+\begin{lemma}\label{lem:wedge}
+Every nonempty noncut trace is contained in an inclusion-maximal
+noncut trace or is an intersection \(C_{ab}\cap C_{ac}\) of
+two cuts with a common endpoint, where \(a,b,c\) are distinct.
+In the second case the only maximal enlargements are those two
+cuts.
+\end{lemma}
+
+\begin{proof}
+Make a graph \(F\) of all cuts that contain the trace. Each hit
+separates both endpoints of every edge of \(F\), so each
+nontrivial component of \(F\) is a complete bipartite graph.
+Indeed its bipartition is determined by paths and every hit
+separates every pair on opposite sides. The trace is contained
+in the common intersection of these cuts. If \(F\) is empty,
+every maximal enlargement is a noncut.
+
+If \(F\) has two nontrivial components, assign normalized
+coefficients with total \(1/2\) on each side of each of two such
+components, zero elsewhere. Every point of their common cut
+intersection still hits, and the partition with one entire
+selected component as a side is a hit that breaks every direction in
+\(F\). If there is one component with both sides of size at
+least two, put \(1/2\) on two labels on each side and zero
+elsewhere. Every old edge can be broken by a new hit that includes
+both its endpoints and has precisely two of the four assigned
+labels. For one star with at least three leaves, put
+coefficient \(1\) at the centre and \(1,1,-1\) at three of
+the leaves. Each of the two positive singleton leaves
+is a hit. Every edge has some such hit that does not
+separate its endpoints. These constructions yield a trace
+whose maximal enlargements cannot be cuts.
+
+For the remaining one- or two-leaf star, put the reference
+label at the centre. The common intersection has \(t=1\) or
+\(2\) fixed coordinates equal to \(1\). If the original trace
+is a proper nonempty subtrace, its equation there is
+\(b\cdot y=h\) on the free coordinates with \(b\ne0\).
+Choose a Boolean \(y_*\) with \(b\cdot y_*\ne0\).
+The equation
+\((b\cdot y_*-h)x_1+b\cdot y=b\cdot y_*\)
+preserves the old hits and adds a hit with all \(t\) cut
+coordinates zero. This again breaks all old cut directions.
+The full two-leaf intersection constrains both fixed coordinates
+to \(1\) and leaves all other coordinates free. Any enlargement
+has equation \(\alpha x_1+(1-\alpha)x_2=1\).
+An added hit forces \(\alpha\) to be \(0\) or \(1\), yielding
+exactly one of the two cuts. The full one-leaf intersection is
+already a cut.
+\end{proof}
+
+Call the full two-leaf intersection a \emph{wedge}. Its weight
+is \(1/2\). To see this, use the centre as reference and the
+weight identity \(w(S)=\int_0^1 t^{|S|-1}(1-t)^{n-|S|}\,dt\).
+Summing over the sets containing both fixed coordinates gives
+\(\int_0^1t\,dt\). Two wedges would exceed the budget.
+All other noncuts can be enlarged while retaining \(G\).
+The exact seven-dimensional catalogue reconstructs the
+maximal traces from primitive Cramer normals, with determinant
+at most \(32\) and coordinate numerators at most \(14\).
+The bound applies to each augmented label, since any label
+can be a reference. The catalogue comparison gives \(5235\)
+maximal orbits including cuts.
+
+\subsection{The complete graph certificate}
+
+The four smaller-side layers contain \(8,28,56,35\) points.
+Give each point in these layers integer price \(660,5,184,243\),
+respectively. A maximal noncut or wedge has score at most
+\(8820\), whereas a full cut has layer signature \((2,12,30,20)\)
+and score \(11760\). The lower target score is \(7\cdot24229\).
+It exceeds \(19\cdot8820\), excluding \(p=0\).
+For \(p=1\) the deficit margin \(917\) allows seven noncut
+signatures, and an integer frequency search finds no way to
+cover all four layer demands. For \(p=2\) the margin \(3857\)
+leaves \(21\) layer frequency tuples. For each tuple fix its
+surpluses on the four layers. The top-order total Walsh
+coefficient equals the difference between the even- and
+odd-layer surpluses minus \(7\). The same signed sum on the
+points separated by a fixed label pair is bounded in absolute
+value by the total surplus. These necessary conditions leave
+four tuples. A four-label character test excludes all four.
+In this test the two high-incidence noncut types have one
+large Fourier coefficient on their own support, with signs
+opposite and magnitudes \(48\). On any \(j\) supports
+where that signed difference is positive, the other types
+must jointly supply enough character weight to balance it.
+Summing the \(j\) largest available coefficients of each such
+type bounds that supply, even if their largest values occur
+on different supports. The
+\seven{SEVEN_SEVEN_NINETEEN_SQUEEZE_ZH.md}{layer and Walsh record}
+specifies these exact tests on the \(21\) tuples.
+
+The graph certificate covers four three-edge and eight four-edge
+types. There are seven types with \(p=9,10\), all excluded
+using their actual traces.
+For \(p=5,6,7,8\) independent enumeration gives the following
+table. The four omitted types at seven edges are the
+star-contraction cases. Four types at eight edges have separate
+integer certificates in the wider model allowing a wedge.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Edges & Labelled graphs & Graph orbits & Separately closed & Main archive\\
+\midrule
+5 & \(77\,280\) & 15 & 0 & 15\\
+6 & \(214\,480\) & 26 & 0 & 26\\
+7 & \(369\,520\) & 32 & 4 & 28\\
+8 & \(328\,440\) & 18 & 4 & 14\\
+\midrule
+ & & \(91\) & 8 & 83\\
+\bottomrule
+\end{tabular}
+\end{center}
+The graph check enumerates labelled edge sets with no three- or
+four-cycle and compares their disjoint unions of relabelling
+orbits to the archive, including the eight omitted classes.
+
+We describe the certificate arithmetic for the \(83\) graphs.
+Fix \(G\) and some already specified planes. The vector \(r\)
+of remaining original-point demands has nonnegative entries.
+Assign an integer price \(\lambda\) to every demand and to each
+used lower-dimensional requirement. For each class of
+remaining slots, let \(\mathcal A_i\) be the set of feature
+vectors of an individual admissible real trace in that class.
+For instance \(a\in\mathcal A_i\) has the \(127\) original
+point-hit bits, and may include bits recording when its restriction
+is a full cut or has empty trace. A coefficient in the
+price is nonnegative on a lower bound, and can be chosen
+nonpositive on an upper bound after the requirements have
+been oriented consistently. A lower bound \(B\) for the
+priced total follows by adding the inequalities on a
+hypothetical cover. If \(m_i\) slots have type \(i\), then
+\begin{equation}\label{eq:price}
+ B > \sum_i m_i \max_{a\in\mathcal A_i}\lambda\cdot a
+\end{equation}
+certifies rejection. Even without this strict inequality, a
+slot option can be rejected when its actual score plus the
+sum of the other slot maxima is below \(B\).
+The maxima are evaluated on one real trace at a time,
+with all its restrictions coming from that same normal.
+This accounts for simultaneous requests from several
+subcubes. For example, on contraction of an original cut,
+the \(18\) remaining planes must produce at least seven actual
+cuts in dimension six. A restriction identified as empty is
+counted against the bound for the number of discarded planes
+in that subcube. Both bits can be computed by summing
+the coefficients in the identified blocks and checking the
+resulting lower-dimensional trace.
+
+The finite computation uses the layer frequencies of the
+remaining traces and the complete admissible trace candidates
+for a selected frequency tuple. Enumerations of slots or
+integer branching tests partition the possibilities. An
+individual branch must close by an empty candidate set,
+a proved necessary condition, or a strict exact capacity
+inequality such as \eqref{eq:price}, including its version
+with slots already fixed. Integer prices are verified from the
+candidate masks regardless of how the price was found.
+The
+\seven{verification_logs/seven19_registry83_frozen0.tsv}{graph registry}
+ties each of the \(83\) graphs to its branch proof. Its
+\seven{SEVEN19_REPLAY_PHASES_ZH.md}{stage guide}
+specifies the low-dimensional inputs and the checks for all
+\(15\) five-cut graphs and all \(68\) remaining graphs.
+
+\subsection{Order of the geometric and arithmetic exclusions}
+
+The early graph certificates include wedges or use the wider
+space of original trace restrictions. At eight cuts an actual
+wedge can be replaced by a containing cut and keeps the
+cover valid. Either it repeats an existing cut or produces
+a nine-cut case, both excluded earlier. At six and seven
+cuts, after the first \(31\) of the \(68\) ordinary graph
+proofs have closed, the separate search over \(214\) wedge
+prefixes excludes the remaining wedge cases. Only after this
+step may the remaining slots be restricted to maximal
+noncut traces.
+
+Another valid necessary condition comes from replacing several
+fixed planes together by cuts. If \(b(x)\) is the coverage of
+all but one of the planes to be replaced, and \(c(x)\) is
+coverage supplied by the new cuts, the exchange can succeed
+only if \(c(x)\ge b(x)\) everywhere. Under that condition the
+remaining original plane must hit outside \(\{x:c(x)>b(x)\}\)
+whenever the replacement would lead to a graph already excluded.
+Otherwise the replacement dominates the old supplies, contradicting
+the earlier exclusion. The proof order first excludes the final
+eight-edge graph in two disjoint cases using only higher-edge
+exclusions. The two six-edge cases that use the full exclusion of
+the eight-edge graphs are processed after those two cases.
+The final ten ordinary graph proofs have \(15\,293\) strict
+integer price leaves and zero unresolved leaves. The independent
+graph scope check, wedge normalization, immutable chronological
+inputs, and exact branch closures therefore cover every real
+\(19\)-plane candidate. This proves Theorem~\ref{thm:seven}.
+
+\section*{Reproducibility}
+
+Run \texttt{python3 verify\_constructions.py} from the accompanying
+directory to verify every upper bound represented in
+\texttt{constructions.json} by substitution at the original Boolean
+points. The six-dimensional \(31\) lower-bound replay regenerates the
+high-order cases and runs both exact lower searches. The \(22\)
+replay regenerates both high-order lists, compares the complete
+objects under relabelling, and tests the residual equations.
+The \(5,6\) replay regenerates both trace catalogues, the pointed
+envelopes and all extension tests. The seven-dimensional archive
+restores the case inputs, and its independent graph program checks
+the labelled graph scope. These replays have different dependencies.
+The accompanying guide records the commands, which stages were
+rerun for this manuscript, and the limits of a fresh
+reproduction of the longer seven-dimensional lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{AF}
+N.~Alon and Z.~F\"uredi,
+\emph{Covering the cube by affine hyperplanes},
+European J. Combin. \textbf{14} (1993), no.~2, 79--83.
+\href{https://doi.org/10.1006/eujc.1993.1011}{doi:10.1006/eujc.1993.1011}.
+
+\bibitem{CH}
+A.~Clifton and H.~Huang,
+\emph{On almost \(k\)-covers of hypercubes},
+Combinatorica \textbf{40} (2020), 511--526.
+\href{https://arxiv.org/abs/1904.12885}{arXiv:1904.12885}.
+
+\bibitem{DDLY}
+S.~Das, V.~Djaljapayan, Y.-c.~R.~Lin and W.-H.~Yu,
+\emph{Stability for hyperplane covers},
+Electron. J. Combin. \textbf{33} (2026), no.~4, \#P4.37.
+\href{https://doi.org/10.37236/12528}{doi:10.37236/12528}.
+\end{thebibliography}
+\end{document}
