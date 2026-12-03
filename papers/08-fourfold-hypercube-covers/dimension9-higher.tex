@@ -1,0 +1,44 @@
+\subsection{Four, five, six and seven even denominators}
+
+Section~\ref{sec:jet} excludes \(b=1,3\). For \(b=4\), the
+heights are all equal or have the form \((a,a',f,f)\) with
+\(a,a'>f\). The mask pairs from Theorem~\ref{thm:four-even}
+give a subcode of the ten odd positions of codimension
+\(1+k+r\), where \(k\) is the dimension of the common
+odd kernel and \(r\) is one for a common even mask and two
+for distinct masks. The syndrome that inactivates all
+four even rows needs at least four odd coordinates, hence
+\(1+k+r\ge4\). In both height profiles the physical
+block and congruence exclusions of that theorem apply.
+For \(b=5\) there are nine odd rows, and every
+nonzero point in their common kernel requires four actual
+even-row hits. The four height profiles
+in~\eqref{eq:five-height-profiles} exhaust the possibilities.
+Theorem~\ref{thm:five-even} eliminates them in the order
+listed in Table~\ref{tab:five-arithmetic}.
+
+\paragraph{Six or seven even denominators.}
+For \(b=6\), Theorem~\ref{thm:six-high} requires at least
+four of the six even denominators to be divisible by four.
+Using the single-row bounds in Section~\ref{subsec:nine-capacity}
+and the higher-row bound in Lemma~\ref{lem:nine-denominator-caps},
+the supply is at most
+\[
+ 4\cdot29636+2\cdot39990+8\cdot67089=735236<735240.
+\]
+For \(b=7\), if two even denominators exceeded two,
+the second bound in Lemma~\ref{lem:nine-denominator-caps} would give
+\[
+ 2\cdot32833+5\cdot39990+7\cdot67089=735239<735240.
+\]
+At least six even denominators are therefore exactly two.
+If \(d_i=2^{e_i}r_i\) with \(r_i\) odd, the normalized
+form is \(2^{-e_i}U_i\) for the primitive local form
+\(U_i=(b_i\cdot z)/r_i\) over \(\mathbb Z_{(2)}\).
+The seven equal heights and the profile with six ones
+and a single higher height are both excluded by
+Lemma~\ref{lem:seven-height-screens}.
+
+The cases above, including the contraction bound for
+\(b\ge8\), exclude every fourteen-plane four-cover. This
+proves \(f(9,4)=15\).

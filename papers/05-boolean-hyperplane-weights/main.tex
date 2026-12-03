@@ -18,8 +18,6 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\ind}{\mathbf 1}
 \DeclareMathOperator{\lcm}{lcm}
-\newcommand{\archivebase}{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/max_plane}
-\newcommand{\archive}[2]{\href{\archivebase/#1}{#2}}
 
 \title{Sharp hyperplane weights and eventual covering of the Boolean cube}
 \author{}
@@ -437,10 +435,10 @@ uses only \(p=\Omega(n)\): choose \(K\) large enough to make \(L=1\).
 It remains to prove necessity when \(B\to\infty\) but \(B=o(N)\).
 Here \(D\le eB=o(N)\) and the total ordinary degree mass is
 \(\sum_i(a_i+1)=N+D-2=(1+o(1))N\). In this regime
-\eqref{eq:near-criterion} is equivalent to
+\eqref{eq:near-criterion} is equivalent to the existence of fixed
+positive constants \(c\) and \(\theta\) such that, eventually,
 \begin{equation}\label{eq:tail-mass}
-   \sum_{i:a_i+1\ge cB}(a_i+1)\ge\theta N
-        \quad\text{for fixed }c,\theta>0.
+   \sum_{\{i:\,a_i+1\ge cB\}}(a_i+1)\ge\theta N.
 \end{equation}
 A positive linear clipping loss requires this much mass above a fixed
 fraction of \(B\). Conversely, clipping at or below half the threshold
@@ -494,9 +492,10 @@ that all partial sums are nonnegative. For \(0<z<1\), put
 \end{lemma}
 
 \begin{proof}
-First enumerate nonnegative-prefix words with down step marked by \(x\),
-up labels marked by \(y_i\), and terminal height marked by \(u\). With
-repetitions allowed in this series, the generating series \(F(u)\)
+In the generating series \(F(u)\) for nonnegative-prefix words,
+each step of value \(-1\) contributes a factor \(x\), each positive
+label \(i\) contributes \(y_i\), and \(u\) marks the terminal height.
+With repeated labels allowed, \(F(u)\)
 contains the empty word and satisfies
 \[
  F(u)=1+\sum_i y_i u^{a_i} F(u)+x u^{-1}\bigl(F(u)-F(0)\bigr)
@@ -585,7 +584,8 @@ orderings, and the last labels identified in the second case are
 unique. This proves \eqref{eq:deficit-sum}.
 
 Now suppose \eqref{eq:near-criterion} holds and \(B=o(N)\), including
-the case of bounded \(B\). Thus \(s=B-1\) for large \(N\). For each term
+the case of bounded \(B\). For large \(N\), the clipping scale is
+\(s=\min(B-1,N)=B-1\). For each term
 in \eqref{eq:deficit-sum}, replace all remaining large positive
 steps by ones. This can only increase the probability of having
 no positive prefix. Negating the resulting ordinary steps and dropping
@@ -746,8 +746,9 @@ kernel of one contraction on the layer-constant vectors. Its elements
 have \(z_s=(-1)^{s-1}z_1\). If \(z_1\ne0\), equation~\eqref{eq:local}
 would force all \(\binom{n-1}{s-1}\) to equal \((-1)^{s-1}\) modulo \(p\).
 Then \((1+x)^n\) would have no intermediate coefficient modulo \(p\).
-But if \(n=p^a b\) with \(p\nmid b\) and \(b>1\), its coefficient at
-\(x^{p^a}\) is \(b\ne0\) in \(\F_p\). Hence contraction is injective,
+Write \(n=p^a b\) with \(b>1\) and \(p\nmid b\). Over \(\F_p\) we have
+\((1+x)^n=(1+x^{p^a})^b\), so the coefficient of \(x^{p^a}\) is \(b\),
+which is nonzero since \(b\) is coprime to \(p\). Hence contraction is injective,
 and the preceding dimension bound completes the induction.
 
 The dimension of \(G/pG\) is the dimension of the left kernel of \(C\)
@@ -868,14 +869,6 @@ are \(12,3,2\), and the only missing positive integer is one.
 Since \(H_5=137/60\), one extra hyperplane is eventually necessary
 precisely when \(k\equiv7\pmod{60}\). The onset in
 Theorem~\ref{th:main} depends on the fixed dimension \(n\).
-
-\paragraph{Research materials.}
-The proof sections are based on the archived derivations for
-\archive{derivations/SHORT_PROOF_ZH.md}{Question~12},
-\archive{derivations/QUESTION13_COMPLETE_ZH.md}{Question~13}, and
-\archive{derivations/QUESTION14_15_ZH.md}{Questions~14--15}.
-The theorems above have analytic proofs. Neither finite catalogues of
-hyperplanes nor numerical solver results are used in those proofs.
 
 \begin{thebibliography}{9}
 \raggedright

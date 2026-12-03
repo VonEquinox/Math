@@ -1,0 +1,214 @@
+\section{Nine-vertex catalogue and slack tests}\label{app:small}
+
+For each four-dimensional input on nine labels, the catalogue
+checker takes the affine determinant of each ordered five-set of
+integer points. It records a four-set as a supporting facet
+exactly when the determinants obtained by appending the other
+labels are nonzero and of one sign. The five-dimensional inputs
+are integer Gale diagrams on nine labels. All their triple
+determinants are nonzero. The checker takes the complement of
+each four-label positive cofactor circuit. It checks that each
+label occurs in at least one of the resulting five-sets. Thus
+after removing any one Gale vector the remainder contains a
+full-dimensional tetrahedron around zero. In particular the Gale
+vectors admit a strictly positive rational linear dependence.
+Rescale by its coefficients and complete the all-ones vector
+to a rational basis of the six-dimensional nullspace of the
+transpose. This gives an affine realization. The interior of
+the convex hull of the Gale vectors persists on deleting any
+one of them, so the Gale face criterion makes each original
+label a vertex. Uniformity makes the minimal positive circuits
+exactly the four-sets tested. Their complements are precisely
+the facets, and the resulting realization is simplicial. Complete
+relabeling after invariant partitioning certifies that there are
+respectively \(1,142\) and \(322\) distinct realizable types.
+Completeness then follows from the corresponding published
+counts. The plane-section test uses only the facets of each
+realization and hence ranges over quotient directions and over
+any other realization of that abstract boundary.
+
+In quotient rank two encode a half-turn by the permutation of
+sign flips and the sign word immediately before its first flip.
+All labelled orders and signs are tried up to changing the
+starting line, reversing the sweep, and complementing all signs.
+One may start at a fixed label, with the remaining labels in either
+orientation, since a generic rotating line meets that projected
+direction once per half-turn. The half-turn gives \(r\) sign
+words up to complement on \(r\) labels. The Euler value of a
+color \(A\) is computed as
+\(\sum_{\varnothing\ne F\subseteq A,\ F\ {\rm face}}(-1)^{|F|-1}\).
+In quotient rank three do this for each pivot separately. For
+a pivot \(p\), use quotient signs
+\(\operatorname{sgn}\det(b_p,b_i,b_j)\) on ordered pairs of
+remaining labels. A local record comprises this alternating
+pair-sign table and the facets that meet both colors after
+discarding \(p\) in every cut. Both ways to restore the sign
+at \(p\) must pass the Euler check. Discard records with fewer
+eligible facets than the section threshold. The join matches the
+two orientations of each local record against all previously
+specified triple signs and intersects their admissible facet
+lists. The only global sign symmetry needed is simultaneous
+negation of every triple sign.
+
+For a joined table, list the four cofactors of each ridge's
+quotient vectors in sorted label order; accept the ridge when
+all signed cofactors have the same sign. Each accepted ridge
+joins its two incident facets. When the accepted ridges come
+from a true section, this graph is a single cycle, because the
+section is convex and transverse. Follow each surviving cycle
+with \(R_i=[9]\setminus F_i\) and \(C_i=F_{i-1}\cap F_i\).
+A cycle of length \(L\) is stored as \(L\) ordered row masks
+followed by \(L\) ordered corner masks, each subset encoded by
+the sum of its distinct powers of two. The stored list of 298
+distinct templates is checked against all cycles extracted from
+the \(8,202\) accepted type-and-sign-table pairs. These lists
+are upper covers of possible supports.
+
+\subsection{The 25- and 26-gon terminals}
+
+For target size \(n\), keep each length-\(L\) template with
+\(L\ge n\). When \(L=n+1\), independently delete row \(a\) and
+corner \(b\), for \(0\le a,b<L\), keeping the linear order of
+each remaining list. For \(L=n\), there is one choice with no
+deletion. Keep the corner list fixed and replace the row list
+by \(R_{s+\epsilon i\bmod n}\) for all \(0\le s<n\) and
+\(\epsilon=\pm1\). This includes the true orientation.
+The target slack is invariant under rotating both lists and
+under reflecting the column indices \(j\mapsto-j\) with
+the corresponding row reflection \(i\mapsto-i-1\) in the
+convention of \eqref{eq:slack}. Thus a separate corner rotation
+or reversal is unnecessary. This gives exactly
+\[
+   2(25)\bigl(294+4\cdot26^2\bigr)=149{,}900,\qquad
+   2(26)\cdot4=208 .
+\]
+In every resulting cell use the intersection \(R_i\cap C_j\).
+A positive cell with empty intersection is rejected first.
+Among the rest, for each latent label list the positive cells
+whose intersection is exactly that singleton. Test both
+diagonals of each pair on different rows and columns for
+\eqref{eq:privateproduct}. Cross entries equal to zero are
+included, and positivity is determined by regular-grid
+incidence, independently of the permitted mask.
+
+For the exact product comparison, put \(x=2\cos(\pi/n)\) and
+\(P_j(x)=2\cos(j\pi/n)\), generated by
+\(P_0=2,\ P_1=x,\ P_{j+1}=xP_j-P_{j-1}\).
+Reduce \(j\) to the shortest nonnegative distance modulo \(2n\).
+Thus \(2S_{ih}=P_1-P_j\) with
+\(j\equiv\pm(2(i-h)+1)\pmod{2n}\) and \(1\le j\le n\).
+Use the monic minimal polynomial \(f\) of \(x\) over the rationals.
+Equivalently, \(f\) is given by
+\(Z^{\deg f} f(Z+Z^{-1})=\Phi_{2n}(Z)\), where \(\Phi_{2n}\)
+is the cyclotomic polynomial. The desired \(x\) is the largest
+real zero. Isolate it with rational endpoints at width at
+most \(10^{-70}\). Reduce each product
+\((P_1-P_j)(P_1-P_k)\) modulo \(f\). Identical remainders
+give equal products. Evaluate distinct remainders by interval
+Horner arithmetic and check that the intervals are strictly
+separated when sorted. This last test must pass before any
+ordering is used. A cross product with a zero slack is exactly
+zero.
+
+The independent directed-interval test for \(25\) uses
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\). Bound each alternating
+arctangent series by its first 16 terms and the partial sum
+with the next term included. For a cosine argument \(j\pi/n\)
+use the midpoint \(t\) of the resulting interval and radius
+\(\delta\). Sum the cosine polynomial to degree 40 at \(t\).
+Taylor's theorem and the Lipschitz bound one for cosine give
+error at most \(\delta+|t|^{41}/41!\). Subtract bounds to
+enclose each slack and round down and up to multiples of
+\(10^{-9}\). Incidence zeros have interval \([0,0]\).
+Write \([\ell_{ij},u_{ij}]\) for the resulting nonnegative
+interval. Reject a private pair only if
+\(\ell_{ij}\ell_{hk}>u_{ik}u_{hj}\). This comparison at
+\(n=25\) and the independent real-algebraic order both give
+the counts in Section~\ref{sec:small}.
+
+\section{Pointed triangulation generation}\label{app:pointed}
+
+We use this construction in vertex-figure dimensions
+\(d=4\) and \(d=5\). Let \(B\) be a simplicial
+\(d\)-polytope whose generating points are all vertices. The projection
+from a universal vertex \(p\) of a \((d+1)\)-polytope has this
+property. Put \(p=0\) and intersect the cone at \(p\) with a
+transverse hyperplane at height one. Write the other vertices
+as \(\lambda_i(b_i,1)\), with \(\lambda_i>0\). If a facet
+omits \(p\), normalize its supporting form as \(u\cdot x=1\).
+The corresponding plane \(u\cdot (b,1)\) supports the lower
+lift of the base points at heights \(1/\lambda_i\).
+The lower facets therefore project to a regular triangulation
+of \(B\). The facets through \(p\) are precisely the cone from
+\(p\) over \(\partial B\). Generic perturbation gives an
+affinely uniform set of base points without changing the
+ambient facet incidence.
+
+Choose a fixed first base vertex \(b\). The pulling
+triangulation consists of its cones over all boundary facets
+that omit \(b\), and is regular. Along a generic path of height
+vectors from a pulling lift to any specified regular lift, a
+wall crossing with a change of triangulation is a circuit flip
+\cite{Santos}. In a uniform configuration a circuit has
+\(d+2\) labels. Since every point remains extreme, each side
+of the flip has size at least two. For each \((d+2)\)-subset
+\(U\), form \(X=\{u\in U:U\setminus\{u\}\text{ is a current
+maximal simplex}\}\). Permit the replacement of those maximal
+simplices by \(\{U\setminus\{u\}:u\in U\setminus X\}\) if
+\(2\le |X|\le d\), \(U\setminus X\) lies in no maximal simplex
+outside the replaced block, and \(X\) is absent from the
+complex. These are the link and missing-face tests for the
+abstract internal move. Every geometric flip along the path
+passes them. Breadth-first search from the pulling complex,
+checking equality of complete simplex lists, therefore reaches
+every actual lower triangulation for each base type, irrespective
+of the coordinates realizing that type.
+
+For \(d=4\) the \(1,142\) bases yield \(6,162,756\) labelled
+pointed fillings. Cone off the base boundary and count the
+resulting facets. Canonicalize the entire ambient facet list under
+permutation of the labels; invariant incidence colors split
+the permutations into tie classes for exhaustive enumeration.
+A universal vertex of minimum facet degree can be used as the
+distinguished label. Ties between several minima are resolved by
+the same isomorphism computation. Any realizable ambient has
+such a distinguished label in the enumeration. Testing every
+vertex link means deleting the fixed vertex from every incident
+facet, then comparing this entire smaller facet list with the
+appropriate catalogue up to permutation. The catalogues on
+five through nine vertices in dimension four have counts
+\(1,2,5,37,1142\). The smaller catalogues are recovered by
+successive unstacking: remove a degree-four vertex whose link
+is the tetrahedral boundary and add its neighbor tetrahedron
+as a facet. Any smaller polytope can be stacked on a simplex
+facet repeatedly to reach nine vertices, so each required
+smaller type is present. Lists that agree in a coarse
+invariant still undergo exact facet-list comparison.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Facets & Pointed fillings & Distinct ambient lists & All links pass\\
+\midrule
+34&83,507&11,442&11,096\\
+36&239,822&27,765&26,548\\
+38&715,693&71,346&65,541\\
+40&1,857,976&157,484&133,881\\
+42&3,234,364&221,933&167,175\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent contraction screen for the 37-corner test
+keeps a type only if every pivot has some local record with
+at least 37 eligible facets. In the relaxed join, group local
+records by their triple signs on actual faces only and replace
+their facet masks by the union in the group. The join tests
+the intersections of these unions against the same threshold.
+There is no joined table in any of the three eligible strata.
+For the marked tests the threshold is 33. Following the
+cofactor-signed ridges and keeping only connected cycles of
+permitted length gives \(337,577\) distinct ordered traces
+over all five strata. Larger traces are filtered by length
+from these same lists. At lower thresholds, or for restricted
+figure families, the same exact procedure is applied directly
+to the stated source lists.

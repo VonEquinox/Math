@@ -1,0 +1,305 @@
+
+\section{Explicit hyperplane systems}\label{app:constructions}
+
+In dimension six, a string \(b_1\ldots b_7\) denotes the
+equation \(\sum_{i=1}^6(1-b_i)x_i=1\). A suffix \(\times m\)
+gives the multiplicity of that equation. The other entries
+\(L_d\) denote \(\sum_{i=1}^6 x_i=d\), with multiplicities
+shown in the same way. An entry \(a+b\) means the multiset
+union of the two previously listed covers. The entry for \(k=20\)
+gives the exact \(49\)-plane block. The entries \(42\) and \(51\)
+are the complete lists for \(\mathrm{cover}\text{-}42\) and
+\(\mathrm{cert}\text{-}51\), respectively.
+
+For verification, at each nonempty \(S\subseteq[6]\) count
+the strings satisfying \(\sum_{i\in S}b_i=|S|-1\) and the
+entries \(L_d\) satisfying \(|S|=d\), including multiplicities.
+All \(51\) minima are at least the corresponding \(k\).
+For \(k=20\) every count is exactly \(20\).
+
+\small
+\begin{longtable}{@{}rrl@{}}
+\toprule
+\(k\)&Planes&Equations or multiset union\\
+\midrule
+\endfirsthead
+\toprule
+\(k\)&Planes&Equations or multiset union (continued)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1&6&\texttt{1111100} \texttt{1111010} \texttt{1110110} \texttt{1101110} \texttt{1011110} \texttt{0111110}\\
+\addlinespace[2pt]
+2&7&\texttt{1111100} \texttt{1111010} \texttt{1110110} \texttt{1101110} \texttt{1011110} \texttt{0111110} \texttt{0000005}\\
+\addlinespace[2pt]
+3&9&\texttt{1111100} \texttt{1111010} \texttt{1110110} \texttt{1101110} \texttt{1011110} \texttt{0111110} \texttt{0000005}\(\times2\)\\
+&&\(L_2\)\\
+\addlinespace[2pt]
+4&12&\texttt{1111100} \texttt{1111010} \texttt{1110110} \texttt{1101110} \texttt{1011110} \texttt{0111110} \texttt{0000005}\(\times3\)\\
+&&\(L_2^{\times2}\) \(L_3\)\\
+\addlinespace[2pt]
+5&14&\texttt{1110110} \texttt{1110101} \texttt{1110011} \texttt{1101110} \texttt{1101101} \texttt{1101011} \texttt{1011110}\\
+&&\texttt{1011101} \texttt{1011011} \texttt{0111110} \texttt{0111101} \texttt{0111011} \texttt{0000500} \texttt{0000050}\\
+\addlinespace[2pt]
+6&16&\texttt{1111100} \texttt{1111010} \texttt{1111001} \texttt{1110110} \texttt{1110101} \texttt{1101110} \texttt{1101101}\\
+&&\texttt{1011110} \texttt{1011101} \texttt{1000022} \texttt{0111110} \texttt{0111101} \texttt{0100022} \texttt{0010022}\\
+&&\texttt{0001022} \texttt{0000122}\\
+\addlinespace[2pt]
+7&18&\texttt{2210000} \texttt{2200100} \texttt{2020010} \texttt{2001101} \texttt{1103000} \texttt{1101011} \texttt{1100111}\\
+&&\texttt{1011110} \texttt{1011101} \texttt{1011011} \texttt{1010111} \texttt{0220001} \texttt{0201110} \texttt{0111110}\\
+&&\texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0001211}\\
+\addlinespace[2pt]
+8&21&\texttt{3010010} \texttt{1111100} \texttt{1111001} \texttt{1110110} \texttt{1110011} \texttt{1101110} \texttt{1101101}\\
+&&\texttt{1100111} \texttt{1030100} \texttt{1011101} \texttt{1011011} \texttt{1001111} \texttt{1001030} \texttt{0301001}\\
+&&\texttt{0111110} \texttt{0111011} \texttt{0110111} \texttt{0103010} \texttt{0100103} \texttt{0011111} \texttt{0010301}\\
+\addlinespace[2pt]
+9&23&\texttt{2210000} \texttt{2102000} \texttt{1110110} \texttt{1110101} \texttt{1110011} \texttt{1101110} \texttt{1101101}\\
+&&\texttt{1101011} \texttt{1100111} \texttt{1022000} \texttt{1011110} \texttt{1011101} \texttt{1011011} \texttt{1001111}\\
+&&\texttt{0221000} \texttt{0111110} \texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0011111} \texttt{0000410}\\
+&&\texttt{0000104} \texttt{0000041}\\
+\addlinespace[2pt]
+10&26&\texttt{5000000} \texttt{1111100} \texttt{1111010} \texttt{1111001} \texttt{1110110} \texttt{1110101} \texttt{1110011}\\
+&&\texttt{1101110} \texttt{1101101} \texttt{1101011} \texttt{1100111} \texttt{1011110} \texttt{1011101} \texttt{1011011}\\
+&&\texttt{1010111} \texttt{1001111} \texttt{0500000} \texttt{0111110} \texttt{0111101} \texttt{0111011} \texttt{0110111}\\
+&&\texttt{0101111} \texttt{0050000} \texttt{0011111} \texttt{0005000} \texttt{0000500}\\
+\addlinespace[2pt]
+11&28&\texttt{2120000} \texttt{2010101} \texttt{2000021} \texttt{1201010} \texttt{1200002} \texttt{1111100} \texttt{1111001}\\
+&&\texttt{1110110} \texttt{1110011} \texttt{1101110} \texttt{1101101} \texttt{1100111} \texttt{1012010} \texttt{1011101}\\
+&&\texttt{1011011} \texttt{1010120} \texttt{1001111} \texttt{0212000} \texttt{0120101} \texttt{0111110} \texttt{0111011}\\
+&&\texttt{0110111} \texttt{0101201} \texttt{0101012} \texttt{0021200} \texttt{0011111} \texttt{0002120} \texttt{0000212}\\
+\addlinespace[2pt]
+12&30&\texttt{1111100}\(\times2\) \texttt{1111010}\(\times2\) \texttt{1110110}\(\times2\) \texttt{1110002} \texttt{1101110}\(\times2\) \texttt{1101101} \texttt{1101011}\\
+&&\texttt{1100111} \texttt{1011110}\(\times2\) \texttt{1011101} \texttt{1011011} \texttt{1010111} \texttt{1000004} \texttt{0111110}\(\times2\)\\
+&&\texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0100004} \texttt{0010004} \texttt{0001112} \texttt{0001004}\\
+&&\texttt{0000104} \texttt{0000014} \texttt{0000005}\\
+\addlinespace[2pt]
+13&33&\texttt{4010000} \texttt{1400000} \texttt{1111100}\(\times2\) \texttt{1111010}\(\times2\) \texttt{1110110}\(\times2\) \texttt{1101110}\(\times2\) \texttt{1101101}\\
+&&\texttt{1101011} \texttt{1100111} \texttt{1100003} \texttt{1011110}\(\times2\) \texttt{1011101} \texttt{1011011} \texttt{1010111}\\
+&&\texttt{1010003} \texttt{0140000} \texttt{0111110}\(\times2\) \texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0110003}\\
+&&\texttt{0002012} \texttt{0001202} \texttt{0001103} \texttt{0001013} \texttt{0000122} \texttt{0000113}\\
+\addlinespace[2pt]
+14&35&\texttt{3001100} \texttt{2010200} \texttt{2002010} \texttt{1111100} \texttt{1111010} \texttt{1111001} \texttt{1110110}\\
+&&\texttt{1110101} \texttt{1110011} \texttt{1101110} \texttt{1101101} \texttt{1101011} \texttt{1100300} \texttt{1100111}\\
+&&\texttt{1020020} \texttt{1011110} \texttt{1011101} \texttt{1011011} \texttt{1010111} \texttt{1003001} \texttt{1001111}\\
+&&\texttt{0300110} \texttt{0201020} \texttt{0200201} \texttt{0111110} \texttt{0111101} \texttt{0111011} \texttt{0110111}\\
+&&\texttt{0110030} \texttt{0102002} \texttt{0101111} \texttt{0030011} \texttt{0020102} \texttt{0011111} \texttt{0011003}\\
+\addlinespace[2pt]
+15&38&\texttt{3110000} \texttt{1110110}\(\times2\) \texttt{1110101}\(\times2\) \texttt{1110011}\(\times2\) \texttt{1103000} \texttt{1101110}\(\times2\) \texttt{1101101}\(\times2\)\\
+&&\texttt{1101011}\(\times2\) \texttt{1100111} \texttt{1031000} \texttt{1011110}\(\times2\) \texttt{1011101}\(\times2\) \texttt{1011011}\(\times2\) \texttt{1001111}\\
+&&\texttt{0311000} \texttt{0111110}\(\times2\) \texttt{0111101}\(\times2\) \texttt{0111011}\(\times2\) \texttt{0110111} \texttt{0011111} \texttt{0000500}\\
+&&\texttt{0000410} \texttt{0000104} \texttt{0000050} \texttt{0000041} \texttt{0000005}\\
+\addlinespace[2pt]
+16&40&\texttt{1111100} \texttt{1111010} \texttt{1111001}\(\times3\) \texttt{1110110} \texttt{1110101}\(\times3\) \texttt{1110020} \texttt{1101110}\\
+&&\texttt{1101101}\(\times3\) \texttt{1101020} \texttt{1100120} \texttt{1011110} \texttt{1011101}\(\times3\) \texttt{1011020} \texttt{1010120}\\
+&&\texttt{1001120} \texttt{1000022} \texttt{0111110} \texttt{0111101}\(\times3\) \texttt{0111020} \texttt{0110120} \texttt{0101120}\\
+&&\texttt{0100022} \texttt{0011120} \texttt{0010022} \texttt{0001022} \texttt{0000122} \texttt{0000041}\(\times2\) \texttt{0000014}\(\times2\)\\
+\addlinespace[2pt]
+17&42&\texttt{3011000} \texttt{2101010} \texttt{2020100} \texttt{2010020} \texttt{1111100}\(\times2\) \texttt{1111001}\(\times2\) \texttt{1110110}\\
+&&\texttt{1110011}\(\times2\) \texttt{1101110} \texttt{1101101} \texttt{1100111}\(\times2\) \texttt{1100030} \texttt{1021010} \texttt{1011101}\\
+&&\texttt{1011011} \texttt{1010210} \texttt{1010102} \texttt{1002020} \texttt{1001111}\(\times2\) \texttt{1000301} \texttt{0301100}\\
+&&\texttt{0210101} \texttt{0202010} \texttt{0201002} \texttt{0111110}\(\times2\) \texttt{0111011} \texttt{0110111} \texttt{0110003}\\
+&&\texttt{0102101} \texttt{0101021} \texttt{0100202} \texttt{0030110} \texttt{0020201} \texttt{0011111}\(\times2\) \texttt{0003011}\\
+\addlinespace[2pt]
+18&45&\texttt{1111100}\(\times3\) \texttt{1111010}\(\times3\) \texttt{1111001} \texttt{1110110}\(\times3\) \texttt{1110101} \texttt{1110011} \texttt{1101110}\(\times3\)\\
+&&\texttt{1101101} \texttt{1101011} \texttt{1100111} \texttt{1011110}\(\times3\) \texttt{1011101} \texttt{1011011} \texttt{1010111}\\
+&&\texttt{1001111} \texttt{1000004}\(\times2\) \texttt{0111110}\(\times3\) \texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0101111}\\
+&&\texttt{0100004}\(\times2\) \texttt{0011111} \texttt{0010004}\(\times2\) \texttt{0001004}\(\times2\) \texttt{0000104}\(\times2\) \texttt{0000014}\(\times2\)\\
+\addlinespace[2pt]
+19&47&\texttt{3110000} \texttt{1111100}\(\times2\) \texttt{1111010}\(\times2\) \texttt{1111001} \texttt{1110110}\(\times3\) \texttt{1110101} \texttt{1110011}\\
+&&\texttt{1103000} \texttt{1101110}\(\times3\) \texttt{1101101} \texttt{1101011} \texttt{1100111} \texttt{1031000} \texttt{1011110}\(\times3\)\\
+&&\texttt{1011101} \texttt{1011011} \texttt{1010003} \texttt{1001111} \texttt{1000103} \texttt{1000013} \texttt{0311000}\\
+&&\texttt{0111110}\(\times3\) \texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0101003} \texttt{0100103} \texttt{0100013}\\
+&&\texttt{0011111} \texttt{0010103} \texttt{0010013} \texttt{0001103} \texttt{0001013} \texttt{0000302} \texttt{0000203}\\
+&&\texttt{0000032} \texttt{0000023}\\
+\addlinespace[2pt]
+20&49&\texttt{3000110} \texttt{2100020} \texttt{2021000} \texttt{2010110} \texttt{2010101} \texttt{1201010} \texttt{1111100}\(\times2\)\\
+&&\texttt{1111001}\(\times2\) \texttt{1110110} \texttt{1110011}\(\times2\) \texttt{1103000} \texttt{1102010} \texttt{1101110} \texttt{1101101}\\
+&&\texttt{1100111}\(\times2\) \texttt{1030001} \texttt{1020101} \texttt{1012010} \texttt{1011101} \texttt{1011020} \texttt{1011011}\\
+&&\texttt{1010120} \texttt{1001111}\(\times2\) \texttt{1000202} \texttt{0300011} \texttt{0210002} \texttt{0202100} \texttt{0201011}\\
+&&\texttt{0120101} \texttt{0111110}\(\times2\) \texttt{0111011} \texttt{0110300} \texttt{0110201} \texttt{0110111} \texttt{0101201}\\
+&&\texttt{0101102} \texttt{0101012} \texttt{0020210} \texttt{0011111}\(\times2\) \texttt{0011030} \texttt{0002021} \texttt{0001103}\\
+\addlinespace[2pt]
+21&52&\texttt{3110000} \texttt{2210000} \texttt{2120000} \texttt{1310000} \texttt{1220000} \texttt{1130000} \texttt{1111100}\\
+&&\texttt{1111010} \texttt{1111001} \texttt{1110110} \texttt{1110101} \texttt{1110011} \texttt{1101110}\(\times2\) \texttt{1101101}\(\times2\)\\
+&&\texttt{1101011}\(\times2\) \texttt{1100111}\(\times2\) \texttt{1011110}\(\times2\) \texttt{1011101}\(\times2\) \texttt{1011011}\(\times2\) \texttt{1010111}\(\times2\) \texttt{1002101}\\
+&&\texttt{1001021} \texttt{1000211} \texttt{0111110}\(\times2\) \texttt{0111101}\(\times2\) \texttt{0111011}\(\times2\) \texttt{0110111}\(\times2\) \texttt{0102101}\\
+&&\texttt{0101021} \texttt{0100211} \texttt{0012101} \texttt{0011021} \texttt{0010211} \texttt{0004100}\(\times2\) \texttt{0001040}\(\times2\)\\
+&&\texttt{0000410}\(\times2\) \texttt{0000005}\\
+\addlinespace[2pt]
+22&55&\texttt{1111100} \texttt{1111010}\(\times3\) \texttt{1111001}\(\times3\) \texttt{1110110}\(\times3\) \texttt{1110101}\(\times3\) \texttt{1110011} \texttt{1101110}\(\times3\)\\
+&&\texttt{1101101}\(\times3\) \texttt{1101011} \texttt{1100111} \texttt{1011110}\(\times3\) \texttt{1011101}\(\times3\) \texttt{1011011} \texttt{1010111}\\
+&&\texttt{1001111} \texttt{1000040} \texttt{1000004} \texttt{0111110}\(\times3\) \texttt{0111101}\(\times3\) \texttt{0111011} \texttt{0110111}\\
+&&\texttt{0101111} \texttt{0100040} \texttt{0100004} \texttt{0011111} \texttt{0010040} \texttt{0010004} \texttt{0001040}\\
+&&\texttt{0001004} \texttt{0000140} \texttt{0000104} \texttt{0000050} \texttt{0000041} \texttt{0000014} \texttt{0000005}\\
+\addlinespace[2pt]
+23&57&\texttt{1111100}\(\times3\) \texttt{1111010}\(\times2\) \texttt{1111001}\(\times3\) \texttt{1110110}\(\times2\) \texttt{1110101}\(\times3\) \texttt{1110011} \texttt{1101110}\(\times2\)\\
+&&\texttt{1101101}\(\times3\) \texttt{1101011} \texttt{1100111} \texttt{1100030} \texttt{1011110}\(\times2\) \texttt{1011101}\(\times3\) \texttt{1011011}\\
+&&\texttt{1010111} \texttt{1010030} \texttt{1001111} \texttt{1001030} \texttt{1000130} \texttt{1000004} \texttt{0111110}\(\times2\)\\
+&&\texttt{0111101}\(\times3\) \texttt{0111011} \texttt{0110111} \texttt{0110030} \texttt{0101111} \texttt{0101030} \texttt{0100130}\\
+&&\texttt{0100004} \texttt{0011111} \texttt{0011030} \texttt{0010130} \texttt{0010004} \texttt{0001130} \texttt{0001004}\\
+&&\texttt{0000104} \texttt{0000041} \texttt{0000032} \texttt{0000023} \texttt{0000014}\\
+\addlinespace[2pt]
+24&59&\texttt{1111100}\(\times4\) \texttt{1111010}\(\times4\) \texttt{1111001} \texttt{1110110}\(\times4\) \texttt{1110101} \texttt{1110011} \texttt{1101110}\(\times4\)\\
+&&\texttt{1101101} \texttt{1101011} \texttt{1100111} \texttt{1100003} \texttt{1011110}\(\times4\) \texttt{1011101} \texttt{1011011}\\
+&&\texttt{1010111} \texttt{1010003} \texttt{1001111} \texttt{1001003} \texttt{1000103} \texttt{1000013} \texttt{0111110}\(\times4\)\\
+&&\texttt{0111101} \texttt{0111011} \texttt{0110111} \texttt{0110003} \texttt{0101111} \texttt{0101003} \texttt{0100103}\\
+&&\texttt{0100013} \texttt{0011111} \texttt{0011003} \texttt{0010103} \texttt{0010013} \texttt{0001103} \texttt{0001013}\\
+&&\texttt{0000113} \texttt{0000005}\(\times5\)\\
+\addlinespace[2pt]
+25&62&\texttt{5000000} \texttt{2111000} \texttt{2110010} \texttt{2110001} \texttt{2101010} \texttt{2101001} \texttt{1111010}\\
+&&\texttt{1111001} \texttt{1110200} \texttt{1110110} \texttt{1110101} \texttt{1110011}\(\times2\) \texttt{1102100} \texttt{1101110}\\
+&&\texttt{1101101} \texttt{1101011}\(\times2\) \texttt{1100210} \texttt{1100201} \texttt{1100111}\(\times2\) \texttt{1021100} \texttt{1021010}\\
+&&\texttt{1021001} \texttt{1011110} \texttt{1011101} \texttt{1011011}\(\times2\) \texttt{1010210} \texttt{1010201} \texttt{1010111}\(\times2\)\\
+&&\texttt{1002110} \texttt{1002101} \texttt{1001111}\(\times2\) \texttt{0500000} \texttt{0211100} \texttt{0211010} \texttt{0211001}\\
+&&\texttt{0210110} \texttt{0210101} \texttt{0111110} \texttt{0111101} \texttt{0111011}\(\times2\) \texttt{0110111}\(\times2\) \texttt{0102110}\\
+&&\texttt{0102101} \texttt{0101111}\(\times2\) \texttt{0050000} \texttt{0021110} \texttt{0021101} \texttt{0011111}\(\times2\) \texttt{0005000}\\
+&&\texttt{0000500} \texttt{0000041} \texttt{0000014}\\
+\addlinespace[2pt]
+26&64&\texttt{1111100}\(\times4\) \texttt{1111010}\(\times4\) \texttt{1110110}\(\times3\) \texttt{1110101}\(\times2\) \texttt{1110011}\(\times2\) \texttt{1101110}\(\times3\) \texttt{1101101}\(\times2\)\\
+&&\texttt{1101011}\(\times2\) \texttt{1100111} \texttt{1100003}\(\times2\) \texttt{1011110}\(\times3\) \texttt{1011101}\(\times2\) \texttt{1011011}\(\times2\) \texttt{1010111}\\
+&&\texttt{1010003}\(\times2\) \texttt{1001111} \texttt{1001003}\(\times2\) \texttt{0111110}\(\times3\) \texttt{0111101}\(\times2\) \texttt{0111011}\(\times2\) \texttt{0110111}\\
+&&\texttt{0110003}\(\times2\) \texttt{0101111} \texttt{0101003}\(\times2\) \texttt{0011111} \texttt{0011003}\(\times2\) \texttt{0000410} \texttt{0000401}\\
+&&\texttt{0000320}\(\times2\) \texttt{0000230}\(\times2\) \texttt{0000140} \texttt{0000104} \texttt{0000041} \texttt{0000014}\\
+\addlinespace[2pt]
+27&67&\(7+20\)\\
+\addlinespace[2pt]
+28&69&\texttt{5000000} \texttt{3100001} \texttt{2101100} \texttt{2101010} \texttt{2100110} \texttt{1111100} \texttt{1111010}\\
+&&\texttt{1111001}\(\times2\) \texttt{1110110} \texttt{1110101}\(\times2\) \texttt{1110011}\(\times2\) \texttt{1110002} \texttt{1102100} \texttt{1101110}\\
+&&\texttt{1101101}\(\times2\) \texttt{1101020} \texttt{1101011}\(\times2\) \texttt{1100210} \texttt{1100111}\(\times2\) \texttt{1030001} \texttt{1021100}\\
+&&\texttt{1021010} \texttt{1020110} \texttt{1012100} \texttt{1011110} \texttt{1011101}\(\times2\) \texttt{1011020} \texttt{1011011}\(\times2\)\\
+&&\texttt{1010210} \texttt{1010111}\(\times2\) \texttt{1001111}\(\times2\) \texttt{0500000} \texttt{0310001} \texttt{0211100} \texttt{0211010}\\
+&&\texttt{0210110} \texttt{0112100} \texttt{0111110} \texttt{0111101}\(\times2\) \texttt{0111020} \texttt{0111011}\(\times2\) \texttt{0110210}\\
+&&\texttt{0110111}\(\times2\) \texttt{0101111}\(\times2\) \texttt{0050000} \texttt{0011111}\(\times2\) \texttt{0005000} \texttt{0003101} \texttt{0001112}\\
+&&\texttt{0001031} \texttt{0000500} \texttt{0000311} \texttt{0000050} \texttt{0000005}\\
+\addlinespace[2pt]
+29&72&\(9+20\)\\
+\addlinespace[2pt]
+30&74&\texttt{1111100}\(\times5\) \texttt{1111010}\(\times3\) \texttt{1111001}\(\times3\) \texttt{1110110}\(\times3\) \texttt{1110101}\(\times3\) \texttt{1110020} \texttt{1110002}\\
+&&\texttt{1101110}\(\times3\) \texttt{1101101}\(\times3\) \texttt{1101020} \texttt{1101002} \texttt{1100120} \texttt{1100102} \texttt{1011110}\(\times3\)\\
+&&\texttt{1011101}\(\times3\) \texttt{1011020} \texttt{1011002} \texttt{1010120} \texttt{1010102} \texttt{1001120} \texttt{1001102}\\
+&&\texttt{1000031} \texttt{1000022} \texttt{1000013} \texttt{0111110}\(\times3\) \texttt{0111101}\(\times3\) \texttt{0111020} \texttt{0111002}\\
+&&\texttt{0110120} \texttt{0110102} \texttt{0101120} \texttt{0101102} \texttt{0100031} \texttt{0100022} \texttt{0100013}\\
+&&\texttt{0011120} \texttt{0011102} \texttt{0010031} \texttt{0010022} \texttt{0010013} \texttt{0001031} \texttt{0001022}\\
+&&\texttt{0001013} \texttt{0000131} \texttt{0000122} \texttt{0000113} \texttt{0000041} \texttt{0000032} \texttt{0000023}\\
+&&\texttt{0000014}\\
+\addlinespace[2pt]
+31&77&\texttt{4000100} \texttt{2120000} \texttt{2110100} \texttt{2010110} \texttt{2010101}\(\times2\) \texttt{2000021} \texttt{1201010}\(\times2\)\\
+&&\texttt{1200002} \texttt{1111100}\(\times3\) \texttt{1111001}\(\times3\) \texttt{1110110}\(\times2\) \texttt{1110011}\(\times3\) \texttt{1102010} \texttt{1101110}\(\times2\)\\
+&&\texttt{1101101}\(\times2\) \texttt{1101002} \texttt{1100111}\(\times3\) \texttt{1020101} \texttt{1012010}\(\times2\) \texttt{1011101}\(\times2\) \texttt{1011020}\\
+&&\texttt{1011011}\(\times2\) \texttt{1010120}\(\times2\) \texttt{1010021} \texttt{1004000} \texttt{1002110} \texttt{1001111}\(\times3\) \texttt{0400010}\\
+&&\texttt{0212000} \texttt{0211010} \texttt{0201011} \texttt{0120101}\(\times2\) \texttt{0111110}\(\times3\) \texttt{0111011}\(\times2\) \texttt{0110201}\\
+&&\texttt{0110111}\(\times2\) \texttt{0101201}\(\times2\) \texttt{0101102} \texttt{0101012}\(\times2\) \texttt{0100400} \texttt{0100211} \texttt{0040001}\\
+&&\texttt{0021200} \texttt{0021101} \texttt{0011111}\(\times3\) \texttt{0010040} \texttt{0002120} \texttt{0001004} \texttt{0000212}\\
+\addlinespace[2pt]
+32&79&\(12+20\)\\
+\addlinespace[2pt]
+33&81&\texttt{5000000} \texttt{3200000} \texttt{2110001} \texttt{2101100} \texttt{2101010} \texttt{2100110} \texttt{2030000}\\
+&&\texttt{1210001} \texttt{1120001} \texttt{1111100} \texttt{1111010} \texttt{1111001}\(\times2\) \texttt{1110110} \texttt{1110101}\(\times2\)\\
+&&\texttt{1110011}\(\times2\) \texttt{1110002} \texttt{1102100} \texttt{1101110}\(\times2\) \texttt{1101101}\(\times2\) \texttt{1101020} \texttt{1101011}\(\times2\)\\
+&&\texttt{1100210} \texttt{1100111}\(\times2\) \texttt{1021100} \texttt{1021010} \texttt{1020110} \texttt{1012100} \texttt{1011110}\(\times2\)\\
+&&\texttt{1011101}\(\times2\) \texttt{1011020} \texttt{1011011}\(\times2\) \texttt{1010210} \texttt{1010111}\(\times2\) \texttt{1002101} \texttt{1001111}\\
+&&\texttt{1001021} \texttt{1000211} \texttt{0500000} \texttt{0320000} \texttt{0211100} \texttt{0211010} \texttt{0210110}\\
+&&\texttt{0112100} \texttt{0111110}\(\times2\) \texttt{0111101}\(\times2\) \texttt{0111020} \texttt{0111011}\(\times2\) \texttt{0110210} \texttt{0110111}\(\times2\)\\
+&&\texttt{0102101} \texttt{0101111} \texttt{0101021} \texttt{0100211} \texttt{0050000} \texttt{0012101} \texttt{0011111}\\
+&&\texttt{0011021} \texttt{0010211} \texttt{0003101} \texttt{0001112} \texttt{0001103} \texttt{0001031} \texttt{0001013}\\
+&&\texttt{0000311} \texttt{0000113} \texttt{0000005}\\
+\addlinespace[2pt]
+34&84&\(14+20\)\\
+\addlinespace[2pt]
+35&86&\texttt{4010000} \texttt{3100100} \texttt{3100010} \texttt{3100001} \texttt{2111000} \texttt{1211000} \texttt{1121000}\\
+&&\texttt{1112000} \texttt{1111100} \texttt{1111010} \texttt{1111001} \texttt{1110110}\(\times3\) \texttt{1110101}\(\times3\) \texttt{1110011}\(\times3\)\\
+&&\texttt{1101110}\(\times3\) \texttt{1101101}\(\times3\) \texttt{1101011}\(\times3\) \texttt{1100111}\(\times3\) \texttt{1040000} \texttt{1011110}\(\times3\) \texttt{1011101}\(\times3\)\\
+&&\texttt{1011011}\(\times3\) \texttt{1010111}\(\times3\) \texttt{1003100} \texttt{1003010} \texttt{1003001} \texttt{1001111}\(\times3\) \texttt{0401000}\\
+&&\texttt{0310100} \texttt{0310010} \texttt{0310001} \texttt{0111110}\(\times3\) \texttt{0111101}\(\times3\) \texttt{0111011}\(\times3\) \texttt{0110111}\(\times3\)\\
+&&\texttt{0104000} \texttt{0101111}\(\times3\) \texttt{0031100} \texttt{0031010} \texttt{0031001} \texttt{0011111}\(\times3\) \texttt{0000500}\(\times2\)\\
+&&\texttt{0000410} \texttt{0000104} \texttt{0000050}\(\times2\) \texttt{0000041} \texttt{0000005}\(\times2\)\\
+\addlinespace[2pt]
+36&89&\(12+24\)\\
+\addlinespace[2pt]
+37&91&\(17+20\)\\
+\addlinespace[2pt]
+38&94&\(12+26\)\\
+\addlinespace[2pt]
+39&96&\(19+20\)\\
+\addlinespace[2pt]
+40&98&\(20+20\)\\
+\addlinespace[2pt]
+41&101&\(17+24\)\\
+\addlinespace[2pt]
+42&103&\texttt{3101000} \texttt{3100100} \texttt{3100010} \texttt{3100001} \texttt{3020000} \texttt{2300000} \texttt{2110001}\\
+&&\texttt{1210001} \texttt{1120001} \texttt{1111100}\(\times3\) \texttt{1111010}\(\times3\) \texttt{1111001} \texttt{1110110}\(\times3\) \texttt{1110101}\\
+&&\texttt{1110011} \texttt{1110002}\(\times2\) \texttt{1101110}\(\times3\) \texttt{1101101}\(\times4\) \texttt{1101011}\(\times4\) \texttt{1100111}\(\times4\) \texttt{1031000}\\
+&&\texttt{1030100} \texttt{1030010} \texttt{1030001} \texttt{1011110}\(\times3\) \texttt{1011101}\(\times4\) \texttt{1011011}\(\times4\) \texttt{1010111}\(\times4\)\\
+&&\texttt{1003100} \texttt{1001111} \texttt{1001030} \texttt{1000310} \texttt{0311000} \texttt{0310100} \texttt{0310010}\\
+&&\texttt{0310001} \texttt{0230000} \texttt{0111110}\(\times3\) \texttt{0111101}\(\times4\) \texttt{0111011}\(\times4\) \texttt{0110111}\(\times4\) \texttt{0103100}\\
+&&\texttt{0101111} \texttt{0101030} \texttt{0100310} \texttt{0013100} \texttt{0011111} \texttt{0011030} \texttt{0010310}\\
+&&\texttt{0003101} \texttt{0003020} \texttt{0002300} \texttt{0002111} \texttt{0001211} \texttt{0001121} \texttt{0001112}\(\times2\)\\
+&&\texttt{0001031} \texttt{0000311} \texttt{0000230} \texttt{0000005}\(\times3\)\\
+\addlinespace[2pt]
+43&106&\(17+26\)\\
+\addlinespace[2pt]
+44&108&\(20+24\)\\
+\addlinespace[2pt]
+45&111&\(12+33\)\\
+\addlinespace[2pt]
+46&113&\(20+26\)\\
+\addlinespace[2pt]
+47&116&\(7+40\)\\
+\addlinespace[2pt]
+48&118&\(20+28\)\\
+\addlinespace[2pt]
+49&121&\(7+42\)\\
+\addlinespace[2pt]
+50&123&\(17+33\)\\
+\addlinespace[2pt]
+51&125&\texttt{4010000} \texttt{3200000} \texttt{3110000} \texttt{3010100} \texttt{3010010} \texttt{3010001} \texttt{2300000}\\
+&&\texttt{2120000} \texttt{2101100} \texttt{2101010} \texttt{2101001} \texttt{1310000} \texttt{1220000} \texttt{1201100}\\
+&&\texttt{1201010} \texttt{1201001} \texttt{1121000} \texttt{1120100}\(\times2\) \texttt{1120010}\(\times2\) \texttt{1120001}\(\times2\) \texttt{1110110}\(\times2\)\\
+&&\texttt{1110101}\(\times2\) \texttt{1110011}\(\times2\) \texttt{1101110}\(\times4\) \texttt{1101101}\(\times4\) \texttt{1101011}\(\times4\) \texttt{1100111}\(\times7\) \texttt{1031000}\\
+&&\texttt{1021100} \texttt{1021010} \texttt{1021001} \texttt{1011110}\(\times3\) \texttt{1011101}\(\times3\) \texttt{1011011}\(\times3\) \texttt{1010111}\(\times5\)\\
+&&\texttt{1002110}\(\times2\) \texttt{1002101}\(\times2\) \texttt{1002011}\(\times2\) \texttt{1001111}\(\times2\) \texttt{0410000} \texttt{0310100} \texttt{0310010}\\
+&&\texttt{0310001} \texttt{0131000} \texttt{0121100} \texttt{0121010} \texttt{0121001} \texttt{0111110}\(\times3\) \texttt{0111101}\(\times3\)\\
+&&\texttt{0111011}\(\times3\) \texttt{0110111}\(\times5\) \texttt{0102110}\(\times2\) \texttt{0102101}\(\times2\) \texttt{0102011}\(\times2\) \texttt{0101111}\(\times2\) \texttt{0050000}\(\times4\)\\
+&&\texttt{0041000} \texttt{0023000} \texttt{0021110} \texttt{0021101} \texttt{0021011} \texttt{0020111} \texttt{0011210}\\
+&&\texttt{0011102} \texttt{0011021} \texttt{0002111}\(\times2\) \texttt{0001211} \texttt{0001121} \texttt{0001112} \texttt{0000221}\\
+&&\texttt{0000212} \texttt{0000122}\\
+\end{longtable}
+\normalsize
+
+
+In dimension seven, each row below is the original-coordinate
+normal \(a\) of \(a\cdot x=1\). The rightmost column is its
+multiplicity. The entries sum to \(20\) planes. The number of
+nonempty \(S\subseteq[7]\) with exactly \(j\) hits, for
+\(j=7,\ldots,14\), is \((53,21,35,6,6,3,2,1)\).
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{\qquad}r@{}}
+\toprule
+\(a_1\)&\(a_2\)&\(a_3\)&\(a_4\)&\(a_5\)&\(a_6\)&\(a_7\)&Multiplicity\\
+\midrule
+
+\(-1\)&\(-1\)&\(1\)&\(1\)&\(1\)&\(0\)&\(0\)&1\\
+\(-1\)&\(0\)&\(1\)&\(1\)&\(1\)&\(1\)&\(-1\)&1\\
+\(-1\)&\(1\)&\(0\)&\(0\)&\(0\)&\(1\)&\(1\)&1\\
+\(-1\)&\(1\)&\(1\)&\(0\)&\(1\)&\(1\)&\(-1\)&1\\
+\(0\)&\(0\)&\(0\)&\(0\)&\(0\)&\(0\)&\(1\)&2\\
+\(0\)&\(0\)&\(0\)&\(0\)&\(0\)&\(1\)&\(1\)&1\\
+\(0\)&\(0\)&\(0\)&\(0\)&\(1\)&\(0\)&\(1\)&1\\
+\(0\)&\(0\)&\(0\)&\(1\)&\(0\)&\(0\)&\(1\)&1\\
+\(0\)&\(0\)&\(1\)&\(0\)&\(0\)&\(0\)&\(1\)&1\\
+\(0\)&\(1\)&\(-2\)&\(1\)&\(1\)&\(1\)&\(0\)&1\\
+\(0\)&\(1\)&\(0\)&\(1\)&\(0\)&\(0\)&\(-1\)&1\\
+\(0\)&\(1\)&\(1\)&\(0\)&\(0\)&\(0\)&\(0\)&1\\
+\(1\)&\(-1\)&\(1\)&\(1\)&\(0\)&\(1\)&\(-1\)&1\\
+\(1\)&\(0\)&\(0\)&\(0\)&\(0\)&\(1\)&\(0\)&1\\
+\(1\)&\(0\)&\(0\)&\(0\)&\(1\)&\(0\)&\(0\)&1\\
+\(1\)&\(0\)&\(0\)&\(1\)&\(0\)&\(0\)&\(-1\)&1\\
+\(1\)&\(0\)&\(1\)&\(0\)&\(0\)&\(0\)&\(0\)&1\\
+\(1\)&\(1\)&\(0\)&\(-1\)&\(0\)&\(0\)&\(0\)&1\\
+\(1\)&\(1\)&\(0\)&\(0\)&\(1\)&\(0\)&\(-2\)&1\\
+\bottomrule
+\end{tabular}
+\end{center}

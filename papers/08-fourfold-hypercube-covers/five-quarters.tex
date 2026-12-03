@@ -1,0 +1,262 @@
+\paragraph{Four quarter rows and one half row.}
+The only remaining equal-top profile is \((2,2,2,2,1)\).
+Write \(T=W/2\) for the half row, \(L=\bar W\).
+
+\emph{Two top masks.}
+Write the two paired masks as \(A,C\), and their sums as
+\(F,G_0\). The paired identity from the distinct-top case
+gives \(F+T,G_0+T\) integral with residue \(\bar J_1\),
+since \(3d-2e=-1\). The masks \(A,C\) vanish on \(K\).
+The same kernel comparison as for \((e,d)=(3,2)\) shows
+that all five values on \(K\) are integral, with the four
+upper rows actually hitting every nonzero point.
+In particular \(L|_K=0\) as well.
+On each \(K\)-block the four quarter rows have mass
+\(q=2^{1-k}\) with \(k=\dim K\), and \(2q+T(B_0)\)
+is integral. Since \(T(B_0)\) has height at most one,
+\(k\le3\). When \(k=3\), \(q=1/4\), the mass \(T(B_0)\)
+is nonintegral, and all three masks are one on each
+single-block cut. In that dimension \(T\) cannot hit a
+whole kernel fiber by the odd block mass of its numerator.
+
+For the joint good code with masks \((A,C,L)\), write
+\(r\) for their rank. The joint zero subcode of the good
+position space has codimension \(k+r\). A nonzero target
+requires the following good weights whenever that target
+is present. At equality all good positions must actually
+hit across the whole fiber.
+\[
+\begin{array}{c|ccccc}
+\text{target}&111&110&101,\ 011&100,\ 010&001\\ \hline
+\text{weight lower bound}&4&3&3&1&2
+\end{array}
+\]
+For \(110\) only the lower row can hit. For \(101\) or
+\(011\), the lower row is nonintegral and the one eligible
+pair has nonintegral sum, so at most one row hits.
+For \(001\), each pair has nonintegral sum. For \(100\)
+or \(010\) the three eligible rows have integral sum
+of parity equal to the good weight, so at weight two
+all good positions again must hit. At \(k=3\) the lower
+row cannot hit the whole fiber. Thus the bound for \(110\)
+rises to four, and that for \(100\) and \(010\) rises to two.
+At these latter two equality still forces the good
+positions to hit on the whole fiber.
+
+If \(k\le1\) and \(r=3\), the lower bounds on the seven
+targets sum to seventeen. In a good parity-check column
+basis the seven vectors form the nonzero part of a binary
+three-dimensional code of length \(k+3\le4\), with
+total weight at most sixteen. If \(r=2,L=A+C\),
+the required total weight for the three nonzero targets
+is at least nine, greater than \(2(k+2)\).
+If \(r=2,L=A\) or \(C\), the target \(111\) alone needs
+four positions, greater than \(k+2\).
+
+For \(k=3\), mark the good positions \(J_*\) of a
+single-block cut. Those rows cannot hit any whole \(K\)-fiber
+because their block numerator is odd. The cut itself
+has target \(111\). Extend a basis of the marked columns
+to a full parity-check column basis. The marked representation
+of \(111\) has at least five positions, because weight
+four representations cannot use any mark. Thus at least
+five basis positions are marked. If \(r=3\), every weight
+at least two representation on the six basis positions
+touches a mark. In the displayed target order the seven
+weights are then at least \(5,4,4,4,3,3,3\), totaling at
+least twenty-six, above \(6\cdot4\).
+If \(r=2\), \(L=A+C\) is incompatible with the block's
+\(111\). For \(L=A\) or \(C\), all five basis positions
+are marked, and the three target weights are at least
+\(5,4,3\), above \(5\cdot2\).
+
+For \(k=2\), all upper masses on a block are \(1/2\).
+The good support \(J_*\) of any single-block cut is
+nonempty, since at most one even row can hit that cut.
+It again marks rows that cannot hit a whole fiber.
+If \(r=2,L=A+C\), three bounds of three exceed the
+total weight eight. If \(r=2,L=A\) or \(C\), the extremal
+\(111\) target has weight four in a four-column basis.
+Every nonzero check column lies in a unit group and can
+be used in a tight \(111\) word. All marked positions
+are therefore zero check columns. The two other targets
+are complementary, one requiring at least three and the
+other at least one. The latter thus has a unit representative,
+to which one can add a marked zero position. At the resulting
+weight two the marked row would be mandatory across the fiber.
+
+If \(k=2,r=3\), a basis has length five and the seven
+nonzero target weights sum to at least seventeen.
+If a marked column is nonzero, put it in the basis.
+If its position is active on the target subspace, four
+targets must exceed their lower bound, giving at least
+twenty-one against the maximum twenty. If inactive, the
+maximum becomes sixteen. Thus every marked column is zero.
+By adding one to a unit as in rank two, both \(100\) and
+\(010\) must now have minimum weight at least two.
+The three independent targets \(100,010,001\) have
+lower bound two, their three pair sums have lower bound
+three, and the triple sum has lower bound four.
+The total minimum is nineteen. With at most one extra,
+at least two of the three independent targets in any
+basis have weight two. If all three do, all three pair
+sums are even and each costs an extra position.
+If only two do, the first extra position is already used
+and their pair sum needs another. This excludes two masks.
+
+\emph{One top mask.}
+Write \(U_i=M+2P_i\) for the four quarter numerators,
+\(\bar M=A\), and \(S_0=\sum_iP_i\).
+After multiplying the cubic by \(64\), modulo eight its
+only contributions are \(e_3(U_i)+2W e_2(U_i)\).
+The two-high good multiplier and the high cross-power
+terms carry four and cancel at their binary residue.
+Modulo four, \(e_3(U_i)\equiv 6M^2 S_0\), forcing
+\(S_0\) even. Write \(S_0=2R_0\).
+Then \(e_2(U_i)\equiv2M^2\bmod4\), and the same cubic
+modulo eight gives \(4M^2(M+R_0+W)=0\bmod8\).
+Thus
+\[
+ F=\tfrac14\sum_i U_i=M+R_0\quad\text{is integral},
+ \qquad \bar F=L .
+\]
+The four upper masks vanish on \(K\).
+On \(A=1\) the good weight is at least three, so
+\(k=\dim K\ge2\).
+
+We show that \(L\) also vanishes on \(K\).
+Otherwise choose \(h,u\in K\) with \(L(h)=1\), \(u\ne0\)
+and \(L(u)=0\). The four upper rows hit at both \(h\)
+and \(h+u\). Consider the four physical character blocks
+of \(\langle h,u\rangle\). If the four upper rows also
+all hit at \(u\), all their block masses are \(1/2\).
+For the five masses \((1/2,1/2,1/2,1/2,s)\) on each
+block, write \(w=2s\), which is integral. If \(w\) were
+odd, the elementary symmetric forms would have
+valuations \(-1,-1,-2\) in degrees one, two and three.
+This violates the scalar cubic bound. Hence all lower
+block masses are integral, impossible at \(h\).
+Otherwise \(T\) and three fixed upper rows hit at \(u\).
+The latter three rows have mass \(1/2\) on all four blocks.
+The remaining upper row has mass \(s_0\) on the two blocks
+in \(u\) and \(1-s_0\) on the two outside, by its hits at
+\(h,h+u\). The two lower masses on either side sum to
+one, since \(T(u)=1\) and the total mass is two.
+Thus within each side they are both integral or both
+nonintegral half values. The two sides have different
+types because \(T(h)\) is nonintegral.
+If \(s_0\) is integral, an integral lower block has exactly
+three nonintegral scalars, giving a unique leading cubic.
+If \(s_0\) is a nonintegral half value, a half lower block
+gives five equal-height nonintegral scalars, excluded by
+the highest-layer calculation. If \(s_0\) has height
+at least two, an integral lower block has one higher
+and three half scalars, with nonzero leading second
+symmetric value from the three half scalars. This also
+gives a contradiction. Therefore \(L(K)=0\).
+
+On \(K\) the four \(q_i=U_i/2\bmod2\) sum to zero by
+\(\bar F=L\), and at most one can be nonzero at any
+nonzero point. All \(q_i\) therefore vanish. The four
+upper values are integral on \(K\), and their sum is
+even. At least three rows hit at every nonzero kernel
+point, so all four values are odd there. As in the
+one-top profile with lower height two, each parity has
+Boolean degree at most three. Thus \(k\le3\).
+Every \(K\)-character block has for each of the four rows
+mass \(2^{1-k}\) times an odd value, by Fourier inversion
+of \(1-U_i/4\) on \(K\). All blocks are nonempty.
+At \(k=3\), \(A=1\) on each block. At \(k=2\), the four
+upper block masses are nonintegral.
+
+If \(L=A\), the \(A=1\) target requires four good
+positions, so \(k=3\). The extremal syndrome has four
+unit groups. Every row in a unit group hits some whole
+kernel fiber, hence is even on every block.
+The mask sum over any unit group is \(A\), contradicting
+\(A=1\) on each block. Hence \(L\ne A\).
+
+On the exact \(M=0\) plane, the four numerator restrictions
+are \(2P_i\), with \(P_1=0\). Reducing the cleared cubic
+modulo sixteen and dividing by eight gives
+\[
+ e_3(\bar P_2,\bar P_3,\bar P_4)
+    = L e_2(\bar P_2,\bar P_3,\bar P_4).
+\]
+The terms from two upper rows carry four and each
+upper factor is even on this plane, including its
+physical square substitution. The terms from one upper
+and one lower row carry eight and have one even factor.
+The remaining terms are also multiples of sixteen.
+The three restricted \(\bar P_i\) sum to zero, so the
+equation is \(pq(p+q)=L(p^2+pq+q^2)\).
+Irreducibility excludes independent \(p,q\). Rank one gives
+zero on the left and a nonzero polynomial on the right.
+Thus all four upper numerators are projectively equal
+modulo four. The parity \(q=U_i/2\bmod2\) on \(\ker A\)
+is common and has polarization \(B_A\).
+It vanishes on each good fiber of weight at most two
+in \(\ker A\), since at least one upper row must hit.
+
+If \(k=3\), mark the good support \(J_*\) of a
+single-block cut. Its \(A=1\) syndrome can be represented
+using only marked columns, and every weight-three \(A=1\)
+word requires all three good rows to hit throughout its fiber.
+Such a word cannot use a mark. Extend a basis of the
+marked columns to a basis of the four-dimensional check
+space. The \(A=1\) representation then uses four marked
+columns. Any column of basis weight two or three would
+shorten it to a marked word of weight at most three.
+A column of basis weight four would represent \(A=1\)
+at weight one, also impossible. Thus all columns are
+zero or one of the four units. The subspace \(A=0\)
+is generated by \(K\), free good units and pairs in a
+single check group. Every generator fiber has \(q=0\).
+It follows that \(B_A(K,\ker A)=0\).
+Any two labels in the support of \(A\) give a two-label
+cut in \(\ker A\). Pairing it with \(K\) shows that the
+labels belong to the same \(K\)-character block. Thus all
+labels of \(A\) lie in one block, contradicting
+\(A=1\) on every block.
+
+Finally take \(k=2\). Write \(X=U_1/4\) and the four
+upper rows as \(c_iX+D_i\), with \(c_i\) odd and \(D_i\)
+integral by the projective equality. Since their sum is
+integral, \(\sum_i c_i=0\bmod4\). Adjusting one coefficient by a
+multiple of four and changing its integral residual gives
+\(\sum_i c_i=0\) exactly. Put \(Z=J\prod_i(1-D_i(s))\)
+and \(S_1=\sum_i c_iD_i\). On \(U_1=0\), the only
+difference between the upper factors' cubic and that of
+their integral residuals is \(-S_1 U_1^{[2]}/4\).
+The ordinary factors agree and the single physical
+power differences sum to zero because \(\sum_i c_i=0\).
+Thus \([Z(1-T(s))]_3=S_1U_1^{[2]}/4\) there.
+Multiply by two and reduce, noting \(\bar S_1=L\).
+Cancel the nonzero restriction of \(L\), obtaining
+\[
+ Q_A=\bar Z_2+L\bar Z_1\quad\text{on }A=0.
+\]
+At a Boolean lift in \(\ker A\), let \(w\) be its good
+weight and \(t\) the number of odd \(D_i\) values.
+Then \(L=t\bmod2\).
+The first two residues of \(Z\) at that point are
+\(w+t\) and \(w+t+\binom{w+t}2\).
+The physical quadratic evaluates to \(q\), by the odd
+pivot calculation. Consequently
+\[
+ q=\binom{w+1}{2}+\binom t2\bmod2.
+\]
+If \(w=1\) then \(A=0\) and \(q=0\), so \(t=2\) or
+\(3\). In the first case exactly two upper rows are odd
+regardless of \(X\bmod2\). In the second case the lower
+row is unavailable and at most three upper rows are odd.
+In either case the one good row must hit the whole fiber.
+
+The \(A=1\) syndrome of weight at least three is extremal
+in codimension three. Every nonzero check column occurs
+in a tight weight-three word and its good row hits the
+whole fiber. Every zero column uses its unit fiber, just
+proved. Fourier inversion then puts each single-block cut
+in \(K\). At such a cut all four upper rows have
+nonintegral mass and only the lower row could hit.
+This contradiction finishes the profile.

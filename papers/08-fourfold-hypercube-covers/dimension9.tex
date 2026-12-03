@@ -1,0 +1,405 @@
+\section{Dimension nine}\label{sec:nine}
+
+A fourteen-plane four-cover in dimension nine has no cut by the
+label identification argument and the eight-dimensional bound.
+We use the binary eligibility of Section~\ref{sec:jet}.
+
+\subsection{All odd denominators}\label{subsec:nine-odd}
+
+The odd parity forms give a binary \([14,9,\ge4]\) code. Its
+five-row parity-check matrix has distinct nonzero columns and no
+three columns sum to zero. The argument of Section~\ref{sec:seven}
+that bounds a set with an odd dependency by ten columns applies
+here. The columns therefore occupy fourteen points in
+\(\mathrm{AG}(4,2)\). By affine relabeling take the omitted points
+to be \((0,0),(0,1)\), in coordinates \((u,t)\) with
+\(u\in\FF_2^3\), \(t\in\FF_2\).
+Extend words by zero at the two omitted positions. The code is
+\[
+ C=\{P(u)+t\ell(u):\ \deg P\le2,\ P(0)=0,\
+                     \ell\text{ homogeneous linear}\}.
+\]
+Every member is orthogonal to all affine functions on the
+four-cube, since the product of polynomials of degrees two and
+one sums to zero there. These functions satisfy the two prescribed
+zero values and form a space of dimension nine, so give the
+whole code. Equivalently, \(C\) is the doubly shortened
+Reed--Muller code \(\operatorname{RM}(2,4)\).
+
+Let \(B(f,g)=\sum f g\) and \(T(f,g,h)=\sum f g h\), with sums
+over the code positions. The radical \(R_0\) of \(B\) on \(C\)
+consists of homogeneous linear functions of \(u\).
+Indeed \(C^\perp\) on the fourteen positions is spanned by the
+five affine checks. A radical element coincides there with an
+affine polynomial. Their difference is a quadratic polynomial
+supported on the two omitted positions and orthogonal to all
+affine functions on the full four-cube. The constant and linear
+checks exclude support of size one or two, so the polynomials
+agree everywhere. The two zero values force the affine polynomial
+to have neither constant nor \(t\) term. The products of pairs
+in \(R_0\) span the six-dimensional space \(P_0\) of all \(P\)
+in the displayed description, and \(B|_{P_0\times P_0}=0\)
+because each value with \(u\ne0\) appears twice.
+
+\paragraph{The cubic identity in physical coordinates.}
+Let \(f\circ g\) denote coordinatewise product on the nine
+ordinary physical bits, transported back to \(C\).
+For the normalized coefficients \(a_{ri}=b_{ri}/d_r\), put
+\(D_i=2-\sum_r a_{ri}\), \(B_{ij}=\sum_r a_{ri}a_{rj}\) and
+\(T_{ijk}=\sum_r a_{ri}a_{rj}a_{rk}\). The coefficient
+of \(z_i z_j z_k\) in~\eqref{eq:jet} for distinct physical
+indices is zero, giving
+\[
+ 2T_{ijk}+D_iB_{jk}+D_jB_{ik}+D_kB_{ij}=D_iD_jD_k.
+\]
+In this calculation the squarefree coefficients of \(R\) are
+products of its linear coefficients \(2\), and higher powers from
+\(s(z_i)\) do not enter. The \(D_i\) are even because the code
+is even. Define the linear form \(\eta\) on the code by its
+values \(\overline{D_i/2}\) on the images of the physical unit
+vectors, divide the relation by two and reduce modulo two.
+The result can be written on all \(f,g,h\in C\) as
+\begin{align}
+ T(f,g,h)&+\eta(f)B(g,h)+\eta(g)B(f,h)+\eta(h)B(f,g)\notag\\
+   &=B(f\circ g,h)+B(f\circ h,g)+B(g\circ h,f).
+ \label{eq:nine-odd-tensor}
+\end{align}
+For three distinct physical units the right side vanishes.
+For a repeated pair and one different unit, both sides
+equal the dot product of the distinct units' codewords.
+For three equal units, both sides are zero by evenness.
+Trilinearity gives~\eqref{eq:nine-odd-tensor}.
+
+\paragraph{Six geometries and their physical identifications.}
+For \(r,s\in R_0\), insert them into~\eqref{eq:nine-odd-tensor}
+to obtain \(rs-r\circ s\in R_0\). The restrictions of the ten
+physical evaluations \(\phi_j\) to \(R_0\) are points \(u_j\)
+of \(R_0^*=\FF_2^3\), with \(u_j=0\) at the reference.
+For each product of two distinct coordinate linear forms the
+identity determines a common linear correction. Extending
+these three corrections and setting them to zero on \(R_0\)
+gives \(L:P_0\to R_0\) with \(L|_{R_0}=0\) such that
+\[
+        \phi_j(P)=(P+L(P))(u_j)\qquad(P\in P_0).
+\]
+The six-dimensional space \(P_0\) is identified injectively
+by these evaluations, so at least six distinct nonzero
+types occur. A change of reference translates all types
+by the type of the new reference, and a linear relabeling
+of \(u\) preserves both omitted code positions. Thus the
+types are determined up to affine equivalence by a
+multiset of ten points on seven or eight occupied types.
+
+For eight occupied types there is either one triple
+or two double points, giving two configurations. For seven
+occupied types there is a missing point and the excess
+multiplicities are \(3\), \(2+1\), or \(1+1+1\).
+The first two possibilities are each unique up to affine
+equivalence, by transitivity on distinct pairs or triples.
+In the last possibility the missing point and the three
+double points form either an affine plane or an affine
+basis. In each case their affine type determines a single
+orbit including the marked missing point. This gives six
+geometries in all.
+
+Choose a reference of type zero and one physical anchor label
+at each of six distinct nonzero types. Evaluation of \(P_0\)
+at the seven nonzero types gives the entire even-weight
+space of length seven: the values sum to zero and the
+evaluation has rank six. Hence evaluation at the six anchors
+is invertible. Use interpolation coordinates \(P+t\ell\) in
+which the nine physical values are \(P(u_j)\) at all nine
+nonreference labels, with the three coefficients of \(\ell\)
+added individually at the three remaining labels. This is
+a linear isomorphism to the physical bits. On \(P_0\) the
+actual codeword differs from \(P\) by the shear \(L(P)\),
+since \(I+L\) is its own inverse. All physical identifications
+to the actual code therefore have the form
+\[
+ Y(P+t\ell)=P+L(P)+S(\ell)+tU(\ell),
+\]
+where \(L|_{R_0}=0\), \(S:R_0\to P_0\) is arbitrary, and
+\(U\in\mathrm{GL}(R_0)\). This exhausts the possibilities
+because the map on \(C/P_0\) must be invertible and the
+three lifts of a quotient basis can differ by arbitrary
+elements of \(P_0\).
+
+\paragraph{Linear tests and integer rank.}
+For each geometry, enumerate the 168 choices of \(U\) and eight
+choices of \(\eta|_{R_0}\). Evaluate~\eqref{eq:nine-odd-tensor}
+on the three radical basis elements paired with all unordered
+pairs of interpolation basis elements, allowing repeats. For fixed
+\(U\) and \(\eta|_{R_0}\) these 135 equations are affine linear
+in the nine entries of \(L\) and eighteen entries of \(S\).
+Their quadratic terms in \(B\) vanish on \(P_0\times P_0\).
+In \(T\), any term with two correction factors and one radical
+factor is independent of \(t\) and sums to zero. The terms
+involving \(\eta\) of a nonradical element are multiplied
+by zero. The physical products in the interpolation coordinates
+are fixed by the nine bit evaluations.
+
+Only the geometry with multiplicities \((4,1,1,1,1,1,1)\)
+survives this test. There are 168 consistent pairs
+\((U,\eta|_{R_0})\), each giving a solution space of dimension
+nine, for 86,016 solutions. For each solution the distinct
+triples of the six other basis elements give a linear
+system on the other six values of \(\eta\).
+After this test there are 9,216 distinct maps \(Y\).
+For each map and each row, take all weight-four codewords
+having a one in that row. Each is a forced real hit, so the
+integer matrix of their ten physical sign characters must
+annihilate the nonzero augmented normal of that row.
+The replay \path{verification/dimension9/odd/replay.sh}
+regenerates the six geometries and performs the cubic
+and rank tests. In every surviving map at least one row
+matrix has a nonzero order-ten minor modulo three. This is
+a nonzero integer minor, contradicting the required real
+kernel. Thus \(b=0\) is impossible.
+
+\subsection{Two even denominators}\label{sec:nine-common-two-even}
+
+We first give the argument needed for the same-mask branch in other
+dimensions as well. Write \(G\) for the odd-row eligibility map and
+\(p=\sum_jG_j=L_1+L_2\), by~\eqref{eq:pair}. In dimension \(n\), the
+image \(C\) is an \([n+3,n,\ge2]\) code since every nonzero input
+must hit at least two odd rows. Its check columns are nonzero
+vectors in \(\FF_2^3\). Write \(E_A\) for its words of even weight
+supported on one class \(A\) of equal columns. Every weight-two word
+forces its two odd rows and both even rows to hit. Thus both even
+masks vanish on each \(E_A\) and depend only on the parities of the
+column classes.
+
+\begin{lemma}\label{lem:common-two-even}
+Let \(n\ge6\), and suppose \(n+5\) maximal noncut planes give a
+four-cover with exactly two even primitive denominators. Their two
+odd-support forms are distinct.
+\end{lemma}
+
+\begin{proof}
+Suppose both forms equal \(L\). Then \(p=0\), so the check row space
+contains the all-ones vector. Its nonzero columns belong to four
+possible classes on an affine plane avoiding zero. If at most three
+classes occurred, their types would be independent and the code would
+be spanned by the same-class pairs. This would give \(L=0\). Hence
+all four occur. Their sole relation uses all four, so the four class
+parities in a codeword are equal. Their common parity is \(L\), since
+\(L\) is nonzero and vanishes on each \(E_A\). In particular the sum of
+the good-row masks in any one class equals \(L\).
+
+Fix a physical reference label, let \(x_s\) denote its induced Boolean
+coordinate functions, including the zero function, and define
+\(B_\lambda(u,v)=\sum_{s\in\operatorname{supp}\lambda}x_s(u)x_s(v)\)
+with support on physical labels. Use inverse images under \(G\) to
+regard words as physical inputs. If \(u,v\) are distinct weight-two
+basis vectors of \(E_A\) through the same coordinate, then \(u,v,u+v\)
+all hit each even row of denominator \(d\). The identity
+\(x_s(u)+x_s(v)-x_s(u+v)=2x_s(u)x_s(v)\) therefore gives
+\(B_L(u,v)=d/2\bmod2\). The pairings of two basis vectors in
+\(E_A\) consequently equal the ordinary word dot product multiplied by
+\(d/2\bmod2\), including the diagonal. For distinct classes \(A,B\),
+let the two weight-two vectors lie in \(E_A,E_B\). Choose a word \(w\)
+with one position in each of the four classes, using the common
+basis positions in \(A,B\). The four words \(w,w+u,w+v,w+u+v\)
+have weight four and \(L=1\), so all their eligible good rows hit.
+In particular the selected row in either of the other classes hits
+all four. Take a second difference of its actual Boolean equations
+and divide by two modulo two to get \(B_{G_i}(u,v)=0\). Summing over
+that class gives \(B_L(u,v)=0\). Thus on \(\ker L=\bigoplus_AE_A\),
+\(B_L\) equals \(d/2\bmod2\) times the ordinary word dot product.
+Its rank is \(\lvert\operatorname{supp}L\rvert-2>0\): choosing a
+reference in the support leaves the even code on an odd number of
+active bits and unrestricted inactive bits. Hence each \(d\equiv2\pmod4\).
+
+If one class \(B\) has three positions \(b_0,b_1,b_2\) and another
+class \(A\) has two positions, choose \(w\) to have exactly those two
+positions in \(A\) and set \(u=e_{b_0}+e_{b_1}\),
+\(v=e_{b_0}+e_{b_2}\). The words \(w,w+u,w+v,w+u+v\) have weights
+\(2,4,4,4\). The weight-four words in \(\ker L\) cannot hit an even
+row. Indeed on \(\ker L\) the function \(b\cdot x/2\bmod2\) has the
+same polarization as \(\binom{|Gx|}{2}\bmod2\) by the preceding
+calculation. Both functions vanish at the origin and equal one on
+all same-class weight-two words, which span \(\ker L\). They are equal,
+and at weight four their value is zero, whereas \(d/2\) is odd.
+The row of either position of \(w\) thus hits all four words. Vary
+the pair in \(A\) so that every position appears in some \(w\).
+Summing the resulting zero pairings over class \(A\) gives
+\(B_L(u,v)=0\), contradicting \(u\cdot v=1\).
+
+Since \(n+3\ge9\), there is a class of size at least three. We have
+shown that there are three singleton classes and one class of size
+\(n\). Parameterize \(C\) by its \(n\) positions in that class, so
+the three singleton positions equal the weight parity. For each unit
+word in the parameter cube all three singleton good rows must hit.
+Let \(X_{sj}=(-1)^{x_s(e_j)}\) for the \(n+1\) physical labels \(s\)
+and \(n\) parameter units \(e_j\). This matrix has real rank \(n\).
+Multiply each row by its first entry, subtract the first column
+from every other column and divide those differences by \(-2\).
+The difference columns are the physical binary evaluations of the
+independent vectors \(e_j+e_1\). With the first constant column they
+have binary rank \(n\), as the reference row supplies the constant
+pivot. Thus the three singleton normals are in a common real line
+\(\ker X^{\mathsf T}\), and normalized to coefficient sum two they
+coincide, with coefficient vector \(a\). A three-position word has
+both bad masks one. Its only eligible good rows are the three chosen
+positions and the singleton rows, so the common singleton plane must
+hit. Hence \(\sum_s a_s X_{si}X_{sj}X_{sk}=0\) for three distinct
+positions. For repeated positions this follows from the unit-word
+equations. For fixed \(i\), the \(n\) independent columns of \(X\)
+are therefore totally isotropic for the real diagonal form with
+diagonal \((a_sX_{si})_s\). If \(a\) has \(t\) nonzero entries, the
+dimension of such a subspace is at most \(n+1-t+\lfloor t/2\rfloor\):
+quotient by the radical and project onto a smaller inertia subspace.
+This forces \(t\le2\), whereas the singleton's mask \(L\) has at
+least four labels in its support.
+\end{proof}
+
+\paragraph{The restricted forms for distinct masks.}
+Write \(U_i(z)=b_i\cdot z\) for the two primitive even-row numerators,
+and let \(J\) be the product of the normalized odd factors with
+the weight \(R\) from~\eqref{eq:jet}. We work over
+\(\mathbb D=\ZZ_{(2)}\). The degree-one and degree-two parts satisfy
+\(\overline{J_1}=p\) and
+\(\overline{J_2}=p^2+e_2(G)\), where \(e_2(G)=\sum_{r<s}G_rG_s\).
+Use an odd pivot to impose \(U_1=0\) over \(\mathbb D\).
+The quadratic lift \(U_1^{[2]}\) is then even because its reduction
+is \(L_1^2\). On this pivot the cubic identity modulo four is
+\[
+ U_2U_1^{[2]}-d_1U_2J_2-d_1U_2^{[2]}J_1=0\pmod4 .
+\]
+Terms with \(U_1\) vanish and those with \(d_1d_2\), with
+\(d_2U_1^{[2]}\), or with twice an even denominator are divisible
+by four. Divide by two and reduce. Since \(\bar U_2=p\ne0\) on
+the pivot, the reduced polynomial ring allows cancellation of \(p\),
+giving \(\overline{U_1^{[2]}/2}=\overline{d_1/2}\,e_2(G)\).
+The reduced \(e_2(G)\) polarizes to \(Gx\cdot Gy+p(x)p(y)\).
+By Lemma~\ref{lem:physical-polar}, the left form has rank
+\(\lvert T_i\rvert-2>0\), where \(T_i\) is the augmented odd
+support of row \(i\). This forces \(\overline{d_i/2}=1\) for
+both rows. Consequently \(d_i\equiv2\pmod4\) and
+\begin{equation}\label{eq:nine-polar-two}
+ B_i(x,y)=Gx\cdot Gy+p(x)p(y)\qquad(x,y\in\ker L_i).
+\end{equation}
+For an input \(x\in\ker L_i\), take its Boolean representative
+and correct the pivot to impose \(U_i=0\) exactly. The even correction
+preserves its square modulo four, so the same calculation gives
+\[
+ \frac{b_i\cdot x}{2}\equiv\binom{\lvert Gx\rvert}{2}\pmod2.
+\]
+At weight four neither even row can hit, since the eligible ones
+have \(\binom42=0\bmod2\). Thus the four selected odd rows are
+forced. At weights two and three the eligible rows are exactly
+four in total, so each is forced to hit.
+
+On \(E=\ker L_1\cap\ker L_2\), the forms \(B_i\) agree. Therefore
+the physical dot product on the symmetric difference
+\(\Delta=T_1\mathbin{\triangle}T_2\) vanishes when restricted to
+\(E\). On \(\ker p\) that form has rank \(\lvert\Delta\rvert-2\),
+by the even-parity calculation in Lemma~\ref{lem:physical-polar}.
+Restricting to a hyperplane decreases rank by at most two. If
+\(\lvert\Delta\rvert=4\), the restriction can vanish only when
+\(E\) contains the radical of the rank-two form on \(\ker p\).
+Choose the reference in \(\Delta\). Then the independent coordinate
+directions outside \(\Delta\) belong to that radical, so both
+\(L_i\) vanish in each of those directions. The supports would be
+disjoint subsets of \(\Delta\), each with at least four labels.
+Hence \(\lvert\Delta\rvert=2\). With one endpoint as the reference,
+the other endpoint has physical character \(p\). In particular no
+odd-row form can equal \(p\), because such a row is contained in
+the cut separating the two endpoints.
+
+\paragraph{Code models and the common section.}
+Enumerate the twelve positions of the odd code by their seven
+check-column multiplicities modulo \(\mathrm{GL}(3,2)\). Require
+check rank three and every odd coordinate functional to be nonzero.
+The weight-two words show that each even form is represented by
+a type-constant vector. Enumerate its restrictions to the code,
+with both forms nonzero and \(L_2=p+L_1\). Quotient by the
+stabilizer of the multiplicities and interchange of the even rows.
+Lemma~\ref{lem:common-two-even} allows the restriction \(p\ne0\).
+The result is 180 models.
+
+Let \(B\) be the common restriction to \(E\) and choose
+\(z_i\in\ker L_i\) with \(p(z_i)=1\). Then \(\dim E=7\) and these
+two vectors extend a basis of \(E\) to a basis of the input space.
+Let \(F_i=B_i(\,\cdot\,,z_i)|_E\). If \(Q=T_1\cap T_2\) and
+\(q=\lvert Q\rvert\), then
+\[
+ \lvert T_i\rvert=2+\rk B_i,\qquad
+ q=\frac{\lvert T_1\rvert+\lvert T_2\rvert}{2}-1,\qquad
+ \bigl|\lvert T_1\rvert-\lvert T_2\rvert\bigr|\le2 .
+\]
+The matrix \(I+\mathbf1\mathbf1^{\mathsf T}\) of the alternating
+form \(u\cdot v+\operatorname{par}(u)\operatorname{par}(v)\)
+on all twelve code positions squares to \(I\).
+The restriction to the eight-dimensional image of \(\ker L_i\)
+has rank at least \(12-2\cdot4=4\), so \(\lvert T_i\rvert\ge6\).
+The ten-label budget now implies \(5\le q\le8\).
+
+The nonreference physical characters are a basis containing \(p\).
+Modulo \(p\), the sum of the characters in \(Q\) equals \(L_1\).
+Consequently the restrictions \(\psi_j\) of the \(q\) common
+characters to \(E\) have exactly one relation, their sum zero.
+The image of \(E\) under these evaluations is the full even-weight
+space of length \(q\), and \(B=\sum_j\psi_j\otimes\psi_j\).
+Thus \(\rk B=q-2+(q\bmod2)\). The support sizes, this rank and the
+test excluding \(p\) among the odd forms leave 88 models. There
+are \(5,25,58\) models with \(q=6,7,8\), respectively.
+
+\paragraph{Recovering and completing the physical basis.}
+On \(I=\operatorname{im}(B:E\to E^*)\) the inverse symplectic form
+is \([Bx,By]=B(x,y)\). For odd \(q\), each \(\psi_j\) is in \(I\)
+and is represented in the even-weight space by \(\mathbf1+e_j\).
+These representatives give pairwise inverse product one. For
+even \(q\), an anchor \(t=\psi_0\) is outside \(I\), since a preimage
+of \(\mathbf1\) under the evaluations is in the radical of \(B\)
+and evaluates to one under \(t\). Each other \(\psi_j+t\) is
+represented by \(e_j+e_0\), and the differences have pairwise inverse
+product one. Enumerate the corresponding \(q\)- or \((q-1)\)-cliques
+in \(I\), using all anchor choices outside \(I\) in the even case.
+The Gram matrix of a clique of odd size \(m\) has rank \(m-1\).
+Here \(m-1=\dim I\), so the sole relation on the clique is its sum.
+This yields the required single relation on the \(\psi_j\) in
+either case. Sort and deduplicate the resulting sets of evaluations.
+
+For each such set, the lift bits \(c_{ij}\) of a physical character
+in the \(z_i\) direction satisfy
+\[
+ \sum_{j\in Q}c_{ij}\psi_j=F_i \qquad(i=1,2).
+\]
+The endpoint characters \(0,p\) evaluate to zero on \(E\) and
+contribute nothing to either equation. Each equation has either
+no solution or two solutions differing by the all-one vector.
+Form every simultaneous lift. The sum of the lifted common
+characters must be \(L_1\) or \(L_2\). This determines which
+support contains the endpoint with character \(p\), and the
+support sizes determine the placement of the reference endpoint
+by even parity. Check the two sizes and extend \(p\) and the
+lifted characters to a basis by adjoining any \(8-q\) independent
+characters, testing all choices. Reject any pair of physical
+characters with difference one of the fourteen row forms,
+by the two-label exclusion in Section~\ref{sec:reductions}.
+
+In each row \(r\), let \(H_r\) consist of its forced hits of
+weights two, three and four, as above. Once its form is spanned
+by the chosen characters, its augmented odd support \(T_r\) is
+the unique even subset of them and the reference with that sum.
+Normalize an odd denominator to one modulo four. A necessary
+condition on \(H_r\) is that
+\[
+ x\longmapsto
+ \left\lfloor\frac{\sum_{s\in T_r}x_s}{2}\right\rfloor+
+ \mathbf1_{\{d_r\ \mathrm{even}\}}\pmod2
+\]
+be the restriction of a binary linear form. Indeed, after writing
+each primitive numerator as its residue in \(\{0,1\}\) plus
+twice an integer, the condition is exactly the contribution of
+the even parts required by the equation modulo four.
+The replay \path{verification/dimension9/two/replay.sh} generates
+141,392 section frames, 549,248 lifts satisfying the support
+conditions, and 2,304 partial bases satisfying the available row
+tests. None extends to a full basis satisfying all row tests.
+This excludes two even denominators.
+
+\input{dimension9-capacity}
+\input{dimension9-exact-two}
+\input{dimension9-higher}

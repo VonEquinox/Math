@@ -1,0 +1,753 @@
+\subsection{Local arithmetic of the cubic identity}\label{sec:local-arithmetic}
+
+Write \(\mathbb D=\ZZ_{(2)}=\{s/t:s,t\in\ZZ,\ t\text{ odd}\}\),
+and put \(e_i=\nu_2(d_i)\). We use normalized linear forms
+\(a_i(z)=b_i\cdot z/d_i\). A form with \(e_i=0\) is
+\emph{integral} in this section. When \(e_i>0\), the form
+\(U_i=2^{e_i}a_i\) is primitive over \(\mathbb D\) and has
+nonzero binary reduction \(L_i\). For any form \(A\), write
+\(A^{[j]}(z)=A(z_1^j,\ldots,z_n^j)\). Let
+\(J(z)=R(z)\prod_{e_i=0}(1-a_i(s(z)))\), and let \(J_j\)
+be its degree-\(j\) part. The sums below are over the
+positive-height forms, and \(E_j\) denotes their \(j\)-th
+elementary symmetric polynomial. Expansion of~\eqref{eq:jet}
+using \(s(z)=z+z^2+2z^3+\cdots\) gives
+\begin{equation}\label{eq:bad-jet}
+0=J_3-J_2 E_1+J_1\left(E_2-\sum_i a_i^{[2]}\right)
+     -E_3+\sum_{i\ne j}a_i a_j^{[2]}-2\sum_i a_i^{[3]}.
+\end{equation}
+Here \(J_j\) is integral and \(J_1=2\sum_j z_j-\sum_{e_i=0}a_i\).
+The valuation of a polynomial is the least valuation of a
+coefficient. It is additive on products because the residue
+polynomial ring over \(\FF_2\) has no zero divisors.
+
+\begin{lemma}\label{lem:physical-polar}
+On the exact hyperplane \(U=0\) of a primitive positive-height
+form, \(U^{[2]}\) has valuation \(1\). Its half reduces to a
+quadratic form with polarization
+\(B_L(x,y)=\sum_p L_p x_p y_p\) on \(\ker L\), of rank
+\(\lvert\operatorname{supp}L\rvert-2\) in the augmented chart.
+If the height is at least two, the quadratic cannot be expressed
+in two linear forms over \(\FF_2\).
+\end{lemma}
+
+\begin{proof}
+Eliminate an odd pivot of \(U\) over \(\mathbb D\). In the
+residue field \(U^{[2]}\) is a square and vanishes after the
+substitution. For a Boolean representative \(x\in\ker L\),
+correct the pivot by \(-U(x)/U_p\). This correction is even,
+so the value of \(U^{[2]}/2\) on that representative reduces
+to \(U(x)/2\bmod 2\). The formula for Boolean addition gives
+the stated polarization. On the even-parity subspace inside
+the support of \(L\) the ordinary dot product has radical
+spanned by the constant vector, and all coordinates outside
+the support lie in the radical. Passing to the augmented
+quotient gives the same rank. Maximality gives support size
+at least four, so the polarization is nonzero.
+
+If the quadratic used at most two linear forms, its nonzero
+polarization would have rank two and its value would vanish
+on the radical. Thus the support would have size four and
+every outside coefficient of \(U\) would be zero modulo four,
+by testing the single-label cuts outside the support.
+At height at least two the four odd coefficients sum to zero
+modulo four. If their residues have two signs of each kind,
+every hit satisfies the homogeneous equation given by the
+signed sum of the four coordinates. This follows because the
+integer signed sum belongs to \([-2,2]\) and is zero modulo
+four. If the four residues have a single sign, a hit selects
+all four labels or none, which forces a homogeneous equality
+between two coordinates. Either equation gives a nonzero
+homogeneous relation in a chart and contradicts a spanning
+trace.
+\end{proof}
+
+\begin{lemma}\label{lem:top-height}
+If \(h\) forms attain the maximum positive height, with
+\(3\le h\le8\), their binary image is self-orthogonal.
+For \(h\le6\) the nonzero forms occur in equal pairs.
+In particular, \(h=3,5\) is impossible.
+\end{lemma}
+
+\begin{proof}
+The top term of~\eqref{eq:bad-jet} gives
+\(E_3(L_1,\ldots,L_h)=0\). On a Boolean cut selecting \(q\) odd residues, specialize the formal
+variables on the cut to one variable \(z\) and the others to zero. Put
+\(c_i=2^e a_i(x)\), where \(e\) is the maximum height and \(x\) represents
+the cut. All \(c_i\) are integral. In the cubic equation multiplied by
+\(2^{3e}\), the coefficients of \(1\) and \(E_1(c)\) are divisible by four.
+The coefficient of \(E_2(c)\) is \(2^e(2|\operatorname{supp}x|+2)\),
+also divisible by four. Thus \(E_3(c)=0\bmod4\). Reducing modulo two
+gives \(\binom q3=0\bmod2\). If \(q=5\), write the five odd \(c_i\) as
+\(1+2u_i\). Their three-factor contribution is
+\(\binom53+2\binom42\sum_i u_i\equiv2\bmod4\).
+Triples with two odd \(c_i\) contribute a multiple of
+\(2\binom52=20\) modulo four, and the other triples vanish modulo
+four. This excludes \(q=5\).
+
+Every odd binary word therefore has weight one. If there is
+an odd word, the odd words span the image, because every even
+word is the sum of two odd words. Three different unit words
+would give a forbidden weight-three word. At most two
+coordinates could be active, whereas every \(L_i\) is nonzero.
+So the image is even. Newton's identity on an even image gives
+\(E_3=\sum_iL_i^3\). In any binary parameter basis, the
+coefficients of \(z_j^3\) and \(z_j^2z_k\) are the self and
+mutual inner products of generating rows. Hence the image
+is self-orthogonal. For \(h\le6\) its dimension is at most
+three. In dimensions one and two the outer squares
+\(v v^{\mathsf T}\) of distinct nonzero column types are
+independent. In dimension three their only relation uses all
+seven types: the three off-diagonal entries first identify
+the coefficients of types \(110,101,011,111\), then the three
+diagonal entries identify the remaining coefficients. At
+least one type is absent since \(h\le6\). Self-orthogonality
+therefore makes every column multiplicity even.
+\end{proof}
+
+We will use two elementary facts about the binary image \(C\)
+of the eligibility map \(G=(\bar a_i)_{e_i=0}\). Write \(K=\ker G\)
+and use a fixed reference chart so that \(K\) acts by Boolean addition.
+For a subspace \(T\) of the physical cube, group the physical labels
+by the restriction of their coordinate characters to \(T\), including
+the reference label in the trivial block. If a normalized plane hits
+all of \(T\setminus\{0\}\), its signed mass is \(2\) at \(0\) and
+zero elsewhere on \(T\). Fourier inversion gives mass
+\(2^{1-\dim T}\) on every character block, so each block is nonempty.
+If a plane hits an entire fiber \(x+T\), Fourier inversion instead
+gives signed mass zero on every block, with the sign on label \(j\)
+given by \((-1)^{x_j}\). After clearing the denominator, the sum
+of its primitive coefficients on every block is even.
+In particular, if each odd row hits some entire \(K\)-fiber,
+each single-block cut lies in \(K\). Then \(K\) consists of all
+cuts obtained as unions of the nonempty blocks. There are
+\(\dim K+1\) such blocks.
+
+For a binary subspace of codimension \(r\), a representative
+of any syndrome can be written with at most \(r\) coordinates,
+by using a basis of parity-check columns. If a syndrome has
+minimum weight \(r\), it is the sum of all \(r\) columns of such
+a basis and every column is zero or one of these basis columns.
+A column with \(s\ge2\) basis entries could otherwise replace
+those \(s\) entries and shorten the representative. Thus the
+nonzero-column groups are nonempty, and the extremal syndrome
+requires odd parity in every group.
+
+\subsection{Excluding four even denominators}\label{sec:four-even}
+
+\begin{theorem}\label{thm:four-even}
+For \(n\ge6\), an almost four-cover by \(n+5\) maximal traces
+cannot have exactly four even denominators.
+\end{theorem}
+
+\begin{proof}
+Every nonzero point of \(K\) hits all four even planes, so
+all their masks vanish on \(K\). The four rows have mass
+\(2^{1-\dim K}\) on every \(K\) character block.
+
+Sort the positive heights in descending order. If the third is
+strictly greater than the fourth, the three top factors yield
+a unique lowest-valuation term in~\eqref{eq:bad-jet}. A unique
+highest factor and three equal lower ones would force the
+second elementary symmetric polynomial of the three nonzero
+lower masks to vanish. Their binary image would then contain
+only weights zero and one, inconsistent with its full support.
+Thus the heights are all equal, or are \(a,b,f,f\) with
+\(a,b>f\ge1\).
+
+In the mixed case let \(U,V,W,Z\) be the scaled primitives,
+in order. Their lowest-valuation cubic terms show that
+\(\bar W=\bar Z=K_0\). Put \(F=2^{-a}U+2^{-b}V\),
+\(H=2^{-f}(W+Z)\), and \(\sigma=a+b-2f\).
+Pairing the factors in the cubic gives
+\begin{equation}\label{eq:four-pairs}
+UV(J_1-H)+U^{[2]}V+UV^{[2]}+
+2^\sigma\bigl(WZ(J_1-F)+W^{[2]}Z+WZ^{[2]}\bigr)+E=0,
+\end{equation}
+with \(E\in4\mathbb D[z]\). In fact \(F\) has height at most
+\(\max(a,b)\), \(H\) at most \(f-1\), and the omitted terms
+come from \(2^{a+b}[J(1-F(s))(1-H(s))]_3\).
+If the two high masks differ, choose \(U\) with reduction
+different from both \(\bar V\) and \(K_0\). On the exact
+hyperplane \(U=0\), cancel the primitive factor \(V\)
+coefficientwise in valuation to obtain
+\(\nu_2(U^{[2]}-2^{a-2f}WZ)\ge2\).
+The first term has valuation one by Lemma~\ref{lem:physical-polar}
+and the second has valuation \(a-2f\). Equality of those
+valuations would equate the nonzero polarization with that of
+the square \(K_0^2\). Hence the high masks agree.
+In the equal-height case Lemma~\ref{lem:top-height} supplies two
+pairs. We have proved that the masks are all equal or there are
+two distinct masks, each repeated twice.
+
+Suppose the pair masks differ, denoted \(A,K_0\), with \(K_0\)
+the lower pair when the heights are unequal. The image \(C\)
+has codimension \(1+\dim K\) in the good position space, and
+the subcode \(C_0=C\cap\ker A\cap\ker K_0\) has codimension
+\(3+\dim K\). All syndromes of statuses \((1,0),(0,1),(1,1)\)
+have minimum weight at least \(2,2,4\), respectively. If
+\(\dim K=0\), this contradicts the distance-four syndrome
+bound in codimension three. The same argument for a common
+mask uses codimension two.
+
+If the least height is one, the block masses give
+\(\dim K\le2\). With a common mask the deep distance four
+forces \(\dim K=2\), and the common mask on a single block
+is odd precisely on height-one planes. Consequently all four
+heights are one. The single-block cuts have the same good word
+\(y_*\), since the union of any two blocks is a nonzero kernel
+cut. Its mask is one. Write \(J_*=\operatorname{supp} y_*\).
+A weight-four deep word must hit all four of its good planes
+on its whole fiber, so its support misses \(J_*\) by block
+inversion. But the syndrome of \(y_*\) can be expressed
+by at most four basis columns from within \(J_*\). This
+gives the forbidden weight-four word.
+
+Still assuming least height one, consider distinct masks.
+For \(\dim K=1\) the deep syndrome is extremal in codimension
+four. Its four groups split into two groups for the
+\((1,0)\) syndrome and two for \((0,1)\), since the two patterns
+are complementary and each has minimum weight at least two.
+Name the mask of a height-one row \(A\). Define \(\Pi\lambda\)
+by restricting a mask \(\lambda\) to the physical block of the
+nonzero kernel cut. Each mask has even support in that block,
+so the resulting form is well defined on \(C\). If a row is
+mandatory on an entire fiber, \(\Pi\lambda\) takes there the
+value of half its primitive coefficient sum in that block,
+reduced modulo two. In particular for the chosen height-one
+row this value is one. Choose two words \(u,v\) with one
+position per required group for \((1,0),(0,1)\) respectively.
+All eligible rows hit throughout the fibers of \(u,v,u+v\).
+For any good position \(i\) in a group of \(u\), choose the
+word \(u\) using it. The comparisons at \(u,u+v\) give
+\(\Pi\lambda_i(v)=0\). Summing over that group gives
+\(\Pi A(v)=0\), although the height-one row is mandatory
+there, a contradiction.
+
+For \(\dim K=2\), the single-block word \(y_*\) has its mask
+equal to one on a pair exactly when that pair has height one.
+Every tight word of the three nonzero syndromes has its good
+positions outside \(J_*\), and a height-one row cannot be
+mandatory on the whole fiber, by block inversion.
+If all heights are one, \(y_*\) has syndrome \((1,1)\).
+Extend a basis from the columns in \(J_*\) to a five-column
+basis. The representation of \((1,1)\) then has weight five,
+because weight four would meet \(J_*\). The two other syndromes
+are complementary in this basis and each has weight at least
+three, since at weight two a height-one row would be mandatory.
+This contradicts the total weight five. If only the lower pair
+has height one, \(y_*\) has syndrome \((0,1)\). Its representation
+in the same type of basis, entirely inside \(J_*\), has weight
+at least three. Hence the basis representation of \((1,1)\)
+must again have weight five, since any four positions would
+meet \(J_*\). The complementary syndrome \((1,0)\) has weight
+at least three because a height-one row would be mandatory
+at weight two, giving the same contradiction.
+
+It remains to consider heights at least two. First suppose the
+masks are distinct. We claim that \(H\) is integral and
+\begin{equation}\label{eq:four-pair-mod4}
+ H\equiv J_1-2\Gamma\pmod4,\qquad
+ \Gamma\in\{A,A+K_0\}.
+\end{equation}
+For equal heights use~\eqref{eq:four-pairs} with \(\sigma=0\).
+For unequal heights put \(F'=2^\sigma F\). If \(H\) or \(F'\)
+had negative valuation, their lowest terms in that identity
+would require \(A^2h+K_0^2f'=0\) with nonzero linear
+forms \(h,f'\) (or a single nonzero summand). Distinct
+linear forms are coprime, making this impossible. In the
+equal-height case reduction modulo two then forces
+\(H\equiv F\equiv J_1\bmod2\). Since \(U+V,W+Z\)
+are divisible by four, divide the equation by two and reduce
+again, obtaining
+\[
+ A^2\big((J_1-H)/2+A\big)+K_0^2\big((J_1-F)/2+K_0\big)=0
+\]
+over \(\FF_2\). Coprimality yields~\eqref{eq:four-pair-mod4}.
+In the unequal case reduction modulo two forces
+\(J_1-H\) and \(F'\) even. With \(M=(U+V)/2\bmod2\) and
+\(T=F'/2\bmod2\), the mod-four equation divided by two is
+\[
+ A^2\big((J_1-H)/2+A+M\big)+AM^2+K_0^2T=0
+\]
+over \(\FF_2\). Reducing modulo \(A\) gives \(T=0\) or \(A\).
+If \(T=0\), then \(M=0\) or \(A\) and \((J_1-H)/2=A\).
+If \(T=A\), quotient and reduce again modulo \(A\) to get
+\(M=K_0\) or \(A+K_0\), giving \((J_1-H)/2=A+K_0\).
+This proves the claim without requiring the two higher heights
+to be equal.
+
+For every nonzero \(u\in K\), equation~\eqref{eq:four-pair-mod4}
+gives \(J_1(u)=2\bmod4\), since \(H(u)=2\) and \(\Gamma(u)=0\).
+The identity
+\[
+ J_1(x+u)-J_1(x)=J_1(u)-2\sum_p (J_1)_p x_pu_p
+\]
+uses Boolean addition on the left. It gives
+\(B_{\bar J_1}(u,v)=1\) for distinct nonzero \(u,v\in K\).
+Bilinearity therefore forces \(\dim K\le2\).
+If the lower pair hits a whole fiber, then \(J_1\) is constant
+modulo four on it. At dimension two this would require the
+linear map \(u\mapsto B_{\bar J_1}(x,u)\) to equal one on
+all three nonzero \(u\in K\), which is impossible. At dimension
+one the requirement is \(\Pi\bar J_1(y)=1\) for that fiber.
+
+At dimension one there are the same four deep groups as above.
+For a weight-two word \(y\) of syndrome \((1,0)\), the lower
+pair is mandatory and \(\Pi\bar J_1(y)=1\).
+For each free coordinate \(i\) (a zero check column) its
+good plane is mandatory on \(e_i\) and \(e_i+y\). Indeed the
+lower pair can give at most one hit because \(H\equiv J_1\)
+is odd on these words, and the higher pair can give at most
+two hits on \(e_i\) and none on \(e_i+y\).
+The block comparison then yields \(\Pi\lambda_i(y)=0\).
+The sum of the free masks is \(\bar J_1\), since the four
+group sums are \(A,A,K_0,K_0\). This contradicts
+\(\Pi\bar J_1(y)=1\).
+
+At dimension two, \(y_*\) is in \(C_0\), and
+\(\bar J_1(y_*)=1\) since \(H=1\) on any single block.
+Thus \(J_*\) has odd size and its check columns sum to zero.
+None is the zero column, since its good plane would be
+mandatory on its singleton fiber by the same odd-sum argument.
+Use a five-column basis, placing first a basis of the columns
+in \(J_*\), of some size \(j\). At least one additional
+column \(t\) from \(J_*\) has positive even weight in this
+basis: otherwise an odd number of columns of odd weight
+could not sum to zero. Thus \(2\le j\le5\) and \(t\) is
+supported in the first \(j\) coordinates.
+For syndromes \(U,V,U+V\) of \((1,0),(0,1),(1,1)\)
+the lower bounds on weight are \(3,2,4\). The first bound
+uses the impossibility of the lower pair hitting a whole fiber
+at dimension two. At weight three the lower pair has at most
+one hit by parity, so all three good positions are mandatory.
+The other two lower bounds likewise make all good positions
+mandatory at equality, so each minimal representation
+must avoid \(J_*\). Enumerate \(j=2,\ldots,5\), positive even
+\(t<2^j\), and distinct nonzero five-bit \(U,V\).
+For \(S=U,V,U+V\) of respective target bound \(d=3,2,4\),
+require \(|S|\ge d\), reject equality if \(S\) meets the
+first \(j\) coordinates, and require \(1+|S+t|>d\) for
+the representation using the extra marked column \(t\).
+No triple survives, as checked by
+\path{verification/universal/verify_four_five_bit.py}.
+This finishes the distinct-mask case.
+
+Now all four forms have the common mask \(L\), with heights
+at least two. The distance-four requirement on \(L=1\)
+gives \(k=\dim K\ge2\). To show \(k\le2\), specialize the
+cubic to a single block, identifying its variables with
+one indeterminate \(z\) and setting the others to zero.
+Its four normalized even coefficients are all \(2^{1-k}\).
+If \(t=k-1\ge2\), the three-factor coefficient of
+\((1-s(z)/2^t)^4\) has valuation \(2-3t\), strictly below
+all terms from at most two factors (valuation at least
+\(1-2t\)). This contradicts the integral multiplier \(J\).
+So \(k=2\). On the good code four nonempty groups have parity
+\(L\) and all other positions are free. Every transversal of
+the four groups is a tight deep word whose four good planes
+hit at every point in its kernel fiber.
+
+Let \(H_0=\ker L\) on physical cuts. For each bad row,
+\(q_i(x)=U_i(x)/2\bmod2\) on \(H_0\) has common polarization
+\(B_L\) and vanishes on \(K\). For any lift \(x\) of a
+free unit word, at least three bad rows hit at \(x\) and
+at \(x+u\) for each \(u\in K\). Hence the four \(q_i\) cannot
+change simultaneously, and \(B_L(x,u)=0\).
+For a lift \(x\) of a two-position word within one group,
+choose a different group and a good position \(i\) in it.
+There are two deep words containing \(i\) differing by
+the given two positions. That good row hits on both whole
+fibers. In each physical block its signed sums vanish on
+both fibers. Subtracting the two corresponding half-mass
+equations modulo two shows that the restriction of
+\(\lambda_i\) to that block vanishes on \(x\).
+Sum over the different group to replace \(\lambda_i\)
+by \(L\). Each \(u\in K\) is constant on each block, so
+\(B_L(x,u)=0\). Since \(K\), free units and the two-position
+words of each group generate \(H_0\), \(K\) lies in the
+radical of \(B_L|_{H_0}\).
+
+For the other generator pairs use the signed four-corner
+identity. For any good row \(g\), with
+\(S_g(x)=\sum_p g_p(-1)^{x_p}\), the difference at the
+rectangle \(x,x+u,x+v,x+u+v\) is
+\[
+ S_g(x)-S_g(x+u)-S_g(x+v)+S_g(x+u+v)
+   =4\sum_{p:u_p=v_p=1}g_p(-1)^{x_p}.
+\]
+If \(B_{\bar g}(u,v)=1\), the four corners cannot all hit.
+Choose a star basis of two-position words in each group.
+For two such words from different groups, take a transversal
+containing one end of each, and a fixed position \(i\) from
+a third group. All four corners are tight and hit \(i\),
+so \(B_{\lambda_i}(u,v)=0\). Summing over the third group
+gives \(B_L(u,v)=0\).
+For two basis words in the same group, take a transversal at
+their common star center. If \(B_L(u,v)=1\), choose in each
+of the other three groups a position with
+\(B_{\lambda_i}(u,v)=1\), possible since each group sums to
+\(L\). The three positions all hit at the initial and two singly
+shifted corners. They therefore all miss the fourth, which is
+a deep word of weight six, too few for a four-cover.
+For a two-position word and a free unit use a transversal
+at one end of the pair and choose the other three positions
+in the same way. Two corners are tight. Each of the other
+two is a deep word of weight five so allows at most one miss.
+Three required misses across these two corners are impossible.
+The pairing of a generator with itself is zero on \(H_0\).
+
+For two free units we first show that all four \(q_i\) vanish
+on every free unit fiber. If some \(q_i=1\) on this fiber,
+it is constant there by the radical result, so the other
+three bad rows hit on the entire fiber. In each of the four
+physical blocks the base point of the fiber divides the
+block into two parts. Block inversion and mass \(1/2\)
+give all eight parts mass \(1/4\) on each of those three
+rows. Let \(s\) be the fourth row's mass on one such part.
+Specializing the cubic to the part gives
+\[
+ \nu_2(E_3)\ge\min(0,\nu_2(E_1),\nu_2(E_2))
+\]
+for the elementary symmetric functions of \((1/4,1/4,1/4,s)\).
+Indeed the contribution of the integral good factors and the
+substitution \(s(z)\) make \(E_3\) an integral linear
+combination of \(1,E_1,E_2\). Put \(w=4s\). The three
+symmetric values are \((3+w)/4,(3+3w)/16,(1+3w)/64\).
+The inequality first rules out negative valuation of \(w\)
+and then even integral \(w\). For odd \(w\) it requires
+\(\nu_2(1+3w)\ge3\), giving \(w\equiv5\bmod8\).
+The lifted cut takes one part from each block, hence the
+fourth row has integral mass there, contradicting \(q_i=1\)
+at height at least two. Thus the \(q_i\) all vanish on free
+units. If two such units paired to one, all four \(q_i\)
+would be one at their sum, whose good weight is two.
+This completes the last generator pair. We have obtained
+\(B_L|_{H_0}=0\), in contradiction to its rank
+\(\lvert\operatorname{supp}L\rvert-2\ge2\).
+\end{proof}
+
+\subsection{Five even denominators and the height split}\label{sec:five-even}
+
+The first stage uses only the primitive binary masks. A product of
+three forms of strictly greatest total height cannot be canceled
+in~\eqref{eq:bad-jet}. If exactly two rows lie above the third
+height, the masks at the third height must sum to zero.
+If exactly one row is strictly higher than the next height and
+two or three rows attain that next height, the leading cubic would
+force their second elementary symmetric form to vanish. For two
+or three nonzero binary forms this would restrict the image to
+weights zero and one, inconsistent with full coordinate support.
+Lemma~\ref{lem:top-height} excludes five equal heights and exactly
+three top heights. The remaining sorted profiles are
+\begin{equation}\label{eq:five-height-profiles}
+ (e,e,e,e,d),\quad(e,f,f,f,f),\quad
+ (a,b,c,c,c),\quad(a,b,c,c,d),
+\end{equation}
+with \(e>d\), \(e>f\), \(a\ge b>c\), and \(c>d\)
+where appropriate. In the third profile there are two height
+classes when \(a=b\). Exactly two height-one rows would leave a
+unique leading triple, and five height-one rows would violate
+Lemma~\ref{lem:top-height}.
+
+\begin{theorem}\label{thm:five-even}
+For \(n\ge6\), an almost four-cover by \(n+5\) maximal traces
+cannot have exactly five even denominators.
+\end{theorem}
+
+\begin{proof}
+Table~\ref{tab:five-arithmetic} gives the order of the
+valuation calculations. The height of a form is the
+negative of its least coefficient valuation. Different
+exact forms with the same binary reduction can have different
+heights after restriction. Every pivot is an odd physical
+coefficient and every restriction is performed over \(\mathbb D\)
+before reduction. Lemma~\ref{lem:physical-polar} applies only to a
+primitive form of an original maximal trace.
+
+\begin{table}[htbp]\small
+\centering
+\caption{Order of the five-even denominator calculations.
+The branches start from~\eqref{eq:five-height-profiles}.}
+\label{tab:five-arithmetic}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.63\linewidth}@{}}
+\toprule
+Branch & Successive steps \\
+\midrule
+Four height-one rows &
+Common second-order polar form, dimension-two good kernel,
+then incompatibility between the block word and the tight
+transversals.\\
+Three height-one rows &
+The low masks sum to zero. Compare the top polar form with the
+low quadratic on an exact hyperplane. The higher masks agree.
+Remove the higher heights in order, ending with the block
+contradiction for \((2,2,1,1,1)\).\\
+Four equal top heights with \(d=1\) &
+For \(e\ge3\), use the same two-pivot calculations as in the
+lower branches. For \(e=2\), use the good-syndrome table for
+two masks and the parity of whole fibers for a common mask.\\
+\((e,f,f,f,f)\), \(f\ge2\) &
+One physical pivot, height bound for the four residuals, then
+the separate single-maximum and multiple-maximum cubic terms.\\
+\((a,b,c,c,c)\), \(c\ge2\) &
+Establish \(a=b\le2c\) and identify the three low masks.
+The long and short physical directions then isolate the nonzero
+polarization.\\
+\((a,b,c,c,d)\), \(d\ge1\) &
+Prove common higher masks and exclude \(a>b\). Then prove the
+four-label shape for the first split. Separate the mixed physical
+derivatives and eliminate the remaining terms on disjoint
+directions.\\
+\((e,e,e,e,d)\), \(d\ge2\), two top masks &
+Use two physical pivots and the two-pair precisions. The adjacent
+heights \(e=3,d=2\) use the separate kernel bound.\\
+\((e,e,e,e,d)\), \(d\ge2\), one top mask &
+First projective split, then four-label support, then
+\((e,e,e,e,e-1)\) with even \(e\ge4\). The final
+two-direction calculation is given below.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{five-one-top}
+\input{five-three-low}
+\input{five-three-halves}
+\input{five-two-top-masks}
+\input{five-mixed}
+\input{five-common-top}
+\input{five-quarters}
+
+\paragraph{End of the common top-mask case.}
+The preceding reductions in Table~\ref{tab:five-arithmetic}
+give \(e\ge4\) even and \(d=e-1\), and all five primitive masks
+equal a four-label \(A\). Take an odd pivot on \(A\) and
+write \(X=U/2^e\). A remaining row after that pivot gives
+\(Z=W/2^u\) with a two-label mask \(B\subset A\), so a second
+pivot in \(B\) permits the exact simultaneous restriction
+\(\pi:X=Z=0\). Let \(t=e-u\) and \(v=(e-2)/2\).
+The five physical rows have the form
+\(C_iX+K_iZ+R_i\), with \(R=(0,D,0,P,V)\),
+\(\bar C=(1,1,1,1,0)\), and \(\bar K=(0,0,1,1,0)\).
+The second directional coefficient gives exact
+\(D=bV+D_0,\ P=pV+P_0\) with odd \(b,p\). Here \(V\) has
+height \(v\), with primitive mask \(\lambda\). The leading
+residue of the long physical curvature restricts to
+\(\lambda^2\) on \(\ker A\cap\ker B\).
+We need two distinct labels outside \(A\) at which \(\lambda\)
+is odd. At a Boolean point of \(\ker A\cap\ker B\),
+the physical pivot calculation identifies \(\lambda(x)\)
+with \(U(x)/2\bmod2\). If there were no outside label with
+\(U_j/2\) odd, the four-label case of
+Lemma~\ref{lem:physical-polar} would contradict maximality.
+If there were exactly one such label \(j\), the sum of
+the four odd \(U_i\) would be \(2\bmod4\).
+Represent their odd residues by three \(+1\)'s and one
+\(-1\), after a common sign change if necessary.
+On any hit the selected sum of these four signed Boolean
+coordinates belongs to \(\{0,2\}\), since the number
+selected is even. Its congruence to \(2x_j\bmod4\)
+therefore makes it equal to \(2x_j\) over the reals.
+This is a homogeneous linear dependence on all hits in
+a chart with a reference label outside those five labels.
+Thus the two outside labels exist, and a reference may be
+chosen outside them and \(A\), as \(n+1\ge7\).
+
+Put \(E_C=E_2(C)\) and \(I=(\sum C)(\sum K)-\sum C_iK_i\).
+For \(t\ge2\) the preceding reduction gives
+\(C\equiv(1,1,1,1,2)\bmod4\). For \(t=1\) the two
+cross-pair ratios mod four differ across the four labels of
+\(A\), since their first projective split is modulo four.
+Choose the pivot with ratio one. The other two high
+ratios then equal one too, since within each pair they agree
+modulo four. The fifth slope remains \(2\bmod4\).
+The \(x^2y\) coefficient of the ordinary two-direction
+cubic gives \(\sum_i F_i K_i=0\bmod4\). Its physical
+square corrections vanish modulo four since \(u\ge2\).
+As \(F_i\equiv1\bmod4\) on the four high rows and
+\(F_5\equiv2\bmod4\), this gives \(\sum_i C_iK_i=0\bmod4\).
+Both slope sums are even, so \(4\mid I\).
+Also \(\nu_2(E_C)=1\).
+Subtract \(I/(2E_C)\) times the first derivative
+in the \(X\) direction from that in the \(Z\) direction.
+This cancels the full \(X^{[2]}\) term.
+
+For \(t\ge2\) the mixed curvature that remains at height
+\(v+t-2\) has residue \(\lambda(\zeta_j+\zeta_h)\) on the
+free coordinates, where \(j,h\) are the two eliminated
+physical labels and \(\zeta\in\pi\).
+The second-coefficient comparison gives
+\(\operatorname{ht}(D_0),\operatorname{ht}(P_0)
+\le\max(0,t-3)\) for \(t\ge2\), and both residues are
+\(\pi J_1\bmod2\) at \(t=2\). Indeed, the possibly
+largest mixed term in the short second coefficient is
+\[
+ 2I X(\zeta\odot w_Z)+4E_2(K)Z(\zeta\odot w_Z)
+     +2\sum_i(\textstyle\sum K-K_i)R_i(\zeta\odot w_Z).
+\]
+Here \(w_Z\) is the physical direction with \(Z(w_Z)=1\)
+and \(X(w_Z)=0\), with its coordinates divisible by
+\(2^u\). The first term has height at most \(t-3\)
+since \(4\mid I\), and the remaining two are even
+and integral. The square substitutions
+\(a_i(w_Z^{[2]})\) are even and integral since \(2u\ge e\)
+and \(U(w_Z/2^u)=0\).
+In the short first coefficient after removing the long
+curvature, the ordinary mixed products other than \(V^2\)
+therefore have height at most \(v+\max(0,t-3)\).
+At \(t=2\) the possible leading \(V\pi J_1\) contributions
+cancel separately in the long and short coefficients, using
+\(D_0+P_0\) and \(D_0+\pi J_1\), respectively, modulo two.
+The derivative of the short curvature is \(2\zeta_h\),
+so its product with a residual has height at most \(v-1\).
+The derivative of a good factor carries \(2^u\).
+If it multiplies the long curvature in a first coefficient,
+its additional row-sum factor \(\sum C\) is even, so the
+height is at most \(t-2\). If it multiplies two residuals,
+the height is at most \(2v-u<v\).
+The third power substitutions carry the same bound
+\(t-2\) or lower. Thus aside from the specified mixed
+product, any surviving terms at height \(v+t-2\) or
+higher are multiples of \(\pi Z^{[2]},V^2,V^{[2]}\).
+For \(t=1\), writing \(K=(0,k,1,s,l)\), test
+\((k,s,l)\in\{0,2\}\times\{1,3\}\times\{0,2\}\).
+The four ordinary cubic coefficients and \(I\) must vanish
+modulo four. At the survivors, solving the two second
+directional equations gives the following residues, with
+\(D_0\equiv\beta\pi J_1,\ P_0\equiv\tau\pi J_1\) and
+\(\rho_C,\rho_K\) the coefficients of \(V\) in their
+first-derivative linear terms.
+\[
+\begin{array}{c|c|c|c}
+(k,s,l)&(b,p,\beta,\tau)&(\rho_C,\rho_K)&
+\text{mixed }V\pi J_1\text{ coefficients}\\\hline
+(0,3,0)&(3,3,1,1)&(2,3)&(0,0)\\
+(2,1,2)&(3,3,1,1)&(2,3)&(0,0)
+\end{array}
+\]
+Thus at height \(v-1\) the two surviving mixed derivatives
+give \(\lambda(\zeta_j+\zeta_h)+\lambda\zeta_h=\lambda\zeta_j\).
+The long multiplier of the high-curvature derivative has
+leading coefficient \(\rho_C/2=1\bmod2\), and the short
+multiplier has leading coefficient \(\rho_K=1\bmod2\).
+At \(v=1\), the integral long corrections to the first
+multiplier cancel by \(D_0+P_0=0\bmod2\).
+The table cancels the mixed \(V\pi J_1\) terms modulo four.
+The remaining integral ordinary residual terms reduce
+to multiples of \((\pi J_1)^2\), and physical-coordinate
+squares of a free linear form are diagonal.
+Terms involving a good-factor derivative with two residuals
+have height at most \(2v-u=-1\), and the terms from
+third-power derivatives have the extra even row sum.
+They cannot contribute a nonzero polarization at \(v-1\).
+One polarizes along two disjointly supported directions on
+the free coordinates. The first is supported on a label
+outside \(A\) at which \(\lambda=1\). For the second, use a
+different such label and the two surviving labels of \(A\).
+The three exact constraints are
+\[
+ \sum_{i\text{ free}}(W_i/W_h)y_i=0,\qquad (2^vV)(y)=0,\qquad
+ y_p=1,
+\]
+where \(p\) is the surviving label of \(A\setminus B\).
+Their binary rows are independent, since they have leading
+coordinates at the other label of \(B\), the second outside
+label, and \(p\), respectively. The auxiliary quadratics have
+zero polarization on these vectors. For \(Z^{[2]}\) this
+uses the first exact constraint, for \(V^2\) the second, and
+for \(V^{[2]}\) the disjointness of support. The displayed
+mixed derivative has polarization one. This yields the final
+contradiction. The finite table is checked by
+\path{verification/universal/verify_five_final_two_slopes.py}.
+\end{proof}
+
+\subsection{Six even denominators at low heights}\label{sec:six-high}
+
+\begin{theorem}\label{thm:six-high}
+For \(n\ge6\), if an almost four-cover by \(n+5\) maximal
+traces has six even denominators, at least four of the six
+are divisible by four.
+\end{theorem}
+
+Exactly three such denominators would give a unique leading triple
+in \eqref{eq:bad-jet}. It remains to exclude zero, one, and two.
+
+\input{six-zero-higher}
+
+\paragraph{One higher denominator.}
+Let \(U/2^e\) be the higher row, \(H=\bar U\), \(e\ge2\).
+Multiply the generating product for the integral rows by the
+factors for the five half rows. Write \(M_j\) for its degree-\(j\) part.
+Then
+\begin{equation}\label{eq:one-high-six}
+ 2^eM_3=UM_2+U^{[2]}M_1+2U^{[3]} .
+\end{equation}
+The lowest layer forces the second elementary symmetric
+form of the five low masks to vanish. Their word weights
+are therefore \(0,1,4,5\). Two distinct units, two distinct
+weight-four words, or a unit and a noncomplementary
+weight-four word would give a prohibited weight by addition.
+Thus, allowing \(A=B\), the low masks are \(A,A,A,A,B\).
+Write their numerators as \(X+2P_i\) for the first four,
+with \(\bar X=A\), and \(Y\) for the last, with \(\bar Y=B\).
+Put \(P=\sum\bar P_i\) and \(p=\bar J_1\). Direct expansion gives
+\[
+ \overline{2M_2}=A^2+(A+B)P+pB+B^2,\qquad
+ \overline{4M_3}=A^2B+A(A+B)P ,
+\]
+where the notation means reduction after the indicated
+scaling. Multiplying~\eqref{eq:one-high-six} by two, reducing modulo two,
+and canceling \(H\) now gives
+\[
+ (A+B)^2+(A+B)P+(p+H)B=0.
+\]
+For \(A=B\) this forces \(p=H\). Otherwise
+\(p+H=t(A+B)\) and \(P=A+(1+t)B\), for \(t\in\FF_2\).
+Restrict~\eqref{eq:one-high-six} to the exact \(U=0\)
+hyperplane. At its lowest layer,
+\[
+ Q_H B|_{H=0}=\mathbf1_{e=2}
+      [A^2B+A(A+B)P]|_{H=0}.
+\]
+If \(B|_{H=0}\ne0\) and \(e>2\), this contradicts the
+polarization of \(Q_H\). If \(e=2\) and \(A=B\), cancel \(B\)
+to get a square. If \(A\ne B\), the previously found expression
+for \(P\) makes \(B\) divide \(A^3\) in the restricted
+polynomial ring. Then the restricted \(A\) is zero or \(B\),
+and the restricted right side after the cancellation is
+again zero or a square. Hence in all cases \(H=B\).
+
+On \(K=\ker G\), \(A=0\), since otherwise at most two
+even rows are eligible. If \(A=B\), the deep good syndrome
+must have odd weight at least five and its codimension is
+\(\dim K\), so \(\dim K\ge5\). The five half-row eligibility
+functions modulo the constant word give a linear map to a
+four-dimensional space. On its kernel all values at a nonzero
+point must be one, and every other kernel coset has a unique
+representative of weight at least three. The same translate
+argument as in the zero-higher case makes the map injective,
+contradicting \(\dim K\ge5\).
+
+If \(A\ne B\) and \(B\) is nonzero on \(K\), throughout
+the affine \(B=1\) kernel coset the four rows of mask \(A\)
+all hit. Their half-row eligibility functions differ linearly
+and agree on this affine coset, so they agree on \(K\).
+Their common value is the nonzero-point indicator, requiring
+\(\dim K\le2\). But every good word with \(A=1\) has a lift
+with \(B=1\), requiring weight at least four and therefore
+\(\dim K\ge4\). Thus \(B\) vanishes on \(K\) too.
+Now \(p\) equals \(A\) or \(B\), so the joint deep syndrome
+\((1,1)\) is odd and at least five, requiring
+\(\dim K+1\ge5\). The four half-row functions of mask \(A\)
+have even sum on \(K\), and their vector modulo the constant
+word is linear of rank at most two. Its kernel \(W\) has
+dimension at most two by the nonzero-point indicator, so
+\(\dim K=4\) and \(\dim W=2\). On the three nonzero
+points of a complement of \(W\) exactly two such rows
+are eligible. Both \(B\) rows must hit. Fourier inversion
+on the complement gives mass \(1/2\) for both on every
+physical block, so the low primitive \(B\) is odd on the
+block while the high primitive \(H\) is even. This contradicts
+\(H=B\).
+
+\input{six-two-higher}

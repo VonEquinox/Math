@@ -76,13 +76,11 @@ bound and conjectured its equality with the nonnegative rank
  B(n)=2k-\mathbf 1_{\{n\le 3\cdot2^{k-2}\}} .
 \]
 The bounds compiled by Engel, Kalinowski and Schymura
-\cite[Table~3]{EKS} already give \(10\) at \(n=31,32\) and
-leave \(25\le n\le30\) between \(9\) and \(10\). Theorem~\ref{thm:main}
-includes the two known values because the same upper-bound recipe and
-geometric lower bound apply throughout the first range.
-The general conjecture remains open. The archived exact claims for
-\(33\le n\le36\) await review of their separate complete support cover
-\cite{Archive}. The cases \(49\le n\le57\) are outside the theorem.
+\cite[Table~3]{EKS} and by Baeckelant, Vandaele and Gillis
+\cite[Table~7]{BVG} give \(10\) at \(n=31,32\) and leave
+\(25\le n\le30\) between \(9\) and \(10\). The latter table
+gives intervals \([10,11]\) on \(37\le n\le48\) and
+\([11,12]\) on \(58\le n\le64\).
 
 \section{Reflection upper bounds}\label{sec:upper}
 
@@ -108,11 +106,11 @@ multiples of \(\tau\), so every residual slack stays nonnegative.
 
 With at most four distinct columns left, write the residual matrix
 as one nonnegative outer product per remaining column type. The
-recurrence gives \(B(n)\) terms, as in \cite{VGG}. The archived script
-\texttt{literature\_exact\_fold.py} also verifies each entry in
-\(\mathbb Z[X]/(X^{2n}+1)\), evaluated at
-\(X=\exp(\pi\mathrm i/(2n))\). The sign decisions use integer angle
-indices. For \(n=58\) the four reflection axes in units of \(\tau\)
+recurrence gives \(B(n)\) terms, as in \cite{VGG}. For the ranges in
+Theorem~\ref{thm:main}, the terminal widths are four after three
+folds for \(25\le n\le32\), three after four folds for \(37\le n\le48\),
+and four after four folds for \(58\le n\le64\).
+For \(n=58\) the four reflection axes in units of \(\tau\)
 are \(57,28,14,7\), after which there are four distinct columns.
 
 \section{Plane sections and limiting support}\label{sec:geometry}
@@ -171,12 +169,18 @@ Keep the plane fixed and perturb the ambient vertices. The origin
 ball persists, and for each \(\epsilon>0\) the new polytopes
 eventually lie between \((1-\epsilon)Q\) and \((1+\epsilon)Q\).
 Their plane sections converge in Hausdorff distance. The same holds
-for the planar polars, so disjoint exposing neighborhoods supply one
-approximate corner for each original corner and one approximate
-supporting edge for each original edge. These choices can be made
-to preserve cyclic order by using small disjoint neighborhoods of
-the original corners and edge interiors. The selected edges and
-corners need not exhaust the perturbed boundary.
+for the planar polars. A functional strictly exposing an original
+corner attains its maximum at a perturbed corner that converges to it.
+For an original edge, take the ray from zero through its midpoint and
+choose nearby rays avoiding the finitely many perturbed corners.
+Convergence of the sections and their common origin ball force the
+ray intersections to converge to the midpoint. Every subsequential
+limit of the normalized supporting lines at those intersections
+supports the original polygon at that midpoint. The midpoint has a
+unique supporting line. Disjoint small angular neighborhoods of the
+original corners and midpoints therefore give selected corners
+and edge-interior points in alternating cyclic order, possibly with
+additional boundary faces between them.
 
 Each perturbed corner uses barycentric coordinates supported on its
 ridge \(T_j\). Each edge comes from an ambient facet \(F_i\).
@@ -302,11 +306,9 @@ any 26-cycle, to include all limiting patterns. Of 149,900
 deletion and alignment choices, 149,190 have an empty positive
 support and 710 fail \eqref{eq:privateproduct}. For \(n=26\) the
 four templates give 208 alignments, of which 204 have an empty
-positive support and four fail \eqref{eq:privateproduct}. The checks
-use exact algebraic slack comparisons or certified rational
-intervals for strict inequalities. These are the finite inputs and
-outputs of \texttt{ROUND2\_EXACT\_25\_32.md} in the master archive
-\cite{Archive}. Section~\ref{sec:upper} supplies the ten-term upper
+positive support and four fail \eqref{eq:privateproduct}.
+Appendix~\ref{app:small} specifies the enumeration and both exact
+comparison methods. Section~\ref{sec:upper} supplies the ten-term upper
 bound for every size in the first range.
 
 \subsection{The second range and the 36-corner bound}
@@ -359,9 +361,8 @@ the smaller catalogues leave the following counts.
 The last test uses the shared sign table relaxation above and
 demands 37 jointly eligible facets. The regular cases
 \(37\le n\le48\) follow from this universal bound and the known
-upper bound. This argument uses the threshold-37 proof in
-\texttt{R3\_S33\_GEOMETRY.md}, independently of the archive's
-historical \(33\)--\(36\) metric branch.
+upper bound. Appendix~\ref{app:pointed} gives the complete pointed
+generation and link tests.
 
 \section{Marked regular grids}\label{sec:marked}
 
@@ -378,7 +379,7 @@ points are retained, keep any required number as marked points.
 The resulting polygon has at most 36 corners overall, with no
 position specified for its other corners.
 
-The width-ten geometric cover from the master archive contains
+The width-ten geometric cover contains
 all five critical ambient facet strata \(34,36,38,40,42\).
 They arise by the same distinguished-vertex reduction, since
 the five-dimensional ambient with a section of at least 33
@@ -466,11 +467,11 @@ Only one at \(n=63\) and two at \(n=64\) survive the angular
 test. Every surviving source gives the same full 35-mark
 support pattern up to relabeling and the checked polar assignments.
 The final mixed-cell equations reject these patterns as well.
-These are the post-census certificates \texttt{R6\_S59.md},
-\texttt{R5\_S61\_62.md}, and \texttt{R5\_EXACT63\_64.md}.
-They separate all five marked cases at width eleven.
+The marked construction, predicates and terminal ledgers are
+specified in Appendix~\ref{app:grid}. They separate all five marked
+cases at width eleven.
 
-\section{Incidences in the \(58\)- and \(60\)-gon cases}
+\section{Incidences in the 58- and 60-gon cases}
 
 For a generic six-dimensional ambient \(Q\) as above, choose one
 approximating edge for each true regular edge. Let \(q_i\) be
@@ -501,10 +502,16 @@ the vertex figure at \(i\). The metric test in this orientation
 keeps the corresponding source figure when it identifies equivalent
 support masks. The unrestricted free-mark tests use both orientations.
 
-For the \(58\)-grid the archive excludes 33 marked corners at
+For the \(58\)-grid the marked test excludes 33 corners at
 width ten, by the complete width-ten cover and exact equations
-of Section~\ref{sec:marked}. Its post-census check uses 35,231
-full masks. Thus \(q_i\le32\). The two endpoints of a missing
+of Section~\ref{sec:marked}. The 58-grid chord table has 26,040
+normalized six-endpoint patterns. The angular test leaves 2,414
+candidates among 1,194,727 systems. Expanding their source selectors
+gives 35,231 distinct full masks. The terminal batches reject 24,301
+masks by private path equations with gap bounds, a further 9,425
+by private equations with exact chord filters, and the final 1,505
+by verified typed equations.
+Thus \(q_i\le32\). The two endpoints of a missing
 ambient edge would have degree at most nine and hence
 \(q_i\le26\), by the universal nine-facet bound. It would
 follow that \(6\cdot58\le2\cdot26+9\cdot32=340\), a contradiction.
@@ -528,17 +535,13 @@ In the five-dimensional figure at \(i\) the \(h\)-vector starts
 with \(1,5,15-h_i\), since its missing edges correspond to
 missing triples through \(i\).
 
-\subsection{Reduction of the \(58\)-gon to 76 facets}\label{sec:only76}
+\subsection{Reduction of the 58-gon to 76 facets}\label{sec:only76}
 
 The sum \(\sum_i(32-q_i)=352-348=4\) implies at least seven
-labels with \(q_i=32\). The successive local marked exclusions in
-\texttt{R8\_S58\_NO\_CROSS.md},
-\texttt{R8\_S58\_MIN67.md}, and
-\texttt{R8\_S58\_MIN70.md} force \(f_i\ge40\) at such labels.
-Their inputs are the native marked-width tests on the stated
-complete vertex-figure strata, including the separate
-crosspolytopal-link exclusion. The 40-facet exclusion in
-\texttt{R9\_S58\_ONLY76.md} uses all 133,881 40-facet shapes of
+labels with \(q_i=32\). The local marked exclusions proved in
+Appendix~\ref{app:local58} force \(f_i\ge40\) at such labels,
+including the separate crosspolytopal-link exclusion.
+The 40-facet exclusion uses all 133,881 40-facet shapes of
 the pointed cover. Angular filtering of 9,221,543 marked choices
 produces 2,720 distinct full support classes, all rejected by
 exact mass or typed equations. Thus every \(q_i=32\) vertex has
@@ -548,9 +551,9 @@ vertices, so \(E\le4\).
 If \(E=3\) or \(4\), some one of the four labels belongs to
 three missing triples, and their three pairs in its figure form
 a triangle. The four labels must all have \(q_i=31\), by the
-deficit sum. The 77-type marked test in
-\texttt{R8\_S58\_AFTER71.md} excludes this 36-facet, 31-mark
-figure. If \(E=2\), the two missing triples must have a common
+deficit sum. The 77-type marked test in Appendix~\ref{app:local58}
+excludes this 36-facet, 31-mark figure. If \(E=2\), the two missing
+triples must have a common
 edge, again on four labels with \(q_i=31\). The 75-facet
 certificate tests both possible figures at the two common labels
 against a common predecessor. Its 4,441,494 necessary visibility
@@ -570,10 +573,9 @@ configuration and covers at least five occurrences in every
 eleven-vertex type. Counting occurrences rather than distinct
 local types is essential. It leaves at most six labels with
 \(q_i=32\), a contradiction. Thus \(E=1\) and \(F=76\).
-The reduction uses \texttt{R9\_S58\_ONLY76.md} and its listed
-antecedents in the archived overlay.
+Appendix~\ref{app:visibility} gives both incidence certificates.
 
-\subsection{The 76-facet obstruction at \(n=58\)}
+\subsection{The 76-facet obstruction for the 58-gon}
 
 Write \(ABC\) for the unique missing triple. Its labels have
 40-facet figures and cannot have \(q_i=32\). Delete \(A\).
@@ -634,9 +636,10 @@ an independent literal facet-list bijection check for the horizon
 coverage. The multiplicity test on the eight-figure rows supplies
 at least two further labels with \(q_i<32\). This contradicts the
 existence of seven labels with \(q_i=32\) and proves the lower
-bound at \(n=58\). The source is \texttt{R9\_S58\_EXACT.md}.
+bound at \(n=58\). Appendix~\ref{app:visibility} specifies the
+predecessor and determinant searches and the occurrence tests.
 
-\subsection{The horizon obstruction at \(n=60\)}
+\subsection{The horizon obstruction for the 60-gon}
 
 Here \(\sum_i(33-q_i)=3\), so at least eight labels have
 \(q_i=33\). For such a label the full support computation and
@@ -663,21 +666,26 @@ two missing-triple labels, by the same edge argument as above.
 The exact common-mask join on the 51 seeds visits 75,962
 states and has no complete assignment in either case.
 Together with the upper bound this gives 12 at \(n=60\).
-The source is \texttt{R8\_S60\_EXACT.md}.
+The high-figure filter and complete join state are specified in
+Appendix~\ref{app:sixty}.
 
 \section*{Certificate data and verification}
 
-The linked repository snapshot \cite{Archive} contains the
-source notes, exact checkers, input arrays and replay commands.
-The companion \texttt{README.md} specifies the pinned archives and
-distinguishes reconstruction of a finite cover from verification
-on a frozen cover. The proofs use the published classification
-cardinalities, the necessity of the stated geometric reductions,
-and checks of finite integer or algebraic data. A digest check
-establishes the identity of a data file. The mathematical checks
-are the separate enumeration, support and arithmetic stages
-specified in the companion.
+The accompanying computation package identifies each
+\href{https://github.com/VonEquinox/Math/tree/main/artifacts}{certificate input}
+by its SHA-256 digest and provides the integer and algebraic checkers.
+The appendices specify the mathematical conditions those checkers
+verify. A terminal replay starts at the stated intermediate lists.
+Several stages also regenerate their intermediate lists from the
+source covers specified below. Published classification cardinalities
+enter at the indicated initial catalogue checks.
 
+\appendix
+\input{geometry}
+\input{marked}
+\input{visibility}
+
+\begingroup\small
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{ABS}
@@ -685,6 +693,12 @@ A.~Altshuler, J.~Bokowski, and L.~Steinberg,
 \emph{The classification of simplicial 4-polytopes with 9 vertices},
 Discrete Math.\ \textbf{31} (1980), 115--124.
 \href{https://doi.org/10.1016/0012-365X(80)90029-1}{DOI}.
+
+\bibitem{BVG}
+T.~Baeckelant, A.~Vandaele, and N.~Gillis,
+\emph{Computing lower bounds on the nonnegative rank via non-convex
+optimization solvers}, preprint (2026).
+\href{https://arxiv.org/abs/2605.14058v4}{arXiv:2605.14058v4}.
 
 \bibitem{EKS}
 T.~Engel, T.~Kalinowski, and M.~Schymura,
@@ -731,15 +745,11 @@ A.~Vandaele, N.~Gillis, and F.~Glineur,
 Linear Algebra Appl.\ \textbf{521} (2017), 217--239.
 \href{https://arxiv.org/abs/1505.08031}{arXiv:1505.08031}.
 
-\bibitem{Archive}
-\emph{Regular polygon rank proofs and certificates},
-frozen November 2026.
-\href{https://github.com/VonEquinox/Math/tree/85be6839926e0b1eec27618f212fba5f1f9d1f49}{Repository snapshot}.
-
 \bibitem{Yannakakis}
 M.~Yannakakis,
 \emph{Expressing combinatorial optimization problems by linear programs},
 J.\ Comput.\ Syst.\ Sci.\ \textbf{43} (1991), 441--466.
 \href{https://doi.org/10.1016/0022-0000(91)90024-Y}{DOI}.
 \end{thebibliography}
+\endgroup
 \end{document}

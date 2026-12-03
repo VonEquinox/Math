@@ -1,0 +1,253 @@
+\paragraph{Reduction for four equal top heights and a common mask.}
+Let the common mask be \(A\) and the heights be \((e,e,e,e,d)\).
+We first suppose \(e\ge3\), allowing any \(1\le d<e\).
+Use a physical odd pivot of the first row \(X=U/2^e\),
+and write \(a_i=C_iX+D_i\), \(C_1=1,D_1=0\).
+The first four slopes are odd, \(C_5\) is even, and
+all residual heights are at most \(e-1\).
+Put \(\sigma_C=\sum_i C_i\), \(E_C=e_2(C)\) and
+\(F_i=e_2(C_{-i})\).
+The cubic in the single pivot direction gives
+\(e_3(C)\equiv0\bmod {2^e}\). Reducing modulo four,
+the sum of the first four slopes is zero modulo four,
+since the four odd inverses equal those slopes modulo four.
+Their squared sum is four modulo eight, so \(E_C\equiv2\bmod4\).
+The four higher \(F_i\) are equal and odd modulo four,
+and \(F_5\equiv2\bmod4\).
+The second directional coefficient has the form
+\(\sum_i F_i D_i=E_C\pi J_1+2J'\) with integral \(J'\),
+by the single physical direction calculation.
+Setting \(P=D_2,R=D_3,T=D_5\) and solving for \(D_4\) gives
+\[
+ D_4=bP+pR+qT+D_0,\qquad
+ b,p\equiv-1,\quad q\equiv2\bmod4,\qquad D_0\in2\mathbb D[z]_1 .
+\]
+
+Let \(u=\max(0,\operatorname{ht}P,\operatorname{ht}R,
+\operatorname{ht}T)\). Apart from terms of height at most
+\(\max(0,u-1)\), the first coefficient has ordinary
+quadratic term \(2Q(P,R,T)\) with integral coefficients,
+and physical term \(2E_C\pi X^{[2]}\) of height \(e-3\).
+The coefficient of \(T^2\) in \(Q\) is odd. Indeed, among
+the pair coefficients \(\sigma_C-C_i-C_j\), two higher
+indices give an even coefficient and one higher and one
+lower give an odd coefficient. After substituting \(D_4\),
+all products are even, with \(T^2\) produced only by
+\(q(\sigma_C-C_4-C_5)T^2\).
+The multiplier \(B_{2,X}=\sum_i(\sigma_C-C_i)D_i-\sigma_C\pi J_1\)
+of the physical square in the zero-direction cubic is
+\(2Z_0(P,R,T)\) plus an even integral form.
+The coefficient of \(T\) in \(Z_0\) is odd, since
+ \(q(\sigma_C-C_4)+\sigma_C-C_5\equiv2\bmod4\).
+Single residual terms and their physical substitutions
+have the same even multipliers after substitution.
+The two-residual derivative on a good factor has height
+at most \(2u-e\le u-1\).
+
+For \(e\ge4\), \(u=0\) leaves only the curvature at height
+\(e-3\). For \(e=3,u=0\), the second coefficient forces
+\(D_2+D_3+D_4\) even. In the first coefficient the ordinary
+higher-higher residual terms have even multipliers and the
+higher-lower terms reduce to \(D_5(D_2+D_3+D_4)=0\).
+The single-residual terms and the direction errors are even
+as well, leaving just the nonzero curvature modulo two.
+Thus \(u>0\). Write \(p_1,r_1,l\) for the leading forms
+of \(P,R,T\) at \(u\), allowing zero. In the zero-direction
+cubic the ordinary leading triple at height \(3u\) is
+\[
+ f=p_1r_1(p_1+r_1)+l(p_1^2+p_1r_1+r_1^2).
+\]
+The term \(B_{2,X}\pi X^{[2]}\) can reach height \(e+u-2\)
+with residue \(Z_0(p_1,r_1,l)Q_A\). The pure third
+substitution of \(X\) has height at most \(e-2\) because
+\(\sigma_C\) is even.
+If \(2u<e-2\), the first coefficient has only the curvature
+at its leading height. If \(2u=e-2\), it gives
+\(Q_A=Q(p_1,r_1,l)\), and the zero-direction cubic gives
+\(Z_0(p_1,r_1,l)Q_A=f\).
+Here \(u\ge1\). At \(u=1\), the even multipliers above make
+the other terms of the first coefficient integral.
+If \(p_1,r_1,l\) span at most two dimensions, this violates
+Lemma~\ref{lem:physical-polar}. If they are independent,
+the coefficient of \(l^3\) in \(Z_0 Q\) is one and is zero
+in \(f\). Thus \(2u>e-2\).
+Now \(f=Q(p_1,r_1,l)=0\).
+For independent \(p_1,r_1\), \(f=0\) is impossible by
+the irreducibility of \(p_1^2+p_1r_1+r_1^2\).
+If both are zero then \(l\ne0\) and \(Q=l^2\), also
+impossible. Thus their span has rank one and \(f=0\)
+forces \(l=0\). The highest residuals are a pair of
+equal leading forms among the three higher partners.
+Applying this to any choice of first high row shows
+that the first split of projectively equal top rows is
+into two pairs. Indeed each projective class has size
+at least two at the first precision that distinguishes them.
+
+Take a residual \(Z=W/2^u\) from the other pair as
+second pivot, with \(\bar W=B\) independent of \(A\),
+and \(W_j=0\) at the first pivot \(j\).
+Set \(t=e-u\), so \(t\le u+1\). Let \(\pi\) now denote
+the double restriction \(U=W=0\). Write
+\(a_i=C_iX+K_iZ+R_i\) with
+\(\bar C=(1,1,1,1,0)\), \(\bar K=(0,0,1,1,0)\) and
+\(R=(0,D,0,P,V)\), all of height at most \(u-1\).
+The long second coefficient is
+\[
+ F_2D+F_4P+F_5V=E_C\pi J_1+2J',\qquad J'\ \text{integral}.
+\]
+In the short second coefficient on those three residuals,
+the ordinary row modulo two is \((1,0,1)\).
+If \(2u\ge e\), every \(a_i(w_Z^{[2]})\) is even
+since \(U(w_Z/2^u)=0\). If \(e=2u+1\), the four
+higher values of \(a_i(w_Z^{[2]})\) have the same integral
+residue \(\epsilon\) and the fifth is even.
+The short row modulo two is therefore
+\((1,0,1)+\epsilon(1,1,0)\).
+In either case it gives a unit minor with the long
+coefficient row in columns \(D,P\).
+The other short error terms have height at most \(t-2\)
+because the potentially highest mixed-square coefficient of \(X\)
+is \(2I\), with \(I=(\sum C)(\sum K)-\sum C_i K_i\) even.
+Good derivatives carry \(2^u\), and third-power second
+coefficients carry \(2^{2u+1}\). Solving gives
+\[
+ D=b_0V+D_0,\quad P=p_0V+P_0,\qquad
+ \operatorname{ht}D_0,\operatorname{ht}P_0\le m=\max(0,t-2),
+ \quad F_2D_0+F_4P_0\in2\mathbb D[z]_1,
+\]
+with \(b_0,p_0\) odd.
+At \(t=1\), both \(D_0,P_0\) reduce to \(\pi J_1\).
+
+For \(t\ge2\), in the long first coefficient the principal
+curvature \(2E_C\pi X^{[2]}\) has height \(e-3\) whenever
+the restricted \(Q_A\) is nonzero. The short curvature
+has height at most \(u-2\). Among the ordinary two-residual
+products on \((D,P),(D,V),(P,V)\) the coefficients are
+even, odd and odd. After extracting the exact
+\(\gamma V^2\) term, the other \(V\)-linear terms have height
+at most \(u+m-2=e-4\), by the even relation on \(F_2D_0+F_4P_0\).
+The \(D_0P_0\) term has height at most \(2m-1\le e-4\).
+The first-degree good multiplier and the single residual
+substitutions have even \(V\) coefficients, of height
+at most \(\max(u-2,m)\le e-4\) when \(e\ge4\).
+The direction errors also lie below \(e-3\).
+Hence the restricted \(Q_A\) must have zero polarization.
+
+At \(t=1\), the two first coefficients have curvature
+matrix
+\[
+ \begin{pmatrix}2E_C&I\\ I&2E_K\end{pmatrix},
+ \qquad E_K=e_2(K)\ \text{odd}.
+\]
+The other terms are scalar multiples of \(V^2,V^{[2]}\)
+plus errors of height at most \(\max(0,v_0-1)\), where
+\(v_0=\max(0,\operatorname{ht}V)\).
+For the short equation the ordinary pair coefficients on
+\((D,P),(D,V),(P,V)\) are odd, even and odd.
+The mixed \(V\)-linear residue cancels by
+\(D_0+\pi J_1=0\bmod2\). The short derivative of the
+long square can be integral rather than even, but its
+multiplier has an even \(V\) coefficient. All other short
+direction terms have the same bounds, including the
+third-power derivative with the even higher slope sum.
+The determinant \(4E_CE_K-I^2\) has valuation two or
+three, because the two summands have valuations three and
+an even integer at least two. Multiply the long coefficient
+by \(2E_K\) and subtract \(I\) times the short coefficient.
+If \(v_0\le e-3\) and \(e\ge4\), the only possible
+competitors to the leading long curvature are squares.
+The errors have lost at least one height and are strictly
+lower. If \(v_0=e-2\) instead, the zero-direction cubic
+has unique leading term \(DPV\) of height \(3v_0>e-1+v_0\).
+Thus the polarization must vanish at \(t=1\) as well.
+
+For \(e=3\), the same split and unit minor apply.
+If \(u=1\), all double residuals are integral and \(D+P\)
+is even by the long second coefficient. In the long
+first coefficient modulo two only the long curvature can
+remain: the ordinary products reduce to \(V(D+P)\),
+the single terms reduce to a multiple of \(D+P\),
+and \(I\pi Z^{[2]}\) is even. The restriction of \(Q_A\)
+is nonzero, since vanishing would make it divisible by
+\(B|_{\ker A}\), contrary to Lemma~\ref{lem:physical-polar}.
+If \(u=2\) and \(v_0=1\), the three half residuals
+produce \(DPV\) at height three, whereas the long
+curvature multiplier is integral and the short physical
+square times a residual has height at most two.
+If \(u=2,v_0=0\), \(D+P\) is even, so all terms other
+than the two curvatures in the long coefficient are even.
+If \(4\mid I\) that equation is already impossible
+modulo two. Otherwise the curvature determinant has
+valuation two and the combination from the previous
+paragraph leaves exactly its product with the nonzero
+long curvature at height zero. The other terms are even
+after multiplying by \(2E_K\) and \(I\). This excludes \(e=3\).
+
+Return to \(e\ge4\). The zero polarization of \(Q_A\) on
+\(\ker A\cap\ker B\) forces \(|A|=4\) and \(B\) to be a
+pair in \(A\), by the physical support argument.
+On that kernel \(Q_A\) is a nonzero square by irreducibility.
+Write \(v=\max(0,\operatorname{ht}V)\). The long
+curvature multiplier has even \(V\) coefficient \(\rho\)
+and its ordinary square coefficient \(\gamma\) is even.
+Whenever \(v>m\), the zero-direction cubic has its ordinary
+triple at height \(3v\), and all other terms at most \(e-2+v\).
+For the long square this uses the improved multiplier
+height \(v-1\), and for the short square the height bound
+\(u-1\le e-2\). Thus \(2v\le e-2\) whenever \(v>m\).
+
+If \(t\ge2\), the long comparison at height \(e-3\) forces
+\(2v\ge e-2\) and \(v>m\), as \(2u\ge e-1\).
+Hence \(2v=e-2\), \(\nu_2(\gamma)=1\), and \(e\) is even.
+Now the short square contribution to the zero-direction
+cubic is strictly below \(3v\). The long multiplier can
+reach height \(v-1\) only through \(\rho V\), since the
+strong second-coefficient relation makes its other terms
+even multiples of forms of height at most \(m\).
+The ordinary triple therefore forces \(\rho\equiv2\bmod4\).
+At the initial single-pivot comparison that yielded
+\(Q(p_1,r_1,l)=0\), choose the same-pair partner as row 2,
+so \(p_1=l=0,r_1\ne0\). The coefficient of \(r_1^2\)
+is an odd multiple of \((1+C_2+C_5)/2\). This yields
+\(1+C_2+C_5=0\bmod4\).
+The exact long second coefficient of \(V\) gives
+\(F_2b_0+F_4p_0+F_5=0\), so \(b_0+p_0\equiv2\),
+\(b_0p_0\equiv1\bmod4\). The square and linear multipliers
+then satisfy \(\gamma-\rho\equiv C_5-C_2-C_4\bmod4\).
+It follows that \(C_5=C_2+C_4\bmod4\).
+Using the other cross-pair row as second pivot similarly gives
+\(C_5=C_2+C_3\bmod4\). These, the sum of the four higher
+slopes, and \(1+C_2+C_5=0\bmod4\) imply
+\(C_2\equiv1,C_5\equiv2\bmod4\).
+
+For \(t=1\), the bound \(2v\le e-2\) is automatic at \(v=0\)
+and follows from the cubic at \(v>0=m\).
+If \(\nu_2(I)=1\), the short first coefficient has
+unique highest term \(I\pi X^{[2]}\) at height \(e-2\).
+Both ordinary square coefficients are even, the short
+curvature has height \(e-3\), and \(V^{[2]}\) has height
+at most \(v\le e-3\). Thus \(4\mid I\).
+Now the long first coefficient again forces \(2v=e-2\),
+since the long \(V^{[2]}\) coefficient is even, and
+retains only \(\gamma V^2\) against the long curvature.
+The ordinary pure-two-direction cubic requires
+\(e_3(Cx+Ky)=0\bmod4\) because the physical directions
+have coordinates divisible by \(2^{e-1}\).
+Use this together with \(I=0\bmod4\) and
+\(1+C_2+C_5=0\bmod4\), which follows from the same
+first split as in the \(t\ge2\) case.
+For the seven freely variable slope residues there are
+128 assignments satisfying the specified parities.
+Four pass these conditions, and all have \(C_5=2\bmod4\),
+as checked by \path{verification/universal/verify_five_shared_mod4.py}.
+
+Thus \(C_5\) has valuation one. Since it is the ratio
+of the true fifth-row coefficient to the first higher
+coefficient at the odd pivot, this requires \(d=e-1\)
+and an odd fifth numerator there. If the fifth mask
+differed from \(A\), its first pivot residual would
+retain height \(e-1\ge u\), contrary to the first split.
+All five masks therefore equal \(A\), of size four,
+with \(e\) even, \(d=e-1\), and \(V\) of height
+\(v=(e-2)/2\) as above. In particular the branch \(d=1\)
+cannot survive for \(e\ge3\).

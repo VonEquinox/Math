@@ -4,8 +4,9 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Fourfold hyperplane covers of the Boolean cube in dimensions six to ten}}
+\hypersetup{pdftitle={Fourfold hyperplane covers of the Boolean cube in dimensions six to ten},bookmarksdepth=2}
 \setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,14 +14,6 @@
 \newcommand{\RR}{\mathbb R}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\rk}{\operatorname{rank}}
-\newcommand{\frozengit}{85be6839926e0b1eec27618f212fba5f1f9d1f49}
-\newcommand{\repo}{https://github.com/VonEquinox/Math/blob/\frozengit/research/open-problems-2026-11}
-\newcommand{\clift}[2]{\href{\repo/clifton4/#1}{#2}}
-\newcommand{\source}[4]{\clift{portal/#1/\%E5\%8D\%B7#2.md\##3}{#4}}
-\newcommand{\proofsource}[3]{\source{proofs}{#1}{#2}{#3}}
-\newcommand{\codesource}[3]{\source{code}{#1}{#2}{#3}}
-\newcommand{\datasource}[3]{\source{data}{#1}{#2}{#3}}
-\newcommand{\exactsource}[2]{\clift{native/EXACT_F#1_4_ZH.md}{#2}}
 
 \title{Fourfold hyperplane covers of the Boolean cube in dimensions six to ten}
 \author{}
@@ -40,9 +33,12 @@ configurations. In dimensions seven to ten, maximal vertex traces
 have primitive integral equations. We split the lower bound by
 denominator parity and use tight codewords, integer layer weights,
 and a cubic interpolation identity to reduce the arithmetic. The
-proof gives the finite conditions, recorded outcomes, and source
-locations for the individual computational branches.
+proof gives the finite search conditions and their outcomes. The
+verification files contain executable enumerations and the
+associated arithmetic calculations.
 \end{abstract}
+
+\tableofcontents
 
 \section{The covering problem}
 
@@ -52,9 +48,9 @@ Boolean cube is a finite multiset of affine hyperplanes in
 \(\{0,1\}^n\) at least \(k\) times. We write \(f(n,k)\) for its
 minimum size. The hyperplanes may repeat. Clifton and Huang
 \cite{CH} proved \(f(n,4)\ge n+5\) for \(n\ge3\) and conjectured
-that \(f(n,4)=n+6\) for all sufficiently large \(n\). Their
-Conjecture~4.1 concerns general \(k\), as does its restatement
-by Das, Djaljapayan, Lin and Yu~\cite[Conjecture~16]{DDLY}.
+that \(f(n,4)=n+6\) for all \(n\ge6\). Their
+Conjecture~4.1 concerns general \(k\) and sufficiently large \(n\).
+Das, Djaljapayan, Lin and Yu restate it in~\cite[Conjecture~16]{DDLY}.
 
 \begin{theorem}\label{thm:main}
 For \(n=6,7,8,9,10\), the values of \(f(n,4)\) are
@@ -121,11 +117,11 @@ maximal noncut plane has odd support of size at least four.
 
 Take an \(n\times n\) matrix \(A\) of independent Boolean rows
 of a maximal trace. Cramer's rule bounds \(d\) by the largest
-absolute value of a Boolean \(n\times n\) determinant. Each numerator
-is bounded by the analogous determinant bound in size \(n-1\):
-subtract one row from each of the others in the determinant with a
-column replaced by ones, expand along that column, and flip the signs
-of the remaining columns as needed to obtain a Boolean matrix.
+absolute value of a Boolean \(n\times n\) determinant. To bound a
+numerator, subtract one row from each of the others in the determinant
+with a column replaced by ones, then expand along that column.
+Flipping signs as needed in the remaining columns gives a Boolean
+matrix of size \(n-1\).
 The elementary bordered Hadamard bound in size \(j\) is
 \[
  D_j=\left\lfloor\frac{(j+1)^{(j+1)/2}}{2^j}\right\rfloor ,
@@ -210,8 +206,10 @@ dependencies. In order of size there are
 \(3003,1365,455,105,15,1\) subsets, and each tested rank is the
 subset size minus four. Thus the even form would vanish on the
 whole code. This contradicts primitiveness and excludes \(b=1\)
-for all \(n\ge6\). See the
-\codesource{06}{p-16ad3c3497816c98}{binary relation checker}.
+for all \(n\ge6\). The standard-library script
+\path{verification/universal/verify_one_bad.py} checks the ranks.
+
+\input{arithmetic}
 
 \section{Dimension six}\label{sec:six}
 
@@ -269,8 +267,8 @@ value 24. A 20-incidence plane has degree-six coefficients divisible
 by 20. Each 15-incidence type has a degree-six coefficient of
 absolute value 15, and the seven degree-six coefficients of the
 12-incidence type are not all \(-4\). The
-\codesource{08}{p-f10d7fb4eca1c740}{trace-table checker}
-computes these integers.
+script \path{verification/dimension6/verify_no_cut.py}
+computes these integers from the generated orbit representatives.
 
 If a 15-incidence plane is selected, the other ten must each
 have 24 incidences and the total excess is three. The degree-six
@@ -315,19 +313,17 @@ maximum weight of a remaining trace. If \(D>mC\) the branch
 has no solution. A trace of weight less than \(D-(m-1)C\) can
 be discarded. Otherwise choose an unmet vertex and branch on
 the first trace in a fixed order that covers it. Repetition is
-allowed by keeping the selected trace. The archived search
-visits 40,281 nodes and outputs 53 cover multisets across eight
-graphs. An LP supplies candidate integer weights in the larger
-nodes, and the pruning comparisons use only integer weights
-and integer inequalities. A fresh run visited 40,289 nodes and
-returned exactly the same multisets for each graph. The
-\codesource{02}{p-93103d5fbbeb196c}{envelope enumerator}
-also checks the graph representatives.
+allowed by keeping the selected trace. The search outputs 53 cover
+multisets across eight graphs. An LP supplies candidate integer
+weights in the larger nodes, and the pruning comparisons use only
+integer weights and integer inequalities. A replay visited 40,289
+nodes. The script \path{verification/dimension6/enumerate5.py}
+generates the graph representatives and the envelope lists.
 
 The identified pair corresponds to a marked label in the restricted
-cube. Try all six markings of each output multiset, and quotient by
-the permutations fixing the mark. This gives 50 pointed envelope
-lists. For a fixed list let \(B\) denote the five-dimensional
+cube. There are \(53\times6=318\) labeled choices before taking
+orbits of the marked lists. This gives 50 pointed envelope lists.
+For a fixed list let \(B\) denote the five-dimensional
 vertices covered exactly four times. For each \(i\), use all maximal
 six-dimensional traces \(H_i\) with
 \[
@@ -343,14 +339,11 @@ demand, reject the branch. At equality restrict each contributing
 group to traces hitting that point. Integer weights supply a
 further bound given by the sum of the best score in each group.
 These rules only remove impossible branches. The
-\codesource{02}{p-27127330642c0e8e}{extension checker}
-branches on every remaining trace in a group of minimum size.
-It reports 43,845 nodes and zero extensions, with a maximum
-group size of 28. A second archived implementation checks all
-\(53\cdot6=318\) labeled choices without this symmetry quotient
-and reaches zero extensions after 1,477,803 nodes.
-The \datasource{28}{p-55ebfd13fbc70868}{pointed search results}
-give the exact counts.
+script \path{verification/dimension6/lift5.py} branches on every
+remaining trace in a group of minimum size. It reports 43,845
+nodes and zero extensions, with a maximum group size of 28.
+The command \path{verification/dimension6/replay_f6.py}
+regenerates both trace catalogs and checks these outcomes.
 This proves \(f(6,4)=12\).
 
 \section{Dimension seven}\label{sec:seven}
@@ -358,12 +351,14 @@ This proves \(f(6,4)=12\).
 An almost four-cover with twelve planes in dimension seven
 has no cut by Section~\ref{sec:six}. The full maximal census
 is 66,549,475 labeled traces, in 5,235 orbits under the
-eight-label permutation group. The
-\datasource{112}{p-f6a89feccb1b609c}{seven-dimensional census}
-gives the layer counts. A
-\codesource{04}{p-c73f1722552ca110}{separate enumeration}
-regenerates the capacity bounds relevant below from the
-Hadamard box of Section~\ref{sec:census}.
+eight-label permutation group. The supplied orbit table is
+\path{verification/dimension7/seven_augmented_orbits.tsv}.
+The independent routine \path{seven_independent_census.cpp}
+in the same directory regenerates the capacity and area bounds
+from the Hadamard box of Section~\ref{sec:census}. It skips a
+primitive candidate of rank-test size only when its area is at
+most 32 and its weight is below 149 for odd denominator or 86
+for even denominator.
 The cases \(b=1,3\) were excluded in Section~\ref{sec:jet}.
 
 \subsection{The capacity bound for four or more even denominators}
@@ -388,9 +383,9 @@ The possible even-plane layer vectors within four of 90 are
 \end{gathered}
 \]
 Among their 715 unordered four-tuples with repetition, no sum
-dominates the residual target. The
-\codesource{07}{p-c97fd2a7963c81f6}{layer check}
-verifies both the census restrictions and these finite sums.
+dominates the residual target. The scripts in
+\path{verification/dimension7/} verify these checks both from
+the orbit table and from the independent enumeration.
 
 \subsection{The odd-denominator case}
 
@@ -439,17 +434,17 @@ is \(508\) and all noncut areas below 48 are at most 40. An area-48
 odd plane is supported on four labels with normalized
 coefficients \((-1,1,1,1)\). Its labels must sum to \(\lambda_r\)
 and one placement of its negative sign must balance the
-character sum at every point of \(H_r\). The
-\codesource{04}{p-7282aa70827ce49a}{model and seed generator}
-takes all such four-point seeds modulo the stabilizer of the
-deleted set and translations, then extends them to full affine
-bases. There are four and ten seed orbits in the two models.
+character sum at every point of \(H_r\).
+The enumeration takes all such four-point seeds modulo the
+stabilizer of the deleted set and translations, then extends
+them to full affine bases. There are four and ten seed orbits
+in the two models.
 Of the \(13{,}762{,}560\) and \(34{,}406{,}400\)
 rooted extensions, \(256{,}440\) and \(152{,}913\)
-meet the area requirement. The
-\codesource{04}{p-2aa3e1cf9e14d43a}{rank checker}
-rejects all of these using either \(\FF_3\) or \(\FF_{1009}\).
-The two modular computations use the shared enumeration.
+meet the area requirement. Each modular computation rejects all
+of these bases, using \(\FF_3\) and \(\FF_{1009}\), respectively.
+They share model and seed generation through the command
+\path{verification/dimension7/replay_f7.py}.
 
 \subsection{The two-even-denominator case}\label{sec:seven-two}
 
@@ -466,9 +461,7 @@ by a vector constant on every class of repeated columns.
 Equation~\eqref{eq:pair} determines the second even form
 from the first. Quotient by parity-check row additions,
 stabilizers of the column multiplicities, and interchange of
-the two even forms. The
-\codesource{04}{p-0899b13c197ead42}{enumeration}
-yields 72 models.
+the two even forms. This enumeration yields 72 models.
 
 The eligibility bits are \(\lambda_r(y)\) for the odd rows
 and \(1+\lambda_r(y)\) for the even ones. Every nonzero
@@ -494,394 +487,62 @@ for area 48, the maximum total is
 \]
 Since \(F\ge A\) and the total must be at least 508, there
 are at least four eligible rows and at least two are odd.
-The
-\codesource{04}{p-ce3ccd4044318d68}{seed enumerator}
-thus fixes a possible large-area odd row and generates its
-four physical labels. It uses translations and the group
+Fix a possible large-area odd row and generate its four
+physical labels. Quotient by translations and the group
 preserving the marked code data to obtain 884 seeds.
-The
-\codesource{04}{p-951eb846689e6b6c}{affine-basis checker}
-extends each seed to an affine basis. There are
+Extend each seed to an affine basis. There are
 \(468{,}888{,}723\) rooted extensions after the two-label
 exclusions and \(3{,}123{,}529\) after the area bound.
 None meet every character rank cap over \(\FF_3\) or
-over \(\FF_{1009}\). The shared enumeration and both
-rank checks are invoked by \texttt{replay\_f7.py}.
+over \(\FF_{1009}\). The command
+\path{verification/dimension7/replay_f7.py} regenerates the
+models and carries out each modular calculation.
 This excludes \(b=2\) and proves \(f(7,4)=13\).
 
-\section{Dimension eight}\label{sec:eight}
+\input{dimension8}
+\input{dimension9}
+\input{dimension10}
 
-Suppose thirteen maximal planes form a four-cover of
-the eight-cube. There is no cut by the result in
-Section~\ref{sec:seven}. Table~\ref{tab:eight} lists the
-denominator-parity branches. The five smaller-\(b\) entries use
-the tight-word and jet conditions, and the larger-\(b\) entries
-use capacities from the full eight-dimensional census.
-For \(b\ge6\) the layer weights \((75,15,7,3)\) give
-required mass 8,724, while the odd and even single-plane caps
-are 816 and 480. Even \(7\cdot816+6\cdot480=8592\)
-falls short.
+\section{Verification materials and scope}\label{sec:verification}
 
-\begin{table}[htbp]
-\centering
-\caption{Exclusions in dimension eight.}
-\label{tab:eight}
-\begin{tabular}{@{}cl@{}}
-\toprule
-\(b\) & Exclusion \\
-\midrule
-0 & \proofsource{02}{p-3ed1614755740c1e}{Odd code, large-area seeds, and modular rank checks} \\
-1, 3 & Section~\ref{sec:jet} \\
-2 & The structure-constant calculation below \\
-4 & \proofsource{02}{p-e58adb7cae259e82}{Denominator candidates and good-code kernel},
-    \proofsource{02}{p-e951a0dee5a9d725}{full-fiber differences} \\
-5 & \proofsource{22}{p-d3a8c330fc9a5566}{Layer capacities and leading binary form},
-    \codesource{05}{p-df8b8acabf16186b}{exact checker} \\
-\(\ge6\) & \proofsource{22}{p-d3a8c330fc9a5566}{Weighted capacity shortfall} \\
-\bottomrule
-\end{tabular}
-\end{table}
+The verification directory contains the programs and input tables
+used in the finite arguments. The accompanying \path{README.md} gives
+commands and expected outcomes. For the shared arithmetic, the
+five-even dependency table in Section~\ref{sec:five-even} and the
+companion derivations identify the hypotheses at each change of height
+or physical pivot.
 
-For \(b=2\), the same parity-check construction as in
-Section~\ref{sec:seven-two} now gives a \([11,8,\ge2]\) binary
-code. The eleven column multiplicities, two even forms linked
-by~\eqref{eq:pair}, and the same orbit reductions give 120
-models. Write \(V=\FF_2^8\) for the parameter space and \(H_r\)
-for the tight parameter sets. The eight ordinary physical
-coordinate forms, after putting the reference label at zero,
-give a linear isomorphism \(\Phi\colon V\to\FF_2^8\).
-Pull back coordinatewise multiplication from the target to a
-bilinear operation \(u*v\) on \(V\), so \(u*u=u\).
-For the standard basis \(e_i\) of \(V\), put
-\(P_{ij}=e_i*e_j\) for \(i<j\). There are 224 unknown
-binary coordinates in these vectors.
+In dimension six, the replay generates both maximal trace catalogs,
+all 53 envelope multisets, and all 50 pointed cases, with zero
+admissible lifts. In dimension seven, it regenerates the binary
+models and checks every candidate basis over both \(\FF_3\) and
+\(\FF_{1009}\). The independent capacity enumeration also reproduces
+the two weight bounds and excludes the 715 four-plane combinations.
 
-For each odd plane multiply its integral equation by an odd
-unit modulo four so that \(d_r\equiv1\pmod 4\), and for
-each even plane write \(d_r\equiv2\delta_r\pmod4\).
-An ordinary coordinate form \(\phi\) has the binary lift
-\[
- \phi(y)\equiv \sum_i\phi_i y_i-
-   2\sum_{i<j}\phi_i\phi_jy_i y_j\pmod4.
-\]
-Since the odd numerator support sums to \(\lambda_r\), a
-necessary equation at each \(y\in H_r\) is
-\begin{equation}\label{eq:mod4}
- u_r\cdot y+\sum_{i<j}\lambda_r(P_{ij})y_i y_j
- =\frac{d_r-\sum_i\lambda_{ri}y_i}{2}\pmod2,
-\end{equation}
-for some row-specific linear form \(u_r\). The numerator on
-the right is even by eligibility. All \(r\) share
-the same \(P_{ij}\). This is a binary linear system after
-ordinary integer division on the right.
+The dimension-eight census is reproduced independently by
+\path{verification/dimension8/replay_eight_census.py}. Its two
+implementations agree on every primitive signed normal and its
+four layer counts across all 428,449 noncut label orbits.
+The primary implementation starts from seven positive magnitudes,
+tests rank modulo 127, and uses a seven-dimensional orbit table for
+rows with a zero coefficient. The second uses six magnitude
+prefixes with subset-sum bit masks, tests rank modulo 257, and
+regenerates the zero-coefficient orbits directly from the
+seven-dimensional Hadamard box. Both primes exceed the required
+bound on the absolute determinant of a Boolean minor.
 
-For an even row with odd-support form \(L\), restrict the
-alternating form \(B_L(u,v)=L(u*v)\) to \(\ker L\).
-Its 21 entries in a basis are affine-linear functions of
-the unknowns in~\eqref{eq:mod4}. In the physical chart
-omitting a label in its support of size \(s\), the active
-part is the ordinary dot product on the even-parity subspace
-of \(s-1\) bits. Since \(s-1\) is odd, this form is
-nondegenerate there, with rank \(s-2\). The other
-physical coordinate directions are its radical.
-After eliminating the row-specific forms and requiring
-positive rank for both even rows, the archive obtains
-\(\delta_1=\delta_2=1\) as the only possible bit pair for
-each model. The two ranks in ascending order are
-\((6,6),(4,6),(4,4)\) in \(73,30,17\) models. In each model
-the two alternating forms are determined by the equations.
+In dimension nine, a separate integer checker recomputes the
+weights of the reconstructed normals on all 511 nonzero vertices
+and verifies their trace ranks. The contraction replay rebuilds
+its local layer lists from the eight-dimensional census. Its
+integer capacity checker adjoins the local cut profiles before
+evaluating the price bounds. In dimension ten, the replay gives
+the modular lists, exact integer lifts, and rank tests separately.
+The commands and expected counts for these checks are in the
+dimension-specific verification directories.
 
-To reconstruct candidate physical labels, choose an even row
-with larger rank, omit one label of its support, and let
-\(R\) be the radical of \(B_L\) on \(\ker L\).
-In the symplectic space \(R^\perp/\langle L\rangle\)
-the images of the \(s-1\) remaining active forms have
-pairwise symplectic product one. Indeed, in the even-parity
-coordinate representation the dual to the \(i\)-th coordinate
-evaluation is \(\mathbf1+e_i\). Enumerate all cliques of \(s-1\)
-such images, lift each element to \(R^\perp\), and retain the
-lifts whose sum is \(L\). The external forms extend the
-result to a basis of \(V^*\). This generates every actual
-physical basis after the permitted choice of reference label.
-
-For each basis check the row-by-row modulus-four conditions,
-exclude any two-label odd support, and check the second
-alternating form on its full kernel. Then apply the census
-area caps, which are 70 and 80 for odd support of size eight
-and six. Size four has cap 64 except for the equal-magnitude
-types with area 96, allowed only when the required signs
-balance on each \(H_r\). Across all 120 models, the archived
-enumeration has \(6{,}897{,}120\) rooted bases passing the
-form and support tests and zero with total area as large
-as \(4\cdot255=1020\). An independent form elimination
-and a search that reconstructs both physical supports before
-joining them also gives zero.
-The \proofsource{23}{p-b2d9af20958b9328}{physical support proof}
-and the \exactsource{8}{complete eight-dimensional record}
-give the code, counts, and inputs for each computation.
-This concludes the proof that \(f(8,4)=14\).
-
-\section{Dimension nine}\label{sec:nine}
-
-Fourteen maximal planes in dimension nine would have no cut
-by dimension eight. We give the dependency for each parity
-branch. The final branch, \(b=6\), reduces to a single-plane
-capacity computation.
-
-\begin{description}
-\item[\(b=0\).] The odd-code analysis uses
-  \proofsource{10}{p-59d6d14c79c35ddf}{two types of four-label seeds}
-  and nonzero integer minors for the 88 final affine bases.
-  The \proofsource{11}{p-ade3ddce0294c158}{root-tensor proof}
-  supplies a second reduction.
-\item[\(b=1,3\).] Apply Section~\ref{sec:jet}.
-\item[\(b=2\).] The
-  \proofsource{10}{p-49c829f37f06503b}{two-mask analysis}
-  uses the common seven-dimensional section and 549,248 exact
-  lifts of the physical label data.
-\item[\(b=4,5\).] Use the
-  \proofsource{08}{p-c49f7099daae080b}{four-even-plane exclusion}
-  and the \proofsource{07}{p-72200c0ef5f302e5}{five-even-plane exclusion}.
-  Both apply for \(n\ge6\). The
-  \proofsource{06}{p-886afb98668a70d3}{five-plane dependency list}
-  specifies each arithmetic branch.
-\item[\(b=7\).] The
-  \proofsource{10}{p-9887c131e2a720b0}{capacity restrictions}
-  force at least six exact denominator-two planes. Use the
-  \proofsource{14}{p-41d468f789f06fcc}{equal-height identities}
-  for seven half-integral planes and the
-  \proofsource{14}{p-16f22acd007c2727}{one higher-height exclusion}
-  for the other case.
-\item[\(b\ge8\).] The
-  \proofsource{10}{p-46ea12b68eadb4a2}{45 pair contractions}
-  impose an exact joint capacity shortfall, accounting for all
-  cuts on the contracted cubes.
-\end{description}
-
-\subsection{The six-even-denominator branch}
-
-On the five smaller-side layers of the ten labels put weights
-\(W=(4953,982,371,157,100)\). The required mass is
-\[
- 4(10\cdot4953+45\cdot982+120\cdot371+210\cdot157+126\cdot100)
- =735240.
-\]
-The \proofsource{10}{p-449ee59a3ffd86ed}{full-rank contraction census}
-gives one-plane caps \(67089\) for odd and \(39990\) for even
-denominators among maximal noncuts. The
-\proofsource{19}{p-39c5114d1f61af2d}{zero- and one-higher-plane reductions}
-and \proofsource{19}{p-a47ca259f9a0cbfb}{two-higher-plane reduction}
-force at least three of the six even denominators to be
-divisible by four. The valuation argument after~\eqref{eq:pair}
-excludes exactly three. At least four therefore have
-denominator divisible by four.
-
-The remaining finite bound is \(W(H)\le29636\) for every maximal
-nine-dimensional plane \(H\) whose denominator is divisible by four.
-To see the completeness of the bound calculation, let \(q,u\)
-count its normalized augmented coefficients equal to one and zero,
-respectively, and write \(m=10-q-u\) for the number of unfixed
-labels. With \(m\le1\) the augmented sum two forces integrality.
-Otherwise choose one unfixed reference label. Each actual hit
-imposes a Boolean linear equation on the remaining \(m-1\)
-unfixed coefficients, with right-hand side \(1-h\) for
-\(h\in\{0,\ldots,q\}\). These equations have rank \(m-1\):
-a nonzero perturbation of their kernel, assigning the reference
-coefficient by the augmented sum, would preserve the whole trace.
-Choose an invertible minor and apply Cramer's rule. In primitive
-integral coordinates the resulting box is
-\[
- d\le D_{m-1},\qquad |b_i|\le(m-1)\max(1,q-1)D_{m-2}
-\]
-for each unfixed label, using a change of reference for its own
-bound. Here \((D_0,\ldots,D_9)=(1,1,1,2,3,6,14,32,76,195)\)
-by the bordered Hadamard formula.
-The case \(q+u>4\) would give \(d\le3\), so only 15 pairs \((q,u)\)
-are needed.
-
-For each \(p\in\{13,17,19,23\}\), temporarily assume \(p\nmid d\).
-Enumerate unordered residue multisets of the \(m\) unfixed
-normalized coefficients summing to \(2-q\bmod p\).
-For a subset \(Y\) of the nonreference unfixed labels, a
-necessary condition for a hit is that the residue sum of \(Y\)
-equals \(1-h\bmod p\), with at most one \(h\in\{0,\ldots,q\}\).
-Sum the upper weights over those \(Y\), counting
-\(\binom qh\binom uj\) choices when \(h\) unit and \(j\) zero
-labels are selected. The layer index uses the smaller of the
-two side sizes. Give the trivial split weight zero, and omit
-the cases with a single unfixed label on one side and zero or one
-unit labels on that side. Those would require the unfixed coefficient
-to be one or zero. This sum is an upper bound on the real weight,
-so a residue multiset with weight bound below 29637 cannot
-violate the desired cap.
-
-For each \(d\le195\) divisible by four there are at least three
-of these primes coprime to \(d\). Choose three such primes.
-The \codesource{03}{p-d5e839866a036a57}{integer lift enumeration}
-uses the bounded numerators, the exact residue multiplicities
-independently at each of the three primes, the augmented sum,
-and primitivity. It tests the real hit equations on all 511 points.
-It reports 388 weight candidates at \((q,u)=(4,0)\),
-43 at \((3,1)\), and none in the other cases. Each of the
-431 candidates has trace rank eight modulo 257. Since every
-nine-dimensional Boolean minor is bounded in absolute value
-by \(195<257\), this implies real rank below nine. It is also
-rank at least eight over the reals, by the nonzero minor
-modulo 257. The
-\codesource{06}{p-2a0b2a2c1c50fb2f}{endpoint checker}
-recomputes the genuine traces and the rank; the
-\codesource{03}{p-186d303fb313b711}{residue generator}
-and integer lifts establish that the list is exhaustive.
-
-This proves the cap \(29636\). In the \(b=6\) branch the
-total mass is bounded by
-\[
- 4\cdot29636+2\cdot39990+8\cdot67089=735236<735240.
-\]
-The proof for \(b=6\) and the other branches above exclude all
-fourteen-plane candidates, proving \(f(9,4)=15\).
-The \exactsource{9}{nine-dimensional record} links the exact
-output lists and the regeneration command.
-
-\section{Dimension ten}\label{sec:ten}
-
-Suppose fifteen maximal planes form a four-cover of the ten-cube.
-The result of Section~\ref{sec:nine} excludes cuts. Keep \(b\)
-for the number of even denominators. Among those planes write
-\(h\) for the number with denominator divisible by four.
-The following branches use the indicated exact input.
-
-\begin{description}
-\item[\(b=0\).] The
-  \proofsource{04}{p-ec09c173195a8b74}{three-identity argument}
-  gives a contradiction. A separate route uses the
-  \proofsource{21}{p-0548e4b20167e7a5}{no-equal-six analysis}
-  and an enumeration on
-  \proofsource{20}{p-ed00a0dc9e4ce9d1}{33 six-label seeds}.
-\item[\(b=1,3,4,5\).] Section~\ref{sec:jet} handles one and
-  three. The dimension-independent
-  \proofsource{08}{p-c49f7099daae080b}{four-plane}
-  and \proofsource{07}{p-72200c0ef5f302e5}{five-plane}
-  arguments handle four and five.
-\item[\(b=2\).] The
-  \proofsource{20}{p-fb81ffadc0a85805}{half-integral model}
-  handles the true congruence lifts and integer residuals.
-\item[\(b=6\).] The
-  \proofsource{21}{p-0f512212d2a55dd5}{six-even dimension-ten proof}
-  checks the reductions at \(n=10\). Use this dimensional
-  argument together with the
-  \clift{native/SIX_FOUR_SHARED_PAIR_AUDIT_ZH.md}{corrected
-  different-mask proof} when invoking the six-even reductions.
-\item[\(b=7\).] The
-  \proofsource{21}{p-700f71e4d3af01be}{layer capacities},
-  \proofsource{21}{p-b3401fd9f9a2cfb9}{near-maximal odd-plane caps}
-  and \proofsource{15}{p-68386ba388228a00}{two-higher-plane
-  calculation} reduce the terminal to three valuation-one
-  planes and four higher planes. The
-  \proofsource{21}{p-1846383610eee105}{distinct higher masks}
-  and the common-mask branches
-  \proofsource{14}{p-e6b64f0e68317a58}{modulo sixteen},
-  \proofsource{21}{p-eb25e103e4a65fb5}{eleven odd profiles},
-  \proofsource{14}{p-7a67342bdc3a0aae}{three distinct low masks},
-  and \proofsource{21}{p-3d6253f3fa9f4eff}{mixed low multiplicities}
-  exhaust the terminal. The
-  \proofsource{12}{p-989b33c91fad22fd}{main report},
-  Sections 298--316, specifies their conditions.
-\item[\(b\ge9\).] Combine the
-  \proofsource{20}{p-62244d4c66845ca2}{five-layer single-plane caps}
-  with the \proofsource{21}{p-fffae20137daf1cb}{equal-height
-  calculation} and
-  \proofsource{21}{p-5d263d8683ac5501}{higher-height rejection}.
-\end{description}
-
-\subsection{The eight-even-denominator branch}
-
-For \(b=8\), the
-\proofsource{21}{p-5d263d8683ac5501}{height and capacity bounds}
-give \(h\le2\). The
-\proofsource{02}{p-47633ddaff341b95}{one-higher reduction}
-excludes \(h=1\). With \(h=2\), apply the
-\proofsource{23}{p-9edb6262c2449bff}{quarter-denominator partner
-condition}, the
-\proofsource{23}{p-ef4ef70c71439ea7}{two eighth-denominator
-endpoints}, and the
-\proofsource{02}{p-65c415681eb57b10}{two-higher terminal}.
-The \proofsource{12}{p-989b33c91fad22fd}{main report},
-Sections 280--297, gives the intermediate cases and their
-valuation hypotheses.
-
-When \(h=0\), all eight even denominators have valuation one.
-The \proofsource{02}{p-e1c1a243d6b3d218}{leading parity identity}
-pairs their primitive binary forms. Write \(A_1,\ldots,A_4\)
-for the four representatives, with repetition allowed, and
-classify their multiset by binary rank. These are all possible
-types:
-\begin{description}
-\item[Rank one.]
-  Use the \proofsource{21}{p-fdc6ad7c76a8757f}{single-mask branch}.
-\item[Rank two, two distinct forms.]
-  Use the \proofsource{21}{p-2bc462795001b15c}{two-mask enumeration}.
-  It handles multiplicities \(3+1\) and \(2+2\) with
-  57,754 exact Walsh integer data sets.
-\item[Rank two, three distinct forms.]
-  The representatives are \(A,A,B,A+B\) after renaming.
-  The \proofsource{02}{p-be748ea568a9ae24}{original-coordinate
-  cubic and quartic proof} uses the two exact syndromes.
-\item[Rank three, three distinct forms.]
-  They have multiplicity pattern \(2+1+1\).
-  The \proofsource{20}{p-e00f795a040c6f15}{fifth-order identity and
-  true-kernel enumeration} visits 179,433 physical models.
-  Of these, 143,515 pass the corner capacity bound and none
-  pass the joint incidences.
-\item[Rank three, four distinct forms.]
-  The sole relation has weight four or weight three.
-  Use the \proofsource{20}{p-a388910c401b06d0}{four-form circuit
-  proof} and
-  \proofsource{21}{p-64926375b1927046}{three-form circuit plus an
-  independent form}, respectively.
-\item[Rank four.]
-  Use the \proofsource{02}{p-35a603ae7ec344b2}{cubic polarization
-  with four independent forms}.
-\end{description}
-The \exactsource{10}{ten-dimensional proof record} links integer
-checks for the two-mask and repeated-mask branches as well as the
-analytic arguments for the other types. Each rank case concerns
-linear dependence among four particular nonzero forms induced
-by the physical labels. Its conditions are necessary for an
-actual cover. The exhaustive parity split rules out all fifteen
-planes, so \(f(10,4)=16\).
-
-\section{Proof data and scope}
-
-The companion \clift{README.md}{archive} and
-\clift{portal/README.md}{proof portal} at commit
-\texttt{\frozengit} provide the exact finite inputs in
-Theorem~\ref{thm:main}. Individual links above identify the
-disjoint denominator cases; the native proof files also give
-branch-specific command lines. Use the archive restore script
-to rebuild the source and data layout before replay. The
-restoration checks 3,169 files and their tree digest. This
-check concerns the identity and completeness of the files.
-
-A fresh replay of the six-dimensional argument regenerated
-the 2,629 and 223,559 trace catalogs, agreed with the archived
-53 envelope multisets, and checked all 50 pointed lifts.
-The one-even parity check, seven-dimensional layer capacity,
-the endpoint ranks of the archived nine-dimensional integer
-candidates, and two checks in the ten-dimensional eight-even
-branch were also run. The latter were the independent direction
-space enumeration and the coefficient check for the rank-two
-three-mask case. The remaining large
-enumerations in the proof use the pinned archived computations.
-The full eight-dimensional census and the substantive
-higher-dimensional branch arguments are needed in addition to
-the individual terminal scripts.
-
-The exact value \(f(11,4)\) and the eventual Clifton--Huang
-formula remain open here. The
-\href{\repo/update-2026-11-30/clifton-huang/README.md}{dimension
-eleven continuation} gives the analyzed subfamilies and the
-remaining cases.
+The exact value of \(f(11,4)\) and the eventual Clifton--Huang formula
+remain open here.
 
 \begin{thebibliography}{9}
 \bibitem{CH}

@@ -1,0 +1,225 @@
+\paragraph{Two upper rows, two equal middle heights, and one lower height.}
+Consider \((a,b,c,c,d)\), \(a\ge b>c>d\ge1\).
+The leading cubic pairs the middle masks at
+\(C\). Include the middle and lowest rows in \(M\).
+Then \(M_1\) has height at most \(c-1\), \(M_2\) has height
+\(2c\) with leading square \(C^2\), and \(M_3\) has height
+at most \(2c+d<3c\). On a highest-row pivot plane the
+restricted two-factor equation of the three-low argument
+holds. If the top masks differ, choose the first different
+from \(C\). The second high row still has full height on
+this plane, and the left side has height equal to that height
+plus \(\max(a'-1,2c)\), where \(a'\) is the first height.
+The physical quadratic \(Q\) and \(C^2\) cannot cancel
+when \(a'-1=2c\). The right side has strictly smaller height,
+so the two upper masks agree at \(A\).
+
+If \(A\ne C\), pivot on the row of height \(a\). The second
+high row has residual height at most \(c-1\), since a height
+at least \(c\) would put the left side above every term
+on the right. Write \(Y=mX+B_0\), \(m=2^{a-b}\) times
+an odd unit. Its first coefficient in the \(X\) direction
+has potential leading terms \(2mX^{[2]}\) and \(-(1+m)M_2\).
+All other terms have height at most \(2c-2\), by the
+three-low bounds with \(\operatorname{ht}M_3\le3c-1\).
+The same comparison, here against the square \(C^2\),
+forces \(a=b=e\le2c\). Now use two physical pivots on the
+first upper and first middle row. Their slopes modulo two
+are \((1,1,0,0,0)\) and \((0,0,1,1,0)\), and all residual
+heights are at most \(c-1\). These are the hypotheses of the
+two-direction calculation for three equal lower heights.
+Its nonzero polarization gives a contradiction. Thus the
+four higher masks all equal \(A\).
+
+Suppose \(a>b\). With one physical pivot \(X=U/2^a\),
+write the row slopes as \((1,C_2,C_3,C_4,C_5)\) and
+residuals \((0,Y,P,R,T)\). They omit the pivot coordinate.
+The nonleading slopes have valuations \(a-b,a-c,a-c\),
+and at least \(a-d\), respectively. The residuals have height
+at most \(b-1,c-1,c-1,d\) and \(\sigma=\sum C_i\) is odd.
+Put \(E_C=e_2(C_i)\), of valuation \(a-b\).
+For \(F_j=e_2(C_{-j})\), the second directional coefficient is
+\[
+ \sum_j F_jD_j=E_C\pi J_1+2^{a-b+1}J',\qquad
+ D=(0,Y,P,R,T),\quad J'\in\mathbb D[z]_1 .
+\]
+Here \(a_i(w^{[2]})=(2^a/U_j)C_i\) for the single
+pivot \(j\) and its direction \(w=(2^a/U_j)e_j\).
+The mixed physical square terms sum to \(4E_C\zeta_j\),
+and each good directional term has \(2^a\) and at most one
+residual of height at most \(b-1\). The pure third-power
+directional term also carries \(2^a\).
+Consequently, dividing by \(E_C\) gives
+\(R=p_0P+t_0T+s_0Y+R_0\), with \(p_0,t_0\) odd,
+\(s_0\) even and \(R_0\) integral. Indeed \(F_2/E_C\)
+is even, and \(F_3/E_C,F_4/E_C,F_5/E_C\) are odd.
+
+The first directional coefficient has physical curvature
+\(2E_C\pi X^{[2]}\), of height \(b-2\). Its ordinary
+two-residual coefficients \(\sigma-C_i-C_j\), for
+\(i,j\ne1\), are odd. If the largest residual height
+is \(u>0\), write \((y,p,p+l,l)\) for their leading forms
+there, allowing zero. Their second symmetric form at height
+\(2u\) is \(p^2+pl+l^2\). Single residual terms have height
+at most \(u\), and the derivative of the pure residual part has
+height at most \(2u-a<u\). If \((p,l)\ne(0,0)\), this would
+leave a unique highest term or make \(Q_A\) a quadratic in
+two forms. If all residuals are integral the curvature is
+alone. Hence \(Y\) is uniquely highest with \(u>0\).
+When the other residuals are integral, the zero-direction
+cubic has the unique highest term of height \(u+a-1\),
+from the product of \(Y\) with the physical square.
+Otherwise let \(m<u\) be their maximum height. If their
+leading forms at this height have nonzero sum, its product
+with \(y\) at height \(u+m\) cannot balance \(Q_A\) in the
+first coefficient. If the sum is zero, their second symmetric
+form at height \(2m\) is a nonzero quadratic in at most two
+forms. In the zero-direction cubic the ordinary term of
+height \(u+2m\) is its product with \(y\), since every
+triple with no \(Y\) has height at most \(3m<u+2m\).
+Its only competitor is \(yQ_A\) at height \(u+a-1\),
+again impossible. This proves \(a=b\).
+
+For equal upper heights, keep the same pivot and residuals.
+Now \(\bar C=(1,1,0,0,0)\), \(E_C\) is odd, and the
+second coefficient again gives
+\(R=p_0P+t_0T+s_0Y+R_0\), with the same parities and
+\(R_0\equiv\pi J_1\bmod2\).
+The preceding argument against a unique highest \(Y\)
+still applies: its two-residual coefficients with the
+other rows are odd, and its coefficient in the linear
+multiplier of \(X^{[2]}\) is odd. Thus the maximum
+residual height \(u>0\) satisfies \(u\le c-1\).
+At that height the residues are again \(y,p,p+l,l\), with
+\((p,l)\ne(0,0)\) and \(E'=p^2+pl+l^2\).
+The ordinary triple residue at height \(3u\) is
+\(yE'+pl(p+l)\). The long curvature multiplier has
+leading form \(y\), since the three other residual
+coefficients are even. If \(2u<a-1\), the zero-direction
+cubic forces \(y=0\). The three lower residuals have even
+pair coefficients, so the first coefficient has ordinary
+two-residual height at most \(2u-1<a-2\).
+The curvature is alone at height \(a-2\), impossible.
+If \(2u=a-1\) or \(2u>a-1\), the zero-direction identity
+gives \(y(Q_A+E')=pl(p+l)\) or \(yE'=pl(p+l)\), respectively.
+Independent \(p,l\) give an irreducible \(E'\). In the first
+identity \(y\) would have to be one of the three factors
+of the right side, making \(Q_A\) a quadratic in two
+forms. Thus \(p,l\) are dependent and \(y=0\).
+Exactly two lower residuals attain height \(u\), with one
+common mask. If \(2u=a-1\), the first coefficient at
+height \(a-2=2u-1\) has only a square competing with
+\(Q_A\). Indeed, the height-\(u-1\) linear term of \(Y\)
+times the two top lower residuals cancels there, and the
+two lower residuals' pair coefficient is even. The
+single-residual terms are strictly lower even if \(u=1\),
+since their three lower multipliers \(\sigma-C_i\)
+are even and \(Y\) is strictly below \(u\).
+This excludes equality. We obtain \(a\le2u\).
+
+Choose the second pivot on a residual \(Z=W/2^u\) of
+the split pair, with mask \(B\) independent of \(A\).
+Put \(t=a-u\ge2\). After reordering the last three rows,
+the slopes modulo two and residuals are those of the
+three-low two-direction calculation, with \(c\) there
+replaced by \(u\). Its short second-coefficient bound remains
+valid for \(Z\): only the fact \(\pi Z^{[2]}\) has height
+at most \(u-1\) is used, and all original higher rows have
+the same mask. The remaining coefficients give
+\[
+ D=b_0V+D_0,\qquad P=p_0V+P_0,\qquad
+ \operatorname{ht}D_0,\operatorname{ht}P_0\le t-2,
+\]
+with \(b_0,p_0\) odd. The long first coefficient at
+height \(a-2\) has only \(Q_A|_{\ker A\cap\ker B}\) and
+a constant multiple \(\gamma V^2\) that can reach that
+height. The short curvature has height at most \(u-2\),
+and the ordinary products other than \(V^2\) have height
+at most \((u-1)+(t-2)=a-3\). Thus the polarization on the
+common kernel vanishes. If \(B\) has an outside label,
+the even supported vectors of \(A\) extend to \(\ker B\),
+preserving nonzero polarization. Otherwise \(|A|\ge6\)
+would still give rank at least two, even after the extra
+condition. Hence \(A\) has four labels and \(B\) is a pair
+from \(A\), since \(B\) has even augmented support.
+The restricted quadratic is a nonzero square, since
+vanishing would give the factor \(B|_{\ker A}\) of the
+irreducible \(Q_A\).
+
+The ordinary square coefficient \(\gamma\) is even because the
+three coefficients on \((D,P),(D,V),(P,V)\) are odd, odd, and
+even, respectively, and \(b_0,p_0\) are odd.
+Writing \(v=\operatorname{ht}V\), the nonzero long
+curvature gives \(2v\ge a-1\). Since \(a\le2u\),
+also \(v>t-2\), so all three residuals have height \(v\).
+The ordinary term \(DPV\) in the zero-direction cubic
+has height \(3v\), and every competing term is at most
+\(a-1+v\). Hence \(a=2v+1\), \(\nu_2(\gamma)=1\), and
+the leading form \(\lambda\) of \(V\) is the square root
+of this restricted \(Q_A\). In particular \(u\ge v+1\)
+and \(c\ge v+2\).
+
+For completeness, the ordinary two-direction cubic
+determines which lower row is in the pivot pair.
+Write the three lower long slopes with valuations
+\(g=a-c,g,\ge a-d\), and let \(S_0,E_0,D_0'\)
+be their three elementary symmetric forms in order.
+The pure long cubic gives
+\[
+ C_2 S_0+(1+C_2)E_0+D_0'\equiv0\pmod{2^a}.
+\]
+Here \(\nu_2(E_0)=2g<a\) and \(\nu_2(D_0')>2g\).
+Thus \(S_0=0\bmod4\) and \(F_2=S_0+E_0\) has
+valuation \(2g\). For \(i=3,4,5\) the \(F_i\)
+are \(E_C\bmod4\). The coefficient of \(V\) in the
+long second-coefficient relation is
+\(F_2b_0+F_4p_0+F_5=0\), forcing \(p_0\equiv-1\bmod4\).
+In the long first coefficient,
+\[
+ \gamma\equiv
+ (\sigma-C_2-C_4)b_0p_0+(\sigma-C_2-C_5)b_0
+       +(\sigma-C_4-C_5)p_0\equiv-(1+C_2)\pmod4 .
+\]
+Its valuation one gives \(C_2\equiv1\bmod4\).
+The coefficient of \(xy^2\) in \(e_3(Cx+Ky)\) is zero
+modulo four, since all physical direction terms have at
+least two powers of two. For the short square this uses
+\(2u-a\ge1\) and \(U(w_Z/2^u)=0\), supplying one more
+factor two. Modulo four the coefficient is
+\[
+ (1+C_2)e_2(K_3,K_4,K_5)+K_2(K_3+K_4+K_5)+C_5
+ \equiv 2+C_5 .
+\]
+So \(C_5\equiv2\) and row 5 has height \(a-1\).
+It must be a middle row, hence \(c=a-1\), and the
+lowest row belongs to the split pair. That row has
+height \(d\ge u>v\), with residual after both pivots of
+height at most \(v\). Its mask lies in \(\langle A,B\rangle\)
+and must equal \(A\), since the other nonzero choices
+have support size two. On the first pivot plane its height
+falls by at least one, so \(d\ge u+1\). This excludes \(d=1\)
+and leaves \(t\ge3\).
+
+Finally take the short first coefficient minus
+\(I/(2E_C)\) times the long first coefficient, with
+\(I=(\sum C)(\sum K)-\sum C_iK_i\) even.
+This cancels \(\pi X^{[2]}\) exactly. The derivative
+\(\partial_Z X^{[2]}\) has height \(t-1\) and leading
+form \(\omega=\zeta_j+\zeta_h\) for the two pivot labels.
+The long curvature multiplier has leading form
+\(\lambda\) at height \(v\), coming only from \(D\).
+Their product is the unique mixed contribution at
+height \(v+t-1\) or above, aside from a multiple of
+\(\pi Z^{[2]}\) and the exact pure square term.
+Indeed, ordinary products with \(D_0,P_0\) have height
+at most \(v+t-2\). Single residual powers have height
+at most \(v\). The short curvature derivative brings
+two, the good derivative direction brings \(2^u\), and
+the third power derivatives have height at most \(t-1\).
+The good derivative multiplying two residuals has
+height at most \(2v-u<v\).
+The final two-direction polarization used below applies
+here with the same pair \(B\) and square root \(\lambda\).
+It kills \(\pi Z^{[2]}\) and \(V^2\) exactly and leaves
+\(B_{\lambda\omega}=1\). This contradicts the short
+first coefficient at its leading height.

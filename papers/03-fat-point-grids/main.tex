@@ -3,6 +3,7 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
@@ -167,7 +168,7 @@ A coefficient with a negative exponent is zero. The determinant
 of the first \(666\) rows, in the specified order, is \(223\) in
 \(\FF_{251}\).
 
-Here is the calculation used in the accompanying \texttt{verify.cpp}.
+Appendix~\ref{app:verifier} gives the full program for the minor.
 In \(\FF_{251}[s,t]/(s,t)^{37}\), start the inverse of the
 map \((x,y)\mapsto(F(x),G(y))\) at \((s,t)\). For \(d=2,\ldots,36\),
 evaluate both generators on the current pair and subtract the
@@ -175,17 +176,10 @@ degree-\(d\) residual from the corresponding coordinate of the pair.
 The linear part is the identity. A degree-\(d\) correction thus
 changes the generator outputs by the same correction through degree
 \(d\), which proves the induction. Recompose both generators through
-degree \(36\), expand \eqref{eq:matrix}, and apply Gaussian elimination
-to the square minor over \(\FF_{251}\), tracking row signs.
-Univariate Lagrange inversion also gives a direct way to obtain the
-entries. For \(1\le u\le q\le 36\),
-\begin{equation}
-  [s^q]b(s)^u
-  =\frac{u}{q}[x^{q-u}]
-     \prod_{r\in S\setminus\{0\}}(1-x/r)^{-q},
-\label{eq:lagrange}
-\end{equation}
-and the formula for \(c(t)\) uses \(T\).
+degree \(36\), then expand the powers used in \eqref{eq:matrix}.
+Section~\ref{sec:second} gives a second coefficient formula. The
+program compares the coefficients from both formulas and applies
+Gaussian elimination to the square minor, tracking row signs.
 
 The generator coefficients lie in the localization of \(\mathbb Z\)
 at \(251\), and the normalized linear terms are units there.
@@ -314,7 +308,8 @@ rules out a saving at every earlier multiplicity. Combined
 with the open condition from Section~\ref{sec:openness}, this proves
 Theorem~\ref{thm:main}.
 
-\section{A second certificate and verification}
+\section{A projective example and a second coefficient formula}
+\label{sec:second}
 
 One can also take both line families with no parallel pair and no
 three concurrent lines. Include \(x=0\) in the first family and
@@ -335,18 +330,28 @@ The first \(666\) rows have determinant \(225\) modulo \(251\)
 by the same exact series reversion. This gives another explicit
 threshold-\(37\) example for the designated \(P\).
 
-To regenerate both minors from their defining coordinates, build
-the companion program with a C++17 compiler and run it.
-\begin{verbatim}
-c++ -O2 -std=c++17 verify.cpp -o verify
-./verify
-\end{verbatim}
-The two output lines give the residues \(223\) and \(225\), in
-that order. The program checks the inverse identities coefficient
-by coefficient before forming the two residue matrices.
-The archived derivation includes implementations using
-Lagrange coefficients and a formal residue change of variables
-to produce the matrices by separate arithmetic routes \cite{archive}.
+The coefficients for either grid can also be obtained before
+composition. Write \(F=xU\), \(G=yV\), and use the same Jacobian \(J\)
+as in Lemma~\ref{lem:jet-image}. Changing from \(s,t\) to \(x,y\) in
+the coefficient residue of \(x_P(s,t)^u y_P(s,t)^v\) gives the
+Lagrange inversion formula
+\begin{equation}
+ [s^it^j]\,x_P(s,t)^u y_P(s,t)^v
+ = [x^{i-u}y^{j-v}]\,J(x,y)U(x,y)^{-i-1}V(x,y)^{-j-1}.
+\label{eq:lagrange}
+\end{equation}
+Indeed, the change of variables sends \(ds\wedge dt\) to
+\(J\,dx\wedge dy\) and \(s^{i+1}t^{j+1}\) to
+\(x^{i+1}y^{j+1}U^{i+1}V^{j+1}\). The residue in \(x,y\) extracts
+the coefficient of \(x^{-1}y^{-1}\), proving \eqref{eq:lagrange}.
+Since \(U\) and \(V\) have constant term \(1\), the coefficients of
+their reciprocals are determined successively by multiplying by the
+original series and setting each positive-degree coefficient to zero.
+The negative powers in \eqref{eq:lagrange} then follow by truncated
+multiplication. This gives the same coefficient table from the two
+unit factors and the Jacobian alone. Both sides of
+\eqref{eq:lagrange} are defined over the localization at \(251\), so
+the comparison can be made in \(\FF_{251}\).
 
 \begin{thebibliography}{9}
 \bibitem{GH}
@@ -362,11 +367,33 @@ intersection minus a point},
 in \emph{Projective Varieties with Unexpected Properties},
 De Gruyter, Berlin and New York, 2005, pp.~257--266.
 \href{https://doi.org/10.1515/9783110199703.257}{doi:10.1515/9783110199703.257}.
-
-\bibitem{archive}
-\emph{Line grid calculations and reproducibility notes},
-research archive, November 2026,
-\href{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/max_plane/derivations/GUARDO_VAN_TUYL_COUNTEREXAMPLE_ZH.md}{derivation and source index}.
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Complete C++17 verifier}
+\label{app:verifier}
+
+Save the listing as \texttt{verify.cpp}, then compile and run it
+with these commands.
+\begin{lstlisting}[basicstyle=\ttfamily, columns=fullflexible,
+                   keepspaces=true, upquote=true]
+c++ -O2 -std=c++17 verify.cpp -o verify
+./verify
+\end{lstlisting}
+The program checks the projective line incidences and the recomposition
+identities. It compares all needed inverse monomial coefficients before
+constructing each matrix. It exits successfully after reporting
+determinants \(223\) for the Cartesian grid and \(225\) for the
+projective grid, both modulo \(251\).
+
+\lstinputlisting[
+  language=C++,
+  basicstyle=\small\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true
+]{verify.cpp}
 
 \end{document}

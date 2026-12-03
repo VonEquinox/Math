@@ -1,0 +1,345 @@
+\section{Predecessor and visibility certificates}\label{app:visibility}
+
+\subsection{A complete 51-seed cover}
+
+In each deletion used below the predecessor has ten vertices
+and is six-dimensional. Indeed genericity implies that any
+seven of the eleven ambient vertices are affinely independent.
+Old proper faces survive deletion by the same supporting
+functional. In the cases at issue all old triples were faces.
+Thus the predecessor is three-neighborly and has 50 facets
+by Dehn--Sommerville, with 30 at each vertex. Its links are
+five-dimensional simplicial polytopes with nine vertices and
+30 facets. In the 322-type exact Gale catalogue from
+Appendix~\ref{app:small} there are 126 such links.
+
+Point the predecessor at any vertex, all others being
+neighbors. The regular lower triangulation of its
+link is therefore reached by the seven-label flips of
+Appendix~\ref{app:pointed} from one of those 126 boundaries.
+Enumerate 17,151 pointed fillings, cone each boundary,
+and keep the 467 with 50 facets in which every triple
+occurs in a facet. Compare each resulting literal list
+of six-subsets with the seed lists by exact ten-label
+permutation. Invariant degree and cofacet counts only
+restrict the permutation search. Forty-seven supplied
+seeds receive matches, and four new types are needed.
+This gives the full 51-seed outer cover, so in particular
+it includes all 37 geometrical types of
+\cite[Theorem~23(i)]{Fir6}. For this implication the
+completeness of the 126 link inputs and the flip path
+are sufficient. The list of 51 may include unrealizable
+types.
+
+\subsection{Visibility, horizon, and the 75-facet pair graph}
+
+Order the 50 old facets by their input masks and identify
+a visible set \(V\) with its 50-bit vector. Every old ridge
+is incident with two facets. Build the full candidate boundary
+\[
+\mathcal H(V)=\{F:F\notin V\}
+   \ \cup\
+   \bigl\{\{A\}\cup(F\cap G):
+       F\in V,\ G\notin V,\ |F\cap G|=5\bigr\},
+\]
+where \(A\) is the added outside vertex and the first set
+ranges over old facets. This is the boundary of the actual
+extension for a genuine visibility vector. If a missing triple
+is \(ABC\), all old facets through \(BC\) are invisible.
+Indeed around the old edge \(BC\) the facet adjacency
+through ridges containing the edge is connected. Mixed
+signs would give a new facet containing \(ABC\).
+If all were visible, neither an old surviving facet
+nor a new horizon facet could contain \(BC\), contrary
+to persistence of the old edge in the complete ambient graph.
+
+For \(F=75\), with no \(40\)-facet figure carrying 32 marks,
+the two missing triples must be \(ABC,ABD\), with \(A,B\)
+the endpoints of their common edge. Deleting \(A\) gives
+a seed of the preceding cover. Inserting it makes a
+38-facet figure through \(A\), so \(|V|=50+38-75=13\).
+Iterate all old \(B\) and all unordered pairs \(\{C,D\}\)
+avoiding \(B\). The facets through \(BC\) or \(BD\)
+are forbidden to be visible as proved above.
+
+The complete search can be expressed by disjoint bitsets
+\(P\subseteq V\) through \(B\) and \(Q\subseteq V\) away
+from \(B\). There are at most nine eligible facets for
+\(P\) and 20 for \(Q\). For a subset \(W\) of facets
+let \(v_j(W)\) count its facets through \(j\), and
+let \(e_j(W)\) count unordered pairs in \(W\) sharing
+a ridge through \(j\). Define \(M_j(W)=2v_j(W)-e_j(W)\).
+The new facet degree at \(j\) is \(30+2M_j(V)\),
+since there are five ridges containing \(j\) per visible
+facet through \(j\) and each ridge internal to \(V\)
+is counted twice. If \(c_j(P,Q)\) counts cross pairs
+sharing such a ridge, then
+\[
+|Q|=13-|P|,\qquad
+ M_j(Q)=\frac{d_j-30}{2}-M_j(P)+c_j(P,Q),
+\]
+with \(d_B=38,\ d_C=d_D=40,\ d_j=42\) otherwise.
+Evaluate all \(Q\) in Gray order and index by these
+integer moments and cardinality. For a fixed \(P\),
+the corrections are determined by the bits of \(Q\)
+on facets adjacent to \(P\), so one can subenumerate
+these crossing bits and look up the required key.
+Equality of the integer vectors gives equality of the
+lookup keys and collision candidates are checked directly.
+Construct \(\mathcal H(V)\), test its total of 75, every
+degree, and exactly the two prescribed missing triples.
+There are 4,441,494 resulting rooted outer cuts.
+
+For every cut form the full five-subset facet lists of
+the figures at \(A,B\). Look each up in the 65,541-type
+38-facet catalogue by the multiset of vertex signatures
+\[
+  \left(
+   d_i,\ \{(d_j,d_{ij}):j\ne i\}_{\rm multiset}
+  \right),
+\]
+where \(d_{ij}\) is the number of facets containing both
+labels. Keep \emph{all} matches in an invariant bucket.
+Include an unordered edge for each pair of matches,
+permitting loops. Since a genuine pair can also be
+generated with \(B\) deleted, filter to the endpoint
+types that occur in the deleted role somewhere in the
+search. This keeps 989,927 edges on 16,913 candidate
+type IDs, with 1,200 loops. The exact edge-list check
+tests that one endpoint of every row is in the given
+9,285-ID subset. In a loop this requires its one
+type to be selected. A genuine extension would
+instantiate an edge with both endpoint figures at 31
+proper marks, so it is enough to refute the 9,285 types.
+They yield 44,478 cycles, 201,245 proper selectors and
+463 preliminary survivors. Of 315 full angular systems
+26 pass, with 51 surviving selectors and 37 full masks.
+Private mass excludes 34 and typed identities exclude
+three. Thus the pair graph cannot furnish a genuine
+extension of the specified kind.
+
+\subsection{The 77-facet incidence cover}
+
+At 77 facets every triple is a face. Use the complete
+42,099-type six-dimensional eleven-vertex classification
+of \cite[Theorem~23(ii)]{Fir6}. An independent coordinate
+audit can reconstruct the facets from one published
+rational realization per type. Homogenize each point
+with a positive common denominator for its coordinates.
+Compute every seven-point determinant exactly, verify
+nonvanishing, and record a six-set as a facet if its
+remaining five points have one strict oriented sign.
+This gives the 77-facet list for each of the 42,099
+rows. The incidence table lists each of the 11 linked
+figure IDs for each row in original vertex order.
+To validate a figure ID take every incident six-facet,
+delete the specified ambient label, and check a
+bijection of its complete five-facet list with the
+indexed pattern. To test that two stored types differ,
+backtrack all bijections respecting the invariant
+cofacet counts and compare the full lists. There
+are 23,204 different local types. All 463,089
+linked occurrences and the distinctness of the local
+catalogue are checked by literal lists.
+
+The selected set has 5,189 type IDs. Test every
+ambient row by summing its 11 membership indicators
+and require at least five. The mechanism producing
+the selected set plays no role in this verification.
+For the first 40 selected types, the proper marked
+check gives 619 cycles, 10,075 selectors and 18
+exact angular systems. Only one angular system passes,
+and its single full mask fails private mass. For the
+other 5,149 types there are 11,241 cycles and 105,337
+selectors, of which 371 pass preliminary tests.
+The exact angular test on 214 systems keeps 63, with
+91 surviving selectors and 77 full masks. These all
+fail private mass at scope at most eight. This proves
+the exclusions for the full 5,189-ID membership
+test. The count of at least five occurrences gives
+the contradiction in Section~\ref{sec:only76}.
+
+\subsection{The 76-facet determinant and visibility search}
+
+For a ten-label seed, let \(\chi(I)\in\{-1,1\}\) denote
+the sign of the homogeneous determinant of its
+seven-subset \(I\) in increasing order. A supporting
+six-set \(F\) forces the signs for \(F\cup\{j\}\),
+\(j\notin F\), to agree after multiplying each by the
+sign of moving \(j\) to the end. These equalities
+up to sign group the 120 signs into equivalence
+classes with fixed relative signs. For each eight-set
+\(U=\{u_0<\cdots<u_7\}\) its affine circuit has signs
+\((-1)^i\chi(U\setminus\{u_i\})\). Each signed side
+has four labels, as a side of at most three would be
+a face and have convex hull disjoint from the other
+side. Neither four-set side may be an actual face,
+by the same separation argument. For each \(U\)
+tabulate all sign assignments to the equivalence
+classes needed by this circuit which pass these tests.
+Fix one global sign. Intersect the tables with current
+sign choices; if a table empties reject, and propagate
+any sign forced by all its surviving rows. Split any
+still unspecified class both ways. The full search
+returns a single sign table for each of 37 seeds
+and none for the other 14. It includes the determinant
+table of every actual realization in the cover.
+
+For \(F=76\), use the same moment equations and bit
+partition as at 75, now with \(|V|=14\), \(B<C\),
+and \(d_B=d_C=40,\ d_j=42\) otherwise. No facet
+through \(BC\) is visible. Keep exactly the boundary
+lists with 76 facets and only \(ABC\) missing. This
+gives 3,705,994 rooted cuts. To apply the determinant
+test add unknown signs \(\chi(I,A)\) for sorted
+six-sets \(I\) of old labels. The 50 supporting
+six-sets fix these signs by their visible/invisible
+status. For every horizon ridge \(J\) of five old
+labels, \(J\cup\{A\}\) is a supporting six-set.
+Thus the signs obtained by appending every other
+old label to \(J\cup\{A\}\) must all agree. Include
+these side equations, with their appropriate permutation
+signs, among the new unknowns.
+
+For each fixed five old labels contract their homogeneous
+span. In the two-dimensional quotient the five other
+old vectors have known pair signs from \(\chi\).
+The new vector's direction is in a sector bounded by
+two signed old directions. Its sign word on these
+five vectors therefore belongs to the set obtained
+from each old vector and its antipode by choosing
+either sign at its own entry and using the known
+pair signs for the others. This set includes every
+true sector word. For every five-set propagate by
+deleting words inconsistent with currently fixed
+signs and imposing the signs common to all remaining
+words. An empty table or a conflicting side equation
+rejects. The test does not require existence of a
+joint signed or geometrical realization for a surviving
+cut. It retains 1,562,520 cuts.
+
+For each surviving \(\mathcal H(V)\) take the eight
+full 42-facet figures outside \(ABC\). Map their
+lists into the 68,454-entry local catalogue, which
+starts with the 23,204 earlier types. The check
+enumerates label bijections compatible with degrees
+and cofacet counts and compares all five-subsets,
+independently of the production canonicalizer.
+It assigns the 12,500,160 occurrences, with
+4,375,088 different literal stars, and makes
+369,490 distinct sorted eight-ID rows. Count
+membership in the 9,105-ID union of the earlier
+5,189 and the additional 3,916 on each row,
+including repeated IDs. Every row has count at
+least two and 36,351 have count exactly two.
+
+Among the added types, 25 give 105 cycles and
+1,017 selectors which all fail the preliminary
+pair and triangle test of Appendix~\ref{app:local58}.
+The remaining 3,891 types give 8,577 cycles and
+137,137 selectors. The preliminary test keeps
+885 on 120 cycles. Of 275 exact angular systems
+129 pass, producing 634 surviving selectors and
+622 canonical full masks. The private mass and
+typed tests of Appendix~\ref{app:typed} exclude
+605 and 17 respectively with scope at most eight.
+This certifies that every one of the additional
+3,916 types is forbidden at 32 marks in the
+proper orientation. The two-of-eight test is
+therefore valid for every candidate horizon,
+regardless of its realizability.
+
+\section{The 60-grid and the common-mask join}\label{app:sixty}
+
+For the width-ten cap at 34 marks on the 60-grid,
+apply Appendix~\ref{app:grid} to all 23,374 source
+cycles of length at least 34. The 38,398 normalized
+chord relations computed by the indicated
+cyclotomic comparisons give 79,460 joint systems,
+with 812 passing and 78,648 rejected, without a
+search budget exit. There are 2,077 full masks.
+Private mass fails for 2,020, individual typed
+checks for 43, and grouped typed checks for the
+last 14. All masks fail and hence \(q_i\le33\).
+
+For the proper-polar test at 33 marks use all
+337,577 source cycles and 4,010,794 marked
+selections in both orientations. There are
+1,206,533 distinct angular systems, of which
+21,863 pass and 1,184,670 fail. Normalize the
+full support masks only now and retain all
+the literal source backlinks. There are 138,878
+full masks. Verify the complete five-subset list
+of each source type, keeping the occurrence's
+correct orientation and omission indices. Private
+mass refutes 128,323 of the full masks. Consider
+the 30,343 masks with any proper-polar occurrence
+outside the proposed 236 full 42-facet figures.
+This includes all proper-polar occurrences in
+lower facet strata. Of those masks 29,922 are
+among the private failures. Independently typed
+equations refute 420 of the other 421 at scope
+at most eight. A nine-variable scope and primitive
+60th-root evaluation in characteristic 1021
+exclude the final one. The linked residual list
+of 2,977 masks records 3,803 proper-polar
+backlinks on 535 raw cycles and gives the same
+236 full figure types. All required exclusions
+therefore preserve the actual figure type.
+
+For each of the 236 types and each of its ten
+possible new-neighbor labels, discard the facets
+containing that label. Relabel the remaining nine
+positions and identify full partial facet lists
+up to permutation, giving 2,300 partial complexes.
+In each of the 51 seed polytopes, at each old
+vertex \(i\), form the list of 30 incident old
+facets with \(i\) removed. These are 510 link
+instances of 81 types. For any actual extension
+the partial complex of an old high vertex maps
+onto its entire set of invisible old incident
+facets. Enumerate the nine-label embeddings of
+each partial complex into each old link type.
+At a partial assignment, group the facets of
+each complex by its incidence word on the
+assigned labels. A partial group larger than
+its counterpart makes any embedding impossible.
+On a complete assignment check the individual
+facet subset inclusions and record the complement
+as a 30-bit local visibility pattern. Translate
+these masks to the actual slots of each of the
+510 seed link instances.
+
+Write \(D_i\) for the 50-bit mask of old facets
+incident to old vertex \(i\). The state of the
+common-mask join is a triple \((I,K,V)\) of
+unchecked high labels, globally decided facet
+bits, and decided visible facet bits, with
+\(V\subseteq K\). Iterate all choices of two
+dropped old labels. The remaining set is \(I\)
+initially. In the zero-missing-triple case start
+with \(K=V=\varnothing\), with target \(|V|=15\).
+In the one-missing-triple case the two dropped
+labels are the surviving members of that triple.
+Set \(K\) initially to the old facets through
+their pair, and \(V=\varnothing\), with target
+\(|V|=14\). Reject a state if its target is below
+\(|V|\) or above \(|V|+50-|K|\). Choose an
+unchecked \(i\) with as few matching local
+patterns as possible. For any local pattern
+\(P\subseteq D_i\), test
+\[
+   (P\mathbin{\triangle} V)\cap (D_i\cap K)
+       =\varnothing .
+\]
+On success recurse with
+\((I\setminus\{i\},\,K\cup D_i,\,V\cup P)\).
+At \(I=\varnothing\), all 50 bits would be decided
+since an old facet has six labels and at most two
+are dropped. The terminal checks \(|V|\), the
+required horizon size 42 or 40, persistence of
+old triples, the allowable apex triangles, and
+the precise vertex degrees on the full resulting
+facet list. Across all seeds and dropped pairs
+the join visits 75,962 states and gives no
+complete assignment in either missing-triple case.

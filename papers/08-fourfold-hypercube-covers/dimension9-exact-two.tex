@@ -1,0 +1,60 @@
+\begin{lemma}\label{lem:nine-denominator-caps}
+For the five-layer weights \(W\) of
+Section~\ref{subsec:nine-capacity}, a maximal plane of
+dimension nine with primitive denominator divisible by four
+has weight at most \(29636\). If its primitive denominator is
+even and greater than two, its weight is at most \(32833\).
+\end{lemma}
+
+\begin{proof}
+Let \(q,u\) be its numbers of unit and zero normalized
+coefficients and \(m=10-q-u\). If \(m\le1\), the augmented
+sum two forces all coefficients to be integral. Otherwise
+omit one unfixed label as reference. The others give
+\(m-1\) unknown coefficients, whose hit equations have Boolean
+left-hand sides and right-hand sides \(1-h\) for \(0\le h\le q\).
+The equations have rank \(m-1\) because the maximal trace
+determines the normalized coefficients, including the reference
+coefficient fixed by their sum. Cramer's rule gives
+\[
+ d\le D_{m-1},\qquad
+ |b_i|\le (m-1)\max(1,q-1)D_{m-2}
+\]
+for every unfixed numerator \(b_i\), changing the reference
+label if necessary. Section~\ref{sec:census} gives
+\((D_0,\ldots,D_9)=(1,1,1,2,3,6,14,32,76,195)\), so
+\(d\le195\), and \(q+u>4\) would give \(d\le3\).
+
+For each of the 15 pairs \((q,u)\) with \(q+u\le4\), enumerate
+the sorted unfixed residues modulo \(p\in\{13,17,19,23\}\)
+with sum \(2-q\bmod p\). This calculation applies to
+denominators with \(p\nmid d\). Each subset \(X\) of the
+unfixed labels omitting the reference has at most one
+possible number \(h\) of unit labels in a hit, determined by
+the residue sum \(1-h\). Its modular weight upper bound is
+the sum over \(0\le j\le u\) of the weight of a shorter side
+of a split of size \(|X|+h+j\), multiplied by
+\(\binom qh\binom uj\). Ignore the trivial split.
+If either side contains a single unfixed label and at
+most one unit label, a true hit would force that coefficient
+to be zero or one, so omit the split. Reject residue multisets
+whose total upper bound is below the threshold under test.
+
+Every eligible \(d\) is coprime to at least three of the four
+primes because their smallest pairwise product is \(221>195\).
+For three such primes, match the residue multiplicities
+as the bounded integer numerators are chosen, and impose the
+augmented sum \(2d\) and primitivity. Check the exact weights
+of the resulting lifts by testing all 511 nonzero vertices.
+At the threshold \(29637\), with \(4\mid d\), there are
+388 candidates at \((q,u)=(4,0)\) and 43 at \((3,1)\),
+and none in any other stratum. At the threshold \(32834\),
+with \(d\ge4\) even, all candidates lie in \((q,u)=(4,0)\).
+There are 45 with \(d=4\) and 29 with \(d=6\).
+The hit matrices of every candidate have rank eight modulo
+\(257\), so all nine-dimensional Boolean minors vanish over
+the integers by the bound \(195<257\). None is a maximal trace.
+The command
+\path{verification/dimension9/capacity/replay_n9_high.sh}
+regenerates and checks both calculations.
+\end{proof}

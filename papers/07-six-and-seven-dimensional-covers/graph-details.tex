@@ -1,0 +1,622 @@
+\section{Seven-dimensional graph exclusions}\label{app:seven-graph-elimination}
+
+The labels in this appendix are \(0,\ldots,7\). Number the unordered
+pairs in lexicographic order starting at zero, and identify an edge set
+with its \(28\)-bit mask. To exhaust the labelled graphs, start with
+one empty edge set and append a larger-indexed edge only if its
+endpoints have no path of length two or three in the current graph.
+Each graph of girth at least five occurs once because its sorted list
+of edges has this property at every prefix. Generate all \(8!\)
+relabellings of each proposed representative and check that their
+orbits are pairwise disjoint and exhaust the labelled sets. This gives
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Edges & Labelled graphs & Orbits\\
+\midrule
+3 & \(3\,220\) & 4\\
+4 & \(18\,865\) & 8\\
+5 & \(77\,280\) & 15\\
+6 & \(214\,480\) & 26\\
+7 & \(369\,520\) & 32\\
+8 & \(328\,440\) & 18\\
+9 & \(104\,160\) & 6\\
+10 & \(5\,040\) & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program and data names below are relative to \path{astra_max_plane}
+in the proof data, unless the path explicitly begins with
+\path{astra_cube6}. In particular, the numerical certificates give
+integer prices and branch choices for the geometric candidate sets
+specified here.
+
+\subsection{Layer and Walsh tests for three and four cuts}
+
+Use the normalization of Lemma~\ref{lem:wedge}. Generate the
+\(5235\) maximal trace orbits by the Cramer enumeration, remove the
+cut orbit and adjoin the wedge orbit. For each four-layer signature
+\(s\), let \(n_s\) be its noncut multiplicity. If \(p\) cuts are fixed,
+put \(\ell=(8,28,56,35)\), \(c=(2,12,30,20)\) and
+\(\omega=(660,5,184,243)\). Enumerate the nonnegative integer tuples with
+\begin{gather*}
+ \sum_s n_s=19-p,\qquad e=pc+\sum_s n_s s-7\ell\ge0,\\
+ \sum_s n_s(8820-\omega\cdot s)\le -2023+2940p.
+\end{gather*}
+Each tuple specifies total excess \(e_j\) in layer \(j\). Write
+\(E_+=e_2+e_4\), \(E_-=e_1+e_3\), and \(E=E_++E_-\).
+Represent a point by one side \(S\) of its cut. For even \(|T|\),
+\(\chi_T(S)=(-1)^{|S\cap T|}\) is well defined on the two choices of
+side. Each even nonzero character sums to \(-1\) over the
+\(127\) points. The sum of the row Walsh coefficients for
+\(T=\{0,\ldots,7\}\) must therefore be \(E_+-E_--7\).
+For each pair \(B\), also compute the parity sum of a row on the
+points crossing \(B\). The baseline sevenfold contributions cancel
+in this signed sum, so its total must be in \([-E_-,E_+]\).
+For each orbit find its minimum and maximum over the pairs. For a
+signature let \(l_s\) be the least such minimum, \(h_s\) the greatest
+such maximum, \(a_s\) the least maximum and \(b_s\) the greatest
+minimum across its orbits. Define \(L=\sum_s n_s l_s\) and
+\(H=\sum_s n_s h_s\). Each occupied signature must satisfy
+\[
+ L-l_s+a_s\le E_+,\qquad H-h_s+b_s\ge-E_-.
+\]
+Full cuts give zero in both parity tests. For the first inequality,
+a row of signature \(s\) supplies a pair on which its value is at
+least \(a_s\), while the remaining rows are bounded below by their
+individual minima. The second uses a pair at the other extreme.
+
+For the fourth-order test, the signatures \(A=(3,12,21,12)\) and
+\(D=(0,6,24,18)\) have one exceptional fourth-order coefficient
+\(-48\) and \(+48\), respectively, and all other coefficients zero.
+Their normals are permutations of \((-1,0,0,0,0,1,1,1)\) and
+\((0,0,0,0,1,1,1,1)\) with right sides \(1\) and \(2\),
+respectively. Full cuts contribute
+zero. If \(X=n_A-n_D>0\), consider the \(j\) coordinates on which
+these two types contribute a negative net amount \(-48x_i\), with
+integers \(x_i\ge1\) and \(\sum_i x_i\ge X\). The remaining types
+have a total of at most \(V_j\) on these coordinates, where \(V_j\)
+sums their multiplicities times the largest sum of \(j\) coefficients
+available in a representative of each signature. The baseline and
+excess give \(48x_i\le v_i+7+E\), where \(v_i\) is the contribution
+from the remaining types. There must be some \(j\) with
+\[
+ V_j\ge j(48-c_0),\qquad
+ \left\lfloor (V_j+jc_0)/48\right\rfloor\ge X,
+ \qquad c_0=7+E.
+\]
+Apply the same test to the \(35\) sums of coefficients on
+complementary four-label supports, now with \(c_0=14+2E_+\).
+Indeed, \(\chi_T+\chi_{T^c}\) vanishes on odd sides, and each
+exceptional coefficient contributes once to these pair sums.
+The tables of extrema in \path{seven19_walsh_tables.py} and the
+integer enumeration in \path{seven19_walsh_fast.cpp} give
+\[
+\begin{array}{c|rrrr}
+ p&\text{layers}&\text{parity}&\text{fourth order}&\text{paired fourth order}\\
+ \hline
+ 3&630&258&55&51\\
+ 4&8029&3344&966&850
+\end{array}
+\]
+
+\subsection{The four three-edge graphs}
+
+On a single cut contraction there are \(18\) nonempty sheets and
+at least six full cuts, and on a double cut contraction there are
+\(17\) nonempty sheets and at least six full cuts. The single-fold
+bound used here is weaker than Lemma~\ref{lem:six-seven-cuts}.
+The five-dimensional bound is Lemma~\ref{lem:five-six-cuts}. With the original
+cuts retained in each quotient, the same \(16\) remaining sheets
+must supply at least \(q=(4,4,4,5,5,5)\) full cuts across the
+three single and three double contractions. If a row has primitive
+numerators \(a\) and right side \(d\), form its quotient by summing
+the numerators in each identified block. Its quotient is a full
+cut exactly when this list has two entries \(d\) and all others
+zero. Let \(T(H)\) be the resulting six binary features of a row.
+For \(y\in\{0,1,2\}^{6}\), set
+\[
+ M_s=\max_{H\text{ of signature }s} y\cdot T(H),\qquad
+ U=\sum_s n_s M_s-y\cdot q.
+\]
+A negative \(U\) rejects the frequency tuple. For every admissible
+row \(H\) of signature \(s\) with \(M_s>y\cdot T(H)\), its
+multiplicity is at most \(\lfloor U/(M_s-y\cdot T(H))\rfloor\).
+
+Include the \(127\) coverage lower bounds and the coverage upper
+bounds obtained by adding each layer's total excess to each point's
+lower bound. Reject empty single and double restrictions. For a
+single restriction, charge one if it admits a maximal nonunit
+six-dimensional extension. The same six-dimensional cover can
+make each charged extension simultaneously. By
+Lemma~\ref{lem:six-two-nonunit}, the total charge on any single
+quotient is at most two.
+
+To check the remaining integer multiplicities, use the tree in
+\path{seven19_native_typed.py}. Its root groups rows by unlabelled
+coefficient list. At each depth fix one more coefficient label and
+branch over all weak compositions of each parent multiplicity among
+its children. Use the exact point-orbit sum over the labels still
+free, and bound the contribution to each other signed feature by
+its maximum over the child group. At the final level the rows are
+actual incidence masks and point orbits are singletons. This tree
+partitions all physical choices, including asymmetric covers.
+The replay \path{seven19_threecut_replay.py} closes the \(51\)
+tuples of each graph as follows.
+\begin{center}
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+Mask & Shape & Quota contradictions & Native trees\\
+\midrule
+5373952 & Three-edge matching & 11 & 40\\
+184549376 & Three-edge path & 0 & 51\\
+201588736 & Two-edge path and a disjoint edge & 0 & 51\\
+218103808 & Three-leaf star & 0 & 51\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The eight four-edge forests}
+
+If the four edges form a matching, each of their contractions
+needs four new cuts from the same \(15\) remaining sheets. A
+noncut sheet cannot give a cut under two disjoint pair merges.
+Indeed each such merge leaves the coefficients of the other pair
+intact, so two successful merges force all eight original
+numerators into \(\{0,d\}\). Their sum is \(2d\), which means the
+original sheet is itself a cut. Thus the matching would require
+sixteen contributions from at most fifteen sheets.
+
+For the other seven forests, contract any nonempty set of \(j\)
+original cut edges. The forest condition ensures that exactly
+those \(j\) original cuts vanish. With \(m\) nonempty sheets and
+\(c'\) actual cuts in the quotient, the relevant cut bounds in
+dimensions \(6,5,4,3\) are \(c'\ge7,6,7,5\) at size at most
+\(18,17,16,15\), respectively. In dimension four the bound used
+is \(3m+c'\ge55\). One exact verification enumerates the affine spans
+of up to four affinely independent nonzero cube points, retaining
+the closed hyperplane traces whose spans avoid the origin. This
+gives \(421\) traces including the empty trace and the ten cuts.
+For each cut multiplicity graph, subtract its incidences and
+branch on a noncut containing a point with positive residual demand,
+until all demands vanish or the slot bound fails. Every noncut
+hits at most six points. A cut direction can occur at most \(m-13\)
+times by restriction to dimension three. These bounds give a finite
+search with \(331\) and \(53\,391\) labelled admissible cut
+multigraphs at \(m=15,16\), respectively. The least cut counts
+are \(10,7\). The generating replay is
+\path{four15_16_graph_hull_replay.py}. In dimension three each
+noncut has at most three hits and each cut has four. Equality
+in \(3m+c'\ge49\) would make the coverage uniformly sevenfold
+and every noncut would hit three points of one parity. The cut
+contributions to the parity sum are zero. The required parity
+sum is \(-7\), which is indivisible by three, giving
+\(3m+c'\ge50\). These four quotient bounds require at least
+\((4,4,6,5)\) new true cuts for \(j=1,2,3,4\), respectively.
+
+For each \(G\), group points and edge subsets into orbits under
+its automorphisms. For a single column record its sum of hits in
+each point orbit \(O\), its sum of new true cuts over each edge-set
+orbit, and the negatives of its single-quotient charges. The point
+constraints are
+\[
+ d_O\le\sum_H x_H|O\cap H|\le d_O+e_{\ell(O)},
+ \qquad d_O=\sum_{x\in O}(7-\#\{e:x\in C_e\}).
+\]
+Here \(\ell(O)\) is the layer index. Sum the new-cut and charge
+bounds over their orbits. Each feature uses one labelled geometry
+for all its quotients, so taking representatives of individual
+column orbits preserves every solution's feature vector. A branch
+splits the integer multiplicity of a column at \(x_H\le j\) or
+\(x_H\ge j+1\). For a fixed integer terminal price and a fixed
+signature, reserve its forced minimum copies and fill the remaining
+slots from the available copies in decreasing score order. Comparison
+with the priced demand gives a strict contradiction at each price
+leaf. The replay \path{seven19_four_forest_replay.py} rebuilds the
+actual geometry and checks the fixed integer prices using
+\path{seven19_orbit_proof.py}.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Mask & Frequency tuples closed & Proof nodes\\
+\midrule
+44171264 & 850 & 986\\
+184557568 & 850 & 854\\
+201335296 & 850 & 850\\
+206569472 & 850 & 1128\\
+218112000 & 850 & 854\\
+219152384 & 850 & 1302\\
+220200960 & 850 & 884\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Four extra eight-edge graphs and all nine- and ten-edge graphs}
+
+For \(e\in E(G)\), let \(B=G/e\) be the existing six-dimensional
+cut graph after identifying the ends of \(e\). Let \(C_e(H)\) be the
+set of full cuts containing the actual restriction of \(H\) to the
+quotient. The restriction is nonempty, since all \(18\) remaining
+planes are required. If \(C_e(H)\) includes an edge of \(B\) or an
+edge completing a triangle with \(B\), exclude \(H\). Enlarging
+its quotient trace to that full cut would yield a repeated cut
+or a triangle in an \(18\)-plane cover, both forbidden.
+Let \(\mathcal T(B)\) consist of sets \(D\) of new edges for which
+\(B\cup D\) is simple and triangle-free. For any set \(Q\) of
+potential new directions the same enlargement proves
+\[
+ \sum_H x_H\,\mathbf 1\{C_e(H)\cap Q\ne\varnothing\}
+ \le \max_{D\in\mathcal T(B)}|D\cap Q|.
+\]
+For every selected occurrence counted on the left, choose one member
+of \(C_e(H)\cap Q\) and enlarge its quotient trace to that cut.
+The enlarged cover is still sevenfold and the chosen edges must be
+distinct. Compute the characteristic vectors from actual quotient
+masks and enumerate the triangle-free extensions by adding eligible
+six-dimensional directions one at a time. The implementation uses
+all subsets of eligible directions when there are at most eleven.
+Otherwise it uses subsets of size at most three and their complements.
+The certificates may also impose the two-sheet nonunit limit on each
+quotient, by the simultaneous extension argument above.
+
+Use the harmonic weights in \eqref{eq:budget} scaled by \(5040\).
+The deficit budget is \(4284\), and the smallest positive deficit
+in the normalized catalogue is \(840\). If a row has scaled weight
+less than \(1524\), the remaining deficit is less than \(768\), so
+all other rows must be unit. Write \(t=19-p\) and let \(r\) be the
+pointwise positive part of seven minus the fixed cut coverage.
+For an integer vector \(y\ge0\) on the points, this possible low row
+must satisfy
+\[
+ y\cdot H\ge y\cdot r-(t-1)\max_U y\cdot U,
+\]
+where the maximum ranges over the \(1688\) labelled noncut unit
+rows. The low row enumeration checks all allowed labels and the
+fixed list of point prices rejects every candidate.
+
+The remaining catalogue consists of \(5\,561\,384\) labelled
+noncut rows of scaled weight at least \(1524\), including wedges.
+First apply the harmonic price only on points where \(r\) is
+positive, since every other row has total weight at most \(5040\).
+For the four extra eight-edge graphs also exclude rows that
+miss the quotient points outside one of the forbidden cuts.
+Successive nonnegative point prices remove a row of score less than
+\(y\cdot r-(t-1)M\), where \(M\) is the largest score among the
+current rows. The remaining constraints, including the quotient
+capacities, have the form \(Ax\le b\), \(0\le x\le U\),
+\(\sum_Hx_H=t\). Given a nonnegative integer price \(y\) on these
+constraints, put \(v=-A^{\mathsf T}y\). With \(P_k\) the sum of
+its \(k\) greatest available slot scores, a terminal contradiction
+is \(y\cdot b+P_t<0\). An assumed multiplicity \(j\le U_H\) of
+row \(H\) is forbidden if \(y\cdot b+jv_H+P_{t-j}<0\).
+The latter is an upper bound even when the relaxed computation of
+\(P_{t-j}\) also uses some of the \(j\) reserved copies. Reduce the
+integer caps accordingly. Fewer than \(t\) available slots or an
+individual demand beyond the capped supply also closes a terminal.
+The calculations give
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(p\) & Mask & After point prices & Terminal columns & Price steps\\
+\midrule
+8 & 118886432 & 510 & 503 & 32\\
+8 & 206578368 & 150 & 147 & 6\\
+8 & 206966848 & 291 & 274 & 4\\
+8 & 218408992 & 866 & 862 & 43\\
+9 & 43135568 & 4911 & 3528 & 91\\
+9 & 93980816 & 7102 & 5504 & 1\\
+9 & 110244368 & 17539 & 12957 & 5\\
+9 & 111480835 & 2654 & 2024 & 1\\
+9 & 119614016 & 11598 & 8589 & 1\\
+9 & 178389652 & 1975 & 1460 & 3\\
+10 & 51205216 & 1355 & 936 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The replay is \path{seven19_girth_replay.py}, with
+\path{SEVEN_CERT_FOLDER=seven_19_girth8} for the four eight-edge
+masks and the default \path{seven_19_girth} for the others.
+Both banks retain wedges throughout the seven-dimensional candidate
+enumeration. The prices are stored by mask in the corresponding
+subdirectories of \path{certificate_examples}.
+
+\subsection{Two short tree exclusions in the ordinary sequence}
+
+For mask \(186781712\), write the five-leaf star centre as \(v\),
+with four short leaves and a long arm \(v-a-b-c\). Contract
+\(bc\) to \(x\). The six known quotient cuts form the five-leaf
+star at \(v\) and the edge \(ax\). A seventh distinct cut forming
+no triangle must have direction \(xi\), where \(i\) is a short
+leaf. Any original plane supplying it has normalized equation
+\[
+ x_i+u x_b+(1-u)x_c=1.
+\]
+This follows by uniqueness of the quotient equation of a full cut.
+If \(u=0\) or \(1\), this is already an original cut outside the
+fixed tree. Otherwise its hit points have \(x_b=x_c=1-x_i\).
+Enlarging the plane to the cut \(ib\) creates the forbidden
+four-cycle \(i-v-a-b-i\).
+
+For mask \(119670816\), let \(L,R\) have two and three outer
+leaves, respectively, with their centres joined along \(L-m-R\).
+Contract \(Lm\). Any new full cut must cross from a left outer
+leaf \(i\) to a right outer leaf \(j\) to avoid repeats and
+triangles. Its original supplier must satisfy
+\(x_i+x_j+u x_m-u x_L=1\), where \(u\ne0\) since \(ij\) is outside
+\(G\). Now contract the original cut \(iL\) to \(z\). The supplier
+restricts to \((1-u)x_z+x_j+u x_m=1\). At \(x_j=x_m=0\) the
+Boolean choices of \(x_z\) give \(0\) or \(1-u\). At
+\(x_j=x_m=1\) they give \(1+u\) or \(2\). None equals one.
+Thus the quotient trace lies in the cut \(mj\). Enlarging it to
+that cut creates a six-dimensional triangle with \(mR,Rj\).
+
+\subsection{Proof order and the complete wedge enumeration}
+
+The five-edge proofs are completed before the ordinary sequence.
+Their nine initial masks are \(220201088,218103940,220332032,\)
+\(184549508,44171265,86050816,206569600,219152512,144737280\).
+The replay \path{seven19_five_graph_replay.py} checks each of their
+\(6414\) layer tuples. The six remaining shapes include the path,
+the three-arm trees with branch lengths \((2,2,1)\) and \((3,1,1)\),
+and the four-arm tree. The checking entries for these four are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Path & \path{seven19_p6_complete_replay.py}\\
+Arms \(2,2,1\) & \path{seven19_y221_complete_replay.py}\\
+Arms \(3,1,1\) & \path{seven19_arm311_complete_replay.py}\\
+Four arms & \path{seven19_four_arm_complete_replay.py}
+\end{tabular}
+\end{center}
+For the last two shapes the joint low-order check is
+\path{seven19_response_subcover_replay.py}. The other entries are
+\path{seven19_final_five_replay.py} and
+\path{seven19_last_five_integer_replay.py}.
+The scope of these checks includes the noncut and wedge choices of
+Lemma~\ref{lem:wedge} and uses no exclusions of six- through
+eight-edge ordinary graphs.
+
+Table~\ref{tab:ordinary-order} gives the order for the remaining
+\(68\) ordinary graphs in the catalogue. The first \(31\) can be
+proved with wedges allowed, by direct physical restrictions, or
+with the independent eight-edge wedge exclusion. Their list is
+exactly the closed set in \path{seven19_promotion/frozen37.json}
+(relative to \path{certificate_examples}). The replay
+\path{seven19_ordinary_phase_replay.py} binds each numbered mask
+to the appropriate script, fixed price data and prior closed set.
+Each earlier closed set used in a promotion replay consists only
+of masks strictly preceding that step in the table. Steps 4 and 5
+are the two tree arguments above. At this point \(16\) six-edge,
+\(14\) seven-edge and \(7\) eight-edge ordinary graphs remain.
+
+For each of the \(30\) remaining six- and seven-edge graphs,
+enumerate the \(168\) labelled wedges
+\(W_{a;b,c}=C_{ab}\cap C_{ac}\), with distinct labels and \(b<c\).
+A wedge is impossible if replacing it with either containing cut
+would repeat a cut or reach an already excluded graph. Apply also
+the minimum-sheet bounds to original label partitions with all
+currently fixed traces. The graph automorphisms give a canonical
+mask for each remaining wedge. Use every original cut contraction
+and both additional contractions on which the fixed wedge
+vanishes. On each quotient, nonempty sheets number exactly \(18\)
+and at least seven of the restrictions must be actual cuts.
+The same remaining physical sheets must satisfy all these demands.
+The terminal prices also use the \(127\) residual original-point
+requirements and the harmonic budget for the wedge and other
+specified sheets. Recompute each price with integer incidence
+masks and independently compare grid and arrangement enumeration
+where a quotient response has positive price. This is the replay
+\path{seven19_all_wedges.py} with depth one, the \(83\)-graph
+catalogue, the earlier \(31\)-graph closed set and the price bank
+\path{certificate_examples/seven19_wedges37}.
+
+Table~\ref{tab:wedge-order} lists all \(214\) wedge price roots
+in that bank. Its numbering takes the six-edge masks first, then
+the seven-edge masks, in increasing mask order within each edge
+count. Within a graph it uses increasing physical incidence mask
+\(\sum_S 2^{\operatorname{mask}(S)}\), using the side omitting
+label 7. A triple \(abc\) denotes \(W_{a;b,c}\). Each listed root
+closes at depth one, so it is unnecessary to choose another anchor
+sheet at the wedge stage. For graph \(220235776\) the preceding
+geometric tests suffice, giving no price root. The eight-edge
+ordinary graphs have no wedge, since its enlargement would give
+a repeated cut or an already excluded nine-edge graph. Stages
+32--68 can therefore use maximal noncut traces exclusively.
+\begin{longtable}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\caption{Numbered order for the \(68\) ordinary graph exclusions.
+The wedge check intervenes after step 31.}\label{tab:ordinary-order}\\
+\toprule
+Step & Graph mask & Step & Graph mask & Step & Graph mask\\
+\midrule
+\endfirsthead
+\toprule
+Step & Graph mask & Step & Graph mask & Step & Graph mask\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 220332033 & 24 & 219218448 & 47 & 210634754\\
+2 & 220334080 & 25 & 211944456 & 48 & 172363780\\
+3 & 220336128 & 26 & 220218400 & 49 & 219218944\\
+4 & 186781712 & 27 & 873568 & 50 & 218693633\\
+5 & 119670816 & 28 & 57671808 & 51 & 52560928\\
+6 & 220333088 & 29 & 186778624 & 52 & 219169796\\
+7 & 206963744 & 30 & 111175744 & 53 & 15400960\\
+8 & 210636832 & 31 & 206966786 & 54 & 206598145\\
+9 & 186779664 & 32 & 184844289 & 55 & 185205252\\
+10 & 206598208 & 33 & 220235776 & 56 & 174195200\\
+11 & 55644224 & 34 & 119605256 & 57 & 206962816\\
+12 & 149491728 & 35 & 218702337 & 58 & 153158672\\
+13 & 220266497 & 36 & 44468288 & 59 & 50628672\\
+14 & 218662944 & 37 & 206962689 & 60 & 201916936\\
+15 & 43126848 & 38 & 207685640 & 61 & 206578176\\
+16 & 174198792 & 39 & 184854592 & 62 & 206962688\\
+17 & 5675008 & 40 & 185729552 & 63 & 211845632\\
+18 & 86116384 & 41 & 185405440 & 64 & 218400768\\
+19 & 220268560 & 42 & 15400961 & 65 & 111480832\\
+20 & 220268544 & 43 & 110244352 & 66 & 184844420\\
+21 & 178388993 & 44 & 118884354 & 67 & 206598144\\
+22 & 57671810 & 45 & 186679297 & 68 & 206700808\\
+23 & 206966784 & 46 & 110235648 &  & \\
+\end{longtable}
+
+\begin{longtable}{@{}r r p{0.56\textwidth}@{}}
+\caption{The \(214\) wedge roots. Triples within a row run in
+order from the first root number to the last.}\label{tab:wedge-order}\\
+\toprule
+Graph mask & Root numbers & Wedge triples\\
+\midrule
+\endfirsthead
+\toprule
+Graph mask & Root numbers & Wedge triples\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+15400960 & 1--5 & 067, 047, 037, 601, 017\\
+50628672 & 6--13 & 634, 604, 147, 456, 603, 137, 316, 312\\
+52560928 & 14--19 & 634, 406, 405, 456, 401, 123\\
+110235648 & 20--23 & 412, 402, 012, 013\\
+153158672 & 24--32 & 534, 405, 601, 401, 201, 123, 126, 134, 136\\
+174195200 & 33--45 & 423, 304, 314, 301, 103, 123, 012, 015, 016, 023, 025, 026, 056\\
+184844289 & 46--61 & 067, 057, 047, 513, 037, 305, 325, 312, 027, 601, 501, 301, 123, 124, 125, 145\\
+186679297 & 62--71 & 412, 204, 234, 501, 401, 201, 123, 125, 134, 135\\
+201916936 & 72--86 & 067, 614, 426, 425, 456, 423, 037, 304, 601, 301, 123, 125, 126, 156, 701\\
+206578176 & 87--105 & 067, 047, 423, 403, 502, 402, 027, 205, 204, 245, 012, 013, 014, 015, 016, 034, 035, 036, 056\\
+206962688 & 106--117 & 601, 401, 201, 106, 104, 102, 123, 125, 134, 135, 136, 156\\
+211845632 & 118--144 & 402, 204, 214, 501, 301, 201, 105, 103, 102, 123, 125, 135, 012, 013, 014, 015, 016, 023, 024, 025, 026, 034, 035, 036, 045, 046, 056\\
+218400768 & 145--147 & 312, 302, 012\\
+218693633 & 148--157 & 312, 601, 401, 301, 123, 124, 125, 126, 145, 156\\
+219218944 & 158--162 & 301, 103, 123, 012, 023\\
+220235776 & \textemdash & \textemdash\\
+15400961 & 163--166 & 067, 047, 037, 601\\
+111480832 & 167--168 & 201, 012\\
+119605256 & 169 & 312\\
+172363780 & 170 & 412\\
+184844420 & 171--173 & 147, 503, 325\\
+185205252 & 174--177 & 312, 203, 135, 024\\
+185405440 & 178 & 012\\
+185729552 & 179 & 103\\
+206598144 & 180--185 & 201, 102, 012, 015, 025, 056\\
+206700808 & 186--187 & 201, 125\\
+206962689 & 188--196 & 601, 401, 201, 123, 125, 134, 135, 136, 156\\
+206962816 & 197--205 & 401, 104, 134, 013, 015, 034, 035, 036, 056\\
+207685640 & 206 & 012\\
+219169796 & 207--214 & 312, 203, 213, 201, 012, 014, 015, 045\\
+\end{longtable}
+
+\subsection{Physical branches after the wedge check}
+
+A prescribed partially filled cover fixes actual trace masks. To
+branch on a deficit in a quotient cut count, choose a row that
+supplies one of the required full cuts and enumerate every such
+physical row. For a contraction with \(j\le3\) independent label
+identifications, the specified quotient normal fixes the sums of
+coefficients in the blocks. Parameterize the splits by \(j\)
+free coefficients. The original hit equations have split
+coefficients and right sides in \(\{-1,0,1\}\). A full-rank
+original trace determines \(j\) independent such equations.
+Enumerating their intersections over the rationals and checking
+all \(127\) original points gives the same rows as the bounded
+Cramer grid. For \(j=1,2,3\) the grid bounds on the common
+denominator and the absolute numerators are \(1,2,4\),
+respectively, obtained from the determinants of the signed
+matrices of the corresponding orders. Rows of a fixed geometry
+may have several quotient features. When a price involves any
+such features, its maximum is taken over one physical row at a
+time with all quotients evaluated on that row.
+
+For arbitrary partitions of the eight labels, a \(d\)-dimensional
+subcube permits at most \(19-f(d,7)\) planes with empty
+restriction. The lower bounds used for \(d=1,\ldots,6\) are
+\(7,11,13,15,17,18\). Once the loss bound is attained, each
+subsequent row must meet the subcube. If a three-edge contraction
+loses one extra sheet beyond the three original cuts, the
+four-dimensional quotient is a \(15\)-plane cover and needs at
+least ten actual cuts. With no extra loss it needs at least
+seven. The four-dimensional multigraph enumeration above
+supports the associated capacity tests. For a fixed quotient,
+keep an integer coordinate for the multiplicity of each cut.
+If increasing a known coordinate vector by a new cut can be
+contained in no allowed multigraph, require the remaining row
+to hit a quotient point outside that new cut. This follows by
+enlarging the quotient row in a hypothetical cover.
+
+A cut exchange can exclude a selection of original rows when
+an equal number of cuts covers each point at least as often as
+those rows would and the resulting graph is already excluded.
+If the fixed rows supply \(b(x)\) and the proposed cuts supply
+\(c(x)\ge b(x)\), a final unknown row must hit at least one point
+with \(c(x)=b(x)\). Indeed, a hit set confined to the strict
+inequality points would still be dominated after the remaining
+row was added. The early two-cut exchanges from six-edge graphs
+leave \(206598145\) admissible. Table~\ref{tab:ordinary-order}
+closes the last eight-edge graph at step 54. The exchanges in
+steps 63 and 64 use the complete eight-edge exclusion. Neither is
+a prerequisite of step 54. This accounts for the dependence of
+these six-edge graphs on the earlier eight-edge result.
+
+\subsection{The last eight-edge graph and the final ten graphs}
+
+Mask \(206598145\) comprises the six-cycle
+\(7-6-3-2-4-5-7\) and the two-edge tail \(7-1-0\).
+Merge the tail into the block \(\{0,1,7\}\). Exactly \(17\)
+planes survive in dimension five, because the two tail cuts
+vanish and any third loss would violate \(f(5,7)\ge17\).
+The six cycle cuts remain. For a five-dimensional \(17\)-plane
+sevenfold cover with these cycle cuts, at least one other actual
+cut is a chord. If there are exactly seven actual cuts, that
+chord is a diameter. The finite quotient calculation in
+\path{five17_cycle_support_replay.py} checks these two statements
+by imposing the six cycle cuts and running the cut-profile
+bounds on the other eleven sheets. In the no-chord test it
+also permits additional copies of cycle directions.
+
+For an exactly seven-cut quotient, select the original supplier
+of the diameter. Its full-rank lifts are reconstructed by the
+two-split procedure above. After testing the earlier constraints
+there are \(21\) physical lifts in \(12\) graph-stabilizer orbits.
+Any other sheet giving a full cut on this specified quotient
+is forbidden. The \(295\) forbidden physical masks from the
+signed grid suffice to ban every full-cut lift for those
+sheets. Restrictions properly contained in a quotient cut
+are allowed by this particular test. Branches close with
+\(940\) strict price leaves and \(3\) geometric leaves.
+
+For a quotient with at least eight actual cuts, select a sheet
+supplying a chord and a second sheet supplying any full quotient
+cut. The pair of original sheets can initially use a repeated
+mask. The two choices give \(282\) anchor orbits. The residual
+point and quotient requirements give \(2032\) strict price leaves
+and \(14\) geometric leaves. The replay for both branches is
+\path{seven19_last_eight_replay.py}. The counts apply to the
+actual fixed quotient of the normalized cover.
+
+The last ten proofs run from step 59 to step 68 with the
+original-point and quotient prices just described. The final
+verifier \path{seven19_final_ten_replay.py} independently
+regenerates the branch responses for each price leaf. The two
+steps that require the complete eight-edge exclusion use the
+strong two-cut exchange condition in this verifier. The terminal
+counts in sequence are
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Step & Mask & Strict price leaves\\
+\midrule
+59 & 50628672 & 1643\\
+60 & 201916936 & 1231\\
+61 & 206578176 & 1989\\
+62 & 206962688 & 1897\\
+63 & 211845632 & 1825\\
+64 & 218400768 & 534\\
+65 & 111480832 & 608\\
+66 & 184844420 & 3017\\
+67 & 206598144 & 1371\\
+68 & 206700808 & 1178\\
+\midrule
+ & Total & \(15\,293\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strict exclusions of all the graph classes finish the
+lower bound in Section~\ref{sec:seven}.

@@ -1,0 +1,65 @@
+\section{The two-cut calculation in dimension seven}\label{app:two-cut}
+
+Let \(m_\sigma\) be the multiplicity of a noncut or wedge layer
+signature \(\sigma\). Enumerate \(\sum m_\sigma=17\) with total
+price deficit at most \(3857\) from \(17\cdot8820\). For each
+signature take its score from the price vector of
+Section~\ref{sec:seven}. The layer surplus vector must satisfy
+\[
+ e=2(2,12,30,20)+\sum_\sigma m_\sigma\sigma-7(8,28,56,35)
+ \ \ge0
+\]
+coordinate by coordinate. Of 50 possible signatures within the
+price budget, 14 occur in the 21 tuples meeting all four demands.
+In the table, \(j^{[m]}\) denotes \(m\) copies of signature \(j\).
+The check marks indicate the tuples passing the degree-eight and
+sliced degree-six tests below.
+
+\input{two-cut-tables}
+
+For an unordered bipartition \([S]\) of the eight labels, put
+\(\chi_{[8]}([S])=(-1)^{|S|}\), which has the same value on
+both sides. For any column \(h\), set
+\[
+ \mu_h=\sum_{[S]}h([S])\chi_{[8]}([S]),\qquad
+ m_h(ij)=\sum_{[S]\text{ separates }i,j}h([S])\chi_{[8]}([S]).
+\]
+Let \([l_h,u_h]\) be the minimum and maximum of \(m_h(ij)\)
+over the \(28\) pairs. Each slice is half the difference of the
+Walsh coefficients on \([8]\) and \([8]\setminus\{i,j\}\). The
+baseline contributes \(-7\) to the full eight-label coefficient
+and zero to every slice. If \(E_+=e_2+e_4\), \(E_-=e_1+e_3\),
+each slice total lies in \([-E_-,E_+]\) and the full coefficient
+is \(E_+-E_--7\). Compute \((\mu_h,l_h,u_h)\) for each distinct
+augmented row within each selected signature, including the two
+cuts. For every chosen column \(h\), a pair attaining \(u_h\)
+receives at least \(L+u_h-l_h\) from the full system, where
+\(L=\sum l_h\). A pair attaining \(l_h\) receives at most
+\(U+l_h-u_h\), where \(U=\sum u_h\). The necessary conditions are
+\[
+ \sum_h\mu_h=E_+-E_--7,\qquad
+ L+u_h-l_h\le E_+,\qquad U+l_h-u_h\ge-E_-\quad(\text{each }h).
+\]
+
+The two main types are \(A=(-1,0,0,0,0,1,1,1)\) and
+\(D=(0,0,0,0,1,1,1,1)/2\). Their signatures are 4 and 3,
+respectively. They have one nonzero degree-four coefficient,
+\(-48\) and \(+48\) on their respective supports. The cuts have
+none. For a 4-set \(I\), write \(x_I=\#A_I-\#D_I\) and let
+\(F_I\) be the degree-four contribution of the other noncuts.
+The surplus has degree-four coefficient \(7+F_I-48x_I\), whose
+absolute value is at most \(E=\sum e_\ell\). If \(x_I>0\) at
+\(j\) supports, let \(T_j\) be the sum, over exceptional columns,
+of the \(j\) largest values of their 70 degree-four coefficients.
+Summing over the positive supports shows that
+\[
+ T_j\ge j(41-E),\qquad T_j+j(7+E)\ge48(a-d),
+\]
+where \(a,d\) are the multiplicities of \(A,D\). The first bound
+uses \(x_I\ge1\), and the second uses
+\(\sum_{x_I>0}x_I\ge\sum_Ix_I=a-d\). Compute \(T_j\) for
+\(1\le j\le70\) and every allowed exceptional type selection
+within the signature tuple. Among the choices satisfying the
+first inequality, the upper bounds on \(a-d\) from the second
+are \(0,0,0,3\) for tuples \(1,2,12,15\); the required differences
+are \(16,13,13,16\), respectively. Thus no two-cut tuple survives.

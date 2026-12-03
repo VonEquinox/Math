@@ -11,11 +11,13 @@ constexpr int test_degree = 5;
 constexpr int column_count = degree * (degree + 1) / 2;
 
 using Series = std::array<std::array<int, degree + 1>, degree + 1>;
+using Powers = std::array<std::array<Series, test_degree + 1>,
+                          test_degree + 1>;
 using Factors = std::vector<std::pair<int, int>>;
 using Matrix = std::vector<std::vector<int>>;
 
-int mod(int value) {
-    int remainder = value % prime;
+int mod(long long value) {
+    int remainder = static_cast<int>(value % prime);
     return remainder < 0 ? remainder + prime : remainder;
 }
 
@@ -51,9 +53,10 @@ Series multiply(const Series& left, const Series& right, int limit) {
     return product;
 }
 
-Series generator(const Series& x, const Series& y, bool first,
-                 const Factors& factors, int limit) {
-    Series result = first ? x : y;
+Series unit(const Series& x, const Series& y, const Factors& factors,
+            int limit) {
+    Series result{};
+    result[0][0] = 1;
     for (auto [a, b] : factors) {
         Series factor{};
         factor[0][0] = 1;
@@ -69,21 +72,101 @@ Series generator(const Series& x, const Series& y, bool first,
     return result;
 }
 
-Matrix residue_matrix(const Series& x, const Series& y) {
-    std::array<Series, test_degree + 1> x_powers{}, y_powers{};
-    x_powers[0][0][0] = y_powers[0][0][0] = 1;
-    for (int u = 1; u <= test_degree; ++u) {
-        x_powers[u] = multiply(x_powers[u - 1], x, degree);
-        y_powers[u] = multiply(y_powers[u - 1], y, degree);
+std::vector<Series> powers(const Series& series, int maximum) {
+    std::vector<Series> result(maximum + 1);
+    result[0][0][0] = 1;
+    for (int i = 1; i <= maximum; ++i) {
+        result[i] = multiply(result[i - 1], series, degree);
+    }
+    return result;
+}
+
+Powers monomials(const Series& x, const Series& y) {
+    auto x_powers = powers(x, test_degree);
+    auto y_powers = powers(y, test_degree);
+    Powers result{};
+    for (int u = 0; u <= test_degree; ++u) {
+        for (int v = 0; u + v <= test_degree; ++v) {
+            result[u][v] = multiply(x_powers[u], y_powers[v], degree);
+        }
+    }
+    return result;
+}
+
+Series reciprocal(const Series& series) {
+    // Solve series * result = 1 in increasing total degree.
+    Series result{};
+    result[0][0] = 1;
+    for (int d = 1; d <= degree; ++d) {
+        for (int i = 0; i <= d; ++i) {
+            int j = d - i;
+            long long sum = 0;
+            for (int a = 0; a <= i; ++a) {
+                for (int b = 0; b <= j; ++b) {
+                    if (a + b != 0) {
+                        sum += series[a][b] * result[i - a][j - b];
+                    }
+                }
+            }
+            result[i][j] = mod(-sum);
+        }
+    }
+    return result;
+}
+
+Series derivative(const Series& series, bool respect_x) {
+    Series result{};
+    for (int i = 0; i < degree; ++i) {
+        for (int j = 0; i + j < degree; ++j) {
+            result[i][j] = respect_x ? mod((i + 1) * series[i + 1][j])
+                                     : mod((j + 1) * series[i][j + 1]);
+        }
+    }
+    return result;
+}
+
+Powers residue_monomials(const Factors& first, const Factors& second) {
+    Series x{}, y{};
+    x[1][0] = y[0][1] = 1;
+    Series U = unit(x, y, first, degree);
+    Series V = unit(x, y, second, degree);
+    Series F = multiply(x, U, degree);
+    Series G = multiply(y, V, degree);
+    Series J = multiply(derivative(F, true), derivative(G, false), degree);
+    Series cross =
+        multiply(derivative(F, false), derivative(G, true), degree);
+    for (int i = 0; i <= degree; ++i) {
+        for (int j = 0; i + j <= degree; ++j) {
+            J[i][j] = mod(J[i][j] - cross[i][j]);
+        }
     }
 
+    auto up = powers(reciprocal(U), degree + 1);
+    auto vp = powers(reciprocal(V), degree + 1);
+    Powers result{};
+    for (int i = 0; i <= degree; ++i) {
+        for (int j = 0; i + j <= degree; ++j) {
+            // Coefficient kernel J * U^(-i-1) * V^(-j-1).
+            Series kernel = multiply(up[i + 1], vp[j + 1], i + j);
+            kernel = multiply(J, kernel, i + j);
+            for (int u = 0; u <= i && u <= test_degree; ++u) {
+                for (int v = 0; v <= j && u + v <= test_degree; ++v) {
+                    result[u][v][i][j] = kernel[i - u][j - v];
+                }
+            }
+        }
+    }
+    return result;
+}
+
+Matrix residue_matrix(const Powers& coefficients) {
     Matrix matrix;
     for (int u = 0; u <= test_degree; ++u) {
         for (int v = 0; u + v <= test_degree; ++v) {
             if (u + v == 0) {
                 continue;
             }
-            Series power = multiply(x_powers[u], y_powers[v], degree);
+            const Series& power = coefficients[u][v];
             for (int i = u; i <= degree - v; ++i) {
                 auto& row = matrix.emplace_back();
                 row.reserve(column_count);
@@ -123,7 +206,8 @@ int determinant(Matrix minor) {
             }
             minor[row][column] = 0;
             for (int j = column + 1; j < column_count; ++j) {
-                minor[row][j] = (minor[row][j] + multiple * minor[column][j]) % prime;
+                minor[row][j] =
+                    (minor[row][j] + multiple * minor[column][j]) % prime;
             }
         }
     }
@@ -136,8 +220,8 @@ bool verify(const char* name, const Factors& first, const Factors& second,
     s[1][0] = t[0][1] = 1;
     Series x = s, y = t;
     for (int d = 2; d <= degree; ++d) {
-        Series f = generator(x, y, true, first, d);
-        Series g = generator(x, y, false, second, d);
+        Series f = multiply(x, unit(x, y, first, d), d);
+        Series g = multiply(y, unit(x, y, second, d), d);
         // Through degree d, a degree-d input correction affects only
         // the linear part of each generator.
         for (int i = 0; i <= d; ++i) {
@@ -146,13 +230,18 @@ bool verify(const char* name, const Factors& first, const Factors& second,
             y[i][j] = mod(y[i][j] - g[i][j]);
         }
     }
-    if (generator(x, y, true, first, degree) != s ||
-        generator(x, y, false, second, degree) != t) {
+    if (multiply(x, unit(x, y, first, degree), degree) != s ||
+        multiply(y, unit(x, y, second, degree), degree) != t) {
         std::cerr << name << " recomposition failed\n";
         return false;
     }
 
-    Matrix matrix = residue_matrix(x, y);
+    Powers coefficients = monomials(x, y);
+    if (coefficients != residue_monomials(first, second)) {
+        std::cerr << name << " coefficient routes disagree\n";
+        return false;
+    }
+    Matrix matrix = residue_matrix(coefficients);
     if (matrix.size() != 670 || matrix.front().size() != column_count) {
         std::cerr << name << " unexpected matrix dimensions\n";
         return false;
@@ -180,8 +269,9 @@ bool general_position(const Factors& first, const Factors& second) {
             }
             for (std::size_t k = j + 1; k < lines.size(); ++k) {
                 auto [g, h, l] = lines[k];
-                if (mod(a * (e * l - f * h) - b * (d * l - f * g)
-                        + c * (d * h - e * g)) == 0) {
+                int det = a * (e * l - f * h) - b * (d * l - f * g)
+                        + c * (d * h - e * g);
+                if (mod(det) == 0) {
                     return false;
                 }
             }
@@ -200,8 +290,12 @@ int main() {
         horizontal.emplace_back(0, mod(-inverse(root)));
     }
     bool cartesian = verify("Cartesian grid", vertical, horizontal, 223);
-    const Factors first{{212, 189}, {110, 44}, {87, 49}, {179, 98}, {98, 18}, {1, 138}};
-    const Factors second{{91, 215}, {5, 227}, {122, 173}, {131, 82}, {208, 150}, {35, 17}};
+    const Factors first{
+        {212, 189}, {110, 44}, {87, 49}, {179, 98}, {98, 18}, {1, 138}
+    };
+    const Factors second{
+        {91, 215}, {5, 227}, {122, 173}, {131, 82}, {208, 150}, {35, 17}
+    };
     if (!general_position(first, second)) {
         std::cerr << "The projective arrangement failed its incidence check\n";
         return 1;

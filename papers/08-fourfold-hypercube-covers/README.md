@@ -1,51 +1,59 @@
 # Fourfold hyperplane covers of the Boolean cube in dimensions six to ten
 
-The article determines \(f(n,4)=n+6\) for \(6\le n\le10\). A cover is a multiset of real affine hyperplanes avoiding the origin. The result uses an explicit \(n+6\)-plane construction and exact arithmetic or finite computations to rule out \(n+5\) planes. The eleven-dimensional value remains 16 or 17, and the eventual Clifton–Huang formula remains open.
+The article determines \(f(n,4)=n+6\) for \(6\le n\le10\), where \(f(n,4)\) is the minimum size of a multiset of real affine hyperplanes avoiding the origin and covering every other vertex of the Boolean cube at least four times. The upper bound is an explicit construction. The lower bound combines arithmetic identities, binary eligibility codes, and exact finite enumerations.
 
-## Build the paper
+## Build
 
-Run `pdflatex -halt-on-error main.tex` twice in this directory. The source uses standard LaTeX packages and embeds its bibliography.
+Run `pdflatex -halt-on-error main.tex` from this directory until its cross-references stabilize. A clean build normally takes two or three passes. The article uses standard LaTeX packages and an embedded bibliography.
 
-## Restore the proof sources and data
+## Shared arithmetic
 
-The article's hyperlinks pin all computational inputs to commit `85be6839926e0b1eec27618f212fba5f1f9d1f49` of `VonEquinox/Math`. In a checkout of that revision, run the following from the repository root.
+Section 2 gives the cubic identity, the four-even and five-even exclusions, and the zero-, one-, and two-higher reductions for six even denominators. The [source guide](verification/notes/universal/README.md) lists the proof files corresponding to the five-even dependency table. The derivations retain the original physical-coordinate power substitutions during each exact pivot.
 
-```sh
-python3 research/open-problems-2026-11/clifton4/portal/restore.py \
-  --out /tmp/clifton4-replay
-cd /tmp/clifton4-replay
-```
-
-This restores 3,169 files totaling 45,070,817 bytes and checks tree SHA-256 `56932ebd4782040af1f52d1c1bc8d818b46cd92e0bd908f1d59804895ab91a45`. Replays below use Python 3.10 or newer and a C++17 compiler. Scripts that compile their own binaries expect GNU `g++` on `PATH`. The six-dimensional envelope search also uses NumPy and SciPy. Branches after dimension six can involve substantial computation.
-
-## Dimension six
-
-These commands regenerate the maximal trace catalogs, check the Fourier restrictions against the supplied independent orbit table, and replay the envelope and lift searches.
+From this directory, use Python 3.10 or later to run the bounded checks used for one and four even denominators and the five-even endpoint.
 
 ```sh
-scratch=$(mktemp -d)
-export CLIFTON5_CATALOG="$scratch/planes5.txt"
-export CLIFTON6_CATALOG="$scratch/planes6.txt"
-export CLIFTON_OUTPUT="$scratch/results"
-export OPENBLAS_NUM_THREADS=1
-export OMP_NUM_THREADS=1
-g++ -std=c++17 -O2 astra_clifton4/real_types.cpp -o "$scratch/gen"
-"$scratch/gen" 5 "$CLIFTON5_CATALOG" > "$scratch/orbits5.tsv"
-"$scratch/gen" 6 "$CLIFTON6_CATALOG" > "$scratch/orbits6.tsv"
-python3 astra_cube6/small/verify_no_cut.py
-python3 astra_clifton4/enumerate5.py
-python3 astra_clifton4/lift5.py
+python3 verification/universal/verify_one_bad.py
+python3 verification/universal/verify_four_five_bit.py
+python3 verification/universal/verify_five_shared_mod4.py
+python3 verification/universal/verify_five_final_two_slopes.py
 ```
 
-The catalog sizes are 2,629 and 223,559. A fresh replay with GNU C++ 16 and Python 3.13 regenerated the same 53 envelope multisets as the archive, across the same eight feasible graphs. It visited 40,289 envelope nodes, compared with the archived 40,281. The LP proposes integer weights, so its suggestions can affect node counts. The fresh extension search visited 43,845 nodes across 50 marked cases and found zero extensions.
+The one-even script checks 4,944 parity-check column sets. The four-even script obtains zero surviving five-bit syndrome patterns. The two five-even scripts check the four-label residue table and the two surviving short slopes of the final comparison. With SymPy, `verify_six_one_high_jets.py` and `verify_six_two_high_jets.py` in the same directory also check the corresponding expansions on ten and 48 deterministic inputs, respectively.
 
-[Complete six-dimensional proof and replay](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/EXACT_F6_4_ZH.md)
+## Dimensions six and seven
 
-## Dimensions seven to ten
+These scripts use Python 3.10 or newer and a GNU C++17 compiler. The six-dimensional search also requires NumPy and SciPy. Select the compiler with `--compiler` or `CXX` when `g++` resolves to another compiler.
 
-- **Seven dimensions.** `python3 astra_clifton4/verify_one_bad.py` checks all 4,944 parity-check column subsets in the one-even-plane argument. `python3 astra_clifton4/verify_seven_capacity.py` checks the 5,235 trace orbits and the 715 residual layer combinations. Both checks were freshly replayed. `python3 astra_clifton4/replay_f7.py --both --jobs 2 --independent-census` regenerates and tests the odd-code and two-even models with both modular rank tests and a separate capacity enumeration. [Proof, endpoints, and code paths](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/EXACT_F7_4_ZH.md)
-- **Eight dimensions.** The parity table links the single-plane layer census and the arguments for every even-plane count. The two-even branch uses a linear system for the 224 structure constants and two denominator bits in each of 120 code models, followed by exact symplectic support enumeration. The native proof gives commands for the primary and independent form calculations. [Proof and commands](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/EXACT_F8_4_ZH.md)
-- **Nine dimensions.** `python3 astra_clifton4/verify_n9_high_endpoint.py` freshly verified rank eight for all 431 supplied high-weight four-divisible denominator candidates. To regenerate these candidates from the Cramer bounds, residue multisets, and integer lifts, run `bash astra_clifton4/replay_n9_high.sh /tmp/clifton9-high`. The regeneration addresses the last six-even capacity estimate. The other denominator counts have their own dependencies in the proof. [Parity branches, data anchor, and replays](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/EXACT_F9_4_ZH.md)
-- **Ten dimensions.** The native proof partitions the lower bound by even-denominator count and subdivides the eight-even branch by valuation and binary rank. Its terminal scripts include `python3 astra_clifton4/verify_ten_eight_two_raw.py`, `sh astra_clifton4/replay_ten_eight_repeat5.sh /tmp/clifton10-repeat5`, `python3 astra_clifton4/verify_ten_eight_triangle_indep.py`, and `python3 astra_clifton4/verify_eight_double_triangle.py`. The last two were freshly replayed. They check the independent direction-space cases and 150 sets of cubic coefficients with 256 Boolean states, respectively. To evaluate the whole lower bound, follow each branch's prerequisites in addition to running these terminal scripts. [Disjoint branches and source links](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/EXACT_F10_4_ZH.md) · [Corrected six-even proof](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/native/SIX_FOUR_SHARED_PAIR_AUDIT_ZH.md)
+```sh
+python3 verification/dimension6/replay_f6.py
+python3 verification/dimension7/replay_f7.py --both --jobs 4 --independent-census
+```
 
-The paper uses the archived evidence for the larger searches. The restoration hash establishes file integrity. Mathematical validation comes from the completeness reductions and the exact checks described by the branch records. [Frozen proof portal](https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/clifton4/portal/README.md)
+- Dimension six regenerates both trace catalogs, checks the Walsh coefficients from the orbit data, and enumerates the cover envelopes and their lifts. The output has 2,629 five-dimensional traces, 223,559 six-dimensional traces, and 53 envelope multisets across eight feasible cut graphs. The 50 marked cases give zero lifts after 43,845 nodes. The numerical LP proposes integer weights, so envelope node counts can vary by solver version.
+- Dimension seven regenerates the odd-code and two-even models and checks all candidate bases over \(\mathbb F_3\) and \(\mathbb F_{1009}\). The shared models yield 4 and 10 seed orbits for the all-odd case, and 72 models and 884 seeds for the two-even case. There are zero survivors in both modular checks. The independent capacity enumeration uses the Hadamard box and exact integer layer counts and reproduces the caps 153 and 90 and the 715 failed four-plane combinations.
+
+## Dimensions eight to ten
+
+Run the eight-dimensional census and its all-odd, two-even, and five-even checks from this directory. These commands use Python 3.10 or later and GNU C++17. Set `CXX` to select the compiler.
+
+```sh
+work_dir="$(mktemp -d)"
+python3 verification/dimension8/replay_eight_census.py --output-dir "$work_dir/eight"
+bash verification/dimension8/odd/replay.sh
+python3 verification/dimension8/two/replay.py --compiler "${CXX:-g++}" --jobs 4
+bash verification/dimension8/five/replay.sh "$work_dir/eight/high-mass.tsv"
+```
+
+The two census implementations independently regenerate and compare every one of the 428,449 noncut orbits, including the signed primitive normal and all four layer counts. They use different subset-sum enumerators and rank primes. The second also regenerates the lower-dimensional types with a zero appended. See the [census instructions](verification/dimension8/CENSUS.md) for bounds, inputs and expected results.
+
+The all-odd replay regenerates 130 seed orbits and 43,848,808 rooted bases. The area condition leaves 40,435, and rank checks over both \(\mathbb F_3\) and \(\mathbb F_{1009}\) reject them all. The [two-even replay](verification/dimension8/two/README.md) builds 120 models and runs both searches for a physical basis in each model. Both have zero area survivors. The five-even replay uses a census-derived candidate table and reproduces the capacity comparisons \(9939<9940\), \(598<600\), and \(186<224\).
+
+```sh
+bash verification/dimension9/odd/replay.sh
+bash verification/dimension9/two/replay.sh
+```
+
+The nine-dimensional [all-odd rank check](verification/dimension9/odd/README.md) and [two-mask section and lift search](verification/dimension9/two/README.md) regenerate all their inputs. The [contraction and capacity calculations](verification/dimension9/capacity/README.md) use a freshly generated eight-dimensional catalog together with integer witness tables. The [dimension-ten instructions](verification/dimension10/README.md) give the commands for the exact censuses, residue strata, and subcases with seven or eight even denominators.
+
+The exact value of \(f(11,4)\) remains between 16 and 17, inclusive. The eventual Clifton–Huang formula remains open here.

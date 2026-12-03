@@ -1,0 +1,299 @@
+\paragraph{Zero higher denominators.}
+Lemma~\ref{lem:top-height} pairs the six masks. For each
+pair write its rows as \(U_i/2\) and \(F_i-U_i/2\), where
+\(F_i\) is integral. Put \(A_i=\bar U_i\),
+\(E_i=J_1-\sum_{j\ne i}F_j\), and
+\(P_F=[J\prod_i(1-F_i(s))]_3\).
+The product of one pair is
+\(1-F_i(s)+(U_i(s)/2)(F_i(s)-U_i(s)/2)\).
+At degree three at most one pair supplies its product term, giving
+\begin{equation}\label{eq:three-half-pairs}
+ 0=4P_F+
+ \sum_i\bigl\{(2F_iU_i-U_i^2)E_i-2U_iU_i^{[2]}
+                   +2(F_iU_i^{[2]}+F_i^{[2]}U_i)\bigr\}.
+\end{equation}
+In particular \(\sum_i A_i^2\bar E_i=0\).
+Write \(K=\ker G\), \(C=\operatorname{im}G\) and \(k=\dim K\).
+The good position space has length \(n-1\), so \(C\) has
+codimension \(k-1\). Whenever a half row has mask zero on
+a subspace, its odd eligibility there is a Boolean quadratic
+with polarization \(B_{A_i}(x,y)=A_i(x\odot y)\), where
+\(\odot\) is the componentwise Boolean product. This follows
+from the integer identity \(x\mathbin{\oplus}y=x+y-2x\odot y\).
+A Boolean quadratic equal to one on every nonzero point
+and zero at the origin forces dimension at most two, by the
+multilinear expression \(1+\prod_i(1+x_i)\) for that function.
+
+\emph{One mask.}
+When all masks are \(A\), reduction of~\eqref{eq:three-half-pairs}
+gives \(\bar J_1=0\), so \(C\) is an even code. The six even rows
+are ineligible for \(A=1\). Thus \(A(K)=0\) and the corresponding
+good words have weight at least four. The subcode with \(A=0\)
+has codimension \(k\), so \(k\ge4\).
+On \(K\), modulo the constant word, the six half-row eligibility
+bits form a linear map to \(\FF_2^6/\langle\mathbf 1\rangle\)
+because all six polarizations agree. Its image omits every
+weight-three class. On its kernel \(W\), the common function
+is the nonzero-point indicator, so \(\dim W\le2\).
+On each other \(W\)-coset the six bits are constant, since
+a class modulo the constant word has at most one representative
+of weight at least four. If \(\dim W=2\), the polarization
+of the function on \(W\) differs from that on its translate.
+If \(W=\langle w\rangle\), translation by \(w\) forces the
+linear form \(B_A(-,w)\) to be one at every nonzero element
+of \(K/W\), also impossible. Thus the map is injective and
+\(k=4\) by the omitted classes.
+
+The joint code \(\operatorname{im}(G,A)\) has a four-dimensional
+check space. Its good columns span that space, since \(A\)
+takes both values, and all are odd under the functional
+recording total good parity. The target syndrome of \(A=1\)
+requires four good columns, so it is the sum of the four basis
+columns. An odd column of weight three in this basis would
+shorten that representation. Every good column is therefore
+a basis column and occurs in a tight four-word. The corresponding
+good row hits that entire \(K\)-fiber. By Fourier inversion
+all single-block cuts lie in \(K\), so \(K\) is the full cut
+algebra of its nonempty blocks. On these blocks the six half
+rows have integral mass since \(A(K)=0\). Their eligibility
+functions on \(K\) are then linear, supplying at most \(6\cdot8\)
+ones over the fifteen nonzero points. Fourfold coverage needs
+sixty.
+
+\emph{Two masks.}
+Let the pair masks be \(A,A,B\), \(A\ne B\).
+Reduction of~\eqref{eq:three-half-pairs} uses the coprime
+squares \(A^2,B^2\) and yields \(\bar F_1=\bar F_2=P\) and
+\(\bar J_1=0\). Put \(Q=\bar F_3\). Necessarily \(A(K)=0\).
+On that kernel let \(q_1,q_2\) be the first two pairs' first-row
+eligibilities, with \(L=q_1+q_2\) linear. If \(B(K)\ne0\),
+all four \(A\) rows hit on \(K\cap\{B=1\}\), so \(P,L\)
+vanish on that coset and on \(K\). Then \(q_1=q_2\)
+must be the nonzero-point indicator and \(k\le2\).
+But each \(A=1\) good word has a lift with \(B=1\), and
+therefore weight at least four. Its subcode's codimension
+is \(k\), a contradiction. We have \(B(K)=0\) as well.
+The \((A,B)=(1,1)\) words have weight at least four and
+their subcode has codimension \(k+1\), so \(k\ge3\).
+
+If both \(P,Q\) were nonzero on \(K\), a kernel point with
+both equal to one would allow at most one hit per pair.
+If \(P=0\) there but \(Q\ne0\), at \(Q=1\) both \(A\)
+pairs must hit twice. Then \(L=0\) on \(K\), again forcing
+the nonzero-point indicator \(q_1\) and \(k\le2\).
+Thus \(Q|_K=0\). If \(P|_K=0\), the same indicator
+on \(\ker L|_K\) gives \(k\le3\).
+Otherwise the two \(B\) rows must hit at each \(P=1\) point
+in \(K\). Their first eligibility \(q_3\) is constant there,
+so its polarization vanishes on \(\ker P|_K\) and it is
+linear on that subspace. The subspace
+\[
+ W=\ker(P|_K)\cap\ker(q_3|_{\ker(P|_K)})
+\]
+has codimension at most two in \(K\). All four \(A\) rows
+hit every nonzero point of \(W\), forcing \(\dim W\le2\).
+Hence \(k=3\) or \(4\), and at \(k=4\) the subspace \(W\)
+has dimension two.
+
+For the joint check space let \(D_A,D_B\) be the mask
+columns and \(Z=D_A+D_B\). They are independent because
+the masks descend to \(C\) and are independent. The good
+columns span the full check space, and carry parity one
+under the functional of total good parity. If \(k=3\),
+\(Z\) is the sum of four good basis columns and any good
+column of basis weight three would shorten it.
+Every good row then occurs in a tight \(Z\) word and hits
+on that entire fiber. This gives the \(K\)-block cut algebra.
+Both masks vanish on \(K\), so all half-row eligibilities
+are linear. The bound \(6\cdot 2^{k-1}<4(2^k-1)\)
+gives a contradiction.
+
+If \(k=4\), \(Z\) still has a four-column representation
+because it has even parity and the good check space has
+dimension five. Take those columns as the first four basis
+vectors and extend by \(e_5\). The inner columns are the four
+unit types. Outer columns have the form \(e_5+w\), with
+\(w\) an even four-word. Two distinct outer types cannot
+differ by \(Z\), and thus differ by a word of weight two.
+They occur in a tight representation together with the two
+complementary inner columns. If there are two outer types,
+every good row is saturated as before. If there is only one,
+it is \(e_5\). The inner good rows are still saturated, so
+each vanishes modulo two on each \(W\)-block cut, by the
+signed block sums. All four \(A\) rows have mass \(1/2\)
+on each \(W\)-block, giving \(A(B_0)=1\) on each such
+block \(B_0\). The good syndrome of its cut belongs to
+\(\langle e_5\rangle\), and equals
+\(D_A A(B_0)+D_B B(B_0)\). The latter is even under the
+good parity functional, so it must be zero. The independent
+columns force \(A(B_0)=0\), a contradiction.
+
+\emph{Three dependent masks.}
+Take \(A_i=A,B,A+B\). Reduction of~\eqref{eq:three-half-pairs}
+gives \(\bar F_1=\bar F_2=\bar F_3\). Write \(F_i=F+2D_i\),
+\(d_i=\bar D_i\), and \(p=\bar J_1\). Modulo four,
+the divided equation becomes
+\[
+ A^2(d_1+d_3)+B^2(d_2+d_3)
+ =p(A^2+AB+B^2)+AB(A+B).
+\]
+Here \(\overline{(\sum U_i^2)/2}=A^2+AB+B^2\) since
+\(\bar U_3=A+B\), and \(\sum_i A_i^3=AB(A+B)\).
+The \(F\)-terms with an odd contribution cancel because
+\(\sum A_i=0\). Comparison of \(AB\) times any outside
+coordinate gives \(p\in\langle A,B\rangle\), then comparison
+with \(A^2,B^2\) gives \(d_i+d_j\in\langle A,B\rangle\).
+Both masks vanish on \(K\), since otherwise at most two
+half rows would be eligible. At any nonzero point of \(K\)
+some pair must hit twice. All \(F_i\) are equal modulo four
+on \(K\), so each is \(2\bmod4\) there outside the origin.
+Thus \(F/2\bmod2\) on \(K\) is the quadratic nonzero-point
+indicator and \(k\le2\).
+
+Every good unit word must have \(A=B=0\), as otherwise
+only one pair is eligible and at most three rows can hit.
+If \(k=1\), \(C\) is the full good space, which would make
+both masks zero. If \(k=2\), the parity \(p\in\langle A,B\rangle\)
+rules out every good unit. Thus \(C\) is the even code.
+Extend the descended two-bit mask to all good positions
+and assign each position its two-bit color. The descent of
+\(\bar F\) gives each position an additional bit.
+For any weight-two word of distinct colors, the single eligible
+pair must hit twice. Its pair sum, and hence \(\bar F\),
+is zero modulo two on that word. Thus the additional bits
+of any two distinct colors agree. Since at least two colors
+occur, all additional bits agree and \(\bar F\) is zero
+on \(C\). Now \(F/2\) is globally integral and its reduction
+is linear on \(K\), a contradiction at dimension two.
+
+\emph{Three independent masks.}
+Write \(A=(A_1,A_2,A_3)\) for the map on physical inputs.
+Reduction of~\eqref{eq:three-half-pairs} gives all \(E_i\) even,
+since the independent squares admit no linear relation.
+Thus \(\bar J_1=0\) and all \(\bar F_i\) equal a form \(P\).
+Writing \(j_i=\overline{E_i/2}\), the next layer gives
+\[
+ \sum_i A_i^2(j_i+A_i+P)+P^2\textstyle\sum_i A_i=0.
+\]
+If \(P\) were outside the span, its square times \(A_1\)
+would have a nonzero coefficient. Hence \(P=s\cdot A\) for
+some \(s\in\FF_2^3\), and \(j_i=A_i+P+s_i\sum_j A_j\).
+For three distinct physical labels with mask columns \(v,w,z\)
+and good columns \(g_v,g_w,g_z\), define
+\[
+ t(v,w,z)=\sum_i\bigl[v_iw_i j_i(z)+w_iz_i j_i(v)+z_iv_i j_i(w)\bigr],
+ \qquad p(v)=s\cdot v .
+\]
+The squarefree coefficient of~\eqref{eq:three-half-pairs} at
+these three labels, divided by four, gives
+\[
+ t(v,w,z)=p(v)\langle g_w,g_z\rangle+
+          p(w)\langle g_z,g_v\rangle+p(z)\langle g_v,g_w\rangle .
+\]
+Indeed \(-U_i^2 E_i\) gives \(t\).
+The terms from \(2F_i U_i E_i\) have no squarefree coefficient
+modulo two after division by four, since \(P\sum_iA_i j_i\)
+is a sum of a linear form times squares. The terms with
+physical powers use at most two labels. In \(P_F\bmod2\),
+the pure good cubic cancels by \(\sum g_r=0\) and
+Newton's identity. The pure \(P^3\) has no squarefree term.
+The contribution from \(PJ_2\) is as displayed, since the two
+distinct label coefficient of \(J_2\bmod2=e_2(g_r)\)
+is the dot product of the corresponding good columns.
+The reference label can be chosen off the three labels.
+
+Set \(M=I+\mathbf1s^{\mathsf T}+s\mathbf1^{\mathsf T}\).
+For repeated arguments one has \(t(v,v,w)=v^{\mathsf T}Mw\),
+whereas the right-hand side of the tensor identity is then
+zero because good columns are even. Checking on physical
+coordinate vectors and extending trilinearly therefore gives,
+on \(H_0=\ker A\),
+\[
+ M A(x\odot y)=s\langle Gx,Gy\rangle,\qquad x,y\in H_0 .
+ \tag{*}
+\]
+In detail, the three repeated-label corrections are
+\((A(x\odot y))^{\mathsf T}MA(z)\) and its two cyclic
+permutations. When \(Ax=Ay=0\), only the displayed
+correction remains. The surjectivity of \(A\) gives (*).
+The \(2\times2\) determinant formula for the two rank-one
+updates gives \(\det M=(1+\sum_i s_i)^2+\sum_i s_i=1\).
+
+If \(s=0\), the squarefree condition says
+\(\sum_i v_iw_i z_i=0\) on three distinct physical labels.
+Whenever two labels \(a,b\) share a nonzero mask coordinate,
+the vector \(v_a\odot v_b\) therefore induces a nonzero linear
+combination of masks supported exactly on \(\{a,b\}\).
+The two values coincide because \(v_a,v_b\) are Boolean, and
+the combination is nonzero by the mask independence.
+Fix one mask \(A_i\) and extend the linear functional reading
+its coefficient in a mask combination to a label functional
+with weights \(\lambda_j\). Every two labels \(a,b\) of its
+support satisfy \(\lambda_a+\lambda_b=1\). Three labels
+would contradict this, whereas a physical mask has at least
+four. Hence \(s\ne0\).
+
+Let \(K_0=K\cap H_0\). The subspace \(A(K)\) has all
+weights at most one, so its rank \(r\) is zero or one.
+On \(K_0\) the two rows in each pair have the same eligibility.
+Their three eligibility functions are linear by (*), and the
+resulting map is injective with nonzero words of weight at
+least two. Thus \(\dim K_0\le2\), and if equality holds its
+image is the even three-code.
+
+If \(r=1\), let \(A(K)=\langle e_1\rangle\).
+At a kernel point with that mask the other two pairs must
+both hit, so \(s_1=0\).
+The two mask coordinates modulo this line descend to \(C\).
+When both equal one there is a lift with all three \(A_i=1\),
+so the good weight is at least four. This subcode has
+codimension \(k+1\le4\), yielding \(k=3\).
+Its target syndrome is the sum of four basis columns, with
+all good columns among the four unit types. There are no
+zero columns because the code is even.
+Projection to the ordinary two-dimensional good check space
+maps these units to its two possible odd column types.
+Both types occur, each twice, since the sum of the four
+projects to zero. Pairing the two units with each equal
+ordinary type gives two weight-two good words. Their
+descended mask values are nonzero, distinct, and sum to
+\((1,1)\), so they are \((1,0)\) and \((0,1)\).
+Use respective lifts with \(A=e_1+e_2\) and \(e_1+e_3\).
+In each case the sole eligible pair hits twice, forcing
+\(s_1+s_2=s_1+s_3=0\). This contradicts \(s\ne0\).
+
+If \(r=0\), \(k=\dim K_0\le2\) and the even good code
+forces \(k=2\). Extend \(A\) from the even code to all
+good positions and color them by the three-bit values.
+The colors affinely span \(\FF_2^3\). Their pairwise
+differences cannot include \(111\), since then a two-good
+word would have no eligible pair. Hence at most four colors
+occur and exactly four are affinely independent.
+Their six differences are the six allowable nonzero values.
+The sum of the four colors is \(111\): it is nonzero by affine independence
+and differs from each pair difference. Thus every choice of
+one of each color gives a tight deep word. All good rows are
+saturated and the kernel is the cut algebra of three nonempty
+physical blocks. Each pair has mass one on two of the blocks,
+because its eligibility is one there and just four half rows
+are eligible at the block cut. Its mass on the third block is
+zero since its total is two.
+
+By (*) and invertibility of \(M\), for a block \(B_0\)
+we have \(A(x\cap B_0)=0\) on \(H_0\). For the reference
+block this follows by summing the equalities for the other
+blocks. Thus \(P_{B_0}(Ax)=A(x\cap B_0)\) is well defined.
+These linear projections have products zero for distinct blocks
+and sum to the identity. A good two-position word of color
+difference \(111+e_i\) requires both rows of pair \(i\) to
+hit on its entire fiber. On each of the two mass-one blocks
+of that pair, the point selects mass \(1/2\), so its primitive
+mask has odd value there. Therefore \(111+e_i\) has nonzero
+projection on each of those two blocks, with \(i\)-th entry
+one. Each block has mass one on two pairs and has nonzero
+image. The direct sum of the three images has dimension
+three, so each has dimension one. Its generator has weight
+at least two by the two corresponding mask entries. It cannot
+be any of the three weight-two words \(111+e_i\), which all
+have nonzero projection on two blocks. Thus all three generators
+would be \(111\), contradicting independence.

@@ -1,0 +1,428 @@
+\section{The six-dimensional restrictions used in dimension seven}\label{app:six-sevenfold}
+
+\begin{lemma}\label{lem:six-triangle}
+In an \(18\)-plane sevenfold cover in dimension six, the graph of
+actual cuts has no triangle.
+\end{lemma}
+
+\subsection{Actual fifteen-plane systems in dimension four}
+
+Contracting all three vertices of a cut triangle removes its
+three cuts and restricts the other fifteen traces to a four-cube.
+The harmonic bound is 15, so all fifteen restrictions survive.
+In the five-label description give singleton points weight 3 and
+pair points weight 1. A trace has weight at most 12, and the
+budget for deficits plus weighted excess is \(15\cdot12-7(3\cdot
+5+10)=5\). To classify possible covers, first enlarge to maximal
+four-dimensional traces. The Cramer catalogue uses
+\(1\le d\le3\), \(|c_i|\le2\), and rank four, and has 95 traces.
+There are 35 unit traces, in three families. The trace \(X_i\)
+hits the four singletons other than \(i\). The trace \(Y_{ij}\)
+hits the three singletons other than \(i,j\) and the three pairs
+\(\{j,h\}\) with \(h\notin\{i,j\}\). The trace \(Z_{ij}\) is a cut.
+There are 30 traces of weight 8 and 30 of weight at most 6.
+Therefore a maximal candidate has only unit traces, or one
+exceptional row of weight 8. Exhaust these 31 choices.
+
+For each choice enumerate all allocations of the remaining
+weighted excess at the five singleton and ten pair vertices.
+Subtract the exceptional column, if present, from that exact
+coverage target. Let \(d_i,t_{ij}\) be the resulting demands
+and let \(m_0\) be the required number of unit columns. Write
+\(X,Y,Z\) for the three family counts, \(x_i,y_{ij},z_{ij}\) for
+the individual column counts, \(o_i=\sum_jy_{ij}\),
+\(s_i=\sum_jy_{ji}\), and \(g_i=\sum_j z_{ij}\). Then
+\[
+ d_i=X-x_i+Y-o_i-s_i+g_i,\qquad
+ t_{ij}=s_i+s_j-y_{ij}-y_{ji}+g_i+g_j-2z_{ij}.
+\]
+Summation gives \(X-Z=\sum_i d_i-3m_0\). Enumerate the family
+counts with this difference and total \(m_0\), and every
+\((x_i)\) of total \(X\). Adding the pair equations at label \(i\)
+and eliminating \(g_i-o_i\) gives
+\[
+ 3s_i=\sum_{j\ne i} t_{ij}-d_i+X-2Z-x_i.
+\]
+Require nonnegative integers \(s_i\) of total \(Y\). Distribute
+each \(s_i\) among its four possible incoming arc types, solve
+for \(g_i\) from the singleton equations, and solve for each
+\(z_{ij}\) from the pair equations. Verify nonnegative integer
+multiplicities, the family counts, and all hits. The 34,298 arc
+allocations give 704 systems with counts \((0,5,10)\), 180 with
+\((1,3,11)\), and 120 with \((1,4,10)\). None contains an
+exceptional row. The 1004 systems have 14 orbits on the five
+labels. Every one of the 15,060 template slots has four
+linearly independent hit vectors covered exactly seven times
+by its system. To verify this use the four coordinates obtained
+by taking the side avoiding label 5 and row-reduce the tight
+hit rows. Thus any original trace that enlarged to a template
+slot has those same four hits and equals the template plane.
+The classification is of actual restrictions.
+
+\subsection{The triangle lifting calculation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:six-triangle}]
+Enlarge the six-dimensional traces to maximal ones, which
+preserves all three given cuts. Repetition of a cut is excluded
+by the bound \(f(5,7)\ge17\) in Section~\ref{sec:seven}.
+Generate the 1044 seven-label simple graph orbits. For each graph
+subtract all its cuts. The total incidence bound, per-point
+capacity, and the contraction inequality on each partition
+into \(b\) blocks leave 579 graphs. The latter bound allows at
+most \(18-\lceil7H_{b-1}\rceil\) internal edges, using 17 as the
+lower bound when \(b=6\). There are 474 triangle graphs among the
+579. On every partition, discard any single noncut column
+that, even with all other live slots at their harmonic upper
+bound, would violate the contracted demand. Also discard
+columns that are empty in a partition where the fixed cuts
+already use the full allowance for vanishing columns.
+Integer price tests and branching as in \eqref{eq:price} close
+270 of the triangle roots. The remaining 204 are treated as
+follows.
+
+For every cut triangle, substitute the quotient labels into
+all candidate columns and remove any whose actual restriction
+is absent from the fifteen-plane classification. In every
+quotient template subtract the multiplicities of all surviving
+fixed cuts. Reject negative counts or positive counts in
+empty column classes. For any subset \(U\) of groups with
+required counts \(q_i\) and possible quotient types \(D_i\),
+require \(\sum_{i\in U}q_i\le\sum_{t\in\cup_{i\in U}D_i}n_t\)
+where \(n_t\) is the residual template count of type \(t\).
+At equality no group outside \(U\) can use those types. Take
+the union of allowed group types over compatible templates,
+then filter individual columns. This test applies to every
+triangle and is repeated after splitting. It leaves 199 graph
+roots. For each choose any one of its triangles and split over
+all remaining labelled templates at that triangle. Each child
+prescribes exact counts in the column groups of that literal
+restriction. There are 69,812 children before integer prices.
+
+A further filter uses all 140 partitions of seven labels into
+five blocks. Let \(Z\) be the number of empty restrictions to
+such a four-cube, \(B\) the number of its nonempty nonunit
+rows, and \(N\) the number of its nonempty noncuts. Put
+\(t=3-Z\). Since at least 15 planes survive, \(0\le t\le3\).
+The needed inequalities are
+\[
+ B\le\min(4t,3t+1),\qquad N\le\min(5+5t,6+4t).
+\]
+For verification, generate the raw four-dimensional traces
+including their proper subtraces. For each independent set of
+one through four augmented Boolean rows \((1,x)\), form the
+list of vertices in its affine span. Keep it if the origin is
+absent. Each such span admits a hyperplane avoiding all
+outside vertices by a generic choice among extensions, and
+every real trace arises this way (or is empty). The counts
+by augmented span rank \(0,1,2,3,4\) are \(1,15,105,205,95\).
+Rank modulo 257 is exact by the Hadamard bound on the
+\(0/1\) minors. Mark a row as nonunit when \(3s+p<12\), and as
+noncut when \((s,p)\ne(2,6)\). Iterate over the raw nonempty
+signature list \((s,p)\): for each length and each \((B,N,x)\),
+store the maximum pair count, where \(x\) is the singleton
+count clipped at 35. To append a row increment \(B,N\) by
+its two indicators, clip \(x+s\), and add \(p\) to the maximum.
+Demand \(x=35\) and pair count at least 70. At lengths 15--18
+this gives upper bounds on \(B\) of \(1,5,7,10\), and on \(N\)
+of \(6,10,14,18\). At length 15 use the exact classification to
+improve to \(0,5\). At length 16 the only signature multiset
+with \(B=5\) consists of eleven cuts, three \((3,0)\) and two
+\((2,2)\), and its coverage must be exact. For each of the
+\(402\,600\) multisets of those five nonunit rows, subtract
+them from the target. The residual singleton demand fixes the
+cut degrees \(g_i\); the pair demand \(t_{ij}\) fixes each cut
+multiplicity \((g_i+g_j-t_{ij})/2\). None gives eleven cuts with
+these degrees. Hence \(B\le4\) at length 16, as required.
+The four inequalities can now be applied before a group's
+columns are fixed by summing each group's minimum cost.
+
+The counts after splitting, prices, repeating the template
+capacity test, applying the four-cube bounds, and identifying
+relabelled graph/mark/template domains are
+\[
+ 69\,812\ \longrightarrow\ 59\,813\ \longrightarrow\ 57\,152
+ \ \longrightarrow\ 50\,824\ \longrightarrow\ 29\,712.
+\]
+A symmetry quotient uses only the permutations of the labelled
+geometric data, carrying the whole domains with their demands.
+
+The 63 points consist of the 15 quotient points and three
+16-point sets, one for each choice of the singleton side on
+the triangle. Fixing a template group determines the four
+coefficients outside the triangle, since four independent hits
+on the quotient determine its equation. On the 16 points with
+triangle singleton \(i\), a column in the group has hit set
+\(\{y:a_{\rm out}\cdot y=1-a_i\}\), including the possible empty
+set. Distinct nonempty hit sets in this group on this part are
+disjoint level sets of the same linear form. Enumerate all
+integer histograms of masks on one part, distributing each
+group's prescribed count over all its masks, including empty
+ones. Retain just the histograms covering the 16 demands.
+For each such histogram, split each group by its chosen mask
+and carry only actual columns exhibiting that mask to the next
+part. Repeat on the remaining two parts. The full mask on the
+quotient and on these three parts determines the column, so
+check all 63 original demands for every final assignment. This
+join keeps the same selected columns across the three parts.
+A cap on any intermediate search leaves its case unresolved.
+
+In one full ordering of the terminal computations, a separate
+histogram test on each part leaves \(24\,923\) cases, the first
+join leaves \(15\,595\), and a grouped integer search as in
+Appendix~\ref{app:eightfold} leaves \(2109\). Repeating the
+histogram tests with tighter group capacities leaves \(1307\),
+the next join leaves \(172\), and a further grouped search
+leaves six. The final join closes all
+six cases in \(1\,003\,143\) marginal nodes and 298 coupled
+states. No triangle root has a surviving assignment.
+\end{proof}
+
+\subsection{At least seven actual cuts}
+
+\begin{lemma}\label{lem:six-seven-cuts}
+An \(18\)-plane sevenfold cover in dimension six has at least
+seven actual cuts.
+\end{lemma}
+
+\begin{proof}
+The harmonic bound excludes a missing trace, since the other
+17 planes could not cover sevenfold. Apply Lemma~\ref{lem:wedge}
+on seven labels, enlarging each
+noncut without adding a cut. The allowed noncut rows are thus
+the \(223\,538\) maximal noncuts and the wedge orbit. Fix the
+number \(p\) of cuts. Their three-layer signature is \((2,10,20)\).
+Using the weight vector \((5,1,3)\), each cut has score 80,
+each noncut at most 60, and the target score is 1127. Thus the
+noncuts' combined deficit from \(60(18-p)\) is at most
+\(20p-47\), excluding \(p\le2\).
+
+For \(3\le p\le6\) enumerate the multiplicities of all noncut
+signatures within this budget. The total count is \(18-p\) and
+the layer totals must reach \((49,147,245)\) after including
+the cuts. Let \(E\) be the sum of the resulting layer surpluses.
+The sixth-order coefficients of the cover must lie in
+\([-7-E,-7+E]\). If \(l_t,u_t\) are the least and greatest
+sixth-order entries among all rows of type \(t\), summed minima
+and maxima bound each coefficient. For a row of this type,
+its maximum over characters is at least the least such maximum
+in the type, and its minimum is at most the greatest such
+minimum. At characters attaining these extrema, apply the
+summed bounds on the other slots. This gives the same extremal
+argument as in Appendix~\ref{app:two-cut} with degree six in place
+of sliced degree eight. At degree four, the 24-hit types have
+one nonzero coefficient \(-24\) and \(+24\), respectively.
+If their multiplicities are \(a,d\) with \(a>d\), sum the
+largest \(j\) coefficients of each exceptional row, maximizing
+over rows within its signature, to obtain \(T_j\). As in the
+two-cut proof a positive support must exist, and for some
+\(1\le j\le35\),
+\[
+ T_j\ge j(17-E),\qquad T_j+j(7+E)\ge24(a-d).
+\]
+The successive numbers of frequency tuples by layer, degree
+six, and degree four are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Cuts & Layer & Degree six & Degree four\\
+\midrule
+3&5&0&0\\
+4&58&18&7\\
+5&556&314&113\\
+6&1540&958&521\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Maximal noncuts.}
+For \(p=4,5,6\) with no wedge, use the sparse-graph proof in
+Appendix~\ref{app:sparse} with target seven and a total of 18
+planes. For clarity, the incidence surplus is now
+\(8p-9-\sum_{H\in\mathcal L}(24-|H|)\), the harmonic deficit
+bound is \(51\), and the formulas for \(s_i,u_T\) start with
+7 instead of 10. Enumerate all multisets of low signatures
+consistent with these two budgets and the three layer demands.
+For each, fix actual low columns successively under the
+stabilizer of the chosen prefix. For a complete prefix and
+positive 24-hit count \(z\), solve the two summed coefficient
+conditions for \(A,B,C\), test their nonnegativity and the
+harmonic budget, and check every sixth-order bound and every
+fourth-order interval for the possible multiples of 24.
+Use \eqref{eq:sparse-six}, \eqref{eq:sparse-four} and their
+vertex and pair congruences to recover degrees, actual triple
+multisets, and pair residues. The enumeration may start at the
+layer stage of the table, independently of its two subsequent
+filters. It leaves 12 high-order spectra at four cuts, none
+with a compatible codegree box. At five cuts there are 14
+spectra after \(104\,815\,179\) fixed-label prefixes. The lower
+steps leave 443 degree systems, 5576 codegree arrays, 78
+triangle decompositions, and zero surpluses. At six cuts the
+corresponding counts are
+\[
+\begin{array}{c|r}
+\text{Fixed-label prefixes} & 10\,176\,970\,974\\
+\text{High-order spectra} &4271\\
+\text{Degree systems} &50\,352\\
+\text{Codegree arrays} &8\,098\,212\\
+\text{Triangle decompositions} &114\,251\\
+\text{Compatible surpluses} &0
+\end{array}
+\]
+These terminal checks require nonnegative point surplus in
+the original 63 coordinates, even before the actual low-order
+cut contribution is imposed.
+
+\paragraph{A true wedge.}
+A wedge has weight \(1/2\), so the harmonic budget \(51/60\)
+allows only one. Its signature is \((1,5,10)\). No wedge
+signature remains at four cuts. At five and six cuts the
+remaining wedge frequency tuples are shown below. Here
+\(B=(3,9,12)\) is the negative 24-hit signature, and the five
+low signatures use the names in the table. The wedge is
+omitted from the table and every row has one copy of it.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Cuts & Total surplus by layer & Low signatures & Copies of \(B\)\\
+\midrule
+5&\((0,6,9)\)&\(D,D\)&10\\
+5&\((1,2,7)\)&\(D,J\)&10\\
+5&\((0,7,7)\)&\(J\)&11\\
+6&\((0,2,17)\)&\(D,D,D\)&8\\
+6&\((0,3,15)\)&\(D,J\)&9\\
+6&\((0,6,9)\)&\(D,D,A_0\)&8\\
+6&\((1,2,7)\)&\(D,J,A_0\)&8\\
+6&\((0,7,7)\)&\(J,A_0\)&9\\
+6&\((0,0,9)\)&\(J,A_1\)&9\\
+6&\((0,8,5)\)&\(D,A_2\)&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The other signatures are \(D=(4,4,12)\), \(J=(5,0,10)\),
+\(A_0=(4,8,4)\), \(A_1=(4,1,6)\), and \(A_2=(5,5,0)\).
+Only the real wedge is used for its slot. It has vanishing
+coefficients of degrees four and six because its indicator
+depends on three labels. The cuts also vanish at those degrees.
+Fix the first low row up to permutation, and exhaust all
+labelled choices of the others. If \(n_B\) is the number of
+negative 24-hit rows, require \(|s_i|\le E\) and, for each
+triple \(T\), that \(u_T-24m_T\) lie in \([-E,E]\) for some
+nonnegative integers \(m_T\) of total \(n_B\). The latter test
+is exact by summing the integer lower and upper bounds on
+\(m_T\). At five cuts the three rows leave \(78,0,0\) choices
+by these coefficient magnitudes. All fail the degree and
+codegree bounds. At six cuts, only the first row leaves any
+compatible spectra after those bounds, with 36 placements
+and 18 distinct spectra. Their 18 degree arrays lead to 54
+codegree arrays. None decomposes into the required triangle
+multiset. The wedge case thus also fails for every \(p\le6\).
+\end{proof}
+
+\subsection{Two further bounds on the quotient rows}
+
+\begin{lemma}\label{lem:five-six-cuts}
+Every seventeen-plane sevenfold cover in dimension five has at
+least six actual cuts.
+\end{lemma}
+
+\begin{proof}
+The bound \(f(5,7)\ge17\) ensures all traces are nonempty. Apply
+Lemma~\ref{lem:wedge} on six labels, keeping the actual cut count
+\(c\) and the maximal noncuts or wedges. The possible
+sizes of a noncut and its full six-label Walsh coefficient are
+\[
+\begin{array}{c|ccccc}
+\text{Size}&12&10&8&7&5\\
+\hline
+\widehat H([6])&0&\pm10&0&\pm5&\pm1,\ \pm5.
+\end{array}
+\]
+These values follow by summing the character over the
+five-dimensional catalogue of Appendix~\ref{app:fourfold} and
+the wedge. Every size-12 noncut has a single nonzero
+fourth-order coefficient, of magnitude 12. A cut has size 16
+and vanishes at degrees four and six. The incidence bound
+\(16c+12(17-c)\ge7\cdot31\) excludes \(c\le3\).
+At \(c=4\), the total surplus is at most three. All noncuts
+have size 12 except possibly one of size 10. Their total
+sixth-order value is 0 or \(\pm10\), incompatible with
+\([-10,-4]\) or \([-8,-6]\), respectively.
+
+At \(c=5\), subtracting the losses \(12-|H|\) from seven
+fixes the total surplus. The sixth-order coefficient of the
+cover is \(-7+E_+-E_-\), where \(E_+,E_-\) are surplus on
+even and odd sides. The size and coefficient table leaves
+three possibilities: no smaller row with \((E_+,E_-)=(7,0)\),
+one size-10 row of coefficient \(-10\) with \((1,4)\), or one
+size-7 row of coefficient \(-5\) with \((2,0)\).
+In the first case the surplus is on pairs. For each pair \(B\)
+subtract \(\widehat e(B^c)\) from \(\widehat e([6])\). The result
+is twice the surplus on pairs crossing \(B\). All 15 results
+are divisible by 12, since the cuts vanish and all other
+fourth-order coefficients are multiples of 12. The crossing
+matrix on pairs has full rank modulo three, as is verified
+by row reduction of its entries \(\one_{|B\cap J|=1}\). Thus
+each pair surplus is divisible by three, contradicting total
+seven.
+
+For the two remaining cases fix the smaller row \(H\) up to
+labelling. Generate all surplus multisets with the stated
+even and odd totals and require
+\(\widehat e(J)\equiv 7+\widehat H(J)\pmod {12}\) for every
+4-set \(J\). There are two possible size-10 orbits and three
+size-7 orbits, from the same catalogue. The 58,140 and 120
+surplus multisets, respectively, give no matching residue
+vector. Therefore \(c\ge6\).
+\end{proof}
+
+\begin{lemma}\label{lem:six-two-nonunit}
+Every eighteen-plane sevenfold cover by maximal six-dimensional
+traces contains at most two nonunit traces.
+\end{lemma}
+
+\begin{proof}
+The total scaled harmonic deficit is at most 51. Each nonunit
+costs at least 12. For a column with signature \((s,p,t)\), the
+unit types satisfy \(s+p\le12\). The nonunit columns costing at
+most 15 have signatures \((4,0,8),(4,1,6)\) at cost 12,
+\((4,1,4)\) at cost 14, and \((3,3,9),(3,4,7)\) at cost 15.
+These lists follow by enumerating the 243 maximal normal
+orbits. Four nonunits would require at least three costing
+12 and the fourth costing at most 15. Their combined deficit
+from 12 hits per column on the first two layers is at least
+\(3\cdot7+5=26\), whereas coverage of those layers allows only
+\(18\cdot12-7(7+21)=20\). Five nonunits already exceed the
+harmonic budget. It remains to exclude exactly three.
+
+Use the 579 graph roots and quotient price tests of the
+triangle proof. For a graph not yet excluded, enumerate
+noncut layer signatures with exactly three nonunit columns,
+total count \(18-|E(G)|\), and all layer demands satisfied.
+For each signature tuple the 588 functions of
+Appendix~\ref{app:eightfold}, the 63 point indicators, and all
+indicators of two points with at least one singleton give
+1064 integer tests. For each function require overlap of the
+interval given by the sum of column minima and maxima, and
+the interval given by the required residual demand and each
+layer's surplus times its minimum and maximum. This is the
+interval version of \eqref{eq:eight-tests}, giving 2128 scalar
+bounds and 17,161 candidate graph-and-frequency pairs.
+
+Additional integer prices as in \eqref{eq:price} leave 1710
+branches and permit deletion of columns that cannot meet their
+necessary score with all other slots at their maxima. Group
+capacities leave 1138 branches. Exact score sets in
+\eqref{eq:eight-tests} reduce this to 325, and further integer
+prices leave 196. Modulo-two score sums leave 195. In the latter
+calculation an incomplete sum set supplies no exclusion.
+Apply the integer interval search of Appendix~\ref{app:eightfold},
+including the actual quotient capacity constraints, to those
+branches. The eight remaining hard branches have the graph of
+a six-leaf star with an extra leaf edge. Fix a column in a
+signature class needed exactly once. Its 48-element graph
+stabilizer partitions all allowed choices into 112 suborbits
+across the eight branches. The 588 tests retain 44, all rejected
+by exact integer search. The original computation and the
+separate \path{astra_cube6/small3proof/replay_three7.py} schedule
+both close the three-nonunit case.
+\end{proof}

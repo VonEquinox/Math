@@ -1,0 +1,217 @@
+\paragraph{One top row and four equal lower heights.}
+Write \(e>f\) for these heights. The leading cubic contains
+the top mask times the second elementary symmetric form of
+the four low masks. Its vanishing means that the four-bit
+image has weights \(0,1,4\). It has full support. Two distinct
+unit words would sum to weight two, and a unit word
+and the all-one word would sum to weight three. Hence the
+image is the all-one line and the four lower masks equal \(A\).
+
+First let \(f=1\). On \(K\), \(A=0\) because otherwise
+four rows are ineligible. The four lower eligibility functions
+on \(K\) differ linearly and have common quadratic polarization
+\(B_A(x,y)=A(x\odot y)\). At every nonzero kernel point at
+least three are one. Modulo the constant word, their image
+is linear and lies among zero and the unit classes.
+The sum of two distinct unit classes is forbidden, so three
+fixed coordinates equal the nonzero-point indicator.
+Consequently \(\dim K\le2\). On every \(A=1\) good word,
+at least three good rows must hit. Since the good position
+space has length \(n\), the \(A=0\) subcode has codimension
+\(\dim K+1\), so \(\dim K=2\).
+
+For any one of the three fixed lower rows \(a_i\), Fourier
+inversion on \(K\) gives, on each character block \(B_0\),
+\[
+ 2a_i(B_0)=\sum_{h\in K}(1-a_i(h))\chi_{B_0}(h)\equiv1\bmod2 .
+\]
+All four blocks are nonempty, with \(A=1\) on a single-block
+cut. These cuts give the same good word \(y_*\), because
+the union of any two blocks is in \(K\). Let \(D\) be the
+top mask. If \(D|_K\ne0\), or if \(D=A\), then every
+\(A=1\) good word has a lift at which all five even rows
+are ineligible. Its weight would be at least four,
+contrary to the codimension-three bound. Thus \(D\) descends
+to the good code and is independent of \(A\). The joint
+\((A,D)=(1,1)\) word needs weight at least four and its
+subcode has codimension four. Its good check columns are
+zero or one of four unit types in a basis, by the extremal
+syndrome argument. Every nonzero check column is used in
+a tight four-word, so its row must hit an entire \(K\)-fiber.
+Fourier inversion makes that mask zero on every single-block
+cut. Thus \(y_*\) is supported only on zero check columns,
+forcing \(A(y_*)=0\), a contradiction.
+
+Now let \(f\ge2\), write the top numerator as \(U\),
+and the lower numerators as \(U_i=M+2P_i\), with \(\bar M=A\).
+After multiplying the cubic by \(2^{e+2f}\), the three-row
+terms are \(-U e_2(U_i)-2^{e-f}e_3(U_i)\).
+Modulo four the second term and all terms from fewer rows
+vanish. Since \(U\) is primitive, \(4\mid e_2(U_i)\).
+Expanding \(e_2(U_i)=6M^2+6M\sum_i P_i+4e_2(P_i)\)
+gives \(\sum_i\bar P_i=A\), and therefore
+\[
+ \sum_i U_i\equiv 2M\bmod4,\qquad
+ e_3(U_i)\equiv2M^3\bmod4 .
+\]
+If \(\bar U\ne A\), restrict to the exact plane \(U=0\)
+with an odd pivot. The all-low triple term has valuation
+\(e-f+1\) there. The mixed row term
+\(2^f U^{[2]}\sum_i U_i\) has valuation at least \(f+2\)
+since both unscaled factors are even. The other two-low
+terms have valuation at least \(e+1\), since their pair
+term and all twelve mixed linear and quadratic products
+vanish modulo two. The single-top terms have valuation at
+least \(2f+1\). Hence \(e\ge2f+1\). At valuation \(f+2\)
+the first two terms would force \(A Q_{\bar U}=0\) or
+\(A^3\) on \(\bar U=0\). Either gives zero polarization,
+contrary to Lemma~\ref{lem:physical-polar}.
+Thus all five masks are \(A\).
+
+Put \(N=(M+\sum_i P_i)/2\). Using
+\(e_2(U_i)=4(3MN+e_2(P_i))\), the same scaled cubic divided
+by four and reduced gives
+\[
+ A(A\bar N+e_2(\bar P_i))+\mathbf 1_{e=f+1}A^3=0 .
+\]
+At \(f=2\) the possible additional two-row terms vanish
+after reduction because \(\sum_i\bar U_i=0\) and hence
+\(\sum_i\overline{U_i^{[2]}}=0\).
+It follows that \(e_2(\bar P_i|_{A=0})=0\).
+Also \(\sum_i\bar P_i|_{A=0}=0\), so the four restricted
+forms agree, by the allowed weights \(0,4\).
+For Boolean inputs on \(\ker A\), the common function
+\(q(x)=U_i(x)/2\bmod2\) is quadratic with polarization \(B_A\).
+It vanishes whenever the good weight is at most two,
+since otherwise the four low rows are ineligible.
+
+All five rows are unavailable for \(A=1\). Thus
+\(A(K)=0\) and \(k=\dim K\ge3\) by the good syndrome bound.
+If \(k=3\), the deep word requires all four odd check groups.
+Use lifts of the free unit words and star generators inside
+each group, together with \(K\), to generate \(\ker A\).
+The vanishing of \(q\) on good weights at most two makes
+\(B_A\) vanish on any pair involving \(K\), on two free
+units, and on two star generators in the same group.
+For two different groups, apply the signed four-corner
+identity from the four-even proof to a fixed position in
+a third group, then sum over that group. For a star
+generator and a free unit, the four-corner argument from
+the same proof uses two tight deep words and two weight-five
+words. Both arguments use that all even rows are unavailable
+on these deep words. Thus the polarization would vanish
+on \(\ker A\), a contradiction. Hence \(k\ge4\).
+
+For \(f=2\), \(q=0\) on \(K\), so all four lower rows
+have integral values there. Their actual parity functions
+\(r_i\) differ linearly on \(K\): the numerators differ
+by a multiple of \(2M\) modulo four, and the common
+\(B_A\) vanishes on \(K\) since \(q|_K=0\).
+At every nonzero point of \(K\) at least three \(r_i\) are
+one, so the same four-bit quotient argument as at \(f=1\)
+makes three fixed parities the nonzero-point indicator.
+Each \(r_i\) has Boolean degree at most three. In binary
+kernel coordinates the degree-\(j\) integer terms of a
+physical coordinate, expressed as an exclusive-or, are
+divisible by \(2^{j-1}\). After division by four, all
+terms of degree at least four vanish modulo two. All the
+multilinear coefficients are integral because the function
+has integral values and coefficients are integer differences
+of the values. The indicator has degree \(k\), contradicting \(k\ge4\).
+
+It remains to consider \(e>f\ge3\). Use a physical pivot
+of \(X=U/2^e\) and write the four low rows as \(c_iX+D_i\)
+with \(c_i=2^{e-f}d_i\), \(d_i\) odd. The \(D_i\) use only
+free coordinates and have height at most \(f-1\).
+The previous sum congruence gives \(\nu_2(\sum d_i)=1\).
+Let \(\sigma=1+\sum_i c_i\) and \(C_2=e_2(1,c_1,\ldots,c_4)\).
+Then \(\sigma\) is odd, \(\nu_2(C_2)=e-f+1\),
+\(\eta_i=\sigma-c_i\) are equal modulo four, and
+\(\theta_{ij}=\sigma-c_i-c_j\equiv1\bmod4\).
+On the exact plane \(U=0\), write
+\[
+ B_2=\sum_i\eta_iD_i-\sigma J_1,\qquad
+ P_D=[J\prod_i(1-D_i(s))]_3.
+\]
+The cubic and its first coefficient in the direction \(X\)
+give, with all terms restricted to that plane,
+\begin{align}
+ 0={}&B_2 X^{[2]}-2\sigma X^{[3]}+P_D,\label{eq:five-one-top-zero}\\
+ 0={}&2C_2 X^{[2]}-\sigma J_2+
+       J_1\sum_i\eta_iD_i+\sum_i\eta_iD_i^{[2]}
+       -\sum_{i<j}\theta_{ij}D_iD_j+\mathcal E .
+       \label{eq:five-one-top-one}
+\end{align}
+Here \(\mathcal E\) consists of the derivatives of
+\(B_2 X^{[2]}-2\sigma X^{[3]}+P_D\).
+The physical direction has one nonzero coordinate, a multiple
+of \(2^e\), and the \(D_i\) do not depend on it. Thus
+\(\partial B_2\) contains \(2^e\),
+\(\partial X^{[2]}=2z_j\) at that physical label,
+and \(2\sigma\partial X^{[3]}\) is even.
+The derivative of \(P_D\) acts only on \(J\), with height at
+most the sum of the two highest residual heights minus \(e\).
+The leading form of \(2C_2X^{[2]}\) at height \(f-3\)
+is \(Q_A\).
+
+If there is a unique highest residual of height \(u>0\)
+and leading form \(p\), then \(B_2\) has that height.
+If the other residuals are integral, \(P_D\) cannot
+balance \(B_2X^{[2]}\) at height \(e-1+u\).
+Otherwise let \(v<u\) be the second height. If the
+leading masks at this height sum to a nonzero \(q\),
+equation~\eqref{eq:five-one-top-one} either has a unique
+leading term or equates \(Q_A\) with \(pq\), impossible.
+Thus the height-\(v\) masks are \(r,r\) or \(r,t,r+t\).
+The leading form of \(P_D\) at height \(u+2v\) is
+\(pr^2\) or \(p(r^2+rt+t^2)\), respectively. In
+\eqref{eq:five-one-top-zero} the only competing term is
+\(B_2X^{[2]}\) at height \(e-1+u\). Equality would cancel
+\(p\) and express \(Q_A\) in at most two linear forms.
+
+If at least two residuals attain their maximum height
+\(u>0\), then \(2u<f-3\) is impossible in
+\eqref{eq:five-one-top-one}. If \(2u=f-3\),
+\eqref{eq:five-one-top-zero} forces the leading masks to
+sum to zero, since otherwise \(e-1+u>3u\).
+At height \(2u\) the second equation then expresses
+\(Q_A\) as their second elementary symmetric form,
+which involves at most two linear forms.
+Indeed two equal masks give a square, three masks with
+sum zero give \(r^2+rt+t^2\), and for four masks with
+sum zero the same expression uses two pair differences.
+
+Finally, \(2u>f-3\) forces the symmetric form of the
+highest masks to be zero. As in the initial four-mask
+calculation, exactly four attain \(u\), all with one
+mask \(p\). Put \(2^uD_i=P+2E'_i\), \(\bar P=p\).
+At height \(2u-1\), besides \(Q_A\) only the divided
+ordinary pair term can contribute. The reason is
+\(\theta_{ij}\equiv1\bmod4\), and at \(u=1\) the
+single-residual terms and derivative errors are integral,
+with even numerator sums at height one.
+The residue of the pair term is \(p(p+\sum_i\bar E'_i)\).
+If \(2u-1=f-3\), this again contradicts physical polarization.
+Otherwise the residue vanishes, giving
+\[
+ \sum_i 2^u D_i\equiv2P\bmod4,\qquad
+ e_3(2^u D_i)\equiv2P^3\bmod4.
+\]
+At \(u\ge2\), \(B_2\) now has height \(u-1\) with
+leading form \(p\), and \(P_D\) has height \(3u-1\)
+with leading form \(p^3\). The only comparison in
+\eqref{eq:five-one-top-zero} is again with \(pQ_A\),
+forcing \(Q_A=p^2\) at equal heights. If \(u=1\), \(B_2\)
+is integral and \(P_D\) has height at most two.
+If all residuals are integral, the same bounds hold.
+Comparison at height \(e-1\ge3\) would give \(Q_A L=C_A\)
+for a linear \(L\), where
+\[
+ C_A=\left.\sum_{j\in\operatorname{supp}A}z_j^3\right|_{A=0}.
+\]
+The polynomial \(C_A\) is nonzero, as two free odd coordinates
+give \(xy(x+y)\), but is zero on Boolean points. Thus \(L\ne0\)
+and \(Q_A\) vanishes on \(L=1\). In coordinates with \(L\) first,
+its remaining quadratic part must be the square of the linear
+coefficient of \(L\). This writes \(Q_A\) in at most two
+linear forms, the final contradiction.

@@ -1,0 +1,681 @@
+\subsubsection*{Six rows of height at least two}
+
+Denote the integral series from the odd rows and the interpolation
+weight by \(H\). In this subsection, the height of a polynomial is
+minus the minimum coefficient valuation, and a bar denotes reduction
+of an integral polynomial. On a prescribed exact pivot, all ordinary
+derivatives are taken before restriction, in the indicated rational
+coordinate direction. The lifts \(U^{[2]},U^{[3]}\) continue to use
+the original physical labels.
+
+Consider first five rows \(V_i/2^d\) of the same height \(d\ge2\) and
+one higher row \(U/2^e\), \(e>d\). Put
+\(J=H\prod_{i=1}^5(1-2^{-d}V_i(s))\). The exact cubic identity is
+\begin{equation}\label{eq:ten-six-single-higher}
+ 2^eJ_3=UJ_2+U^{[2]}J_1+2U^{[3]}.
+\end{equation}
+Its height-\(2d\) term gives \(E_2(\bar V_i)=0\). An eligible
+five-bit word therefore has weight \(0,1,4\), or \(5\).
+Two distinct unit words or two distinct weight-four words would
+sum to a word of weight two. A unit and a weight-four word can
+coexist only when complementary. Full support thus gives masks
+\(A,A,A,A,B\), allowing \(B=A\). Their \(E_3\) vanishes, so
+\(J_3\) has height at most \(3d-1\). Comparing height \(2d-1\)
+in \eqref{eq:ten-six-single-higher} now gives \(4\mid E_2(V_i)\).
+Here all terms of \(J_2\) other than \(E_2(V_i)/2^{2d}\) have
+height at most \(d\). Take a Boolean input with \(A=B=1\), which
+exists for either one or two independent nonzero masks. If
+\(V_i=1+2t_i\) on that input, then
+\(E_2(V_i)\equiv\binom52+8\sum_i t_i\equiv2\pmod4\), a contradiction.
+
+It remains to treat six quarter rows. Lemma~\ref{lem:top-height}
+gives equal pairs of masks. For three pairs write their two rows as
+\(X_i,F_i-X_i\), and set \(E_i=H_1-\sum_{j\ne i}F_j\) and
+\(P_F=[H\prod_i(1-F_i(s))]_3\). Expanding the product inside each
+pair gives the ordinary cubic identity
+\begin{equation}\label{eq:ten-six-quarter-paired}
+ 0=P_F+\sum_{i=1}^3\bigl((F_iX_i-X_i^2)E_i-2X_iX_i^{[2]}
+              +F_iX_i^{[2]}+F_i^{[2]}X_i\bigr).
+\end{equation}
+We distinguish the number of distinct physical masks.
+
+\paragraph{Three distinct masks.}
+First suppose the three masks \(A_i=\bar U_i\), \(U_i=4X_i\),
+are independent. Put \(T_i=2F_i\). On multiplying
+\eqref{eq:ten-six-quarter-paired} by \(32\) and reducing, only
+\(\sum_i A_i^2(\bar T_j+\bar T_k)\) remains. Independent squares
+have no syzygy with linear coefficients, as is seen by extending
+their forms to a basis. Hence all \(\bar T_i\) are equal.
+Multiplication by \(16\) and reduction then yields \(\bar E_i=0\)
+for each \(i\). Consequently the \(T_i\) are equal modulo four
+and \(\bar T_i=\bar H_1=P\). Write \(j_i=\overline{E_i/2}\)
+and \(g=\sum_i A_i\). Dividing the identity cleared by \(16\)
+by two and reducing gives
+\[
+ \sum_i A_i^2(j_i+A_i+P)+P^2(g+P)=0.
+\]
+Set all \(A_i=0\) to obtain \(P=\sum_i s_i A_i\). Comparing the
+independent square coefficients gives \(j_i=A_i+P+s_i(g+P)\).
+For three distinct physical labels whose columns are \(v,w,z\),
+the squarefree coefficient of the identity cleared by \(16\),
+after division by four, is
+\begin{equation}\label{eq:ten-six-quarter-independent}
+ \sum_i\bigl(v_iw_i j_i(z)+w_iz_i j_i(v)+z_iv_i j_i(w)\bigr)
+       +P(v)P(w)P(z)=0\quad\text{in }\FF_2.
+\end{equation}
+The first three contributions come from \(-2U_i^2(E_i/2)\).
+The ordinary term \(P\sum_i A_i j_i\) has no squarefree
+coefficient. The final contribution comes from
+\(-4F_1F_2F_3=-T_1T_2T_3/2\), since the \(T_i\) coincide
+modulo four. Physical higher lifts in this coefficient comparison
+involve at most two physical labels. Taking a reference outside
+any chosen triple proves \eqref{eq:ten-six-quarter-independent}
+on all distinct triples of augmented physical labels.
+
+For the resulting finite check enumerate multiplicities \(0,\ldots,5\)
+for the seven nonzero three-bit columns. Retain full rank and even
+row supports of size at least four. This range suffices because
+larger multiplicities can be reduced to four or five of the same
+parity, preserving every triple type and the support cutoffs.
+Test \eqref{eq:ten-six-quarter-independent} for all triples of
+column occurrences and \(s=000,100,110,111\), which represent
+its coordinate-permutation classes. The sole surviving multiset
+is \(011,101,110,111,111\) with \(s=111\). The other physical
+columns are zero. The check uses \path{verify_six_independent_columns.py}
+in \path{verification/dimension10}.
+
+Thus the common kernel of the \(A_i\) binds the three weight-two
+columns together and binds the two weight-three columns together.
+Choose a zero column as reference. On the simultaneous exact pivot
+of the three \(U_i\), denote restriction by \(\pi\) and set
+\(Q_i=\overline{\pi U_i^{[2]}/2}\). The corresponding quadratic
+for \(T_i\) is independent of \(i\) since the \(T_i\) coincide
+modulo four. Denote it by \(Q_T\). Differentiate
+\eqref{eq:ten-six-quarter-paired} in the direction in which
+\(X_i\) changes by one and the other two \(X_j\) stay fixed.
+After restriction and reduction, the terms are the derivative
+of \(-2X_iX_i^{[2]}\), the \(F_i^{[2]}X_i\) term, and
+\(\sum_j F_j X_j^{[2]}\) differentiated on \(F_j\). The latter
+uses \((\partial F_j)/2=s_i=1\bmod2\). The other derivatives
+are even because the direction is four times integral and \(E_i\)
+is even. This gives \(Q_i+\sum_j Q_j=Q_T\) for each \(i\).
+It follows that all \(Q_i\) equal \(Q\), and \(Q_T=0\).
+The four odd labels of each \(U_i\) require at least two
+additional labels active modulo four. At least one of these is
+a zero column of the three-mask table. Its singleton, or the
+complementary representative if it is the reference, gives
+\(Q=1\). On the exact pivot the undifferentiated identity,
+after multiplication by two, now gives
+\((\overline{\pi F_1})Q=0\). Thus each \(\pi F_i\) is even.
+
+Write \(K=\ker G\) for the kernel of the nine good eligibility
+forms. Since \(P=A_1+A_2+A_3\) vanishes on \(K\), a nonzero
+mask word there would make two pairs ineligible, leaving at most
+two hits. Hence \(K\subseteq\bigcap_i\ker A_i\). Also \(Q=0\)
+on \(K\), since otherwise all three pairs would be half-integral.
+There, the physical correction to the exact pivot is divisible by
+four, so \(F_i\) is even and the two eligibility bits of each pair
+are equal. Write \(q_i=X_i\bmod2\) on \(K\). They are Boolean
+quadratics and their pairwise differences are linear: on the block
+cube the coefficients of \(U_i/2\) agree modulo two because their
+values on block singletons equal the common \(Q\). Dividing the
+three integer-valued block expressions by two on \(K\) gives the
+quadratics with that common quadratic part. Every nonzero point of
+\(K\) needs at least two pairs, so
+\(E_2(q_1,q_2,q_3)=\mathbf1_{K\setminus\{0\}}\). Writing
+\(q_j=q_1+\lambda_j\) for \(j=2,3\) reduces its left side to
+\(q_1+\lambda_2\lambda_3\). Hence \(k=\dim K\le2\).
+But the good words over \(A_1=A_2=A_3=1\) need weight at least
+four and have odd weight, so their minimum is at least five.
+Their coset of \(G(\bigcap_i\ker A_i)\) has a representative
+of weight at most its check codimension \(k+2\le4\), by expanding
+the syndrome in a basis of check columns. This is impossible.
+
+Now suppose the three masks are \(A,B,A+B\). Put
+\(h=\max_i\operatorname{ht}(F_i)\le1\). Clearing
+\eqref{eq:ten-six-quarter-paired} first by \(32\) when \(h=1\)
+and then by \(16\) shows that \(F_i=F+2D_i\), with \(D_i\)
+integral. Indeed the first comparison makes the \(2F_i\) equal
+modulo two, and the second uses the two independent squares
+\(A^2,B^2\) to make the integral differences \(F_i-F\) even.
+Let \(T=2F\), \(L=\overline{H_1-2F}\), and \(d_i=\bar D_i\).
+The next comparison gives
+\begin{equation}\label{eq:ten-six-quarter-dependent}
+ A^2(d_1+d_3)+B^2(d_2+d_3)
+ =L(A^2+AB+B^2)+AB(A+B)+\mathbf1_{h=1}\bar T^3.
+\end{equation}
+Here \(\sum_i U_i^2/2\) reduces to \(A^2+AB+B^2\), and
+\(\sum_i U_iU_i^{[2]}\) reduces to \(AB(A+B)\). The physical
+terms involving a common first digit of \(2F_i\) cancel by
+\(A+B+(A+B)=0\). If \(h=1\), \(8P_F\) contributes \(\bar T^3\).
+Setting \(A=B=0\) shows \(\bar T\in\langle A,B\rangle\), which
+also holds when \(h=0\). Comparing \(AB\) times a complementary
+variable shows \(L\in\langle A,B\rangle\), and the remaining
+comparisons give \(d_i+d_j\in\langle A,B\rangle\).
+
+On \(K=\ker G\) both masks vanish, since otherwise only two
+bad rows are eligible. All \(F_i\) there are integral and agree
+modulo four. At least one pair hits twice at each nonzero kernel
+point, so \(F_i(x)=2\bmod4\) at all these points.
+If \(h=0\), \(F_i/2\bmod2\) is a Boolean quadratic on \(K\)
+and is the nonzero-point indicator. Thus \(1\le k\le2\).
+A good unit word must have \(A=B=0\) since otherwise there is
+only one bad pair. Yet then \(\bar H_1=L\) would vanish there,
+contrary to its odd weight. It follows that \(k=2\) and the good
+image is the even code of codimension one. Extend the two mask
+forms to the nine good positions, colouring each position by
+its two bits. Distinct colours occur. Two differently coloured
+positions form a weight-two word on whose full fiber one bad
+pair must hit twice. Therefore their bits for the form \(\bar F\)
+agree. This forces all position bits for \(\bar F\) to coincide,
+so \(\bar F=0\) on the even code and on the physical cube.
+Now \(F/2\bmod2\) is linear on \(K\), contradicting its being
+the two-dimensional nonzero-point indicator.
+
+For \(h=1\), let \(a=F/2\), which has total augmented mass two.
+Fourier inversion on the \(K\)-character block \(C\) gives
+\[
+ a(C)=2^{1-k}\sum_{x\in K}(1-a(x))\chi_C(x).
+\]
+The sum is odd, so every block exists and its mass has height
+exactly \(k-1\). Since \(a\) has height at most two, \(k\le3\).
+If there were a good unit word, it would have \(A=B=0\) as before,
+so \(\bar T=\bar H_1=1\) there. The three nonintegral pair sums
+would then force one actual hit in each pair, leaving exactly
+three nonintegral evaluated row values. Specializing the cubic
+to that Boolean input makes their product the unique term of
+least valuation, a contradiction. In a good word of weight two,
+\(\bar T=0\). When both masks vanish this follows from \(L=0\)
+and even good weight. Otherwise the unique eligible pair hits
+twice, again giving \(\bar T=0\).
+
+The good check has codimension \(k-1\le2\) and no zero columns.
+All equal-check-column pairs are weight-two words. The quotient
+by their span has dimension the number of check column types
+minus the check rank. The nonzero form \(\bar T\) on this
+quotient forces \(k=3\) and all three nonzero two-bit check types
+present. A word on which \(\bar T=1\) uses an odd number of
+each check type. Since \(T(C)=4a(C)\) is odd, this applies to
+every good word of a single physical block \(C\).
+At least one check type contains two different \((A,B)\) colours,
+for otherwise \(A,B\) both factor through the one-dimensional
+quotient. Each position of this type lies in a differently
+coloured weight-two word with the same check type. Both good
+rows must hit on its full physical \(K\)-coset, since the
+other two hits can only come from the sole eligible pair. The
+signed block equation of a row hitting throughout a fiber has
+zero character coefficients. Reduction modulo two makes that
+row's eligibility vanish on every single-block cut. Hence the
+entire check type contributes zero on every block, contradicting
+the required odd number from each check type.
+
+\paragraph{One physical mask.}
+Write the six numerators as \(U_i=U+2P_i\), with \(P_1=0\) and
+\(A=\bar U\). Let \(p=\bar H_1\). In \eqref{eq:bad-jet}, clear
+by \(64\) and read the coefficient at scale four. The ordinary
+cubic is
+\[
+ 20U^3+20U^2\sum_iP_i+16U E_2(P_i)+8E_3(P_i).
+\]
+The good linear term contributes \(pA^2\), and the physical
+cross term is even because it has thirty copies of \(A^3\).
+Thus \(A+\sum_i\bar P_i=p\).
+
+In fact \(p\) is zero or \(A\). To prove this, set \(E=\ker A\)
+and suppose \(p|_E\ne0\). On the affine cell \(p=1\) in \(E\),
+the six bits \(q_i(x)=U_i(x)/2\bmod2\) have odd weight and must
+have weight one. This is the scalar mod-four calculation in the
+proof of Lemma~\ref{lem:top-height}, applied at the Boolean point:
+the slopes of odd valuation have height one, and among six
+positions the only permitted odd weight is one. The six
+quadratics have identical physical polarization, so \(q\) modulo
+the all-ones vector is linear on \(E\). An affine subspace of
+unit words modulo the all-ones vector has at most two members,
+since the sum of three distinct units has weight three. Thus
+\(q\) is affine linear on this cell. The physical polarization
+vanishes on \(E\cap\ker p\). By its rank on \(E\), this forces
+\(|A|=4\) and makes \(p\) vanish on the radical of that rank-two
+form. In a chart with a reference in \(A\), all outside singleton
+coordinates lie in that radical. At least four rows have \(q_i=0\)
+throughout the cell. Flipping an outside coordinate preserves the
+cell and shows that every outside numerator of each such row is
+zero modulo four. This violates the bound \(s_2\ge6\).
+
+Restrict to the integral sublattice \(U=2x\), using an exact odd
+pivot with \(x\) an independent integer coordinate. Its other
+coordinates reduce to \(E\). Put \(m_i=\bar P_i|_E\); the
+half-row masks in this lattice are \(x+m_i\). We have
+\(\sum_i m_i=0\), and \(E_3(x+m_i)=E_3(m_i)=0\) by the
+highest ordinary cubic. Indeed each lifted square has height
+at most one on this lattice and only the ordinary three-row
+product can reach height three. As in Lemma~\ref{lem:top-height},
+the \(m_i\) have self-orthogonal image. One position is zero
+because \(P_1=0\), so its active length is at most five and its
+rank at most two. Its distinct nonzero column types have
+independent outer squares. All \(m_i\) therefore occur in even
+multiplicities. They specify the projective classes modulo four
+of the \(U_i\), since a multiple of \(A\) in their difference is
+absorbed by an odd multiplier modulo four.
+
+With one projective class use \(X=U/4\) as an exact pivot and
+write \(a_i=C_iX+R_i\) with all \(C_i\) odd and all ordinary
+remainders integral and independent of the pivot. On the pivot,
+the derivative of the cubic in the \(X\) direction gives
+\(Q_A=(\sum_i\bar R_i)^2\), where
+\(Q_A=\overline{U^{[2]}/2}\) on the pivot. Indeed
+\(E_2(C)\) is odd, the ordinary two-remainder coefficient
+\(\sum C-C_i-C_j\) is even, and \(p=0\) on the pivot.
+The lifted-square remainder terms sum to the displayed square.
+Derivatives of lifted squares, of the good series, and of twice
+the physical cubes are even. The square contradicts
+Lemma~\ref{lem:physical-polar}.
+
+With two classes of sizes four and two, choose \(X\) in the
+first class and \(Z=N/2\) as the exact ordinary remainder of
+one row of the second class relative to \(X\). Then \(B=\bar N\)
+is independent of \(A\). Write \(a_i=C_iX+K_iZ+R_i\), where
+all \(C_i\) are odd and exactly the two second-class \(K_i\) are
+odd. All \(R_i\) are integral and the two pivot remainders
+are zero. On the double pivot put
+\(I=(\sum C_i)(\sum K_i)-\sum C_iK_i\), which is even.
+The coefficient of the squared exact \(Z\) direction in the
+cubic gives a zero sum modulo two of the first-class remainders:
+\(E_2(K_{\widehat i})\) is odd exactly there, and the good
+linear digit on the double pivot vanishes. Physical derivative
+errors are even since the short direction is \(2v\) with
+\(U(v)=0\). Let \(d\) be the reduction of the second-class
+nonpivot remainder. The first derivative along \(X\) gives
+\(Q_A=d^2\) on the double pivot. This implies that \(A\) has
+four labels, with \(B\) a pair inside them. Indeed an outside
+label of \(B\) would preserve the rank on \(\ker A\), and a
+proper inside condition reduces rank by at most two. The
+outside square of the physical \(Q_A\) implies that \(d\)
+uses an outside label. Differentiating along \(Z\) gives
+\[
+  d\omega=(1+I/2)d^2,
+\]
+where \(\omega\) is the sum of one free coordinate from each
+of the two internal pairs. The mixed physical curvature is
+\((I/2)Q_A\), the physical free squares give \(d^2\), and the
+coefficient of the derivative of \(X^{[2]}\) is \(d\), with
+that derivative equal to \(\omega\) modulo two. All ordinary
+products of the remainder sums vanish by the first-class sum
+condition. This nonzero internal \(\omega\) cannot be zero
+or \(d\), a contradiction.
+
+With three classes of size two, their \(m_i\) representatives
+are \(0,B,C\) with independent \(B,C\) on \(E\).
+Pair each class. On the sublattice put \(l_i=\overline{2X_i}
+=x+m_i\), so the three \(l_i\) are independent. Each pair sum
+has the form \(F_i=\alpha_i U/2+D_i\), with \(D_i\) integral
+and \(\alpha_i\in\{0,1\}\). The sum and its physical square
+are integral on the sublattice, as is twice its physical cube.
+The quadratic \(Q=\overline{U^{[2]}/2}\) there is independent
+of \(x\) and gives the exact pivot quadratic at \(x=0\).
+We have \(\overline{2X_i^{[2]}}=Q+m_i^2\). Multiplying
+\eqref{eq:ten-six-quarter-paired} by four on the sublattice
+shows \(\sum_i l_i^2\bar E_i=0\), hence each \(E_i\) is even.
+Thus the \(F_i\) have common reduction \(f=\alpha x+t\) and
+common squared-lift reduction \(\alpha Q+t^2\), with \(t\)
+independent of \(x\). Multiplying instead by two and reducing,
+with \(d_i=\overline{E_i/2}\), gives
+\[
+ \sum_i l_i^2d_i+\sum_i l_i(Q+m_i^2)
+       +f\sum_i(Q+m_i^2)+\sum_i l_i(\alpha Q+t^2)=0.
+\]
+Reduce modulo \((x^2,B^2,C^2)\) and compare the \(x\)
+coefficient. This gives \(Q+t^2\in(B^2,C^2)\), again making
+\(Q\) a square, contrary to its nonzero polarization.
+
+\paragraph{Two physical masks.}
+The mask multiplicities are four \(A\) and two \(B\), with
+\(A,B\) independent. Write their numerators as \(U+2P_i\)
+and \(V+2R_j\), and put \(P=\sum_iP_i\), \(R=\sum_jR_j\).
+On clearing the cubic by \(64\), the mod-four coefficient
+forces \(P\) even, since the only linear offset is
+\(2(A^2+B^2)\bar P\). Write \(S=P/2\). The ordinary cubic
+has expansion
+\begin{align*}
+ 4U^3+12U^2V+4UV^2&+2(3U^2+6UV+V^2)P+2(6U^2+4UV)R\\
+ &+4\bigl((2U+2V)E_2(P_i)+(3U+V)PR+4U E_2(R_j)\bigr)
+      +8E_3(P_i,R_j).
+\end{align*}
+Reading its next digit with the good contribution \(pB^2\)
+gives
+\(A+B+\bar S+\bar R=0\) and \(A+\bar S+p=0\), where
+\(p=\bar H_1\). The physical cross terms cancel in pairs.
+Consequently the four-row sum \(F_A\) is integral with
+\(\bar F_A=p\), and the two-row sum \(F_B\) is at most
+half-integral with \(\overline{2F_B}=p\).
+
+Use \(X=U/4, Z=V/4\) as the exact pivots, so
+\(a_i=C_iX+K_iZ+D_i\), where \(C\) is odd in the first
+four positions and \(K\) in the last two. The remainders
+are at most half-integral. On \(M=\ker A\cap\ker B\),
+both physical quadratics \(Q_A,Q_B\) have nonzero polarization.
+For either mask the other condition has an outside label, or
+is a proper subset of an even support of size at least six.
+These possibilities preserve the original rank or lower it
+by at most two, respectively.
+
+The majority's three nonpivot half digits are \(a,b,a+b\)
+and the minority's single half digit is \(p'=p|_M\). The
+height-three comparison on the exact pivot gives
+\[
+ ab(a+b)+p'(a^2+ab+b^2)=0.
+\]
+If \(a,b\) are independent this is impossible by divisibility.
+If \(p'\ne0\), the dependent cases force \(a=b=0\), leaving
+one half-integral remainder. The height-two comparison then
+has only \(p'Q_B\), again impossible. Thus \(p'=0\) and the
+only possible fractional remainders are a pair in the majority
+with the same half digit \(r\).
+
+If all remainders are integral, the majority sum is zero
+modulo two. The first derivative along \(X\) gives
+\((I/2)Q_B=0\) with \(I=(\sum C)(\sum K)-C\cdot K\).
+Here \(E_2(C)\) is even, and the majority sum kills the ordinary
+cross products and its physical free squares. Hence \(4\mid I\).
+The first derivative along \(Z\) then gives
+\(Q_B=(\sum_{i\text{ in minority}}\bar D_i)^2\), impossible.
+The two derivatives use physical directions divisible by four,
+so the terms from differentiating lifted powers themselves or
+the good series vanish at this scale.
+
+If \(r\ne0\), restrict to the integral sublattice \(U=2x,V=2y\).
+After grouping into three projective pairs, the three main
+half digits \(l_i\) are \(x,x+r,y\). Their lifted-square
+half digits are \(Q_A,Q_A+r^2,Q_B\). Each pair sum is integral
+on the sublattice and is globally \(\alpha_i U/2+\beta_iV/2+D_i'\)
+with integral \(D_i'\) and \(\alpha_i,\beta_i\in\{0,1\}\).
+As above, the identity cleared by four forces all \(E_i\)
+even. The pair sums have common reduction
+\(f=\alpha x+\beta y+t\), and their squared lifts have
+common reduction \(\alpha Q_A+\beta Q_B+t^2\). The quadratics
+and \(t\) do not involve \(x,y\). Clearing by two and
+reducing modulo \((x^2,y^2,r^2)\) gives
+\[
+ rQ_A+yQ_B+(\alpha x+\beta y+t)Q_B
+ +(r+y)(\alpha Q_A+\beta Q_B+t^2)=0.
+\]
+Comparing the \(x\) coefficient gives \(\alpha Q_B\in(r^2)\),
+so \(\alpha=0\). Comparing the \(y\) coefficient gives
+\(Q_B+t^2\in(r^2)\), again impossible. This completes the
+six-quarter case.
+
+\subsubsection*{Five rows of height at least two}
+
+We will use the following consequence of the physical-pivot
+lemma. If \(V\) is the primitive numerator of a maximal higher
+row, restrict exactly to \(V=0\) and write
+\(Q=\overline{V^{[2]}/2}\), \(C=\overline{V^{[3]}}\).
+For any binary linear forms \(L,P\), the formal identity
+\begin{equation}\label{eq:ten-six-cubic-obstruction}
+ C=QL+P^3
+\end{equation}
+is impossible. The physical cubic \(C\) takes value zero at every
+binary point, but is nonzero as a polynomial. In an odd reference
+and odd pivot chart, two of the remaining odd coordinates give
+its restriction \(xy(x+y)\). If \(P\ne0\), the binary values in
+\eqref{eq:ten-six-cubic-obstruction} force \(L=P\) and \(Q=1\)
+on \(L=1\). If \(P=0\), nonvanishing of \(C\) forces \(L\ne0\)
+and \(Q=0\) there. In either case choose \(L\) as a coordinate.
+Writing \(Q=q(y)+Lr(y)+dL^2\), its constancy on \(L=1\) first
+makes \(q\) a square, then makes it \(r^2\). Thus \(Q\) depends
+on at most two forms, contrary to Lemma~\ref{lem:physical-polar}.
+
+\paragraph{One row above four quarters.}
+Let the highest row be \(V/2^a\), the four quarter rows be
+\(U_i/4\), and the half row be \(M/2\), with \(a\ge3\). On
+clearing by \(2^{a+4}\), the first digit gives \(E_2(\bar U_i)=0\).
+A full-support four-bit code with only weights \(0,1,4\) is the
+all-ones line. Thus \(U_i=U+2P_i\) with a common mask \(A=\bar U\).
+The next comparison gives
+\begin{equation}\label{eq:ten-six-four-quarter-digits}
+ E_2(U_i)=0\bmod4,\qquad
+ \sum_i U_i=2U\bmod4,\qquad E_3(U_i)=2U^3\bmod4.
+\end{equation}
+In the first comparison, the extra ordinary terms from the
+half row are \(2VM\sum_iU_i\) and \(2^{a-1}M E_2(U_i)\),
+which are zero modulo four. The physical two-row and good
+terms also vanish modulo four. The last two identities follow
+from the first by expanding in \(P_i\), which gives
+\(\sum_i\bar P_i=A\).
+
+The highest mask equals \(A\). Otherwise, on the exact pivot
+\(V=0\), the restriction \(A'\) of \(A\) is nonzero. Let \(J\)
+be the product of \(H\) and the five lower factors. By
+\eqref{eq:ten-six-four-quarter-digits}, \(J_3\) has height five
+with symbol \((A')^3\), and \(J_1\) has height at most one.
+The exact pivot equation is \(2^a J_3=V^{[2]}J_1+2V^{[3]}\).
+For \(a\le4\) its height-five left contribution in the
+uncleared equation is unique. For \(a=5\) equality would
+require \(Q\) to divide \((A')^3\), impossible because a
+reducible quadratic depends on at most two linear forms.
+For \(a\ge6\) the equation forces \(J_1\) integral, since its
+half digit would otherwise produce height \(a\) alone. At
+height \(a-1\) it now gives \eqref{eq:ten-six-cubic-obstruction},
+with \(P=A'\) for \(a=6\) and \(P=0\) for \(a>6\).
+
+Read the global cleared equation modulo eight with \(\bar V=A\).
+Writing \(N=(U+\sum_iP_i)/2\) gives
+\(E_2(U_i)=4(3UN+E_2(P_i))\). The coefficient after division
+by four has form
+\[
+ A(A\bar N+E_2(\bar P_i))+
+ \mathbf1_{a=3}A^3+A^2\bar M=0.
+\]
+The final term is the extra half-row term
+\(2VM\sum_iU_i/4\). All other extra contributions are zero
+at this digit. After cancelling \(A\) and restricting to
+\(A=0\), one obtains \(E_2(\bar P_i|_{\ker A})=0\), with their
+sum zero as well. Hence the four binary forms on this kernel
+are equal: every word has even weight and vanishing second
+symmetric bit, so its weight is zero or four. The quarter
+numerators are therefore projectively equal modulo four.
+
+Use \(X=V/2^a\) as an exact pivot. Write each lower row
+as \(c_iX+D_i\), where \(D_i\) is independent of the physical
+pivot coordinate. The quarter slopes are \(2^{a-2}\) times
+odd units and the half slope is divisible by \(2^{a-1}\).
+The four quarter remainders have a common half digit \(p\)
+and the half remainder has half digit \(w\). Set
+\[
+ s_0=1+\sum_i c_i,\quad \eta_i=s_0-c_i,\quad
+ \theta_{ij}=s_0-c_i-c_j,\quad C_2=E_2(1,c_1,\ldots,c_5),
+ \quad B_2=\sum_i\eta_iD_i-s_0H_1 .
+\]
+Let \(R=[H\prod_i(1-D_i(s))]_3\), and restrict the following
+identity to the pivot:
+\begin{equation}\label{eq:ten-six-quarter-zero}
+ 0=B_2 X^{[2]}-2s_0 X^{[3]}+R.
+\end{equation}
+It comes from replacing each \(a_i(s)\) by
+\(c_i X(s)+D_i(s)\) in the cubic. The cubic \(R\) has height
+at most two, since \(E_3(p,p,p,p,w)=0\). If \(a\ge4\), the
+height-\(a\) comparison makes \(B_2\) integral, and the next
+one gives the impossible \eqref{eq:ten-six-cubic-obstruction}
+with \(P=0\).
+
+For \(a=3\), the height-three comparison likewise makes
+\(B_2\) integral and thus \(w=0\). In this case \(4\mid C_2\)
+and \(\theta_{ij}=1\bmod4\) for two quarter positions: the two
+other quarter slopes are each two modulo four and the half
+slope is zero modulo four. Write \(2D_i=P_*+2T_i\) for the
+quarter remainders and \(b=\sum_i\bar T_i\). On differentiating
+the cubic along \(X\), its terms above height zero are read
+from
+\[
+ 2C_2X^{[2]}-s_0H_2+\sum_i\eta_iD_iH_1
+      +\sum_i\eta_iD_i^{[2]}-\sum_{i<j}\theta_{ij}D_iD_j .
+\]
+The remaining derivatives are integral because they either
+hit the good series in a direction divisible by eight or
+hit a lifted power with an additional factor of two. The
+first term in the display is integral, and the single
+remainders and the products with the integral half remainder
+cancel at the half digit by the four common residues.
+Consequently \(E_2(2D_i)/2=p(p+b)=0\bmod2\). At height two,
+\(R\) has only the ordinary three-quarter contribution
+\(E_3(2D_i)/2=p^2b\bmod2\): the twelve physical two-row
+terms with the common residue cancel. Equation
+\eqref{eq:ten-six-quarter-zero} therefore gives
+\(C=QL+p^2b\) for the integral digit \(L\) of \(B_2\).
+As \(p=0\) or \(b=p\), this contradicts
+\eqref{eq:ten-six-cubic-obstruction}.
+
+\paragraph{Two rows above three quarters.}
+Write the top rows as \(X=U/2^a\), \(Y=V/2^b\), with
+\(a\ge b>2\). The three quarter masks sum to zero by the
+unique pair of top rows in the leading cubic product. Call
+them \(L_1,L_2,L_1+L_2\). Include the three quarters and the
+half row in the good series, denoting the resulting series
+by \(J\). Its first homogeneous term has height at most one,
+its second has height four with symbol
+\(E=L_1^2+L_1L_2+L_2^2\), and its third has height six with
+symbol \(L_1L_2(L_1+L_2)\). The extra half factor does not
+change the two highest symbols because its cross products
+reach heights at most two and five, respectively.
+
+The two-factor cubic is
+\begin{equation}\label{eq:ten-six-two-higher-cubic}
+\begin{split}
+0={}&J_3-(X+Y)J_2+(XY-X^{[2]}-Y^{[2]})J_1\\
+   &+XY^{[2]}+YX^{[2]}-2(X^{[3]}+Y^{[3]}).
+\end{split}
+\end{equation}
+On the exact \(U=0\) pivot, group \(Y(X^{[2]}-J_2)\).
+The second factor has height \(\max(a-1,4)\): the
+restriction of \(E\) is nonzero and when its height agrees
+with the physical quadratic the symbols cannot agree, by
+Lemma~\ref{lem:physical-polar}. If the top masks differ, the
+first factor still has height \(b\), giving a unique leading
+term. Thus the top masks have a common value \(A\). Write
+\(Y=mX+D\), with \(D\) independent of the physical pivot
+and \(m\) an odd unit times \(2^{a-b}\).
+If \(D\) retained height at least two, the only possible
+balance would have its height exactly two and the second
+factor height four. At equality the linear symbol of \(D\)
+must multiply \(E'\) or \(Q_U+E'\) to give
+\(L_1'L_2'(L_1'+L_2')\), with primes denoting restriction.
+For restricted rank one the right side is zero. For rank
+two \(E'\) is irreducible, so the first alternative fails.
+In the second the symbol of \(D\) must be one of the three
+linear factors, and cancellation would make \(Q_U\) a
+square. Hence \(D\) has height at most one.
+
+The exact first derivative of \eqref{eq:ten-six-two-higher-cubic}
+in the normalized \(X\) direction on its pivot has main terms
+\(2mX^{[2]}-(1+m)J_2\), of heights \(b-2\) and at most four.
+The other terms have height at most \(\max(2,6-a)\):
+\(DJ_1\) has height at most two, and a derivative of \(J_3\)
+has height at most \(6-a\) because the normalized direction is
+\(2^a\) times integral. The lifted-power derivatives have an
+additional factor of two. If \(a>b\), the second main term has
+height four, and no equality with the first can cancel its
+two-variable symbol. Hence \(a=b\). If \(a=b\ge5\), then
+\(1+m\) is even and at height \(a-2\) the only possible other
+symbol is the restriction of \(E\), again impossible. Thus
+\(a=b\in\{3,4\}\). The exact zero-order identity on the pivot
+now forces the height-six symbol of \(J_3\) to vanish,
+so one of the quarter masks is \(A\). Denote the other two
+by \(L,A+L\).
+
+For \(a=3\), clearing \eqref{eq:ten-six-two-higher-cubic} by
+\(64\) first forces \(J_1\) integral. The next digit is
+\[
+ A^2\bar J_1+(A^2+AL+L^2)\overline{(U+V)/2}=AL(A+L).
+\]
+Reduction modulo \(A\), then cancellation of \(A\), gives the
+unique solution \(\bar J_1=\overline{(U+V)/2}=A\).
+
+Choose two actual physical pivot coordinates from an odd
+minor of \((U,W)\), where \(W/4\) is the quarter row with
+mask \(L\). Set \(Z=W/4\). In order of masks
+\(A,A,L,A+L,A,\bar M\), write the six even rows as
+\(C_iX+K_iZ+R_i\), with remainder list \((0,B,0,P,T,N)\).
+All remainders have height at most one. The last remainder
+\(N\) comes from the half row. The slope residues are
+\(\bar C=(1,1,0,0,0,0)\) and
+\(\bar K=(0,0,1,1,0,0)\). Take the coefficient of the
+squared normalized pivot direction for each pivot in
+\eqref{eq:bad-jet}, retaining the other coordinates on the
+exact double pivot. For \(D=C,K\), its normal-form equation
+has coefficient \(E_2(D_{\widehat i})+2r_i\) at \(R_i\),
+with \(r_i\) integral, and right side
+\(E_2(D)H_1\) plus an integral linear error. Indeed terms
+in the ordinary cubic involving two slopes and one
+remainder give \(E_2(D_{\widehat i})\), and the physical
+corrections use directions \(w_X\) and \(w_Z\) divisible by
+\(2^a\) and four. For the short direction \(w_Z=4v\),
+\(U(v)=0\) makes the two top evaluations on \(v^{[2]}\)
+even. In the mixed physical term with a top row \(i\),
+the coefficient \(2(\sum K-K_i)\) is divisible by four
+because both \(\sum K\) and \(K_i\) are even. At \(a=3\)
+the error on the right is even and
+the remainder coefficients are exactly
+\(E_2(D_{\widehat i})\bmod4\): the terms using \(w_Z^{[2]}\)
+are then divisible by four, as are the corresponding
+terms for the long direction.
+
+The \(B,P\) columns form an invertible matrix modulo two.
+Solving the exact two equations gives
+\[
+ B=bT+b'N+B_0,\qquad P=pT+p'N+P_0,
+\]
+where all four scalar coefficients are odd, \(B_0,P_0\) are
+integral, and at \(a=3\) both reduce to the good digit \(\bar H_1\)
+on the double pivot. At \(a=3\) one also has
+\(C=(1,m,0,2,2,0)\bmod4\), with \(m=1\bmod4\) by the globally
+proved digit of \((U+V)/2\). The short vector is
+\(K=(0,k,1,l,n,j)\bmod4\) with \(k,n,j\) even and \(l\) odd.
+
+In the first derivative along \(X\) the physical term
+\(2E_2(C)X^{[2]}\) has height \(a-2\) with nonzero
+polarization on \(\ker A\cap\ker L\). The extra linear
+condition preserves the polar rank if it uses an outside
+coordinate and otherwise reduces a rank of at least four
+by at most two. The mixed curvature is integral since
+\((\sum C)(\sum K)-C\cdot K\) is even and \(Z^{[2]}\) on
+the exact pivot has height at most one. The remainder
+terms that can reach height \(a-2\) come from the ordinary
+quadratic expression \(\sum_i C_i E_2(R_{\widehat i})\), the
+mixed good term \(H_1\sum_i(\sum C-C_i)R_i\), and the
+physical squares of the remainders. The other derivatives
+involve a true long direction divisible by \(2^a\) or
+an additional factor of two on a lifted power.
+
+For \(a=4\), the coefficient of \(TN\) in the ordinary
+quadratic is even: modulo two the ordinary expression is
+\(B(P+T+N)\), and both \(T,N\) have odd coefficients in
+\(P\). The integral offsets times a half remainder have
+height at most one. Thus only squares could oppose the
+height-two physical term, which is impossible.
+
+For \(a=3\), the coefficient of \(TN\) must be evaluated
+modulo four. For \(D=C,K\) form its six entries
+\(E_2(D_{\widehat i})\), and take their two rows and columns
+\(2,4\) as a matrix \(M_*\). The pairs \((b,p)\) and
+\((b',p')\) are minus \(M_*^{-1}\) times columns 5 and 6,
+respectively. Put \(v=(0,b,0,p,1,0)\) and
+\(q=(0,b',0,p',0,1)\). The coefficient is
+\begin{equation}\label{eq:ten-six-hasse-cross}
+ \sum_{i<j}(\textstyle\sum C-C_i-C_j)(v_iq_j+v_jq_i)
+     =m-1\pmod4.
+\end{equation}
+The equality follows by substituting the two residues for
+\(m,l\) and the two even residues for each of \(k,n,j\) into
+this two-by-two inverse calculation, for 32 cases. The
+integer calculation is also implemented in
+\path{verify_six_hasse_cross_coefficients.py}. Since \(m=1\)
+modulo four this term has height at most zero.
+After removing the pure squares and this cross term, the
+linear coefficients at \(T,N\) in the ordinary and mixed
+good expressions are even because both have residue
+\(P_0+H_1=0\). The half-height part of any physical square
+of a remainder reduces to a square. Any higher surviving
+ordinary square coefficient would stand alone, and at
+height one their combined symbol is still a square. Thus
+no term can cancel the nonzero polarization of the
+height-one physical quadratic. This excludes the last
+five-high shape.

@@ -1,0 +1,141 @@
+\paragraph{Two higher rows and three equal lower heights at least two.}
+Write the higher rows as \(X=U/2^a,Y=V/2^b\) with
+\(a\ge b>c\ge2\). Include the three lower factors in \(M\).
+Their masks \(L_1,L_2,L_3\) sum to zero and any two are
+independent. Let \(E=L_1^2+L_1L_2+L_2^2\).
+Then \(M_1\) has height at most \(c-1\), and
+\[
+ \overline{2^{2c}M_2}=E,\qquad
+ \overline{2^{3c}M_3}=L_1L_2L_3.
+\]
+Write \(\pi\) for the exact restriction to \(U=0\).
+The cubic there is
+\[
+ \pi Y\,(\pi X^{[2]}-\pi M_2)
+ =(\pi X^{[2]}+\pi Y^{[2]})\pi M_1
+   +2\pi(X^{[3]}+Y^{[3]})-\pi M_3 .
+\]
+On \(\bar U=0\), \(E\) is nonzero and differs from the
+physical \(Q_{\bar U}\), since it uses at most two forms.
+If the higher masks differ, \(\pi Y\) still has height \(b\).
+The left side has height \(b+\max(a-1,2c)\), strictly above
+all terms on the right. Thus both higher masks equal \(A\).
+For this common mask \(\pi Y^{[2]}\) has height at most
+\(b-1\). If \(\pi Y\) had height \(y\ge c\), its product
+could be balanced only by \(\pi M_3\) at height \(3c\),
+requiring \(y=c\), \(a-1\le2c\).
+The leading equations would be
+\[
+ r E|_{A=0}=(L_1L_2L_3)|_{A=0}
+ \quad\text{or}\quad
+ r(Q_A+E|_{A=0})=(L_1L_2L_3)|_{A=0}.
+\]
+If the restrictions are dependent, the right side is zero
+and the quadratic factor on the left nonzero. If independent,
+the first equation contradicts irreducibility of \(E|_{A=0}\).
+In the second equation the nonzero linear \(r\) must be one of
+the three restricted masks. Canceling it makes \(Q_A\) the
+square of that mask. Thus \(Y=mX+B_0\), with
+\(m=2^{a-b}\) times an odd unit and \(B_0\) of height at most \(c-1\).
+
+In the first coefficient in \(X\) at \(U=0\), the only possible
+terms above height \(2c-1\) are
+\(2m\pi X^{[2]}\) and \(-(1+m)\pi M_2\).
+Indeed \(B_0M_1\) has height at most \(2c-2\), and the derivative
+of the residual cubic has height at most \(3c-a\le2c-1\).
+The remaining physical derivatives carry the same direction factor
+\(2^a\) and terms from powers of \(X\) carry an extra two.
+If \(a>b\), the second of the two terms has height \(2c\)
+with leading form \(E|_{A=0}\), and the first has height \(b-2\).
+Equality of heights would identify \(Q_A\) and \(E\).
+Hence \(a=b=e\). When \(e\ge2c+1\), the estimates on
+the other terms improve to \(2c-2\), while the first has height
+\(e-2\ge2c-1\). The only possible competitor is again a
+multiple of \(E\). Thus \(e\le2c\).
+On \(U=0\), the left side of the cubic then has height at most
+\(3c-1\), forcing the leading product of \(M_3\) to vanish
+on \(A=0\). Hence the lower masks can be ordered \(L,A+L,A\).
+
+Use one higher and one lower row as physical pivots, say \(X\)
+and \(Z=W/2^c\) with \(\bar W=L\). Their independent masks
+give a physical \(2\times2\) submatrix with odd determinant.
+Write \(\pi\) for the new simultaneous restriction to \(U=W=0\).
+Let \(w_X,w_Z\) be the two directions with targets \((1,0)\)
+and \((0,1)\) under \((X,Z)\). They are supported on the pivots
+and have coordinates divisible by \(2^e,2^c\), respectively.
+Write the five rows \(a_i=C_iX+K_iZ+R_i\) in order
+\(X,Y,Z,\text{row of mask }A+L,\text{row of mask }A\).
+Their binary slope vectors are
+\(\bar C=(1,1,0,0,0)\) and \(\bar K=(0,0,1,1,0)\).
+The residuals are \(R=(0,B,0,P,V_0)\), of height at
+most \(c-1\) and independent of both pivot coordinates.
+
+Put \(t=e-c\), \(E_C=e_2(C)\), \(E_K=e_2(K)\), and
+\(I=(\sum C)(\sum K)-\sum C_iK_i\).
+In a direction \(w=w_X\) or \(w_Z\) with slope vector \(D=C\)
+or \(K\), take the coefficient of \(h^2\) after evaluating
+\eqref{eq:bad-jet} at \(\zeta+hw\), \(\zeta\) on the
+simultaneous plane. The contribution of the ordinary
+products is \(e_2(D)\pi J_1-\sum_i e_2(D_{-i})R_i\).
+The mixed substitutions contribute the linear corrections
+\[
+ \sum_i R_i\sum_{j\ne i}a_j(w^{[2]})
+ +2\sum_j(\textstyle\sum D-D_j)a_j(\zeta\odot w).
+\]
+In the short direction the first correction alters each
+residual coefficient by an even integral constant, since
+\(2c\ge e\), \(U(w_Z/2^c)=0\), and the primitive higher
+masks agree. In the second correction, \(\sum K-K_j\) is
+even for each higher row. The height of this correction is
+therefore at most \(t-2\), and the lower-row contributions
+are even. Terms with \(J_1(w_Z)\) contain \(2^c\) and multiply
+linear terms of height at most \(c-1\) or cross terms of height
+at most \(t-1\). The second coefficients of the third-power
+substitutions carry \(6\) and \(2^{2c}\), so they are even.
+The remaining good terms with \(w_Z\) are even.
+For \(w_X\) the same terms are even since its coordinate
+factor is \(2^e\). These bounds yield the two equations
+\[
+ \sum_{i=2,4,5}(e_2(D_{-i})+2m_{D,i})R_i
+       =e_2(D)\pi J_1+J_D,\qquad m_{D,i}\in\mathbb D ,
+\]
+with \(J_C\) even and \(J_K\) of height at most \(t-2\).
+The coefficient rows modulo two on \(B,P,V_0\) are
+\((0,1,1)\) and \((1,0,1)\). Thus exact elimination gives
+\(B=\beta V_0+B_1,\ P=\tau V_0+P_1\) with \(\beta,\tau\)
+odd and \(B_1,P_1\) of height at most \(\max(0,t-2)\).
+When \(t=1\), both reduce to \(\pi J_1\).
+
+Take the first coefficient in the long direction \(w_X\).
+Its physical curvatures are \(2E_C\pi X^{[2]}+I\pi Z^{[2]}\).
+The first has height \(e-2\), since \(E_C\) is odd.
+Its leading quadratic has nonzero polarization on
+\(\ker A\cap\ker L\). If \(L\) has an outside coordinate,
+all even vectors supported on \(A\) can meet the extra
+constraint by changing that coordinate. If \(L\) is a proper
+subset of \(A\), then \(|A|\ge6\) and the extra constraint
+reduces the rank by at most two. The short curvature term
+has height at most \(c-2\) because \(I\) is even.
+
+After collecting the exact pure \(V_0^2\) coefficient,
+the other ordinary products for \(t\ge2\) have height at
+most \(c-1+\max(0,t-2)\le e-3\). The single power terms
+have height at most \(c-1\). Derivatives on good factors
+carry \(2^e\) and multiply at most two residuals.
+Derivatives on physical squares in the long direction
+carry two and multiply at most one residual.
+Thus neither can reach \(e-2\), leaving only a square
+to balance a nonzero polarization.
+For \(t=1\), the ordinary two-residual term is
+\[
+ \sum_i C_i e_2(R_{-i})=
+ B(P+V_0)+(1+C_2)PV_0+C_4BV_0+C_5BP .
+\]
+After subtracting its exact pure square, the coefficient
+of \(V_0\) in the ordinary products, including the good
+first-degree multiplier, reduces to \(P_1+\pi J_1=0\).
+The single square substitutions of residuals are a
+constant multiple of \(V_0^{[2]}\) plus integral terms.
+At height \(c-1=e-2\), the leading form of \(V_0^{[2]}\)
+is a square and all remaining terms have lower height.
+The same physical polarization contradicts this last case.

@@ -1,0 +1,1867 @@
+\section{Dimension ten}\label{sec:ten}
+
+Suppose fifteen maximal planes form a four-cover of the ten-cube.
+A cut would disappear after identifying its two labels and leave
+fourteen planes in dimension nine, contradicting Section~\ref{sec:nine}.
+Write \(b\) for the number of even denominators and \(h\) for the number
+of denominators divisible by four. Write \(v^{[j]}(z)=\sum_i v_i z_i^j\)
+for the \(j\)th physical-coordinate lift of a linear form \(v\).
+Throughout this section a bar means reduction in
+\(\mathbb Z_{(2)}\) modulo two, after any indicated exact division.
+
+\subsection{The all-odd case}\label{subsec:ten-odd}
+
+The fifteen parity bits give a binary \([15,10,\ge4]\) linear code.
+Its five-row parity-check matrix has fifteen distinct nonzero
+columns and no sum of three columns is zero. For any selected column
+\(a\), let its required value under a binary linear functional
+be one. These requirements are consistent unless the columns
+have an odd zero-sum relation. Such a relation contains an odd
+minimal dependence after decomposition into disjoint minimal
+dependences. Minimal dependences have size at most six, and
+sizes one and three are forbidden. A dependence of size five
+spans a four-space \(U\). Its five columns and their ten distinct
+pair sums fill \(U\setminus\{0\}\), so no other column lies in \(U\).
+Translate the columns of the other coset by one of those columns.
+Every nonzero difference is one of the ten pair sums. Two
+disjoint pairs cannot occur, since the sum of their differences
+would equal the fifth column. The pair family is therefore
+intersecting and has size at most four, by the star and triangle
+possibilities for intersecting two-subsets of five labels. Thus
+an odd dependence would allow at most ten columns. The fifteen
+columns occupy fifteen positions of an affine hyperplane.
+
+Identify these fifteen positions with \(\FF_2^4\setminus\{0\}\).
+Extend every word by zero at the omitted position. The code is then
+the space \(C_0\) of squarefree Boolean polynomials of degree at most
+two with zero constant term. It has dimension ten and satisfies the
+five check equations against affine functions on the four-cube.
+The radical of the dot product \(B(f,g)=\sum_u f(u)g(u)\) on
+\(C_0\) is the four-dimensional space \(R_0\) of homogeneous
+linear polynomials. Set \(T(f,g,j)=\sum_u f(u)g(u)j(u)\).
+Let \(f\circ g\) denote pointwise product in the ten physical
+coordinates, pulled back to \(C_0\) by the physical coordinate map.
+
+Write \(a_{ri}\) for the normalized coefficient of plane \(r\) at
+physical coordinate \(i\), and put \(D_i=2-\sum_r a_{ri}\),
+\(B_{ij}=\sum_r a_{ri}a_{rj}\),
+\(T_{ijk}=\sum_r a_{ri}a_{rj}a_{rk}\).
+For distinct \(i,j,k\), extraction of \(z_i z_j z_k\) from
+\eqref{eq:jet} gives
+\[
+ 2T_{ijk}+D_i B_{jk}+D_j B_{ik}+D_k B_{ij}=D_iD_jD_k.
+\]
+Each \(D_i\) is even because the code is even. Let \(\eta\) be the
+linear form on the physical coordinate basis with values
+\(\overline{D_i/2}\). Dividing by two and reducing gives the
+trilinear relation
+\begin{align}
+  T(f,g,j)&+\eta(f)B(g,j)+\eta(g)B(f,j)+\eta(j)B(f,g)\notag\\
+    &=B(f\circ g,j)+B(f\circ j,g)+B(g\circ j,f).
+  \label{eq:ten-odd-trilinear}
+\end{align}
+The coefficient calculation proves the relation on three distinct
+physical basis vectors. If exactly two coincide, both sides equal the
+dot product of the two distinct vectors. If all coincide, both sides
+are zero. This proves \eqref{eq:ten-odd-trilinear} by trilinearity.
+
+For \(r,s\in R_0\), \eqref{eq:ten-odd-trilinear} implies
+\(rs-r\circ s\in R_0\). The physical evaluations, including the
+zero reference evaluation, therefore restrict to eleven
+distinct elements \(D\) of \(R_0^*=\FF_2^4\). Indeed the products
+of elements of \(R_0\) span \(C_0\), so equal restrictions would
+give equal physical evaluations on all of \(C_0\). Taking the
+products of pairs of distinct coordinate linear forms now gives
+a linear map \(L:C_0\to R_0\) with \(L|_{R_0}=0\), such that the
+physical coordinates of \(f\) are \((f+L(f))|_D\).
+Since \(I+L\) is invertible, evaluation on \(D\) is injective.
+The five remaining locations \(E=\FF_2^4\setminus D\) are affinely
+independent: an affine dependence would give a nonzero codeword
+supported on \(E\). The sum of the five locations belongs to \(D\);
+if it belonged to \(E\) the other four would be affinely dependent.
+Use this sum as the new reference, translating \(D\) and \(E\).
+The new physical coordinates satisfy the same cubic identity,
+so the shear \(L\) is obtained again for this reference.
+Now \(\sum E=0\), and any four members of \(E\) are linearly
+independent. After a linear change of the four coordinates,
+\(E=\{e_1,e_2,e_3,e_4,(1,1,1,1)\}\).
+Thus the ten nonreference positions of \(D\) have weights two
+and three.
+
+Let \(I_D\) interpolate data on \(D\) by a member of \(C_0\).
+In physical interpolation coordinates, \(r\circ P\) is represented
+by \(I_D(rP)\), where \(r\in R_0,\ P\in C_0\). For distinct
+\(i,j,k,l\), the interpolation rule is
+\[
+ I_D(x_ix_jx_k)=(x_i+x_j+x_k)(1+x_l)
+\]
+because both sides agree on the origin and all weights two and three.
+Put \(q_{ij}=x_ix_j\),
+\(\alpha=[x_2]L(q_{12})\), and \(\beta=[x_3]L(q_{13})\).
+In \eqref{eq:ten-odd-trilinear} use \(r,P+L(P),Q+L(Q)\).
+Terms containing two copies of \(L\) have degree at most three in
+the four variables and sum to zero. The other terms are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\((r,P,Q)\) & \(\sum rPQ\) & Terms linear in \(L\)
+    & \(\eta(r)B(P,Q)\) & Right side\\
+\midrule
+\((x_1,q_{12},q_{34})\)&1&\(\alpha\)&\(\eta(x_1)\)&1\\
+\((x_1,q_{13},q_{24})\)&1&\(\beta\)&\(\eta(x_1)\)&1\\
+\((x_4,q_{12},q_{13})\)&1&\(\alpha+\beta\)&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the right side is
+\(B(I_D(rP),Q)+B(I_D(rQ),P)\), so the table follows by retaining
+the coefficient of \(x_1x_2x_3x_4\). It requires
+\(\alpha+\eta(x_1)=\beta+\eta(x_1)=0\) and \(\alpha+\beta=1\).
+This excludes \(b=0\).
+
+\subsection{Two even denominators}\label{subsec:ten-two}
+
+Let \(G\) be the parity map of the thirteen odd rows and let \(L_i\)
+be the two even rows' nonzero binary forms. Every nonzero point
+has at least two odd hits, so \(G\) is injective and its image has
+minimum distance at least two. The three-row parity-check matrix
+has columns in the seven nonzero types of \(\FF_2^3\).
+Write \(T_i\) for the physical support of \(L_i\) and
+\(p=L_1+L_2=\sum_rG_r\) as in \eqref{eq:pair}.
+
+For different masks, apply an exact odd pivot to the first
+primitive numerator \(U_1\), setting \(U_1=0\) before reducing.
+With \(H\) the product of the normalized odd factors and the
+root weight in \eqref{eq:jet}, the cubic identity modulo four
+becomes
+\[
+ U_2 U_1^{[2]}-d_1 U_2 H_2-d_1 U_2^{[2]}H_1=0\bmod 4 .
+\]
+On the pivot \(\bar U_2=p\ne0\),
+\(\bar H_1=p\), and \(\bar H_2=p^2+e_2(G)\). Division by
+two and cancellation of \(p\) give
+\[
+ \overline{U_1^{[2]}/2}=\overline{d_1/2}\,e_2(G).
+\]
+The left side polarizes to the dot product on the physical
+coordinates in \(T_1\), restricted to \(\ker L_1\). Its rank is
+\(|T_1|-2>0\), so \(\overline{d_1/2}=1\). Interchanging the
+two rows gives the same for \(d_2\), and both restricted forms
+are \(B_i(x,y)=Gx\cdot Gy+p(x)p(y)\).
+With a Boolean \(x\in\ker L_i\), replacing the pivot coordinate
+by its exact value leaves its square unchanged modulo four.
+Consequently the integer value \(U_i(x)/2\) has parity
+\(\binom{|Gx|}{2}\). In particular a word of weight four
+forces all four eligible odd rows to hit. For weights two and
+three all eligible odd and even rows must hit.
+
+The common-mask argument uses the four equal-parity column
+blocks and their exact differences in
+Lemma~\ref{lem:common-two-even}. For different masks the forms \(B_i\)
+agree on \(E=\ker L_1\cap\ker L_2\). Thus the physical dot
+product on \(D=T_1\triangle T_2\) vanishes on \(E\).
+On \(\ker(L_1+L_2)\) its rank is \(|D|-2\), so its
+restriction to the hyperplane \(E\) can vanish only if
+\(|D|\le4\). If \(|D|=4\), \(E\) contains the radical
+of that rank-two form. Choosing the reference in \(D\)
+then forces each \(T_i\) to be a disjoint subset of \(D\),
+impossible since \(|T_i|\ge4\). Hence \(|D|=2\).
+Choose one label in \(D\) as reference, so the other label
+has physical character \(p\). If \(p\) is an odd row's
+parity character, its trace is contained in that cut.
+Replacing the row by the cut and binding its ends contradicts
+the nine-dimensional bound, so no such parity row occurs.
+
+The remaining computation is finite in the binary data.
+All type-equal weight-two words force both even rows to hit.
+Hence each \(L_i\) is type-constant on the seven check-column
+classes. Enumerate all weak seven-part compositions of
+thirteen, identifying those under \(\mathrm{GL}_3(2)\).
+Take type-constant binary forms restricted to the resulting
+code, with \(L_2=p+L_1\), with neither zero and distinct.
+Identify under interchange and the stabilizer of the type
+multiplicities. Require every odd coordinate functional to
+be nonzero. This gives 288 initial models.
+
+For each model let \(B=B_i|_E\) and choose
+\(z_i\in\ker L_i\) with \(p(z_i)=1\). Set \(F_i=B_i(\cdot,z_i)|_E\).
+The common \(q=|T_1\cap T_2|\) physical characters restrict to
+\(\psi_1,\ldots,\psi_q\in E^*\) with exactly one binary
+relation, their sum zero. This follows from the affine
+independence of the eleven physical characters and the two
+relations imposed by \(p=L_1=0\). It gives
+\[
+ |T_i|=2+\operatorname{rank}B_i,\qquad
+ q=(|T_1|+|T_2|)/2-1,\qquad
+ \operatorname{rank} B=q-2+(q\bmod 2).
+\]
+The largest possible support difference is two and the physical
+budget is eleven labels. Apply these rank tests and the cut
+test for \(p\). The 139 remaining models have \(q=7,8,9\)
+in counts \(11,69,59\).
+
+On \(\operatorname{im} B\) define the inverse alternating form
+\([Bx,By]=B(x,y)\). For odd \(q\), the restrictions \(\psi_j\)
+are a \(q\)-clique for pairwise inverse product one. On the
+full even \(q\)-coordinate space this is the dot product of
+the representatives \(\mathbf1+e_j\). For even \(q\), choose
+an anchor \(t\in E^*\setminus\operatorname{im}B\); the other
+restrictions differ from it by a \((q-1)\)-clique, with
+representatives \(e_j+e_0\). Enumerate such cliques and
+anchor choices, and sort and deduplicate the actual
+restrictions. The two lift constraints are
+\(\sum_j a_{ij}\psi_j=F_i\). Each has at most two solutions
+because the only relation is the all-one relation. Require
+the lifted characters to give the indicated complete supports
+and their sizes. Complete the remaining \(9-q\) physical
+characters to an affine basis, checking every choice.
+
+During the completions reject a two-label cut character.
+For each now determined support \(T_r\), take the set \(H_r\)
+of forced hits given above. On that entire set the function
+\[
+ x\longmapsto
+ \left\lfloor \frac{\sum_{j\in T_r} x_j}{2}\right\rfloor
+       +\mathbf1_{\{r\ {\rm even}\}}\pmod2
+\]
+must be a binary linear function. This is the primitive
+integer equation modulo four, with the unknown upper bit
+absorbed into the linear term. Consistency is Gaussian
+elimination on the equations at \(H_r\). One can restrict
+to samples spanning the evaluations of all constant, linear
+and quadratic monomials, since the left side on eligible
+points is quadratic modulo linear terms.
+There are \(8{,}183{,}136\) section frames,
+\(16{,}048{,}320\) physical congruence lifts, and
+\(3{,}456\) intermediate cores. No full affine basis
+passes. The computation uses only necessary conditions,
+so it excludes \(b=2\).
+
+\subsection{The small positive counts}
+
+The parity screens in Section~\ref{sec:jet} exclude \(b=1,3\).
+Theorems~\ref{thm:four-even} and~\ref{thm:five-even} exclude
+\(b=4,5\). For the remaining counts we will use two families of
+capacity bounds, proved next, together with the lowest
+coefficients of~\eqref{eq:bad-jet}.
+
+\subsection{Five-layer capacity bounds}\label{subsec:ten-weights}
+
+For a trace let \(W(H)\) be its sum of weights over unordered
+partitions, using the shorter side to index the five weights.
+The following are upper bounds for an individual noncut,
+full-rank trace. A blank entry indicates that the bound in the
+preceding column suffices.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Weights & Required total & Odd \(d\) & \(2\mid d\) & \(4\mid d\) & \(8\mid d\)\\
+\midrule
+\((10000,1360,605,239,108)\) & \(1653564\) & \(147500\) & \(87000\) & \(68000\) & \\
+\((120,28,7,3,2)\) & \(23716\) & \(2124\) & \(1268\) & \(820\) & \(611\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the range and screening procedure for these enumerations.
+Fix \(q\) normalized coefficients equal to one and \(u\) equal to
+zero, and let \(m=11-q-u\) be the number of others. With one
+unknown coefficient as reference, the projected hit rows must
+have rank \(m-1\). A nonzero homogeneous solution for the other
+unknowns would otherwise yield a perturbation, adjusting the
+reference to preserve total mass two. Hence \(d\le D_{m-1}\),
+and every unknown numerator has absolute value at most
+\((m-1)\max(1,q-1)D_{m-2}\) for \(m\ge2\), by a cofactor
+expansion with right-hand sides \(1-j\), \(0\le j\le q\).
+The same bound holds for the reference by choosing a different
+one. The global bounds in these strata are \(521\) for the
+denominator and \(1950\) for the numerators. The cases \(m=0,1\)
+follow by summing the fixed entries to obtain the remaining
+coefficient. The two-unit case is the previously excluded cut.
+
+For \(p\nmid d\) use the sorted \(m\)-tuple of residues of
+\(b_i/d\) modulo \(p\), with sum \(2-q\). Generate it by
+choosing \(m-1\) entries in increasing order allowing equality,
+and completing the sum to determine the last entry. For every
+subset \(B\) of the nonreference unknown labels count all
+extensions by \(j\) unit labels and \(t\) zero labels, with
+\[
+ j\equiv 1-\sum_{i\in B} b_i/d\bmod p,\qquad
+ 0\le j\le q,\qquad 0\le t\le u .
+\]
+The extension multiplicity is \(\binom qj\binom ut\).
+One can discard extensions that force a single unknown label
+to have value zero or one by the hit equation or its complement.
+The sum over the remaining extensions is an upper bound on the
+exact weight. Use \(p\in\{11,13,17,19,23\}\). At least three
+of these primes do not divide any allowed \(d\), since every
+product of three exceeds \(521\). For each \(d\), join the
+residue lists over three such primes in the numerator box.
+Choose the numerator values one at a time, matching the
+multiset multiplicities at all three primes. Check the required
+sum \((2-q)d\) and the gcd with \(d\). Recompute all \(1023\)
+real hits for every candidate retained by the exact threshold.
+When using further primes, requiring an extension to a listed
+residue multiset uses only necessary conditions. Rank is checked
+modulo \(1009\), which is larger than every possible nonzero
+order-ten Boolean minor in absolute value.
+
+With the first weights there are 55 strata \(m\ge2\). The 147
+integer candidates exceeding the odd or even threshold all
+have rank nine. For the \(4\mid d\) threshold the 15 strata
+\(m\ge7\) give 561 candidates, all at \((q,u)=(4,0)\) and all
+of rank nine. The six strata with \(m=6\) can have only \(d=4\).
+Enumerate all \(\binom{31}{5}\) choices of projected nonzero
+Boolean rows of length five, retaining determinants of absolute
+value four. There are 726, or 14 coordinate-permutation orbits.
+Solve these matrices on all \((q+1)^5\) right-hand sides and
+apply the same integer weight test; the six maxima, in order
+of increasing \(q\), are
+\(43194,48910,53814,59334,62492,65125\).
+
+With the second weights, the same integer lifting establishes
+the even bound, and also gives the complete list of odd traces
+of weight at least \(1722\). Write their coefficients with
+\(q\) ones, zeros, and the indicated negatives. Every listed
+trace has denominator one.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(q\)& Negative part & Weight\\
+\midrule
+3 & \((-1)\) & \(2124\)\\
+4 & \((-2),(-1,-1)\) & \(1992\)\\
+5 & \((-3),(-2,-1),(-1,-1,-1)\) & \(1860\)\\
+6 & \((-4),(-3,-1),(-2,-2),(-2,-1,-1),(-1,-1,-1,-1)\) & \(1728\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \(4\mid d\) bound for the second weights uses a single odd
+prime and the first two binary digits. For a given sorted odd
+residue list, let \(g(B)\) be the modular extension weight just
+defined. Write each unknown numerator, except the reference,
+as \(z_i+2y_i\bmod4\), with \(z_i,y_i\) bits. The sum of \(g(B)\)
+over allowed \(B\) is
+\[
+ F_z=\frac{\widehat g(0)+\widehat g(z)}2,\qquad
+ F_{zy}=\frac{F_z+\widehat{g_z}(y)}2,\quad
+ g_z(B)=g(B)\mathbf1_{\{|z\cap B|\ {\rm even}\}}
+          (-1)^{\lfloor |z\cap B|/2\rfloor}.
+\]
+The Walsh transform here is the unnormalized sum over all
+projected subsets. The first and first-two digits must activate
+at least four and six augmented labels, respectively. Indeed,
+if \(\ell\) is at most the height and \(s_\ell\) coefficients
+are active modulo \(2^\ell\), choose an active reference,
+leaving an odd coefficient among the remaining active labels.
+Select \(s_\ell-1\) independent Boolean hit rows projected
+onto the active coordinates. Their determinant is divisible
+by \(2^\ell\), by multiplying the homogeneous hit equations
+modulo \(2^\ell\) by the adjugate and testing the odd entry.
+The bounds \(D_2<2\), \(D_4<4\) and \(D_5<8\) give
+\(s_1\ge4,s_2\ge6,s_3\ge7\).
+Apply the projected rank test to the surviving rows with
+\(g(B)>0\). The 15 strata \(m\ge7\), for each of \(p=11,13\),
+have no surviving residue list with \(F_{zy}\ge821\).
+One of the two primes is always available since
+\(4\cdot11\cdot13>521\). The six determinant-four strata give
+maxima at most \(812\) with these weights.
+
+For \(8\mid d\) and \(m\ge7\), write the third digit \(t_i\)
+and apply the same step to \(g(B)\) restricted by the first
+two digits, with sign
+\((-1)^{(|z\cap B|+2|y\cap B|)/4}\).
+Use the resulting weight upper bound and projected rank test
+at threshold \(612\). Both primes again give empty lists in
+all 15 strata. A denominator divisible by eight requires
+\(m\ge7\). The supplement gives generators for the modular
+lists and lifts, the direct determinant enumeration, and the
+exact weight and rank validators.
+
+\subsection{Nine or more even denominators}\label{subsec:ten-nine-even}
+
+The first weight vector excludes ten or more even rows, since
+\(5(147500)+10(87000)=1607500<1653564\).
+If there are nine and one has height at least two, the bound is
+\(6(147500)+8(87000)+68000=1649000\).
+It remains to consider nine height-one rows.
+
+We first give the same-height calculation for eight or nine
+even rows. Write \(U_i=2a_i\), \(A_i=\bar U_i\).
+Multiplying \eqref{eq:bad-jet} by eight and reducing modulo four
+gives
+\[
+ E_3(U)\equiv
+ 2\left(J_1 E_2(A)+\sum_{i\ne j}A_i A_j^2\right)\pmod4 .
+\]
+At a Boolean point where the binary mask vector has odd
+weight \(w\), the equation modulo two gives \(w=1\bmod4\).
+Replacing the actual \(U_i\) values by \(0,1\) does not change
+\(E_3(U)\bmod4\), because the single-coefficient derivatives
+are \(\binom{w-A_i}{2}\), both even. The right side is zero
+at that point. Thus \(\binom w3\) is divisible by four and
+\(w=1\bmod8\). For length eight any odd words would all be
+units and there could be at most two of them. The odd words
+span the code, contradicting full support. For length nine,
+there must be the all-ones word if the code has an odd word.
+Adding it to the sum of two distinct units would give a word
+of weight seven. Hence there is at most one unit, yielding
+the mask multisets \(A^9\) and \(A^8B\).
+
+If the code is even, \(E_3(A)=0\) gives self-orthogonality
+as in Lemma~\ref{lem:top-height}. Its dimension is at most
+four. Embed the dual parameter space in four variables.
+The types with odd multiplicity, with the zero type adjoined
+in the nine-row case, have indicator orthogonal to every
+Boolean monomial of degree at most two. The orthogonal space
+consists of the affine evaluations: these are orthogonal
+by multiplying degrees and summing over the four-cube,
+and their dimension five is the required codimension.
+Any nonempty resulting type set is therefore an affine
+three-flat, since it has size at most ten. In the eight-row
+case its integer lifts are \(T+\alpha X+\beta Y+\gamma Z\),
+\((\alpha,\beta,\gamma)\in\FF_2^3\), with \(T,X,Y,Z\)
+independent modulo two. In the nine-row case it contains zero,
+so the odd types are the seven nonzero combinations of
+\(X,Y,Z\), and the two remaining rows have one repeated type.
+In either model expand \(E_3(U)\) about the indicated integer
+lifts using \(U_i=C_i+2V_i\). The coefficient of \(XYZ\)
+in \(E_3(C)/2\bmod2\) is one. For the eight affine lifts this
+follows by putting \(T=0\), giving the seven nonzero
+combinations and zero. Choosing the three distinct columns
+for \(X,Y,Z\) in order gives coefficient
+\(4^3-3\cdot 2\cdot 4+2=42\) in \(E_3(C)\), hence one
+after division and reduction. The repeated pair adds
+\(2D E_2(C_1,\ldots,C_7)+D^2\sum_{i=1}^7 C_i\).
+Both terms are divisible by four since \(E_2\) of the seven
+combinations is even and their sum is \(4(X+Y+Z)\).
+All \(E_2(A_{\widehat i})\) and \(E_2(A)\) are squares:
+\(\sum_i A_i=0\) and \(E_2(A)\) is zero or the square of the
+repeated type. Also \(\sum_{i\ne j} A_i A_j^2=0\).
+Consequently no lift correction or term on the right can
+contribute \(XYZ\). Thus at length nine the even code is
+impossible, and at length eight the masks must occur in pairs.
+
+We now exclude \(A^9\) and \(A^8B\). On the half-cube
+\(A=1\) the planes with mask \(A\) all miss. Put \(s=|A|\)
+for the physical cardinality, with \(s=4,6,8,10\).
+Represent partitions by signs, counting both orientations.
+Any plane hitting more than half of this region must be
+supported on \(A\) with all its coefficients equal in absolute
+value. A nonzero outside coefficient bounds the conditional
+rate by one half by flipping that sign. If an inside
+coefficient vanishes, fix all active signs except one and use
+the unused sign to restore parity, with the same bound.
+For two unequal nonzero absolute coefficients, the four
+partial sums are distinct before conditioning, so the conditional
+rate at most doubles the unconditional bound \(1/4\).
+An equal-absolute-value plane has rate at most
+\(p_s=2\binom{s}{s/2}/2^s\). Call a plane with rate more than
+one half a high-rate plane. Binding all labels of \(A\) makes
+every plane supported on \(A\) disappear, since its two choices
+give mass zero or two.
+
+For \(A^9\), the six odd planes cannot give average four if
+\(s\ge6\). If \(s=4\) at least four must be high-rate, and
+binding \(A\) leaves at most eleven planes in dimension seven.
+For \(A^8B\), the \(B\)-plane has rate strictly less than one
+half on \(A=1\). Equality would mean hitting the entire
+affine cell \(A=1,B=0\). On that cell, pairs of physical
+sign characters agree up to sign only if their two-label
+difference is in \(\langle A,B\rangle\). The sole possible
+two-label element there is \(A+B\). Independence of the
+other characters would force the real support of the plane
+into that pair, contradicting \(|B|\ge4\).
+If \(s\ge8\), even \(7p_8<4\). If \(s=4\), the strict
+inequality for \(B\) requires at least three high-rate planes,
+and the bound in dimension seven excludes this after binding.
+For \(s=6\) at least five must be high-rate. At most five rows
+can be supported on \(A\), since binding drops to dimension
+five, where ten planes are required. Exactly five are
+high-rate, with the other two rows using outside coefficients.
+On every fixed internal odd configuration the other two
+rows supply average at most one, so the five high-rate rows
+must cover each of the sixteen internal unordered odd
+partitions three times.
+
+For use again below, each such six-label high-rate row
+hits ten of the sixteen partitions. Its signed equal
+coefficients have a central slice with twenty oriented signs,
+and the high rate ensures those signs are in the parity
+region. Two such ten-point sets intersect in six points
+unless they coincide. Indeed the two sign prescriptions
+differ in an even number of signs, and up to complement
+a nonzero change reverses two signs. Both balances then
+require one of those two and two of the other four signs,
+giving \(2\binom42/2=6\) unordered points. For five blocks
+with incidences \(c_x\ge3\), \(\sum c_x=50\) implies
+\(\sum c_x^2\le5^2+15\cdot3^2=160\).
+Their pairwise intersections require \(\sum c_x^2\ge170\).
+This contradiction finishes \(b=9\).
+
+\subsection{Six even denominators}\label{subsec:ten-six}
+
+Let \(h\) be the number of the six even rows with height at
+least two and let \(j\) count those of height at least three.
+The low-height reductions of Theorem~\ref{thm:six-high}
+exclude \(h=0,1,2\). If \(h=3\) the leading cubic product
+is unique. The second capacity family in
+Section~\ref{subsec:ten-weights}, even with \(2130\) in place
+of \(2124\), shows that for \(h=5\) one has \(j\le3\), and for
+\(h=6\) one has \(j\le1\):
+\[
+9(2130)+1268+820+4(611)=23702,\qquad
+9(2130)+4(820)+2(611)=23672 ,
+\]
+both less than \(23716\). For \(h=5\), the cases \(j=0,3\)
+give five maximal-height rows and a unique leading triple,
+respectively, both impossible. The \(j=1,2\) and \(h=6\)
+terminal shapes are listed below together with the four-high
+shapes. All heights in the list are the actual heights of the
+normalized rows.
+
+\begin{center}
+\begin{tabular}{@{}lp{.61\linewidth}@{}}
+\toprule
+Heights or form of the high rows & Test after the leading cubic\\
+\midrule
+\((a,2,2,2,2,1)\), \(a>2\) &
+ Single highest pivot, followed by the real halving and cubic
+ polarization conditions for the four quarter rows.\\
+\((a,c,2,2,2,1)\), \(a\ge c>2\) &
+ Compare the full cubic on two exact pivots for the
+ three quarter rows and the one half row.\\
+\((a,2,2,2,2,2)\), \(a>2\) &
+ The five quarter rows have nonzero second symmetric term
+ at the highest pivot, by the mod-four test.\\
+\((2,2,2,2,2,2)\) &
+ Depending on the number of distinct mask pairs, apply the
+ dependent-triple test, the common-mask projective test,
+ or the two-mask exact-pivot test.\\
+Four equal high rows, one mask &
+ An exact pivot bounds the common height by three. The
+ residual projective class either splits at its final digit
+ or stays common on the good kernel.\\
+Four high rows at different heights &
+ The full-space pair-sum bound and exact-pivot comparisons
+ exclude all unequal heights.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following cases use exact pivots. The good image has
+codimension \(\dim K-1\) in the nine good coordinates.
+When one restricts by \(t\) independent conditions on the
+kernel, the corresponding good-code comparison uses
+codimension \(\dim K-1+t\). A full-rank pivot minor modulo
+two gives a unit minor over \(\ZZ_{(2)}\). At most three
+physical pairs must be kept distinct in the pivot
+calculations, so there is a reference outside their six
+labels. Conditions on character blocks apply to blocks that
+actually occur. In particular an asserted family of sixteen
+nonempty blocks is already impossible with eleven labels.
+
+\input{ten-six-initial}
+
+\subsubsection*{Four equal high rows with different masks}
+
+Here are the details of the different-mask kernel argument.
+Pair the masks as \(A,A,B,B\). The initial double-pivot
+calculation gives height two, \(D=A+B\) of physical size
+two, and lower masks \(W,W+A\) with \(A,D,W\) independent.
+Let the high pair sums be \(F_1,F_2\), the lower pair sum
+\(J_L=U/2+R\), and the primitive high numerators \(U,V\)
+with reductions \(A,B\). Let \(p=\bar J_1\), where \(J_1\)
+refers to the good factors and the interpolation weight.
+The initial comparison gives
+\[
+ \begin{split}
+ J_1-F_2-J_L&=2V+4D_1,\\
+ J_1-F_1-J_L&=2(U+V)+4D_2,\qquad
+ p\in\langle A,W\rangle.
+ \end{split}
+\]
+Use an odd \(2\times2\) pivot minor to set \(U=V=0\)
+exactly, and write \(\pi\) for this substitution. The
+binary space is \(H=\ker A\cap\ker D\). Put
+\(w=W|_H\), \(Q_A=\overline{\pi U^{[2]}/2}\), and
+\(Q_B=\overline{\pi V^{[2]}/2}\). Read the paired cubic
+first after clearing by four: only
+\(w^2 p|_H\) remains, giving \(p|_H=0\) and \(p=0\) or
+\(A\). Thus the pair sums have a common residue \(f\) on
+the double pivot. The next coefficient, after clearing by
+two, gives
+\begin{equation}\label{eq:ten-six-double-pivot}
+ wQ_A=f(Q_A+Q_B)+w^2(s+w+f)+wf^2 ,
+\end{equation}
+where \(s=\overline{\pi(J_1-F_1-F_2)/2}\).
+In particular the physical second lift of \(J_L\) on this
+pivot supplies \(Q_A+f^2\) to the equation.
+
+The two labels in \(D\) are tied on \(H\); their dot product
+contribution vanishes there. Consequently \(Q_A+Q_B=g^2\)
+for a linear form \(g\). Reducing
+\eqref{eq:ten-six-double-pivot} modulo \(w\) gives
+\(w\mid f\) or \(w\mid g\). In both cases \(Q_A=w\ell+t^2\)
+for some linear forms \(\ell,t\). Bind the two labels of \(D\)
+and consider the effective support of \(A\); it has at least
+four labels since both \(A,B\) did. Its physical polarization
+on \(H\) has rank the effective size minus two, so that
+size must be four. The form \(w\) vanishes on its radical.
+In the four-label support it is a nonzero even form modulo
+the full support, so it uses one pair. To have at least four
+physical labels in each of \(W,W+A\), both must have also
+included the two tied labels. Thus \(A=S\sqcup T\),
+\(B=S\sqcup T\sqcup D\), \(W=S\sqcup D\), and
+\(W+A=T\sqcup D\), where \(S,T,D\) are disjoint pairs.
+
+Let \(K=\ker G\). On \(K\) one has \(A=0\) by the
+four-hit requirement. The lower pair sum \(J_L\) is even:
+if it is odd then each high pair can hit at most once,
+forcing the lower pair to hit twice and giving \(J_L=2\).
+It follows that the high pair sums are even on \(K\) as
+well, and they agree modulo four there since
+\(F_1-F_2\equiv2A\bmod4\). Write \(a=F_1/2\) and
+\(j=J_L/2\). At a nonzero kernel point, \(a\) or \(j\)
+must be odd. A high pair hits twice, or the lower pair
+does, including when the high pairs contribute one hit each.
+Since \(J_L\) is even throughout \(K\), polarization
+forces the four \(A\)-label coordinates on \(K\) to be
+self-orthogonal. After adjoining the all-ones vector,
+any nonconstant word has weight two, and every other word
+is constant on that pair and its complement. Thus the
+number of \(A\) labels in every \(K\)-character block
+is even. Both \(a\) and \(j\) have at most half-integral
+mass on each block. Their sum has integral block masses,
+by \(p=0\) or \(A\), and reduces to a linear bit on \(K\).
+On its kernel, every nonzero point has \(a\) odd. A
+three-dimensional subspace there would force quarter
+block masses modulo half-integers by Fourier inversion:
+\(4a(C)\equiv1\bmod2\) at each character block \(C\).
+Therefore \(k=\dim K\le3\).
+
+Here are all the kernel cases. If \(A=1\), good weight
+is at least two, or at least three if \(D=0\).
+If \(A=0,D=1\), good weight one is impossible: for
+\(W=1\) at most two bad rows can hit, and for \(W=0\)
+one has \(p=0\). When \(k=1\) every good unit word
+would have \(A=0\), though the good image is the full
+space. When \(k=2\) and \(D|_K\ne0\), the \(A=1\)
+syndrome has minimum weight at least three in the
+codimension-two subspace \(G(\ker A)\), an impossibility.
+When \(k=2\) and \(D|_K=0\), the good image has a
+single parity check. The free units have \(A=D=0\).
+On the checked positions the two \(A\)-colors must both
+occur. Every pair of positions with different \(A\)-colors
+has \(D=1\) by the weight-two bound, so \(A+D\)
+is constant on the checked positions. This would make
+\(A=D\) on the good image.
+
+For \(k=3\), first take \(D|_K\ne0\). Every \(A=1\)
+good word has a lift with \(D=0\). The syndrome of these
+words is a sum of three basis columns of the check for
+\(G(\ker A)\). All check columns must be these unit
+columns: a nonunit nonzero column shortens the syndrome,
+and a zero column would give a forbidden good unit
+with \(D=1\) on some lift. Every good position thus
+occurs in a tight word whose three good planes hit on
+the full corresponding fiber of \(K_0=K\cap\ker D\).
+Their signed masses vanish block by block. Each
+\(K_0\)-block cut is therefore in \(K\), and it has
+\(D=0\) since the two \(D\) labels are in the same block.
+The block cuts span \(K_0\), so there are three blocks.
+Each bad row can hit at most two block cuts, since its
+total mass is two. Fourfold coverage forces each bad row
+to hit exactly two and each pair to miss the same block,
+since its sum is even on \(K\). The three pairs would
+have to miss three different blocks, contrary to the two
+high pair sums agreeing modulo four.
+
+If \(D|_K=0\) and \(W|_K\ne0\), let \(K_0=K\cap\ker W\).
+On the other \(W\)-coset all four high rows must hit.
+On each \(K_0\)-block the mass of a high row is the
+sum of two equal half-integral \(K\)-block masses,
+or zero if there is only one such block. The high pair
+sums are even on these blocks, and the lower row masses
+are integral there because the physical pairs stay tied.
+Hence the six parity tests on the two-dimensional \(K_0\)
+are linear. Each must achieve its two possible hits,
+and the three within-pair parities must be the three
+distinct nonzero forms. Every nonzero kernel point
+therefore has a double hit by at least one high pair.
+It follows that \(F_1/2\) is odd at all three such points,
+contrary to the linearity of its parity on \(K_0\).
+
+Finally assume \(D|_K=W|_K=0\). The two lower rows
+have identical linear parity on \(K\). Take a
+two-dimensional subspace \(K_0\) of its kernel.
+The four high rows must hit all three nonzero points
+of \(K_0\), forcing exact mass \(1/2\) on all four of
+its character blocks for each high row. For any such
+block \(C\), which is a union of \(K\)-blocks, its cut
+has \(w(C)=0\) and \(Q_A(C)=Q_B(C)=1\). Indeed the
+mass \(1/2\) gives \(U(C)/2,V(C)/2\) odd, as in
+Lemma~\ref{lem:physical-polar}. We also have \(g(C)=0\)
+and \(f(C)=0\), since \(F_1(C)=1\), \(F_1+J_L\)
+has residue \(p\), and \(R=J_L-U/2\).
+After cancelling \(w\) in
+\eqref{eq:ten-six-double-pivot} using either \(f=0\)
+or \(g=0\) modulo \(w\), its right side vanishes at
+this cut. This contradicts \(Q_A(C)=1\).
+
+\input{ten-six-common}
+\input{ten-six-high}
+
+\subsection{Eight even denominators}\label{subsec:ten-eight}
+
+Four or more rows of height at least two would supply at most
+\(7(147500)+4(87000)+4(68000)=1652500\) with the first weight
+family, below \(1653564\). Exactly three give the unique
+leading triple. The remaining possibilities have at most two
+rows of height at least two.
+
+\paragraph{One higher row.}
+For a single higher row \(U/2^e\), put \(A=\bar U\) and
+let \(I\) be the product of all other factors with the
+interpolation weight. Then
+\[
+ 2^e I_3=U I_2+U^{[2]}I_1+2U^{[3]} .
+\]
+The lowest term gives \(E_2=0\) for the seven lower masks.
+Their binary image has dimension at most three, since the
+polarization of \(E_2\) on the seven coordinates has
+one-dimensional radical, on which \(E_2\) is nonzero.
+Enumerating the nonzero column multisets in dimensions at
+most three gives either the seven nonzero forms in a
+three-space, or \(B,B,C,C,B+C,B+C,D\) for independent \(B,C\).
+In the first case \(I_1\) is integral, \(I_2\) is forced
+integral by the next digit, and \(\overline{4I_3}\) on
+Boolean inputs is the indicator of the nonzero image of
+the three forms. For the three-pair case let \(K_i\) be
+the homogeneous terms of the product omitting the last
+lower row. With \(F=\bar K_1\), \(P=\overline{2K_2}\),
+\(\Phi=\overline{4K_3}\), the expansion gives
+\[
+\begin{split}
+P &=B^2+C^2+BC+BX+CY,\\
+\Phi &=BC(B+C)+B^2X+C^2Y,\qquad P+DF+D^2=AD.
+\end{split}
+\]
+Here \(X,Y\) are the sums of the second digits in the
+\(B\) and \(C\) pairs respectively, each with the sum
+in the \(B+C\) pair added. At \(P=0\) the value
+of \(\Phi\) is the indicator of \((B,C)\ne(0,0)\).
+If the restriction of \(\langle B,C\rangle\) has rank
+one with generator \(T\), then \(\Phi=T(P+T^2)\)
+as a formal polynomial.
+
+On the exact pivot \(U=0\), write \(Q=\overline{U^{[2]}/2}\)
+and \(C_A=\overline{U^{[3]}}\), with the lifts evaluated
+after substitution. The latter has zero Boolean values.
+For \(e=2\) the seven-form case gives an identically zero
+indicator on the pivot, though its rank there is at least
+two. In the three-pair case the pivot gives
+\(\Phi+DP=QD\) after restriction. On \(A=D=0\) this
+forces \(B=C=0\), hence \(\langle B,C\rangle=\langle A,D\rangle\).
+So \(D|_{\ker A}=T\ne0\) and the polynomial identity reads
+\(QT=T^3\), contradicting the nonzero polarization of \(Q\).
+For \(e\ge3\) the pivot in the three-pair case first yields
+\(QD=0\) on \(\ker A\), so \(D=A\) and \(P=0\) on the pivot.
+The next digit has the form
+\[
+ C_A+QL=\mathbf1_{\{e=3\}}\,\Psi
+\]
+with \(L\) linear and \(\Psi\) the indicator just described
+in either case. If the indicated quotient has rank at
+least two, the two independent images and their sum would
+give three values one for \(L\). At rank one the ordinary
+form is \(T^3\), forcing \(L=T\), and then
+\(C_A=T(Q+T^2)\). At \(e\ge4\) the equation is \(C_A=QL\).
+The last two identities are impossible for a maximal higher
+row. In an odd reference and pivot chart the mixed part of
+\(C_A\) has terms \(x_i x_j(x_i+x_j)\) for each distinct
+pair of the other odd coordinates. A linear divisor forces
+exactly two such coordinates. If there are at least four
+and the divisor uses at most two, restrict to two coordinates
+outside its support. If it uses at least three, restrict
+to three of its coordinates and set the third equal to
+the sum of the first two. Both restrictions leave a
+nonzero coefficient polynomial on the divisor's zero set.
+The divisor cannot use an outside coordinate because
+\(C_A\) is independent of all such coordinates.
+Thus one has \(C_A=xy(x+y)\). By \(s_2\ge6\), \(Q\)
+still has an outside square term and \(C_A\) has none.
+This excludes the two displayed factorizations.
+
+\paragraph{Two higher rows.}
+With two higher rows, the second weight family also gives
+\(7(2124)+6(1268)+2(611)=23698<23716\) if both heights
+are at least three. The following two lemmas apply to both
+the six half rows here and the five half rows in the
+seven-even case.
+
+\input{ten-two-high-heights}
+\input{ten-two-quarter-initial}
+\input{ten-two-quarter-pairs}
+
+\subparagraph{The independent split among the six half rows.}
+The only remaining masks are \(H,H,B,H+B,C,H+C\), with
+\(H,B,C\) independent. By Lemma~\ref{lem:ten-two-quarter-initial}
+the two numerator lifts agree modulo four. Write the high
+rows \(U/4,U/4+D\) and the six low numerators as
+\[
+ U+2E_1,\ U+2E_2,\ M,\ U-M+2E_3,\ N,\ U-N+2E_4.
+\]
+Let \(I\) contain the half and odd factors and the
+interpolation weight. On the exact \(U=0\) pivot, the
+high-pair product has terms through degree three
+\[
+ 1-D-(\widetilde Q+D^{[2]})
+          -(U^{[3]}+2D^{[3]}-D\widetilde Q/2),
+ \qquad \widetilde Q=\pi U^{[2]}/2 ,
+\]
+where all expressions on the right are evaluated on
+the pivot. The first two half factors have integral
+coefficients through degree three. Fold the last four
+into two pairs with respective sums \(U/2+E_3,U/2+E_4\).
+Their first and second coefficients on the pivot are
+integral. The unfactored cubic has height at most one
+after replacing the two pairs by these sums. Consequently
+after multiplication by four the leading terms modulo
+two come from the two pair corrections. They give
+\[
+ (B')^2(\bar D'+\bar E_3')
+       +(C')^2(\bar D'+\bar E_4')=0
+\]
+on the pivot, using \(\bar I_1=0\) from
+\eqref{eq:ten-two-quarter-first-residue}. The residues
+\(B',C'\) are independent, so \(\bar E_3=\bar D+s_3H\),
+\(\bar E_4=\bar D+s_4H\).
+
+Write \(K_2=4I_2\), \(M_3=8I_3\) and
+\(P=\bar K_2=(B+C)(H+B+C)\).
+Expanding \eqref{eq:ten-two-high-height-cubic} modulo eight
+with the same heights \(a=b=2\) gives
+\[
+ 0\equiv2M_3-2UK_2-4DK_2+U^2I_1+2UU^{[2]}
+                   +4(UD^{[2]}+DU^{[2]})\pmod8 .
+\]
+Since \(\bar M_3=HP\), division by two modulo two gives
+\(I_1=2U\bmod4\). Write \(R_*=(M_3-UK_2)/2\)
+and \(L_0=(I_1-2U)/4\), both integral.
+Division by four and reduction now give
+\[
+ \bar R_*=\bar D P+H\overline{(U^{[2]}+U^2)/2}
+      +H\bar D^2+H^2(\bar L_0+\bar D).
+\]
+For a second calculation of \(R_*\), let
+\(w=(u,u,m,u-m,n,u-n)\) denote the six uncorrected
+numerators as integral linear forms. Direct multiplication
+gives \((E_3(w)+uE_2(w))/2=u^3\bmod2\).
+Changing one numerator by \(2E\) changes that quotient
+by \(\bar E(P+\bar w_i^2+H\bar w_i)\).
+The odd factor contributes \(P\sum_i\bar E_i\) at this bit,
+since \(\bar I_1=0\), and the crossed physical squares
+contribute \(HP\). Thus
+\[
+ \bar R_*=H^3+HP+\bar E_3 B(B+H)+\bar E_4 C(C+H).
+\]
+Cancel the common \(\bar D P\), divide by \(H\), and
+restrict. The result expresses the physical \(Q\) as the
+sum of the squares \(P'\), \((\bar D')^2\),
+\(s_3(B')^2\), and \(s_4(C')^2\), contradicting its
+nonzero polarization.
+
+\paragraph{Common height one.}
+By Section~\ref{subsec:ten-nine-even} the eight masks
+form four equal pairs. Write the rows of pair \(i\) as
+\(U_i/2,F_i-U_i/2\), put \(A_i=\bar U_i\),
+\(E_i=J_1-\sum_{j\ne i}F_j\), and let \(P_F\) be the
+cubic with all four pairs replaced by their sums. The
+ordinary polynomial identity is
+\begin{equation}\label{eq:ten-paired-cubic}
+ 0=4P_F+\sum_{i=1}^4
+ \left\{(2F_iU_i-U_i^2)E_i-2U_i U_i^{[2]}
+        +2(F_iU_i^{[2]}+F_i^{[2]}U_i)\right\}.
+\end{equation}
+It follows by expanding inside each pair in
+\eqref{eq:bad-jet}. The possible multisets of four
+representatives, up to a linear change of coordinates,
+are exhausted by the following cases.
+
+\subsubsection*{One mask}
+
+If all eight masks equal \(A\), seven good planes must
+four-cover \(A=1\). The high-rate bound from
+Section~\ref{subsec:ten-nine-even} rules out \(|A|\ge8\).
+At \(|A|=4\) the seven-dimensional bound after binding
+makes exactly two planes local, both with high rate.
+Equality in \(2(3/4)+5(1/2)=4\) forces every nonlocal
+plane to hit at rate one half on every fixed internal
+assignment. At half rate at most two outside coefficients
+are active: three active signs give a three-bit antichain
+of size at most three. For two active signs the two
+coefficients have equal absolute value and the inside
+signed sum must vanish on every internal odd assignment.
+The distinct internal characters are independent there,
+so this case would be a cut. A single active outside sign
+gives a hit indicator \((1\pm\chi)/2\). A constant sum
+of an odd number of these indicators is impossible,
+by character orthogonality. This excludes the five nonlocal
+planes forced at \(|A|=4\).
+
+At \(|A|=6\) there are at least four high-rate planes and
+at most five local planes. Five high-rate planes violate
+the ten-point intersection calculation already proved.
+With four high-rate and one other local plane there
+must be exactly three local hits at each of the sixteen
+points, because there can be at most \(4(10)+8=48\)
+local hits in total. The four high-rate counts are two
+on eight points and three on eight points, with squared
+sum \(104\). The pair intersections instead give at least
+\(40+2\binom42 6=112\). With four local planes, equality
+in \(4(5/8)+3(1/2)=4\) is impossible by the same odd
+character count.
+
+\subsubsection*{Two masks in rank two}
+
+Let the two masks be \(A,B\), with geometry
+\((s,t,i)=(|A|,|B|,|A\cap B|)\), \(s\le t\).
+All eight half rows miss \(D=\{A=B=1\}\) of size \(256\).
+A good row hitting more than \(128\) points of \(D\)
+must have odd mask \(A\) or \(B\). Comparing two hits
+related by any sign flip that preserves \(D\), the coefficients
+outside \(A\cup B\) vanish and the absolute values within
+each nonzero label type \(10,01,11\) agree. When all types
+are present one magnitude is the sum of the other two.
+There are at most two free magnitudes. If two remain, a
+real hit imposes a nonzero homogeneous relation between
+them, since a maximal trace determines their ratio.
+Its two integer coefficients have absolute value at most
+eleven, obtained by summing the signed contributions of
+eleven labels. Thus the primitive integer magnitudes are
+at most \(22\). Enumerate these, and all sign counts
+inside each label type. Their signed coefficient sum
+must be \(2\bmod4\) for an odd denominator after normalization.
+
+The maximal capacities \(m_A,m_B\) from these patterns
+are used with the binding bounds. Silencing a mask by
+binding \(r=2,3,4,5,6\) label pairs or independent
+equalities can remove at most \(1,2,3,5,6\) planes,
+using the lower bounds in dimensions \(8,7,6,5,4\).
+The two masks can be silenced jointly at cost
+\(\lceil|A\cup B|/2\rceil\), pairing within the nonzero
+types or merging one label from each first when the
+common type is odd. Thus if \(p,q\) good planes have
+high rate and masks \(A,B\), the capacity requires
+\(p(m_A-128)+q(m_B-128)\ge128\).
+There are 32 support geometries. The twelve geometries
+passing this inequality require equality. The nonhigh
+good rows cannot have mask \(A\) or \(B\), since the
+individual and joint binding bounds already attain
+their allowed multiplicities for those types. These
+rows therefore hit exactly their binary eligibility
+sets on \(D\), which are nonconstant affine character
+half-sets. This makes every nonconstant Walsh coefficient
+of the sum of the high-rate traces divisible by \(128\).
+The integer check enumerates all sign placements and
+all trace multisets, allowing repeated rows. Among
+57,754 Walsh tests the only surviving
+\((s,t,i;p,q)\) values and counts are
+\[
+ (4,4,3;1,1):16,\quad (4,6,4;0,2):10,\quad
+ (4,6,4;1,1):16 .
+\]
+In both geometries the difference \(A+B\) ties two
+physical labels. On the bound nine-cube the masks agree
+on four labels \(C\). The seven good planes must
+four-cover the odd \(C\)-half and exactly two or three
+of them are local, by conditional capacity and the
+six-dimensional bound after binding \(C\).
+With two local planes the five remaining outside
+indicators have half rate. Each is a character half-set,
+even allowing an outside pair, so their sum cannot be
+constant. With three local planes, every inside singleton
+must have at least two local hits. Two local rows must
+have three unit coefficients each, and the remaining
+row must have at least two. Bind a pair of its unit
+labels and the complementary pair. All three have block
+coefficients zero and two, leaving only twelve planes
+in dimension seven. This finishes the two-mask case.
+
+\subsubsection*{Three masks in rank two}
+
+Write the four representatives as \(A,A,B,A+B\) and use
+lowercase letters for these as formal linear forms.
+Modulo two, \eqref{eq:ten-paired-cubic} gives the four
+residues of \(E_i\) as \(j,j+\ell,\ell,\ell\).
+For integer lifts write \(U_i=(U,U+2V,W,U+W+2T)_i\)
+and \(E_i=(J,-J-L,-L,L)_i+2J_i'\). With \(p=\bar J_1\),
+the next binary equation is
+\[
+ a^2(j_1'+j_2'+j_4')+b^2(j_3'+j_4')+\ell ab
+     +a^3+a^2b+ab^2+(p+\ell)a^2+(p+\ell)^2a=0 ,
+\]
+where \(j_i'\) means the reduction of \(J_i'\). The
+square cross term in the integral third-pair comparison
+gives \(\ell ab\). In the physical lift terms one can
+reduce to ordinary squares only after halving. Comparing
+external coefficients gives \(p,\ell,j_3'+j_4'\in
+\langle a,b\rangle\).
+
+On \(K=\ker(G,A,B)\) the \(A\) rows have parity
+\(u,u+x,u+y,u+x+y\), with \(x,y\) linear, and the
+other two pairs have parities \(v,w=u+v+t\) with
+\(t\) linear. The last two pair sums share the necessary
+double-hit bit \(\delta=F_3/2=F_4/2\bmod2\).
+Since \(p=s_AA+s_BB\), its polarization gives
+\(\delta=s_Au+s_Bv+d\) with \(d\) linear. For each
+nonzero kernel point the sum of the four \(A\) parity
+bits plus \((1+\delta)(v+w)\), as an integer, must
+be at least four. If \(s_B=1\), the Boolean polynomial
+\((1+u)(1+v+td)\) is therefore the origin indicator:
+when \(u=0,v=td\), at most two \(A\) and at most one
+other row can hit. If \(s_B=0\), put \(s=s_A\) and use
+\[
+ (1+x)(1+y)(1+u)(1+d+st)
+       +xy(1+d+su)(u+t).
+\]
+At \(x=y=0,u=0\) both other pairs must hit twice,
+forcing \(t=0,d=1\). At \(x=y=1\), either
+\(1+d+su=0\) or both other parities are one, forcing
+\(u=t\). Thus this is again the origin indicator.
+Its degree is at most four since the sum of the two
+factors multiplying \((1+x)(1+y)\) and \(xy\) is
+\((1+d)(1+t)+s(u+t)\). This gives \(k=\dim K\le4\).
+If \(u,v\) were linear, the degree-three origin
+indicator \((1+u)(1+v)(1+d)\) would also give \(k\le3\).
+
+The two deep cells \(A=1,B=0,1\) each permit a single
+bad pair. Their syndromes for \(G(\ker(A,B))\) in the
+good code have minimum weight at least two. Since
+the codimension is \(k-1\), \(k\ge3\). All check columns
+are in an affine hyperplane since the code is even.
+Let \(W_0\) be the cube obtained by merging labels with
+equal \(K\)-characters. A row hitting on a whole
+\(K\)-coset has even mask on each block by Fourier
+inversion, as above. A good row then vanishes as a
+trace on \(W_0\), and a half row has zero polarization
+on \(K\).
+
+At \(k=4\) one has \(\dim W_0\ge5\), since otherwise
+both \(u,v\) become linear. There are three or four
+distinct check-column types in an affine plane.
+With four types every nonzero even syndrome has
+a two-column representation containing any prescribed
+column. Every good plane then hits throughout a tight
+coset and vanishes on \(W_0\). With three types the
+only possibly deep odd syndrome uses all three and
+gives the same conclusion: its single eligible bad
+pair has odd sum and supplies at most one hit. If both
+deep syndromes are even, each uses two columns, so the
+two corresponding bad pairs must hit on full cosets.
+The two masks \(B,A+B\) then vanish on \(W_0\) and
+\(u,v\) become linear. At \(k=3\) the two check
+types are independent and both syndromes equal their
+sum. Thus \(p=0\) and some \(z\) has \(A(z)=0,B(z)=1,
+G(z)=0\). The four \(A\) planes hit throughout \(z+K\).
+Polarizing their parity functions shows each equals
+\(A(z\cap x)\) on \(K\). Their common zero subspace has
+dimension at least two. On its nonzero points the two
+other pairs must both hit twice, contrary to \(\delta=d\)
+linear. This excludes the three-mask rank-two case.
+
+\subsubsection*{Three masks in rank three}
+
+For \(A,A,B,C\) with three independent masks, set
+\(K=\ker(G,A,B,C)\). The first two digits of
+\eqref{eq:ten-paired-cubic} give the pair-sum residues
+\(p+\ell,p+\ell,p,p\) and
+\[
+ \begin{split}
+ &a^2(j_1+j_2+\ell)
++b^2(j_3+b+p)+c^2(j_4+c+p)+p^2(b+c)=0 ,\\
+ &p=s_A A+s_B B+s_C C .
+ \end{split}
+\]
+Here \(\bar E_1=\bar E_2=\ell\), \(\bar E_3=\bar E_4=0\),
+and \(j_i\) are the residues of the halves with the common
+first digit of \(E_1,E_2\) removed. Thus the two single
+pairs have a common double-hit bit
+\(\delta=s_Au+s_Bv+s_Cw+d\) on \(K\), where \(u,v,w\)
+are the half-row parities for \(A,B,C\).
+The deep cell \(A=B=C=1\) forces good weight at least
+four, and parity-check codimension gives \(\dim K\ge4\).
+At dimension four all seven good positions participate
+in tight four-letter good words: the check columns are
+unit types, and no zero type is permitted by evenness.
+All seven then miss the associated cube of character
+blocks, an impossibility. So \(\dim K\ge5\).
+
+The four \(A\) parities are \(u,u+x,u+y,u+x+y\)
+with \(x,y\) linear. If \(s_C=0\),
+\((1+u)(1+v)(1+d)\) is the origin indicator. When
+these three bits vanish, \(A\) contributes at most
+two rows and \(C\) at most one. If \(s_B=0\), swap
+the single pairs. If \(s_B=s_C=1\), use
+\((1+u)(1+x)(1+y)(1+d)\), since with the four
+\(A\) planes unavailable, \(\delta=v+w\) cannot
+give the two required double hits. These identities
+have degree at most five, so \(\dim K=5\).
+Also \((1+u)(1+v)(1+w)=\mathbf1_0\); if
+the span of the three quadratic parts has rank \(r\),
+its degree is at most \(3+r\). On the block cube
+their quadratic parts factor through the quotient by
+\(K\). That cube has dimension at least seven.
+At most two good planes can then be forced to hit
+on any full \(K\)-cosets in total, since such planes
+miss the block cube and dimension seven requires
+thirteen planes. At most one of the three bad
+mask types can be forced to hit on a full coset,
+since at least two quadratic parts are independent.
+
+For the five-dimensional quotient dual choose the
+basis \(A,B,C,T,U\). Enumerate seven nonzero quotient
+good forms in sorted order with repetition, generating
+the full two-dimensional projection on the last two
+coordinates and summing into \(\langle A,B,C\rangle\).
+For every quotient input compare the good weight plus
+\(4\mathbf1_{A=0}+(2-p)(\mathbf1_{B=0}+\mathbf1_{C=0})\)
+with four. Equality forces full-coset hits and obeys
+the preceding two limitations. This gives 2224 good
+tables. Enumerate the eight three-bit label multiplicities
+summing to eleven, using xor zero, full rank and each
+support at least four. Interchange \(B,C\) to obtain
+1196 geometries. In each geometry extend the known
+three-space by one of the 2667 two-dimensional
+subspaces of the seven-dimensional quotient of the
+physical even-mask space. Auxiliary changes of basis
+give six matrices and \(8^2\) translations by the
+known space. Sort eleven five-bit columns and identify
+equivalent tables by the minimum of these 384 keys.
+There are 179,433 distinct tables.
+
+For each table compute the quadratic parts on \(K\)
+using actual physical coordinate intersections.
+The fifth-degree origin indicator requires one of
+the products of three quadratic parts, or two such
+parts times a linear coordinate, to have odd sum on
+all 32 points. The 129,271 surviving tables are paired
+with the good tables using the binding bounds and
+conditional capacities \(1,3/4,5/8\) for a Boolean
+quadratic of polar rank \(0,2,4\), respectively. These
+capacities follow by summing the sign of the quadratic
+on its independent symplectic pairs. There are
+143,515 qualifying table pairs. In each enumerate all
+32 linear terms for each single pair and the shared
+double-hit bit. When \(v=w=0\) all four \(A\) bits
+must be one. With no \(A\) bit both single pairs must
+hit twice, and with exactly two \(A\) bits and one
+eligible single pair the latter must hit twice. Test
+all four \(A\) linear corrections with xor zero against
+these pointwise conditions. None of the table pairs passes.
+
+\subsubsection*{Four distinct masks in rank three}
+
+For the four-term relation \(A_4=A_1+A_2+A_3\),
+all \(\bar E_i\) equal \(L\) and all \(\bar F_i=p+L\).
+Writing \(E_i=L_0+2J_i'\), the next digit is
+\[
+ \sum_i A_i^2 \bar J_i'
+  +L(a^2+b^2+c^2+ab+bc+ca)+\sum_i A_i^3=0 .
+\]
+Comparing \(ab\) times external variables shows
+\(L\) depends only on \(a,b,c\), and then the
+same holds for each \(\bar J_i'+\bar J_4'\).
+On \(K=\ker(G,A_1,A_2,A_3)\) all pairs have a
+common double-hit bit \(\delta\), and their parities
+\(\gamma_i=U_i/2\bmod2\) satisfy
+\((1+\delta)(1+\gamma_i)=\mathbf1_0\). If \(\delta=0\)
+all four pairs must contribute once. Thus \(\dim K\le4\).
+The all-ones mask cell makes the deep weight at least
+four, hence \(\dim K=4\). At least four good rows
+participate in tight words by the check-column basis
+argument. They miss the block cube, which must
+therefore have dimension at most five by the
+six-dimensional lower bound. On \(K\) the two
+quadratic polarizations factor through physical intersections
+with at most one new bit in the block cube. Thus either one
+of \(\delta,\gamma_i\) is linear or their sum is linear.
+Their Boolean product in the origin indicator has
+degree at most three, a contradiction.
+
+For \(A,B,A+B,C\) use \(K=\ker(G,A,B,C)\).
+The first residues of \(E_i\) are
+\((\ell,\ell,\ell,0)\), those of \(F_i\) are
+\((p,p,p,p+\ell)\). After subtracting the common
+first digits from \(E_i\), the halved equation is
+\[
+ a^2(j_1+j_3)+b^2(j_2+j_3)+c^2j_4+\ell(a^2+b^2+ab)
+    +ab(a+b)+c^3+(p+\ell)c^2+(p+\ell)^2c=0 .
+\]
+It gives \(\ell\in\langle A,B\rangle\),
+\(p\in\langle A,B,C\rangle\), and the first three
+pairs have a common \(\delta\) on \(K\). If \(q\)
+is the fourth pair's parity, then
+\((1+q)(1+\delta)=\mathbf1_0\) on \(K\).
+The cell with \(C=1,(A,B)\ne(0,0)\) needs at
+least two good hits. Hence \(2\le k=\dim K\le4\).
+Enumerate all dimension \(7-k\) subspaces \(Y\)
+of the even seven-code, reducing by good-coordinate
+permutations. Assign images for \(A,B,C\) modulo \(Y\)
+and choose \(\ell\) in its four-element range.
+In each cell, a pair can contribute at most zero if
+its mask is one, and otherwise at most \(2-p\) for
+the first three or \(2-(p+\ell)\) for the fourth.
+Use the tight cells to track good rows and bad masks
+forced to hit in a complete fiber. The two quadratic
+parts in the origin indicator make the block cube
+dimension at least \(2k-2\). If \(D\) is the span of
+forced bad masks, their vanishing on the cube also
+requires \(k\le2+\dim(\langle C,p,D\rangle/D)\).
+Together these two bounds and the lower bounds on
+the block cube yield the following counts:
+\[
+\begin{array}{c|rrrr}
+k & Y & \text{permutation representatives}
+       & \text{assignments tested} & \text{survivors}\\ \hline
+2 & 63 & 3 & 736 &3\\
+3 & 651 & 7 & 13344 &0\\
+4 &1395 & 9 &132064 &0
+\end{array}
+\]
+In all three survivors \(p=\ell=0\),
+\(N=\ker G\) has dimension four, \(C|_N=0\), and
+\(A,B\) are independent on \(N\). On \(N\setminus K\)
+the fourth pair must hit twice, so \(q=1\) there.
+Because \(q\) has degree at most two and \(q(0)=0\),
+\(1+q=(1+A)(1+B)\) on \(N\). Hence the fourth pair
+both miss \(K\) and \(\delta\) must equal one on its
+three nonzero points. Its polarization is zero because
+\(p=0\), so it is linear. This excludes the last
+four-distinct rank-three case.
+
+\subsubsection*{Four independent masks}
+
+In this case \(\bar E_i=0,\ \bar F_i=p\). Put
+\(J_i'=E_i/2\) and \(g_A=\sum_i A_i\).
+Dividing \eqref{eq:ten-paired-cubic} by two gives
+\(\sum_i A_i^2(\bar J_i'+A_i+p)+p^2g_A=0\) modulo two.
+Therefore \(p=s\cdot A\) and
+\(j_i=\bar J_i'=A_i+p+s_i g_A\). On \(K=\ker(G,A)\)
+let \(\delta\) be the common \(F_i/2\bmod2\) and
+\(\gamma_i=U_i/2\bmod2\). Again
+\((1+\delta)(1+\gamma_i)=\mathbf1_0\) and
+\(\delta+\sum s_i\gamma_i\) is linear by polarization.
+The deep cell \(A=(1,1,1,1)\) requires good weight at
+least four, or five if \(\sum s_i=1\). The good-check
+codimension is \(k+1\), so \(k\ge3\), or \(k\ge4\)
+when \(\sum s_i=1\). In the latter case add the origin
+identities with weights \(s_i\) and use \(\delta^2=\delta\)
+to obtain degree at most three. Thus \(\sum s_i=0\).
+
+For three distinct physical labels with mask columns
+\(v,w,z\), the coefficient of their cubic monomial in
+\eqref{eq:ten-paired-cubic}, divided by four and
+reduced, gives
+\[
+ \sum_i\big(v_iw_i j_i(z)+w_iz_i j_i(v)+z_iv_i j_i(w)\big)
+ =p(v)p(w)p(z)+\sum_{\rm cyc}p(v)\langle G_w,G_z\rangle .
+\]
+Here \(G_w,G_z\) are the corresponding physical
+columns of \(G\). The right side vanishes on repeated
+physical columns. The left side on \((v,v,w)\) is
+\(v^{\mathsf T}Mw\), where
+\(M=I+\mathbf1s^{\mathsf T}+s\mathbf1^{\mathsf T}\).
+This matrix is invertible as \((M-I)^2=0\).
+For arbitrary inputs there are therefore correction
+terms \(\sum_{\rm cyc}A(x\cap y)^{\mathsf T}M A(z)\)
+on the right, by trilinearity on physical basis vectors.
+Taking \(x,y\in K\) and \(z\) arbitrary gives
+\(A(x\cap y)=0\). All \(\gamma_i,\delta\) consequently
+become linear. The map \((\gamma_i)\) is injective with
+minimum nonzero weight two, so \(k\le3\) and \(k=3\).
+Its image is the even four-code. On each of its six
+weight-two inputs both eligible pairs must hit twice,
+so \(\delta=1\) on six points. A linear bit on a
+three-space cannot do so. This finishes \(b=8\).
+
+\subsection{Seven even denominators}\label{subsec:ten-seven}
+
+With the second weight family the maximum supply if at least
+five of the even rows are higher is
+\(8(2130)+2(1268)+5(820)=23676<23716\).
+Three higher rows are excluded by the unique leading product.
+The zero- and one-higher cases use the following
+dimension-independent comparisons.
+
+\begin{lemma}\label{lem:seven-height-screens}
+In an \(n+5\)-plane four-cover with maximal traces and exactly seven
+even denominators, the even rows cannot all have the same height.
+They also cannot have six heights equal to one and one higher height.
+\end{lemma}
+
+\begin{proof}
+For seven equal heights, the lowest coefficient \(E_3=0\)
+and the self-orthogonality test in Lemma~\ref{lem:top-height}
+give an even image of dimension at most three. In a basis of
+this image the multiset of nonzero column types is necessarily
+the seven nonzero forms of dimension three. This follows by
+the same outer-square relation as in that lemma: the odd
+length forces an odd multiplicity, and the only nonzero
+relation uses all seven types. Let \(C_i\) be their standard
+integer lifts and \(U_i=C_i+2V_i\). At height \(e\),
+clearing the denominator and reducing modulo four gives
+\[
+ \overline{E_3(C)/2}
+ +\mathbf1_{\{e=1\}}\sum_{i\ne j} A_i A_j^2
+ \ \in
+ \ \langle E_2(A),E_2(A_{\widehat 1}),\ldots,E_2(A_{\widehat 7})\rangle
+          \cdot\FF_2[z]_1 .
+\]
+In the simplex of seven forms \(E_2(A)=0\) and the deleted
+symmetric terms are squares. The physical cross sum on the
+left vanishes, but the squarefree \(XYZ\) coefficient of
+\(\overline{E_3(C)/2}\) is one, as counted in
+Section~\ref{subsec:ten-nine-even}.
+
+For one higher row \(U/2^e\), \(e\ge2\), and six rows of height
+one, absorb odd denominator factors into the numerators in
+\(\mathbb Z_{(2)}\). The lowest cubic gives \(E_2=0\) for the
+six lower masks. The possible weights are \(0,1,4,5\).
+There is at most one unit word and at most one word of weight five,
+since two distinct words of either weight would sum to weight two.
+If both occur, the unit word is supported inside the weight-five
+word, since their sum cannot have weight six. The odd words span
+the image if it has any, and in these cases they could activate at
+most five coordinates. All six masks are nonzero, so every
+nonzero word has weight four. For an image of rank \(r\), each of
+the six coordinates is one on \(2^{r-1}\) words. Counting all ones
+gives \(6\cdot2^{r-1}=4(2^r-1)\), so \(r=2\). Evaluating the three
+nonzero words now gives the lower masks \(B,B,C,C,B+C,B+C\).
+For \(I\) the product of the lower and good factors and
+the interpolation weight the cubic gives
+\[
+ 2^e I_3=U I_2+U^{[2]}I_1+2U^{[3]} .
+\]
+Here \(I_1\) and \(4I_3\) are integral, and the equation
+forces \(I_2\) integral. Using the same second-digit
+variables \(X,Y\) as for the three-pair case in
+Section~\ref{subsec:ten-eight}, one gets
+\(B^2+C^2+BC+BX+CY=0\), hence
+\(X=B+tC,\ Y=C+(1+t)B\).
+It follows that
+\(\overline{4I_3}=\Phi=B^3+C^3+(1+t)B^2C+tBC^2\).
+At height two the unrestricted equation would make
+\(\Phi\) divisible by \(\bar U\), whereas \(\Phi\)
+has no binary linear divisor. At height three the
+true pivot gives \(C_{\bar U}+QL=\Phi|_{\ker\bar U}\).
+Its binary values are the nonzero indicator of the
+restricted pair \(B,C\), and the rank-two and rank-one
+arguments from Section~\ref{subsec:ten-eight} apply.
+At higher heights the pivot gives \(C_{\bar U}=QL\),
+excluded by the same physical support proof.
+\end{proof}
+
+\paragraph{Two higher rows.}
+Lemmas~\ref{lem:ten-two-high-heights}
+and~\ref{lem:ten-two-quarter-initial} give two quarter rows
+with numerators equal modulo four and five half rows
+whose masks are \(A,A,A,B,A+B\). Thus the normalized
+forms have the shape
+\[
+ X,\ X+D,\ 2X+E_1,\ 2X+E_2,\ 2X+E_3,\
+ Y,\ 2X-Y+E_4,\qquad X=U/4,\quad Y=M/2 .
+\]
+The forms \(D,E_i\) are integral and the masks
+\(A=\bar U,B=\bar M\) are independent. To track the
+last low pair, let \(S\) be the interpolating product
+with that pair omitted. On the true \(U=0\) pivot
+let \(j=\overline{S_1/2}\). The first digit of the
+paired equation makes \(S_1\) even. The next digit gives
+\[
+ (\bar D'+B')Q=B'\bigl(B'(j+\bar D'+B')+(\bar D')^2\bigr).
+\]
+The physical quadratic is irreducible: a reducible
+quadratic would depend on at most two linear forms,
+excluded by Lemma~\ref{lem:physical-polar}. Thus
+\(\bar D'=\bar E_4'=B'\) and \(j=B'\).
+
+On the good kernel \(K=\ker G\) one has \(A=0\):
+on \(A=1\) only one of the last two rows can hit, so
+the deep good weight is at least three. Its check
+codimension in the good word space is \(k-1\) for
+\(k=\dim K\), giving \(k\ge4\). At \(k=4\) there is
+a tight weight-three good word, on whose full physical
+fiber the three good planes and its unique eligible bad
+row must all hit. For a half row hitting every nonzero
+point of a \(d\)-dimensional subspace, each character
+block has mass \(2^{1-d}\), so \(d\le2\). At \(d=2\)
+its mask is odd in all four blocks. A half row hitting
+on an entire affine fiber has even mask in each block.
+These statements follow by applying Fourier inversion
+to its centered signed equation.
+
+Put \(q=U/2\bmod2\) and \(e_i=\bar E_i|_K\), \(i=1,2,3\).
+When \(B=1\), both last rows miss. A nonzero \(q\)
+would also lose both high rows. Thus \(q=0\) there and,
+since only one high row can hit, all three middle rows
+must hit, so \(e_i=B\). On \(\ker B\) the Boolean
+quadratic \(q\) is linear, since it vanishes on the
+other half. The subspace \(B=q=0\) in \(K\) therefore
+has dimension at least \(k-2\). Both last half rows
+hit all its nonzero points, forcing this dimension to
+be two and \(k=4\). The tight good word just described
+forces one of those same half rows to hit throughout an
+affine fiber over \(\ker B\cap K\), giving even masses on
+the smaller two-dimensional block system, a contradiction.
+
+If \(B=0\) on \(K\) and \(q\ne0\), at \(q=1\)
+there must be three middle hits, requiring \(e_i=0\).
+A nonzero quadratic of zero constant term cannot be
+supported inside a codimension-two linear subspace:
+its support has size at least a quarter of the cube,
+and in that subspace it misses zero. Thus the \(e_i\)
+have rank at most one. At rank one the subspace \(q=e_i=0\)
+again has dimension at least \(k-2\) and yields the
+same block contradiction. At rank zero,
+\((1+q)(1+\gamma)=\mathbf1_0\), with \(\gamma\) a
+last-half parity. The degree bound gives \(k=4\).
+One last-half row hits throughout a tight fiber, making
+its \(\gamma\) linear on \(K\), which lowers the degree
+of the origin indicator to at most three.
+
+Finally if \(B=q=0\), let \(\xi\) be a high parity,
+of Boolean degree at most three, and \(\gamma\) the
+common last-half parity, of degree at most two. Then
+\((1+\xi)(1+\gamma)=\mathbf1_0\), so \(k\le5\).
+If \(k=5\), the three \(e_i\) must have rank three
+since both last rows hit all nonzero points of their
+common kernel. The preimage of a line spanned by a
+unit vector under \((e_1,e_2,e_3)\) is a three-space on
+whose nonzero points one has \(\gamma=1\), impossible
+for a quadratic. Hence \(k=4\). The tight good word
+again makes \(\gamma\) linear on \(K\). On \(\ker\gamma\)
+the three middle parities must form a linear injection
+of a space of dimension at least three into a length-three
+code of minimum distance two. This is impossible.
+
+\paragraph{Four higher rows with different masks.}
+If two or more of them are at height at least three,
+the total weight is at most
+\(8(2124)+3(1268)+2(820)+2(611)=23658\).
+If exactly one is at higher height, its mask times
+\(E_2\) of the other three higher masks is the first
+cubic term. A length-three full-support image cannot
+have only words of weights zero and one. It follows
+that all four higher rows are quarter rows.
+The near-top odd table gives eight odd rows with unit
+counts \(q_i\ge3\) and \(\sum_i(q_i-3)\le2\), because
+the available weight surplus is \(360\) and each added
+unit costs \(132\). At least six odd rows therefore
+have three units and one negative unit.
+
+The four high masks occur in pairs. If they are
+\(A,A,B,B\) with \(A\ne B\), let \(S=m_1+m_2+m_3\)
+be the sum of the lower masks. Folding the two high
+pairs in the cubic and comparing the next digit gives
+\[
+ A^2(j_U+A+S)+B^2(j_V+B+S)
+ =S^2(A+B)+S^3+m_1m_2m_3 .
+\]
+On \(A=B=0\) the product of the lower forms is the
+cube of their sum. This bounds the total rank by three.
+Enumerate the nonzero triples of lower masks in this
+rank, up to basis changes fixing \(A,B\) and their
+interchange. The coefficient comparison leaves the
+six triples
+\[
+ (1,1,1),\ (1,1,2),\ (1,1,3),\ (1,2,3),\
+ (1,3,3),\ (3,3,3)
+\]
+using binary codes \(1=A,2=B,3=A+B\).
+For triples one, two and five, the next three-distinct
+physical coefficient is \(D^{\otimes3}\) for \(D=A+B\),
+up to an alternating determinant with first two rows
+\(A,B\). For triples three, four and six it is
+\(A^{\otimes3}+B^{\otimes3}\), up to such a determinant.
+As in the four-independent-mask calculation, extend
+to arbitrary inputs using repeated-index correction,
+then take two inputs in \(\ker(A,B)\). The first
+case gives zero \(D\)-polarization there, so \(D\)
+has size two by the physical rank argument in the
+two-even case. This excludes triple five. In the
+second case \(A\) and \(B\) each vanish on the physical
+intersection of any two elements of the common kernel.
+Thus the kernel, lifted to all labels, is a Boolean
+algebra of unions of blocks. Codimension two means
+one triple block or two double blocks. Two independent
+masks of size at least four cannot both be supported
+in these blocks. Only triples one and two remain, in
+which all seven masks become the same on binding the
+two labels of \(D\).
+
+After binding, let \(C\) be the common mask on ten
+labels. The eight good rows have to cover \(C=1\)
+four times. For \(|C|=s=6,8,10\) an integer layer
+test uses a weight for a cut selecting \(i\) inside
+and \(j\) outside. For every one of the six allowed
+odd spectra enumerate the two coefficients that
+merge, then all placements of the remaining coefficients
+among \(C\) and its complement. Compute the exact
+hit sum on each \((i,j)\) layer. The weight, capacity
+and deficit data are
+\begin{center}
+\small
+\begin{tabular}{@{}r p{.43\linewidth} rr@{}}
+\toprule
+\(s\) & Nonzero \((i,j):w\) & \((t,z,h)\)& Deficit\\
+\midrule
+6 & \((1,0):140,(1,1):130,(1,2):30,(3,0):64,(3,1):13,(3,2):4\) &
+\((3120,1680,240)\)&\(1600\)\\
+8 & \((1,0):38,(1,1):17,(3,0):4,(3,1):1,(3,2):2\)&
+\((384,108,0)\)&\(808\)\\
+10 & \((1,0):50,(5,0):1\)&\((240,40,0)\)&\(1008\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The single-row cap is \(t+z(q_i-3)+h\mathbf1_{\rm local}\).
+Use \(\sum(q_i-3)\le2\) and, at \(s=6\), at most six
+local rows, since binding all of \(C\) leaves dimension
+four. The demand is \(4\sum_{i,j} w_{ij}\binom si
+\binom{10-s}{j}\).
+
+At \(s=4\) the local count is at most three by binding
+all of \(C\), and cannot be one since one row cannot
+hit all four singletons. If it is zero, all eight
+nonlocal rows have half-rate for each internal singleton.
+A two-coefficient outside half-rate row must be a pure
+outside cut by comparing the four singleton equations
+and total mass two. Such a row always contributes the
+same sign to its two-label Fourier coefficient, so
+no such row can occur. For one outside coefficient
+\(t\), the four inside coefficients are \(1\) or \(1-t\).
+If \(j\) of them take the latter value then
+\((j-1)t=2\). The types are a mixed cut, two negative
+and two positive units inside with \(t=2\), or four
+units inside with \(t=-2\). Their signed Fourier
+contributions summed over the singletons are
+\(-2,0,4\), up to a common sign convention. The last
+two types cannot come from a cost-zero spectrum by
+binding. There are at most two such rows and at least
+six mixed cuts, so the required cancellation is impossible.
+Thus there are two or three local planes.
+
+With two local rows there is an inner singleton hit
+by exactly one of them. At that singleton the other six
+rows each attain half-rate, with indicators
+\((1\pm\chi)/2\) on the outside bits. Their sum is
+constant, so there are at most three distinct outside
+characters. Set the inside bits to zero and tie each
+pair or fix each singleton dictated by those characters.
+On the remaining outside cube of dimension at least
+three, the two local rows vanish, and the six nonlocal
+rows have only even integer contributions and also
+vanish. The seven bad planes cannot four-cover this
+cube. With three local rows each singleton needs two
+local hits. Two local rows then have three units and
+the third has at least two. Binding those two units
+and the complementary pair makes all three disappear,
+leaving twelve planes in dimension seven. Both
+contradictions also apply whenever a two-label binding
+produces this same four-label common mask.
+
+\paragraph{Four higher rows with a common mask.}
+Write this mask as \(A\). The eight good rows supply
+conditional average at most \(7/2\) on \(A=1\). For
+\(|A|\ge6\) at least six good rows have cost zero and
+rate \(3/8\), since their support has four labels.
+The other rows have rate at most \(5/8\). For \(|A|=4\)
+the only rates exceeding \(3/8\) among the six
+spectra come from support exactly \(A\) with three
+unit coefficients, or four units on \(A\) and an
+external coefficient \(-2\). Their rates are \(3/4,1/2\).
+Binding the \(A\) labels as two pairs allows at most
+one of the first type. Binding all four together
+allows at most two rows in these two types combined.
+These facts give \(7/2\) again. On \(A=1\) any half
+row with another mask has rate strictly less than
+one half by the two-mask affine cell argument of
+Section~\ref{subsec:ten-nine-even}. Thus at most one
+of the three lower rows can have mask \(A\).
+
+If a half row with different mask \(B\) has \(t\)
+unit coefficients inside \(A\), its conditional rate
+on \(A=1\) is at most
+\[
+ \frac38\min\!\left(1,\frac{\binom{t}{\lfloor t/2\rfloor}}{2^{t-1}}\right)
+\]
+with value \(3/8\) at \(t=0\). Indeed the bit \(B=0\)
+has half rate. On the affine cell \(A=1,B=0\) the
+half-integer parity is quadratic of nonzero polar
+rank. The rank on \(\ker B\) is \(|B|-2\).
+An outside \(A\)-label, if present, adjusts the second
+constraint without decreasing that rank. If none
+is present the rank drops by at most two, and
+\(|B|\ge6\) follows from distinctness and \(|A|\ge4\).
+Its accepted parity therefore has rate at most \(3/4\).
+Now condition on all but the \(t\) unit labels. The two
+binary eligibility conditions are unchanged over the
+remaining fixed parity class: a unit has primitive
+numerator \(d=2\bmod4\), so the second bit sees only
+the parity of the number selected. The hit equation fixes
+the number selected. This gives the stated factor from
+the binomial layer size.
+
+For each good spectrum enumerate every allocation
+of its signed coefficients inside and outside \(A\).
+Record the pair consisting of the number of inside
+units and the exact conditional hit rate. Starting
+at \((0,0)\), add eight such pairs while keeping a
+separate state for total cost at most two; for each
+inside unit total and cost retain the greatest rate.
+Append the three half-row caps over \(0\le t\le7\)
+with zero rate for rows of mask \(A\), requiring total
+inside units at least \(4|A|\). This latter condition
+comes from the individual singleton cuts. At
+\(|A|=10\) the maximal supplies with zero or one
+repeated low mask are \(969/256\) and \(847/256\).
+At \(|A|=8\) one repeated low mask gives \(245/64\).
+
+For the remaining \(|A|=8\) case, add the eight-odd-label
+condition to the two-digit rank screen of
+Section~\ref{subsec:ten-weights}. There are only ten
+\((q,u)\) strata since the odd labels are outside the
+fixed ones and zeros. At threshold 769 all twenty
+odd-prime screens are empty. This reduces the high-row
+cap to \(768\) and the available cost surplus to \(152\).
+The good rows are all of cost zero, with at most
+one exception of cost one. For a half row with
+exactly two inside units, its previous \(3/8\) cap
+can be reduced to \(5/16\). If the parity outside the
+two units varies on \(B=0\), the pair is equally
+often even or odd. The at most \(3/4\) accepted second
+bits then meet a true-hit cap of one in the odd fibers
+and one half in the even fibers. If instead the other
+six \(A\) labels form \(B\), the second-bit polarization
+has rank four and gives \(5/8\) on \(B=0\). In either
+configuration, multiplying by the first half gives
+\(5/16\). The DP with this cap yields \(255/64\) or
+\(251/64\) according to whether there is zero or one
+cost-one good row. Thus \(|A|=4\) or \(6\).
+
+Write the four high numerators as \(U+2D_i\), \(D_1=0\),
+and the three low numerators as \(M_i\), with masks \(m_i\).
+Let \(S=\sum_i m_i\), and write the reductions of \(D_i\) as
+\(0,P,Q,P+Q\): the first modulo-four step forces their sum
+zero. Clearing by \(64\) and comparing the ordinary cubic
+modulo \(16\) gives
+\begin{equation}\label{eq:ten-seven-transverse}
+ AS^2+(A+S)(P^2+PQ+Q^2)+PQ(P+Q)+m_1m_2m_3=0\bmod A^2 .
+\end{equation}
+To see the coefficients, put \(\sum_i D_i=2F\) and
+\(S_0=\sum_i M_i\). At the previous bit \(\bar F=A+S\).
+The primitive seven numerators at denominator four
+have third symmetric term
+\[
+ 4U^3+12U^2F+8UE_2(D)+8E_3(D)
+ +(12U^2+24UF+8E_2(D))S_0
+ +(16U+16F)E_2(M)+8E_3(M).
+\]
+The physical cross terms at this bit vanish because
+the two sums of first and second lifts are even and
+the diagonal sum is divisible by four. The good
+linear term contributes a multiple of \(A^2\).
+
+On \(A=0\), use \(p=P',q=Q'\), \(l_i=m_i'\).
+For independent \(p,q\), the cubic first makes one
+of the \(l_i\) belong to their span. It cannot be zero,
+since \(p^2+pq+q^2\) cannot divide \(pq(p+q)\).
+Taking it to be \(p\), factor the remaining equation
+as \((pl_2+p^2+pq+q^2)(pl_3+p^2+pq+q^2)
+=q^2(p+q)^2\). The lower restrictions are either all
+equal or \(p,q,p+q\). In the latter case the coefficient
+of \(Apq\) in \eqref{eq:ten-seven-transverse} is one.
+For rank one, with \(q=0\), the lower restrictions
+are \((0,w,w)\) or \((p,p,w)\). If \(w\) is
+independent of \(p\), comparison of \(Aw^2\) has
+coefficient one. At rank zero the same coefficient
+comparison gives all low masks equal \(A\), already
+excluded. Hence the physical low masks and \(A\)
+span \(\langle A,B\rangle\) for an independent \(B\)
+in \(\langle A,P,Q\rangle\). A low mask \(A\)
+is possible only in residual rank one.
+
+\subparagraph{One distinct low mask outside \(A\).}
+If only one of \(B,A+B\) occurs, name it \(B\).
+On \(A=B=1\), the eight good rows alone must
+four-cover its 256 points. On \(A=1,B=0\), they
+must hit at least once pointwise and have conditional
+average at least \(7/4\), by the half-row cap \(3/4\)
+on this cell. For each geometry \((|A|,|B|,|A\cap B|)\)
+and each of the six good spectra, sort its coefficients
+on each of the four binary label types and enumerate
+the resulting multiplicities. The lattice of conditions
+has one entry per shortest-side layer, and two for
+the total hits on the two deep cells. For a candidate
+row write its layer vector as \(c\), cost as \(z\)
+and support flags as \(v\), indicating four-label
+support \(A,B,A+B\). Each such support occurs at most
+once, by the two-pair binding condition. With the
+integral demand vector \(D_0\), the supplied
+26 nonnegative witnesses \(y,z_0,\beta\) satisfy the
+strict inequalities
+\[
+ y\cdot D_0>8\max_{\rm rows}
+       (y\cdot c-z_0 z-\beta\cdot v)+2z_0+\sum_i\beta_i .
+\]
+Counts are scaled by four to avoid fractional demands.
+They eliminate all geometries except
+\((4,4,1),(4,4,2),(4,4,3),(4,6,4),(6,4,4)\).
+The last three have a two-label difference and
+reduce by binding to the four-label common-mask
+argument just proved.
+
+For \((4,4,1)\) and \((4,4,2)\), exact enumeration
+on \(A=B=1\) gives a cost-zero cap 96, except the two
+special supports \(A,B\) each with cap 192. Cost
+one has cap 128 and cost two has cap 80 or 88,
+respectively. To reach 1024, there must be both special
+rows, four nonspecial cost-zero rows and two cost-one
+rows, all at their caps, with exact fourfold coverage
+of this cell. Generate all such true rows, select the
+two special and two cost-one rows, and reduce under
+physical label permutations preserving \(A,B\).
+The canonical key sorts the eleven strings of the
+two label bits and the four actual coefficients,
+minimizing over interchange of the cost-one rows.
+For the other four rows use a meet-in-the-middle sum
+of their exact hit indicators. Pointwise equality
+implies equality of any integer linear evaluation
+modulo \(2^{64}\); iterate over every match and then
+test all points. Collisions can only add candidates.
+The other tested quotas are at least \(1+h_A\) good
+hits on \(A=1,B=0\) and \(2-h_A\) on \(A=0,B=1\),
+where \(h_A\) counts lower rows of mask \(A\).
+The latter bound uses the high integer parities
+\(q,q+P,q+Q,q+P+Q\): if \(A=0,B=1\), exactly two
+of these bits allow an integer hit.
+For overlap one there are 81 fixed-row orbits and
+no matches. For overlap two there are 182 fixed-row
+orbits and 538 matches, leaving 11 lists for each
+of \(h_A=0,1\). Each list uses at most six physical
+labels in the union of its true nonzero supports.
+Three unused labels alone would give a three-dimensional
+cube on which only seven rows can hit. This rules out
+all 11 lists in both counts.
+
+\subparagraph{Both distinct low masks outside \(A\).}
+First take \(A,B,A+B\) once each. Residual rank is
+one, and \eqref{eq:ten-seven-transverse} gives
+the high second digits \(0,B,0,B\). Hence the true
+rows can be written
+\[
+ X,\ X+R,\ X+Y,\ X-Y+F-R,\quad
+ 2X+a_0,\ Y+b_0,\ 2X+Y+c_0,\qquad X=U/4,\quad Y=V/2 ,
+\]
+where \(\bar V=B\), and \(R,a_0,b_0,c_0\) are
+integral. The lift \(F\) is \(U+S_0+2J_*\), with
+\(J_*=J_1+V+2L_*\) by the full modulo-sixteen
+equation. Put \(r,a,b,c,\ell\) for the reductions
+of \(R,a_0,b_0,c_0,L_*\). Expanding the cubic after
+multiplication by four, with the physical compensation
+\(A^3+A^2B+AB^2\), gives
+\[
+ A^2(b+\ell)+AB(a+b+c+p+r)+B^2(b+c+r+B)=0 ,
+ \qquad p=\bar J_1 .
+\]
+Thus \(a+p\in\langle A,B\rangle\) and
+\(b+c+r+B\in\langle A\rangle\).
+On \(K=\ker G\), first \(A=0\) since otherwise only
+low rows can hit. If \(B=1\) there, at most one low
+row can hit. At least three high rows would have to
+be integral, forcing all four second digits zero,
+contrary to \(B\in\langle A,P,Q\rangle\). So \(B=0\)
+on \(K\), and \(U/2\bmod2=0\) there, since otherwise
+there are no high hits. The deep \(A=1\) cell gives
+\(\dim K\ge4\) by the check-codimension bound for
+good weight at least three.
+
+On \(K\) the first low row is even and misses.
+Writing \(\xi=X\bmod2,\eta=Y\bmod2\), the four
+high parities are \(\xi,\xi+r,\xi+\eta,\xi+\eta+r\)
+and the other two low parities are \(\eta+b,\eta+b+r\).
+If \(r=1\), three pairs could contribute at most
+one hit each, so \(r=0\). At \(\eta=0\) every nonzero
+kernel point therefore requires \(\xi=1\), giving
+\((1+\eta)(1+\xi)=\mathbf1_0\).
+The projected \(A\)-coordinates on \(K\), with
+the all-ones vector adjoined, are self-orthogonal
+since \(U/2\bmod2=0\) on \(K\). A self-orthogonal
+code containing the all-ones vector in length four
+or six extends to a self-dual code, by extension
+in the alternating quotient. Such a self-dual code
+has a weight-two word: otherwise its only nonzero
+word in length four or six could be the all-ones
+word or a word whose complement has weight two.
+Removing the tied pair and repeating proves that
+its coordinates occur in equal pairs. Hence the
+\(U\) masses on \(K\) blocks are even. Both \(\xi\)
+and \(\eta\) have degree at most two, and the origin
+indicator then gives \(\dim K=4\). Here a half-integral
+block combination has degree at most two when it is
+integer valued, by expanding each character bit as
+an xor. There is a tight weight-three good word,
+whose complete \(K\)-coset forces one of the last
+two lower rows to hit. Its mask is even on each
+block, so \(B\) is even on each block as well. This
+makes \(\eta\) linear, a contradiction to the origin
+indicator's degree.
+
+Only the mixed multiplicity \(B,B,A+B\) remains,
+up to interchange of the outer masks. Use \(\bar V=v\)
+for one of the two, \(u=A\) and write each low row
+as \(V/2+t_i U/2+e_i\) with integral \(e_i\).
+The possible high rows are
+\[
+ X,\ X+V/2,\ X+Q_0/2+r_0,\ X-V/2-Q_0/2+F-r_0 .
+\]
+At residual rank one \(Q_0=dU,\ d=0,1\), with
+\(t=(0,0,1)\) or \((0,1,1)\). At residual rank two
+\(\bar Q_0=w\) is independent of \(u,v\) and only
+\(t=(0,0,1)\) survives the modulo-sixteen equation.
+Indeed writing \(J_*=J_1+j_0+2L\) that equation
+gives \(j_0\) modulo two \(u,u,v,u,u\) in these
+five cases, ordered first by \(t\), then by \(d\),
+with the rank-two case last. For rank two with
+\(t=(0,1,1)\) the uncancelled residue is \(uv w+uw^2\).
+
+Compute \(4(E_3-J_1E_2)\) in the true seven
+linear forms. Its coefficients are integral after
+the indicated lift of \(j_0\). The physical cross
+term has integral coefficient matrix
+\(4\sum_{i\ne j}c_{ih}c_{jk}\) in the coefficient
+variables, where \(c_{ih}\) is the coefficient of
+the \(h\)th integral form in row \(i\).
+This includes the product of the two sums of row
+lifts, whose residue is \((v+(\sum t_i)u)^3\).
+Thus one can pass to the residue after forming the
+full matrix and set \(u=0\), and also \(w=0\) at
+rank two. The seven normalized forms then have five
+leading halves \(V/2\), four with sign plus and one
+with sign minus, and two integral forms. For
+\(\epsilon=(1,1,1,1,-1,0,0)\),
+\(E_3(\epsilon)=-2\), so their ordinary term is
+\(v^3\). A single integral correction has even
+coefficient because the deleted quadratic selects
+two of four or five leading halves. The good term
+is also even, and the leading physical cross factor
+is \((\sum\epsilon)^2-\sum\epsilon^2=4\). The
+remaining residue is \(v^3=0\), impossible for the
+independent form \(v\).
+
+Every possible even count has now been excluded
+for a fifteen-plane candidate. The explicit
+sixteen-plane construction therefore gives
+\(f(10,4)=16\).

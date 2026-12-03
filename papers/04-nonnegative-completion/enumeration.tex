@@ -1,0 +1,347 @@
+\section{Enumeration of observation supports}\label{app:supports}
+
+Write \(p\le q\) for the numbers of active rows and columns and
+\(D=m-K(r-1)-1\) for the degree cap. For \(2s\le m\) define
+\[
+ U(s)=\sum_{j=1}^s
+ \binom{2+\min\{D-2,\max\{0,m-2s-(j-1)(D-2)\}\}}{2}.
+\]
+This is the degree-budget bound obtained by allocating the excess
+over \(2s\) greedily, as in Section~\ref{sec:finite}. Test
+\[
+ r+1\le p\le q\le \lfloor m/2\rfloor,\qquad
+ \binom q2\le U(p),\qquad \binom p2\le U(q).
+\]
+In the dimension list below \(p:q_1,\ldots,q_k\) means that the
+displayed row count \(p\) is paired with each listed column count.
+The \(5\times6\) case is excluded by the equality argument in
+Section~\ref{sec:finite}. Budgets \(14,20,27,32\) include all smaller
+observation counts. The budget \(33\) search also allows a smaller
+sum, with the cap \(D=5\). The proof uses it for exactly \(33\)
+observations after the budget \(32\) check. At budgets \(34,35\)
+only equality is required, in increasing order.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrlp{0.69\linewidth}@{}}
+\toprule
+\(r\)&\(m\)&\(D\)&Dimensions grouped by row count\\
+\midrule
+4&14&4&\(5:5\)\\
+5&20&5&\(6:6,7,8\), \(7:7\)\\
+6&27&6&\(7:7,8,9,10\), \(8:8,9,10\), \(9:9\)\\
+7&32&4&\(8:8,9,10\), \(9:9\)\\
+7&33&5&\(8:8,9,10,11\), \(9:9,10\), \(10:10\)\\
+7&34&6&\(8:8,9,10,11,12\), \(9:9,10,11\), \(10:10,11\)\\
+7&35&7&\(8:8,9,10,11,12,13\), \(9:9,10,11,12\),
+          \(10:10,11,12\), \(11:11\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Row-by-row generation}
+
+At rank four enumerate nondecreasing tuples of five integer row
+masks, with repeated masks allowed and every mask of weight \(2,3\)
+or \(4\). A mask for a neighborhood \(S\) is \(\sum_{j\in S}2^j\)
+with indices starting at zero. Keep a tuple if its total weight is at
+most \(14\), both sides' degrees are in \([2,4]\), and the
+neighborhoods on each side intersect pairwise. For each of the \(5!\)
+column permutations, permute the mask bits and re-sort the row
+masks. Retain the least tuple of each orbit. Every row ordering
+can be sorted and the remaining equivalence is exactly the column
+action, so this generates every required orbit once.
+
+All other generators first traverse nonincreasing sequences
+\(d=(d_1,\ldots,d_p)\) in \([2,D]^p\). Admit a sequence only if
+\(2q\le\sum_i d_i\le m\) and \(\sum_i\binom{d_i}{2}\ge\binom q2\).
+For budgets \(34,35\) replace the upper bound on the sum by equality
+to the budget. Growing a prefix of \(h\) assigned rows uses the
+following tests.
+
+\begin{enumerate}
+\item A new row has \(d_{h+1}\) entries and meets each previous row.
+      Group the columns by their common prefix, keeping the groups
+      in decreasing lexicographic order of the top-to-bottom bits.
+      In each group the new row may select any initial segment.
+      After selection the old group splits into its \(1\) and \(0\)
+      groups, with the \(1\) group first.
+\item Let \(b_j\) count the \(1\)'s in column \(j\) for the completed
+      rows. Reject a prefix if \(b_j>D\) or \(b_j+p-h<2\) for a
+      column. If \(u\) pairs of columns have yet to meet, require
+      \(u\le\sum_{i>h}\binom{d_i}{2}\). The same test after
+      appending a proposed row subtracts the newly met pairs and
+      the row's capacity from the two sides, respectively.
+\item At the end require \([2,D]\) as the interval of column
+      degrees and require that every column pair has met.
+\end{enumerate}
+
+These tests preserve a representative of every possible
+counterexample. In an arbitrary completion, columns with identical
+prefix can be permuted within their group without changing any
+earlier row. Hence the new row can be put in the required form.
+The degree and pair tests use only upper bounds on what later
+rows can contribute. Conversely each terminal word satisfies the
+combinatorial conditions. A canonical test or canonical set
+removes relabeling duplicates at the terminal stage.
+
+\subsection{Additional prefix tests}
+
+The rank-seven generators use the next two tests for all budgets.
+\begin{enumerate}
+\item Among adjacent equal-degree rows, the earlier row must be
+      lexicographically at least the later one, with column \(0\)
+      the most significant bit in this comparison. A lexicographic
+      maximum word with nonincreasing row degrees has this
+      property, since swapping an inverted adjacent pair would
+      increase the word. Such a maximum also orders columns by
+      descending top-to-bottom bits, so it obeys the column
+      prefix rule above.
+\item If three completed rows have the same singleton as the
+      intersection of each of the three row pairs, reject the
+      prefix. The three entries in that common column would have
+      to have pairwise opposite signs. Each selected row already
+      specifies its whole neighborhood, so adding rows cannot
+      change this obstruction.
+\end{enumerate}
+
+The budget-33 generator and the budget-34 and budget-35 streaming
+generator use two further tests.
+\begin{enumerate}
+\item At prefix lengths \(3\le h\le6\), try swapping the last
+      row with each earlier row of the same degree and then sort
+      columns by the reordered prefix. Reject if one swap
+      produces a greater row-major prefix. The same row and
+      column permutation in any completion would improve its
+      full word, so a lexicographic orbit maximum passes.
+\item At prefix lengths \(2\le h<p\), for every column \(j\) count
+      how many other columns have yet to meet it. At most
+      \(\min(D-b_j,p-h)\) later rows can use \(j\).
+      A later row of degree \(d_i\) creates at most \(d_i-1\)
+      pairs that include \(j\). Therefore the number still needed
+      cannot exceed the sum of \(d_i-1\) over the
+      \(\min(D-b_j,p-h)\) largest remaining row degrees.
+\end{enumerate}
+Every test here either contradicts a necessary condition for a
+counterexample or retains the lexicographic orbit maximum. The
+tests also apply when the final canonical code is defined by a
+different ordering, because they leave some word in the orbit.
+
+\subsection{Canonical codes and shards}
+
+At rank five, once all rows are chosen, form integer \emph{column}
+masks. Try every permutation of rows within each equal-degree
+group and sort the resulting column masks increasingly for each
+permutation. Use the lexicographically least of the sorted
+tuples as a key in a set. Row degrees and column-mask multisets
+are invariant under the corresponding relabelings. All permutations
+that preserve the degree order are included, and each code is
+attained by actual row and column permutations, which proves that
+equal codes are exactly row-column equivalence.
+
+Rank six and the rank-seven budgets \(32,33\) use a refined
+invariant for row \(i\), namely the concatenation of
+\[
+ -d_i,\qquad
+ \operatorname{sort}\{b_j:j\in N(i)\},\qquad
+ \operatorname{sort}\{32d_k+|N(i)\cap N(k)|:k\ne i\}.
+\]
+Here \(b_j\) is the final column degree, and the sorted lists count
+multiplicity. Order the rows by this invariant. Try every
+permutation inside each tied group, sort the resulting column
+masks numerically, and take the least resulting tuple. Each tied
+group is defined by relabeling invariants, so the least tuple is
+constant on each orbit and equality of tuples exhibits an actual
+relabeling. The generator inserts each tuple into a set.
+
+At budgets \(34,35\), the word output is the lexicographically
+greatest row-major binary word among all nonincreasing-degree row
+orders and all column orders. To test a complete word, start with
+one class of all columns. At position \(k\), try each unused source
+row of the required degree, trying only one of identical source
+rows. For the chosen row, divide each current column class into the
+part with bit \(1\) followed by the part with bit \(0\).
+These bits give the largest attainable next row conditional on that
+choice and on earlier equal rows. If its word is greater than the
+current row, a larger equivalent word exists. If smaller, that
+choice cannot improve the whole word. On equality continue with
+the refined classes. Any column permutation giving a greater word
+first differs at some row, and the same sequence of source rows
+with the greedily refined column classes has a difference at least
+as favorable. The recursion thus rejects exactly when an
+improvement exists. Each orbit has a unique maximum word, even
+when multiple permutations attain it. All of its prefixes survive
+the earlier rules. At all budgets transposition only justifies
+\(p\le q\). Square supports are quotiented by row and column
+permutations alone.
+
+At ranks four, five and six, and at rank-seven budgets \(32,33\),
+each entire dimension is one search job. For each budget \(34,35\)
+and each dimension, visit the eligible degree sequences in depth-first
+order, trying the next degree in ascending order within its allowed
+range. Give the sequences passing the sum and pair bounds indices
+\(0,1,2,\ldots\) in this order. This indexing takes place before
+searching any support prefixes. For modulus \(s\) and index
+\(0\le j<s\), the shard considers precisely the index class
+\(j\bmod s\). Use
+\[
+\begin{array}{c|rrr}
+m & s\text{ for }8\times8 & s\text{ for }8\times9 &
+                   s\text{ for every other dimension}\\ \hline
+34 & 6 & 2 & 1\\
+35 & 24 & 4 & 1
+\end{array}
+\]
+All residues are run for every dimension, giving \(16\) jobs at
+budget \(34\) and \(40\) at budget \(35\). Thus every eligible
+degree sequence is assigned once, and the canonical representative
+of each orbit remains in one shard.
+
+\section{Sign assignment and rank-seven branching}\label{app:signs}
+
+For each observed cell set \(z_{ij}=1\) for a positive observation
+and \(z_{ij}=0\) for an observed zero. When two rows have a unique
+common observation column, impose \(z_{ij}\mathbin{\oplus}z_{hj}=1\).
+Apply the transposed test to column pairs as well. Each connected
+component of this graph on observed cells either has an odd cycle
+or has exactly two assignments, related by complement. Such odd
+cycles remove the support immediately. A component containing a
+single cell also supplies one free bit. In the rank-four and
+rank-five searches the graph is checked after canonicalization.
+Rank six and rank seven test the complete support before
+canonicalization, using a disjoint-set data structure that records
+parity from each vertex to its root. A requested opposite pair with
+the same root must have relative parity one. Merging distinct roots
+sets their relative parity to meet the request.
+
+For ranks four and five, enumerate every vector of component
+flips. At rank six, after the coloring pass, a Gray-code traversal
+enumerates all the flip vectors, testing merges, pivots and forest
+partitions in that order. At rank seven, budgets \(32,33\), every
+support receives a verified coloring. The budget-33 wrapper
+passes any remaining shapes to a Gray-code sign checker with the
+same merge, source-row, pivot and forest tests. That input was empty.
+At budgets \(34,35\) the following Boolean search is used on the
+uncolored supports.
+
+\subsection{The sign tests}
+
+Each sign is now a literal of its component bit. A \emph{term}
+is a conjunction of literals. If a term contains a bit and its
+negation after the sign substitutions, it can be deleted from any
+list of possible witnesses and from the list of forbidden terms.
+All pairs and cells below are considered in both orientations
+where the construction applies.
+
+\paragraph{Proportional merges.}
+For each row pair sharing at least two columns, forbid the term
+that makes both entries zero at each common column. Also forbid,
+for each common column \(j\), the term requiring positivity for
+both entries at \(j\) and zero for both entries in every other
+common column. These are exactly the sign patterns admitting
+proportional merge by the sufficient rule in
+Section~\ref{sec:finite}. Row pairs with one common column are
+already constrained by parity. Use the same list for columns.
+
+\paragraph{Unobserved pivots.}
+For every unobserved \((i,j)\) with \(|E|-d_i-b_j\le27\), require
+at least one blocking term
+\[
+ z_{hj}=1,\qquad z_{ik}=1,\qquad z_{hk}=0
+\]
+over \(h,k\) with all three cells observed. An empty term list means
+the pivot always gives a completion for that support.
+
+\paragraph{Source rows and columns.}
+Whenever \(p=8\), every target row \(i\) must fail the source-row
+construction. This requires an observed target cell \((i,j)\)
+with \(z_{ij}=1\) such that for \emph{every} \(h\ne i\) with
+\((h,j)\) unobserved, some column \(k\) with both cells observed
+satisfies \(z_{ik}=0\) and \(z_{hk}=1\). For each candidate column
+\(j\), build one list of blocking terms
+\(z_{ik}=0,\ z_{hk}=1\) for each such \(h\).
+If a source has an empty list, \(j\) cannot prove failure.
+If there are no unobserved source cells in column \(j\), the
+positive literal at the target cell suffices. A target with no
+positives admits the zero combination and therefore cannot fail
+the construction. Apply the transposed rule to each target column
+when \(q=8\).
+
+\subsection{Propagation and leaves}
+
+Under a partial assignment call a term \emph{live} if it has no
+literal contradicted by an assigned bit. The search repeats the
+following sweep until no new bit is forced.
+\begin{enumerate}
+\item Ignore contradicted merge terms. For each live forbidden
+      term, prune if all its literals hold. If just one bit of
+      that term is unset, force its literal to be false.
+\item For each pivot, drop contradicted blocking terms. If no term
+      remains, prune. Otherwise force every literal common to the
+      surviving terms.
+\item For each target row or column of an applicable source test,
+      consider each candidate \(j\) whose positive literal is
+      live. Within each source's list, drop contradicted blocking
+      terms. If any such list is empty, discard \(j\).
+      For a remaining \(j\), take the union of its positive
+      literal with the intersections of the live terms in each
+      source's list. These literals are all necessary for this
+      candidate. Discard \(j\) if their union conflicts with
+      itself or the current assignment. If no candidate remains
+      for the target, prune. Otherwise force every literal common
+      to the necessary-literal sets of the surviving \(j\)'s.
+\item Collect all forced literals. Prune if both values of any
+      bit are forced or a forced value contradicts an assigned
+      bit. Otherwise assign the forced bits and repeat if any
+      were unset.
+\end{enumerate}
+In intersecting live terms or live alternatives, the implementation
+may stop the intersection once it contains no unassigned bit.
+Further intersections could then only remove already true
+literals. If propagation is stable with bits still unset, branch
+on an unset bit in both directions. The priority score counts
+occurrences of the bit in the terms of the three tests, with
+weight four for merge and pivot terms and weight one for each
+source-test literal occurrence by term. Ties can be resolved in
+any order. A complete remaining assignment is emitted to the
+forest checker by the pass for its positive count, at least
+15 or at most 14. Every assignment follows exactly one branch at
+each split and all forcing rules are implications of the required
+tests. The pruned branches therefore cannot contain a
+counterexample, and the two leaf streams are disjoint and
+exhaust all complete survivors. Each leaf must receive a
+verified forest certificate.
+
+\section{A full terminal certificate at budget 34}\label{app:example}
+
+The single surviving complete assignment has the following pattern
+up to row and column permutation. A plus denotes an arbitrary
+positive real, a zero is observed, and a dot is unobserved.
+\[
+\begin{array}{@{}*{8}{c}@{}}
++&0&+&+&0&0&.&.\\
++&0&+&0&.&.&+&+\\
+0&.&.&.&0&+&+&+\\
+.&0&+&.&+&.&0&.\\
+.&+&.&.&+&+&.&0\\
+.&.&0&.&.&+&+&+\\
+.&+&.&.&.&+&0&.\\
+.&+&.&.&.&0&.&.
+\end{array}
+\]
+With row and column indices starting at one, the following six
+rectangles provide the certificate.
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l@{\qquad}r}
+ &\text{Rows}&\text{Columns}&\text{Positive edges}\\ \hline
+1&1,2&1,7,8&4\\
+2&1,3&3,4,7,8&4\\
+3&5,6,8&2,5,7&4\\
+4&6,7&2,6,8&4\\
+5&2,4&3,5&3\\
+6&3,5&6&2
+\end{array}
+\]
+The six listed sets of positive edges are disjoint and have union
+all \(21\) positives. Each rectangle avoids the observed zeros,
+and its positive edges form a forest.

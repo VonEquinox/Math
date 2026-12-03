@@ -1,0 +1,130 @@
+\section{The fourfold lower bound in dimension six}\label{app:fourfold}
+
+Appendix~\ref{app:constructions} gives a cover of size twelve. If
+there were a smaller cover, padding by repetition would give one
+of size eleven. Enlarge all its planes to maximal real traces.
+The Cramer enumeration described above gives \(2629\) traces in
+dimension five and \(223\,559\) in dimension six. To regenerate the
+five-dimensional catalogue, use primitive equations with
+\(1\le d\le6\), \(|c_i|\le3\), and keep those whose hit vectors
+have rank five. The six-dimensional bounds are \(1\le d\le14\)
+and \(|c_i|\le6\). Rank can be checked modulo \(17\) in both
+dimensions. Sorted coefficient vectors suffice before expanding
+permutations.
+
+\subsection{An eleven-plane cover must have a cut}
+
+For a trace with layer signature \((s,p,t)\), the census bounds
+every noncut by \(s+p+t\le24\) and \(5s+p+3t\le60\).
+The fourfold demand is \(252\) hits and \(644\) units of the
+second weight, since \(4(5\cdot7+21+3\cdot35)=644\). With
+no cuts, the total deficits from the ceilings \(11\cdot24\) and
+\(11\cdot60\) are at most \(12\) and \(16\), respectively.
+Consequently each trace must hit at least \(12\) points and
+have weight at least \(44\) in this test. The eight surviving
+orbits, with augmented numerators, are as follows.
+\begin{center}
+\begin{tabular}{@{}rcl@{}}
+\toprule
+Hits&\(d\)&Sorted numerators\\
+\midrule
+24&1&\((-1,0,0,0,1,1,1)\)\\
+24&2&\((0,0,0,1,1,1,1)\)\\
+20&1&\((-1,-1,0,1,1,1,1)\)\\
+20&3&\((0,1,1,1,1,1,1)\)\\
+15&1&\((-2,-1,1,1,1,1,1)\)\\
+15&1&\((-1,-1,-1,1,1,1,2)\)\\
+15&4&\((1,1,1,1,1,1,2)\)\\
+12&1&\((-2,-2,1,1,1,1,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row the Walsh coefficient on an even subset \(J\) is
+\(\sum_{1\le|S|\le3,\,c(S)=d}(-1)^{|J\cap S|}\). In the
+24-hit rows, the degree-six coefficients vanish and exactly one
+degree-four coefficient is nonzero, of magnitude \(24\).
+The 20-hit rows have degree-six coefficients divisible by \(20\).
+Each 15-hit row has a degree-six coefficient of magnitude
+\(15\), and the seven degree-six coefficients of the 12-hit row
+do not all equal \(-4\).
+
+Let \(e_j\) be the total surplus on the layer of size \(j\).
+A 15-hit plane forces the other ten planes to have 24 hits
+and \(\sum e_j=3\). All degree-six coefficients of the cover
+must be in \([-7,-1]\), which excludes both signs of \(15\).
+A 12-hit plane similarly forces zero surplus and all degree-six
+coefficients equal to \(-4\). Once those possibilities are
+removed, every degree-six coefficient is a multiple of \(20\)
+in \([-16,8]\), so it is zero. Summing the seven coefficients
+using \eqref{eq:fisum} gives
+\[
+ 0=-28-5e_1+3e_2-e_3.
+\]
+Thus \(e_2\ge10\). One 20-hit plane would bound the total surplus
+by eight, so all eleven planes must have 24 hits. Every
+degree-four coefficient of the cover is now a multiple of \(24\)
+in \([-16,8]\), and is therefore zero. Each four-set must have
+as many positive contributions as negative contributions.
+Since each plane supplies exactly one such contribution, the
+number of planes is even. This rules out eleven noncuts.
+
+\subsection{All five-dimensional envelopes and their extensions}
+
+Put one cut at \(x_6=1\). On \(x_6=0\) the remaining ten planes
+still give a fourfold cover. Take maximal five-dimensional
+upper envelopes of their restrictions. A five-dimensional cut
+hits 16 points and every other maximal trace at most 12.
+Since \(10\cdot12<4\cdot31\), at least one envelope is a cut.
+The graph of these cuts is simple and triangle-free. Merging the
+endpoints of a repeated cut, or identifying all labels of a
+triangle, leaves at most eight planes in dimension four, or
+at most seven planes in dimension three, respectively. The
+harmonic lower bounds in these dimensions are nine and eight.
+
+Enumerate all \(2^{15}\) six-label simple graphs, retaining the
+canonical representative of every nonempty triangle-free orbit.
+There are 37 representatives. Subtract the demand provided by
+the mandatory edges and use the \(2614\) noncut traces to fill the
+remaining slots. At any node let \(d\) be the residual demand,
+\(m\) the number of slots, and \(C=\max_H\sum_{v\in H}y_v\)
+for a nonnegative integer vector \(y\). The branch fails when
+\(d\cdot y>mC\). A candidate whose score is less than
+\(d\cdot y-(m-1)C\) cannot be used there. Otherwise choose an
+unmet vertex and branch on the first trace in a fixed order
+that hits it. In its branch remove all earlier traces hitting
+it and keep the chosen trace available for repetition. If all
+demands have been met before the slots run out, enumerate all
+remaining completions, since envelope enumeration needs each
+multiset. Integer comparisons suffice even when a linear
+program suggests \(y\). The enumeration returns 53 envelope
+multisets across eight cut graphs. Two runs using different
+price suggestions visited \(40\,281\) and \(40\,289\) nodes and
+returned the same multisets for each graph.
+
+For each multiset mark each of its six labels as the quotient
+of the contracted pair, then quotient by permutations fixing
+the mark. This gives 50 pointed envelope lists. For a list
+\((T_1,\ldots,T_{10})\), let \(B\) be the set of points the list
+covers exactly four times. Use all maximal six-dimensional
+candidates \(H_i\) in each slot satisfying
+\[
+ B\cap T_i\subseteq H_i|_{x_6=0}\subseteq T_i.
+\]
+The inclusion on the left is necessary at the points of \(B\),
+and the one on the right follows from enlargement. Restriction
+to a proper subtrace of the envelope is allowed.
+
+Choose one candidate from each group with demand four at the
+31 nonzero points below the cut and three at the 32 points
+above it. At each vertex the number of groups capable of
+hitting it must reach its remaining demand. At equality every
+capable group is restricted to candidates hitting it. The sum
+of the maximum integer price scores of the groups is an upper
+bound; apply it to the whole node and to each possible fixed
+choice. Branch over all surviving candidates in a group of
+minimum size, subtract fixed hits, and check the point demands
+at each full assignment. The largest initial group contains
+28 columns. The 50 pointed lists give \(43\,845\) nodes and no
+extension. A second enumeration without the marking quotient
+checks all \(53\cdot6=318\) marked lists, yielding
+\(1\,477\,803\) nodes and no extension. This proves \(f(6,4)=12\).

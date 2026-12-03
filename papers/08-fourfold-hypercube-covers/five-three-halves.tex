@@ -1,0 +1,168 @@
+\paragraph{Three half rows.}
+Write the higher rows \(U/2^a,V/2^b\) with \(a\ge b\ge2\)
+and masks \(A,B\). The half rows \(T_i=W_i/2\) have
+distinct masks \(L_i\) summing to zero. Put
+\[
+ M=J\prod_{i=1}^{3}(1-T_i(s)),\qquad D=M_1,\qquad
+ E=L_1^2+L_1L_2+L_2^2 .
+\]
+Then \(D\) is integral, \(\overline{4M_2}=E\) and
+\(\overline{8M_3}=L_1L_2L_3\). The joint two-factor equation
+is~\eqref{eq:six-two-high}, with three half rows in \(M\).
+It reduces modulo two to
+\[
+ AB(\bar D+A+B)+(\mathbf 1_{b=2}A+\mathbf 1_{a=2}B)E=0 .
+\]
+If exactly one height is two, this forces a linear factor
+of the irreducible \(E\). If both heights are two, it gives
+\(A=B\) and \(\bar D=0\). For \(a,b\ge3\), assume \(A\ne B\)
+and restrict to \(U=0\). Modulo four the only possible terms
+are \(V(U^{[2]}-2^a M_2)\), with \(V\) primitive there.
+Divide by two and reduce. This gives \(Q_A=0\) for \(a\ge4\)
+and \(Q_A=E|_{A=0}\) for \(a=3\).
+Both violate Lemma~\ref{lem:physical-polar}. Hence \(A=B\),
+and then \(\bar D=0\) in the full equation.
+
+On \(K\) the three lower masks vanish, since a nonzero
+mask word has weight two and loses too many rows.
+Both higher masks vanish there for the same reason.
+On \(K\) the three half-row eligibilities \(q_i=T_i\bmod2\)
+sum to zero because \(\bar D=0\) and all good bits vanish.
+At each nonzero kernel point exactly two \(q_i\) are one,
+and both higher rows must hit. Each \(q_i\) is a Boolean
+quadratic, so the indicator of the origin
+\((1+q_1)(1+q_2)\) has degree at most four.
+Write \(k=\dim K\). This gives \(k\le4\).
+
+To exclude \(k=4\), restrict the cubic to the Boolean cube
+of its sixteen \(K\)-character blocks. Every block has
+mass \(1/8\) for both higher rows. In the chart with one
+block at the reference, let \(S=\sum z_j\),
+\(S_i=\sum z_j^i\), and reuse \(M,D,W_i\) for the
+series and the half-row numerators after block aggregation.
+The higher rows are both \(S/8\). The exact cubic becomes
+\[
+ 0=64M_3-16SM_2+(S^2-16S_2)D+2SS_2-32S_3 .
+\]
+Modulo eight, canceling \(S\) gives
+\(SD+2S_2-4e_2(W_1,W_2,W_3)=0\bmod8\).
+Restrict to \(S=0\), divide by four, and reduce.
+The polarization of \(S_2/2\) is the matrix with every
+off-diagonal entry one on fourteen free coordinates, of rank
+fourteen. The other side is the second symmetric form of three
+masks summing to zero, of polarization rank at most two.
+
+If \(k=3\), the two higher rows have mass \(1/4\) on each
+of eight blocks. The corresponding equation is
+\[
+ 0=16M_3-8SM_2+(S^2-8S_2)D+2SS_2-16S_3 .
+\]
+Modulo four and after division by two, it gives
+\[
+ S^2\overline{D/2}+S(S^2+e_2(\bar W_i))+e_3(\bar W_i)=0 .
+\]
+Thus \(S\) divides the product of the three aggregated masks.
+If one is zero, the other two coincide and this equation
+forces their common value to be zero or \(S\).
+All three eligibility polarizations on \(K\) then vanish,
+since the all-block mask pairs two distinct independent cuts
+in two blocks and a cut with itself in four.
+This cannot give an injective linear map from dimension
+three to the even three-code.
+Otherwise one mask is \(S\), say \(\bar W_3\), and the
+other two restrict to the same nonzero form \(L\) on \(S=0\).
+Write \(W_3=S+2Z\). Exactly on \(S=0\) the cubic requires
+\(4M_3=2S_2D+4S_3\), even. Its residue also equals
+\(L^2(\bar J_1+\bar Z)\) there: the two ordered physical
+cross terms cancel, and \(e_3(W_i)/2\) has residue \(L^2\bar Z\).
+Thus \(Z\equiv J_1\bmod2\) on \(S=0\).
+Every nonzero cut of \(K\) takes four blocks, so it has
+\(q_3=S/2+Z=0\bmod2\).
+Now \(q_1=q_2\) would be the degree-three nonzero-point
+indicator on \(K\), impossible for a quadratic.
+This proves \(k\le2\).
+
+Return to the original physical coordinates and let \(t\)
+be the least coefficient valuation of \(V\) on the exact
+hyperplane \(U=0\), with \(t=+\infty\) for zero.
+As the top masks agree, \(t\ge1\).
+If \(a\ge4\), both heights are at least three. If \(t<b\),
+then \(VU^{[2]}\) on this hyperplane has valuation \(t+1\),
+whereas \(2^aVM_2\) has valuation at least \(t+2\).
+All other terms are multiples of \(2^{b+1}\) because
+the cubic \(M_3\) has height at most three, \(D\) is even,
+and the pure third powers carry an extra factor two.
+Hence \(t\ge b\). Write \(V=mU+2^b T\) with \(m\) a unit
+and \(T\) integral. Reducing the two-factor equation modulo
+\(2^b\), canceling the primitive \(U\) on the full physical
+space, and restricting gives
+\[
+ 2m\pi U^{[2]}\equiv(2^b+m2^a)\pi M_2\pmod{2^b}.
+\]
+The left side has valuation two. For \(a=b\ge4\) or
+\(a>b\ge5\) the right side has valuation at least three.
+For \(a>b=4\) the congruence instead gives
+\(Q_A=E|_{A=0}\). For \(a>b=3\) the right side has
+valuation one, since \(E|_{A=0}\ne0\). This excludes \(a\ge4\).
+
+If \(a=b=3\) and \(t=1\), the restricted two-factor equation
+modulo eight, after division by four and cancellation of
+\(\overline{\pi V/2}\), also identifies
+\(Q_A\) with \(E|_{A=0}\).
+If \(t=2\), division by eight and reduction gives
+\[
+ \overline{\pi V/4}\,(Q_A+E|_{A=0})=(L_1L_2L_3)|_{A=0}.
+\]
+As in the higher three-low case, dependent restrictions give
+zero on the right, and otherwise the nonzero linear factor
+on the left is one of the three masks and forces \(Q_A\)
+to be a square. If \(t\ge3\), use \(V=mU+8T\) and the
+displayed congruence modulo eight. Its left side has
+valuation two, while the right side gives zero or the leading
+form \(E|_{A=0}\) after division by four. This excludes \(a=b=3\).
+
+It remains that \(a=b=2\). If \(t=1\), reduction of the
+restricted equation after division by two gives
+\(\overline{\pi V/2}\,E|_{A=0}=(L_1L_2L_3)|_{A=0}\).
+If the restricted masks are independent this contradicts
+irreducibility of \(E\). If dependent, \(E|_{A=0}\) is
+a nonzero square and the right side zero.
+Thus \(t\ge2\), and the same reduction now forces
+\((L_1L_2L_3)|_{A=0}=0\).
+Write \(L_1=A,L_2=B',L_3=A+B'\).
+On \(A=1\), at most one of the five even rows is eligible,
+so the good words there have minimum weight three.
+Their subcode has codimension \(k+1\), forcing \(k=2\).
+
+Write \(X=U/4\), \(Y=V/4=mX+T\), and \(T_1=2X+R_0\)
+with integral \(T,R_0\). The full two-factor equation
+modulo four, divided by two, gives
+\[
+ A^2(\overline{D/2}+A)
+ +\overline{(1+m)/2}\, A E+L_1L_2L_3=0 .
+\]
+After canceling \(A\), the coefficient of \(B'^2\)
+forces \(\overline{(1+m)/2}=1\), and then \(\overline{D/2}=0\).
+Absorb the multiple of \(4X\) in \(T\) to take \(m=1\).
+On \(U=0\) the exact equation is then
+\[
+ 0=\pi(M_3-TM_2-T^{[2]}D-2T^{[3]}
+          +(U^{[2]}/4)(T-2D)-U^{[3]}) .
+\]
+After multiplying by four and reducing, the first two terms
+give \(B'^2(J_1+R_0-T)|_{A=0}\) and all other terms vanish.
+Indeed the first lower numerator restricts to \(2R_0\), and
+the other two reduce to \(B'\).
+Therefore \(T-R_0=X+Y-T_1\equiv J_1\bmod2\) on
+\(A=0\). Both higher rows hit every nonzero kernel point,
+so the \(A\)-mask lower row has \(q_1=0\) on \(K\).
+The other two lower rows are odd at all three nonzero
+kernel points. On each \(K\)-block \(B_0\), Fourier inversion
+gives \(2T_i(B_0)\equiv1\bmod2\) for these two rows, as in
+the four-half-row calculation. They therefore cannot hit
+an entire \(K\)-fiber, since then each block would have
+even primitive coefficient sum. But there is a good word
+of weight three with \(A=1\), and its only eligible even row
+is one of those two lower rows, fixed on the full fiber
+because both masks vanish on \(K\). It must hit every point
+of that fiber. This contradiction excludes three half rows.

@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{listings}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
@@ -75,18 +76,21 @@ equality \(\RRCB(S(P))=\rank_+(S(P))\) for regular polygons
 For every convex polygon with \(n\) vertices at any of the sizes below,
 its slack matrix satisfies the stated bounds. In particular, each row
 gives a counterexample for a regular \(n\)-gon.
-\[
-\begin{array}{@{}rrr@{}}
+\begin{center}
+\normalfont
+\begin{tabular}{@{}ccc@{}}
 \toprule
-n & \text{Upper bound on }\RRCB(S(P))
-  & \text{Lower bound on }\rank_+(S(P))\\
+\(n\) & Upper bound on \(\RRCB(S(P))\)
+  & Lower bound on \(\rank_+(S(P))\)\\
 \midrule
-\binom{200}{100} & 290 & 291\\
-\binom{206}{103} & 296 & 299\\
-\binom{256}{128} & 366 & 371\\
+\(\dbinom{200}{100}\) & 290 & 291\\
+\addlinespace[3pt]
+\(\dbinom{206}{103}\) & 296 & 299\\
+\addlinespace[3pt]
+\(\dbinom{256}{128}\) & 366 & 371\\
 \bottomrule
-\end{array}
-\]
+\end{tabular}
+\end{center}
 \end{theorem}
 \end{samepage}
 
@@ -188,13 +192,21 @@ multiplicity less than two by the coordinate rectangles now has
 multiplicity at least two. The total number used is at most
 \(m+(2d+2)q\).
 
-For \(m=200,206\) use \(k=m/2\), \(p=211\), \(q=9\), \(d=4\), and all
-ten projective points. An explicit model for the field is
-\(\F_9=\F_3[z]/(z^2+1)\). For \(m=256\) take \(k=128\),
-\(p=257\), \(q=11\), \(d=4\), and the ten finite points
-\(0,1,\ldots,9\). The inequalities \(211^2<9^5\) and \(257^2<11^5\)
-ensure the injections. The respective rectangle counts are 290,
-296 and 366. Empty rectangles can be discarded.
+For \(m=200,206\) take \(k=m/2\), \(p=211\), \(q=9\), and \(d=4\).
+Use \(\F_9=\F_3[z]/(z^2+1)\), a field because \(z^2+1\) has no root
+in \(\F_3\). Map a base-nine digit \(e\) to
+\(\eta_9(e)=(e\bmod 3)+\lfloor e/3\rfloor z\), and use the ten points
+\(\eta_9(0),\ldots,\eta_9(8),\infty\).
+For \(m=256\) take \(k=128\), \(p=257\), \(q=11\), and \(d=4\).
+Here \(\eta_{11}(e)=e\bmod 11\), and the points are the ten
+finite residues \(0,1,\ldots,9\) in \(\F_{11}\).
+In either case expand \(a+pb=\sum_{j=0}^4e_jq^j\) with leading
+zeros as needed and set \(f_{(a,b)}(X)=\sum_{j=0}^4\eta_q(e_j)X^j\).
+The inequalities \(211^2<9^5\) and \(257^2<11^5\) ensure the
+injections. The respective rectangle counts are \(200+90=290\),
+\(206+90=296\), and \(256+110=366\). These index formulas specify all
+row and column sets. Appendix~\ref{sec:verification} checks the finite
+arithmetic in both fields.
 
 \section{The nonnegative rank lower bounds}\label{sec:lower}
 
@@ -203,8 +215,8 @@ facet inequalities to \(y_i^\mathsf{T}x\le 1\). Write \(v_j\) for the
 vertices. The normalized slack is \(S_{ij}=1-y_i^\mathsf{T}v_j\).
 Positive row rescaling preserves both quantities in
 Theorem~\ref{thm:finite}. The polar \(P^\circ\) has vertices \(y_i\)
-and inequalities \(v_j^\mathsf{T}y\le 1\), so \(S^\mathsf{T}\)
-is its normalized slack matrix.
+and inequalities \(v_j^\mathsf{T}y\le 1\), so the transpose
+\(S^\mathsf{T}\) is its normalized slack matrix.
 
 \begin{lemma}\label{lem:dimension}
 If \(\rank_+(S(P))=r\), either \(P\) or \(P^\circ\) is an affine image
@@ -263,35 +275,24 @@ vertices. It follows from Lemma~\ref{lem:dimension} that
  \quad\Longrightarrow\quad
  n\le\max_{2\le d\le\lfloor(R+1)/2\rfloor}M(R,d).
 \end{equation}
-The exact comparisons for the three examples are
-\[
-\begin{array}{@{}rrrr@{}}
+The exact comparisons for the three examples are as follows.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
 \toprule
-n & R & \text{Maximizing }d & \text{Maximum}\\
+\(n\) & \(R\) & Maximizing \(d\) & Maximum of \(M(R,d)\)\\
 \midrule
-\binom{200}{100} & 290 & 145 & 2\binom{217}{72}\\
-\binom{206}{103} & 298 & 149 & 2\binom{223}{74}\\
-\binom{256}{128} & 370 & 185 & 2\binom{277}{92}\\
+\(\dbinom{200}{100}\) & 290 & 145 & \(2\dbinom{217}{72}\)\\
+\addlinespace[3pt]
+\(\dbinom{206}{103}\) & 298 & 149 & \(2\dbinom{223}{74}\)\\
+\addlinespace[3pt]
+\(\dbinom{256}{128}\) & 370 & 185 & \(2\dbinom{277}{92}\)\\
 \bottomrule
-\end{array}
-\]
-In each row the maximum is strictly less than \(n\). The
-following Python fragment checks both assertions using integers.
-\begin{verbatim}
-from math import comb
-
-def vertices(facets, dimension):
-    j, odd = divmod(dimension, 2)
-    if odd:
-        return 2 * comb(facets - j - 1, j)
-    return comb(facets - j, j) + comb(facets - j - 1, j - 1)
-
-for m, facets, at in [(200, 290, 145), (206, 298, 149), (256, 370, 185)]:
-    cap = max(vertices(facets, d) for d in range(2, (facets + 1)//2 + 1))
-    assert cap == vertices(facets, at)
-    assert cap < comb(m, m//2)
-\end{verbatim}
-This proves the rank lower bounds in Theorem~\ref{thm:finite}.
+\end{tabular}
+\end{center}
+The integer check in Appendix~\ref{sec:verification} evaluates the two
+binomial formulas over every allowed dimension. It verifies the stated
+maximizing dimensions and that each maximum is strictly less than \(n\).
+By \eqref{eq:necessary} the lower bounds on nonnegative rank are \(R+1\).
 
 For the asymptotic estimate, use
 \(\sum_{j\ge 0}\binom{R-j}{j}=F_{R+1}\), where \(F_1=F_2=1\)
@@ -361,28 +362,39 @@ The resulting bound is \(m+q_0+t\). Since
 \(\RRCB\), observe that the \(n\) positive row supports are
 distinct. In any rectangle cover, the list of rectangle indices
 containing a row determines its support by the union of the
-corresponding column sets. A cover with \(r\) rectangles thus has
-at most \(2^r\) distinct row supports. Hence
+corresponding column sets. The \(2^r\) subsets of rectangle indices
+therefore bound the number of distinct row supports. Thus
 \(\RRCB(S(P))\ge\lceil\log_2 n\rceil\).
 Taking \(t=2\) proves Theorem~\ref{thm:asymptotic}, since
 \(\log_\varphi(n/2)=(\log_2 n-1)/\log_2\varphi\) and
 \(\log_2\varphi<1\).
 
-\section*{Reproducibility}
+\appendix
+\section{Exact verification}\label{sec:verification}
 
-The rectangle families are given by index formulas, which apply
-without storing the slack matrix or its vertex label list. The
-proof and integer check above use the supporting materials in a
-\href{https://github.com/VonEquinox/Math/tree/85be6839926e0b1eec27618f212fba5f1f9d1f49}{pinned repository snapshot}.
-From that snapshot, running
-\texttt{python3 code/verify\_rrcb\_rank\_balance.py}
-verifies the vertex-cap comparisons for \(m=200,206\).
-The script \texttt{verify\_rrcb\_counterexample.py}
-inside
-\texttt{artifacts/regular-polygon-RRCB-counterexample.zip}
-checks the field arithmetic and the original lower bounds for the
-\(m=206,256\) examples. The displayed Python fragment checks the
-stronger \(m=256\) comparison as well.
+Save the listing below as \texttt{verify.py} and run
+\texttt{python3 verify.py}. The program uses only Python's standard
+library. It tests the prime and digit-capacity conditions and checks
+that the first two power sums distinguish all one-element subsets
+and all two-element subsets separately. Cancellation in
+Section~\ref{sec:finite} reduces every color comparison needed for a
+rectangle to one of these two checks.
+
+For \(\F_9\), the integers \(0,\ldots,8\) encode elements as
+\(\eta_9\) above. Multiplication is
+\((x+yz)(a+bz)=(xa-yb)+(xb+ya)z\) with both coefficients
+reduced modulo 3. For \(\F_{11}\), addition and multiplication are
+integer operations modulo 11. The program evaluates every nonzero
+five-coefficient polynomial on the chosen ten points in each field,
+using the last coefficient at infinity. These are all possible
+nonzero differences of polynomials of degree at most four, so the
+check bounds the number of agreements for every pair of encoded
+colors. The five counts printed for each field correspond to zero
+through four vanishing evaluations. Finally, the program checks the
+rectangle budgets and the three exact vertex-cap comparisons.
+
+\lstinputlisting[language=Python,basicstyle=\footnotesize\ttfamily,
+    columns=fullflexible,keepspaces=true,showstringspaces=false]{verify.py}
 
 \begin{thebibliography}{9}
 \raggedright

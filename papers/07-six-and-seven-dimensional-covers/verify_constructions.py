@@ -64,32 +64,45 @@ def verify(data):
     return verified
 
 
-def export_replay56(verified, target):
-    for k in (5, 6):
-        encoded = {}
-        for normal, rhs, copies in verified[k]:
-            if rhs != 1:
-                raise ValueError(f"Replay {k} expects normalization to right-hand side 1")
-            digits = [1 - a for a in normal]
-            digits.append(5 - sum(digits))
-            if not all(0 <= digit <= 5 for digit in digits):
-                raise ValueError(f"Invalid unit-weight encoding at k={k}")
-            label = "".join(map(str, digits))
-            encoded[label] = encoded.get(label, 0) + copies
-        destination = target / f"upper-{k}-{expected_size(6, k)}-weight1.json"
-        with destination.open("x", encoding="utf-8") as output:
-            output.write(json.dumps(encoded, sort_keys=True) + "\n")
+def export_unit_weight(planes, k, target):
+    encoded = {}
+    for normal, rhs, copies in planes:
+        if rhs != 1:
+            raise ValueError(f"Replay {k} expects normalization to right-hand side 1")
+        digits = [1 - a for a in normal]
+        digits.append(5 - sum(digits))
+        if not all(0 <= digit <= 5 for digit in digits):
+            raise ValueError(f"Invalid unit-weight encoding at k={k}")
+        label = "".join(map(str, digits))
+        encoded[label] = encoded.get(label, 0) + copies
+    destination = target / f"upper-{k}-{sum(encoded.values())}-weight1.json"
+    with destination.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(encoded, sort_keys=True) + "\n")
+
+
+def export_replay8(verified, target):
+    # The control expects nineteen planes and a simple cut graph.
+    noncut = next((normal, rhs, 1) for normal, rhs, _ in verified[7]
+                  if sorted([*normal, 2 - sum(normal)]) != [0] * 5 + [1, 1])
+    export_unit_weight([*verified[7], noncut], 7, target)
+    for k in (8, 10):
+        export_unit_weight(verified[k], k, target)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay56-inputs", type=Path, metavar="DIRECTORY",
                         help="export the two checked upper witnesses to an existing directory")
+    parser.add_argument("--replay8-inputs", type=Path, metavar="DIRECTORY",
+                        help="export the three positive controls for the eightfold replay")
     args = parser.parse_args()
     path = Path(__file__).with_name("constructions.json")
     verified = verify(json.loads(path.read_text(encoding="utf-8")))
     if args.replay56_inputs is not None:
-        export_replay56(verified, args.replay56_inputs)
+        for k in (5, 6):
+            export_unit_weight(verified[k], k, args.replay56_inputs)
+    if args.replay8_inputs is not None:
+        export_replay8(verified, args.replay8_inputs)
     print("PASS: all 51 six-dimensional upper bounds and the 20-plane seven-dimensional cover")
     print("PASS: the six-dimensional 49-plane block hits every nonzero vertex exactly 20 times")
 

@@ -1,0 +1,208 @@
+\paragraph{Two higher denominators.}
+Write \(X=U/2^a,Y=V/2^b\) for the two higher rows,
+with \(a\ge b\ge2\), and include the four half rows \(W_i/2\)
+in the product whose degree-\(j\) part is \(M_j\). Expansion gives
+\begin{align}
+UV M_1+U^{[2]}V+UV^{[2]}={}&
+ (2^bU+2^aV)M_2+(2^bU^{[2]}+2^aV^{[2]})M_1\notag\\
+ &+2(2^bU^{[3]}+2^aV^{[3]})-2^{a+b}M_3 . \label{eq:six-two-high}
+\end{align}
+The four lower masks sum to zero, since otherwise \(UV M_1\)
+would have valuation \(-1\), below all other terms. Put
+\(l=\bar W_1+\bar W_2\), \(m=\bar W_2+\bar W_3\). Then
+\[
+ F_2=\overline{4M_2}=l^2+lm+m^2,\qquad
+ F_3=\overline{8M_3}=lm(l+m).
+\]
+Let \(\pi\) be restriction to \(U=0\), eliminating a physical
+odd pivot. If the high masks differ and \(a\ge3\), dividing
+\eqref{eq:six-two-high} by two on this hyperplane gives
+\[
+ (\bar V|_{\bar U=0})Q_{\bar U}
+ =\mathbf 1_{a=3}(\bar V|_{\bar U=0}) F_2|_{\bar U=0}.
+\]
+Canceling the nonzero linear factor violates
+Lemma~\ref{lem:physical-polar}. If \(a=b=2\) and the high
+masks differ, the full equation modulo two requires each
+high mask to divide \(F_2\). The latter is irreducible when
+\(l,m\) are independent, and a square otherwise. Hence \(F_2=0\).
+Write the lower numerators as \(Z+2P_i\), with \(\bar Z=A\)
+the common low mask. Then \(2M_2\) and \(4M_3\) are integral and
+\(\overline{2M_2}=A(A+\sum_i\bar P_i)\).
+The restricted equation divided by two now identifies
+\(Q_{\bar U}\) with a quadratic in at most two linear forms.
+Thus both high masks equal \(H=\bar U\) at all heights.
+
+Suppose \(a\ge3\). The restriction of the unscaled equation is
+\[
+ (\pi X^{[2]})(\pi Y-\pi M_1)
+ =\pi Y\,\pi M_2+(\pi Y^{[2]})(\pi M_1)
+    +2\pi X^{[3]}+2\pi Y^{[3]}-\pi M_3 .
+\]
+If \(\pi Y\) had positive height \(u\) and leading form \(w\),
+the left side would have height \(a-1+u\). The right side
+has height at most \(\max(u+2,b-1,a-1,3)\).
+Thus \(a=3\), and the equation at height \(2+u\) would read
+\[
+ w(Q_H+F_2|_{H=0})=\mathbf 1_{u=1}F_3|_{H=0}.
+\]
+If the right side vanishes, this puts \(Q_H\) in
+the two displayed low forms. Otherwise \(w\) divides
+the product of their three linear factors and gives the
+same conclusion. Therefore \(\pi Y\) is integral and we can
+write \(Y=cX+D\), with \(D\) integral and
+\(c=2^{a-b}\alpha\) for a unit \(\alpha\).
+
+Put \(E_0=M_3-DM_2-D^{[2]}M_1-2D^{[3]}\).
+The unscaled equation after this substitution is
+\begin{align}
+0={}&cX^2M_1+2cXX^{[2]}
+ +X[DM_1+D^{[2]}-(1+c)M_2]\notag\\
+ &+X^{[2]}[D-(1+c)M_1]-2(1+c)X^{[3]}+E_0 .
+ \label{eq:six-affine-high}
+\end{align}
+For \(a>b,\ a\ge5\), restricting to \(U=0\) and comparing
+height \(a-1\) yields \(Q_H L=C_H\) for some linear \(L\),
+where \(C_H=\bigl.\sum_{j\in\operatorname{supp}H} z_j^3\bigr|_{H=0}\).
+Indeed \(1+c\) is odd and \(E_0\) has height at most three.
+The polynomial \(C_H\) vanishes at every Boolean input,
+but is nonzero as a polynomial: retain the pivot and two
+other odd coordinates to obtain \(xy(x+y)\).
+If \(L\ne0\), then \(Q_H\) is constant zero on \(L=1\).
+A homogeneous quadratic constant \(\delta\) on such an
+affine hyperplane has the form \(r^2+Lr+\delta L^2\).
+To see this, take \(L\) as a coordinate and use that a
+homogeneous quadratic with prescribed linear Boolean values
+is the square of that linear function. Lemma~\ref{lem:physical-polar}
+again gives a contradiction.
+
+For \(b\ge3\), multiply~\eqref{eq:six-affine-high} by \(2^{a+b}\)
+and reduce modulo eight. Only the first two terms and the
+part \(-2^b(1+c)UM_2\) of the third can remain. Cancel the
+primitive factor \(U\) and restrict to get
+\[
+ 2\alpha\pi U^{[2]} \equiv 2^b(1+c)\pi M_2\pmod8 .
+\]
+The left side has valuation two and its residue after division
+by four is \(Q_H\). The right side vanishes if \(b\ge5\).
+For \(b=4\) or \(b=3,c\) odd, after division it uses at most
+the two low forms in \(F_2|_{H=0}\).
+If \(b=3,c\) even, the comparison modulo four first forces
+\(F_2|_{H=0}=0\). The four projected low
+numerators then have one common mask \(A'\), possibly zero.
+Write them \(Z'+2P'_i\). The ordinary pair term is the only
+nonintegral term in \(\pi M_2\), and
+\[
+ \overline{2\pi M_2}=A'(A'+\textstyle\sum_i\bar P'_i).
+\]
+The sum of the physical square substitutions of the four
+low numerators is even, which is why it makes no contribution.
+After division by four this would again make \(Q_H\) a
+quadratic in at most two forms. This excludes all \(b\ge3\).
+
+At \(a>b=2\), the full equation modulo two gives
+\(H\bar M_1=F_2\). Hence the low masks are all equal or
+pair in two forms differing by \(H\). In particular \(M_3\)
+has height at most two and the same holds for \(E_0\).
+For \(a=4\) this restores \(Q_H L=C_H\) by comparison
+on \(U=0\). For \(a=3\), scale~\eqref{eq:six-affine-high}
+by \(2^{a+2}\) and reduce modulo eight. Replace \(4U^{[2]}\)
+by \(4U^2\) in the term with integral coefficient
+\(D-(1+c)M_1\), cancel \(U\), and restrict to obtain
+\[
+ 2\alpha\pi U^{[2]}+4\pi(DM_1+D^{[2]})
+ \equiv 4(1+c)\pi M_2\pmod8 .
+\]
+Thus \(\pi M_2\) is integral. The four projected low masks
+agree, and the preceding calculation gives
+\(A'(A'+\sum_i\bar P'_i)=0\). Consequently
+\(\overline{4\pi M_3}=A'^2\sum_i\bar P'_i=A'^3\),
+since the twelve ordered cross terms from a first power and
+a second power have the same residue \(A'^3\). Comparison
+on \(U=0\) at height two now yields \(Q_H L=C_H+A'^3\).
+If \(A'=0\) this was already excluded. Otherwise, on Boolean
+inputs \(\ker L\subseteq\ker A'\), so \(L=A'\), and \(Q_H\)
+is constant one on \(L=1\). The same quadratic argument
+excludes this.
+
+At \(a=b=2\), the full identity modulo two gives \(\bar M_1=0\).
+Put \(T=M_1/2\) and \(R=\overline{(U+V)/2}\).
+Substituting \(V=2S-U\), \(S=(U+V)/2\), into
+\eqref{eq:six-two-high} and reducing after division by two gives
+\begin{equation}\label{eq:six-terminal}
+ H^2(\bar T+H+R)+HR^2+F_3+RF_2=0 .
+\end{equation}
+Modulo \(H\), the equation excludes independent restrictions
+of \(l,m\), since the irreducible \(F_2\) cannot divide \(F_3\).
+If only one independent form remains, it makes \(R|_{H=0}=0\).
+If both vanish, \(F_3=0\) and \(H^2\mid F_2\), so the
+full equation still gives \(H\mid R^2\). Thus \(R=0\) or \(H\),
+and \(Y=cX+D\) with \(D\) integral and \(c=-1\) or \(1\).
+For \(c=-1\), equation~\eqref{eq:six-terminal} reduces to
+\(H^2(\bar T+H)=F_3\), requiring \(F_3=0\) and \(\bar T=H\).
+Pair the equal low masks. For \(c=1\), either all low masks agree
+and \(\bar T=H\), or \(H\) equals one of \(l,m,l+m\).
+Indeed, independent \(l,m\) give \(H\mid F_3\) and in rank one
+\(H\mid F_2\) by~\eqref{eq:six-terminal}. In either nonconstant
+case the low masks can be ordered \(A,A+H,B,B+H\), and
+\(F_3+HF_2=H^3\) and \(\bar T=0\).
+
+For the three endpoint calculations write
+\(D^\pm=(U^2\pm U^{[2]})/2\). Their restrictions reduce
+to \(Q_H\), since \(U=0\) exactly. Use the paired expansion
+\[
+ 0=P_F+
+ \sum_i\bigl\{(F_iX_i-X_i^2)E_i-2X_iX_i^{[2]}
+                 +F_iX_i^{[2]}+F_i^{[2]}X_i\bigr\},
+\]
+where \(F_i\) is the sum of pair \(i\), \(X_i\) is its first
+row, \(E_i=J_1-\sum_{j\ne i}F_j\), and
+\(P_F=[J\prod_i(1-F_i(s))]_3\).
+For \(c=-1\) the three sums \(F_i\) are integral and
+\(E_1=M_1\equiv2U\bmod4\). Scaling by sixteen, dividing by
+four and reducing modulo two gives, for some linear \(Z\),
+\[
+ H\bar D^+=H^2Z+H\bar F_1^2+A^2\bar E_2+B^2\bar E_3 .
+\]
+Here the high pair produces \(H\bar D^+\) through
+\((2U^3+2UU^{[2]})/4\), and the low pairs give the two
+squared-mask terms. For \(c=1\) and four identical low masks,
+use~\eqref{eq:six-affine-high} at \(a=b=2\), with
+\(\overline{2M_2}=A^2+AP\) and
+\(\overline{4M_3}=A^2P\), where \(P=\sum_i\bar P_i\).
+Scaling by sixteen and comparing after division by four gives
+\[
+ H\bar D^+=H^2Z+H\bar D^2+H(A^2+AP)+A^2P .
+\]
+On \(H=0\), \(A^2P=0\). Either \(H\mid A\), or \(H\mid P\),
+so \(AP\) vanishes there and \((A^2P)/H\) restricts to a square.
+
+Finally, for \(c=1\) and the low masks \(A,A+H,B,B+H\),
+pair the rows as displayed. Then \(F_i=U/2+d_i\) with
+\(d_i\) integral, \(d_1=D\), and \(E_1=M_1\equiv0\bmod4\).
+In this case \(16P_F\equiv-2U^3+4U^2(J_1-\sum_i d_i)\bmod8\).
+The constant cubic comes from \(-16F_1F_2F_3\).
+The six physical cross terms cancel modulo eight.
+The high pair now supplies \(2UU^{[2]}\) alongside
+\(-2U^3\), producing \(D^-\). The two low pair contributions
+after division by four are
+\((A_i^2+HA_i)\bar E_i+HA_i^2+H^2A_i\)
+for \(A_2=A,A_3=B\). Thus
+\[
+ H\bar D^-=H^2Z+HS^2+\sum_{i=2,3}(A_i^2+HA_i)\bar E_i
+\]
+for linear \(Z,S\).
+
+In the first and third endpoint identities the sum
+\(\sum_{i=2,3}A_i^2\bar E_i\) is divisible by \(H\). On \(H=0\),
+choose a basis of the span of the restricted \(A_i\) and
+lift it to the full space. The independent squares of the
+basis forms admit no relation with linear coefficients, so
+each coefficient of a basis square is divisible by \(H\).
+Changing a lift in a square changes it by a multiple of
+\(H^2\). Consequently division by \(H\) gives a square on
+the hyperplane. The same coefficients, used with the
+unsquared basis, show that \(\sum_i A_i\bar E_i\) vanishes
+on \(H=0\). Thus in each of the three identities the quotient
+by \(H\) restricts to a square, which would make \(Q_H\) a
+square. Its nonzero polarization excludes the endpoint.

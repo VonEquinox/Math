@@ -1,0 +1,17 @@
+{
+  "archive_revision": "85be6839926e0b1eec27618f212fba5f1f9d1f49",
+  "inputs": {
+    "frozen_atlas83.tsv": {
+      "archive_path": "astra_max_plane/verification_logs/frozen_atlas83.tsv",
+      "sha256": "ca5b1a20a7c76364182a998e2de2a64bc4df299a554f4f25357039d4b9038c36"
+    },
+    "seven19_registry83_frozen0.tsv": {
+      "archive_path": "astra_max_plane/verification_logs/seven19_registry83_frozen0.tsv",
+      "sha256": "7a478c98dd47b9f22fa20b2f865f4cf32e4632750655204664ff216568d7323a"
+    },
+    "seven19_proof_dag.json": {
+      "archive_path": "astra_max_plane/verification_logs/seven19_proof_dag.json",
+      "sha256": "cdcf21e69b841695bf9f1e02281085e183cf4e28de5cd5bae0f69a5ef145b46a"
+    }
+  }
+}

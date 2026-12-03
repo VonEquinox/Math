@@ -11,8 +11,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\archivebase}{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/nmf_completion}
-\newcommand{\archive}[2]{\href{\archivebase/#1}{#2}}
 
 \title{Universal observation thresholds for nonnegative matrix completion}
 \author{}
@@ -332,8 +330,8 @@ and \(O_\varepsilon(r^{1+\varepsilon})\) specified ones.
 \end{corollary}
 
 \begin{proof}
-In the preceding proof fix \(\alpha=1/2\), fix
-\(0<\delta<1-\alpha\), and put
+In the preceding proof take \(\alpha=1/2\) and choose
+\(\delta\) in \((0,1-\alpha)\). Put
 \(\rho=\min(\varepsilon,1/2)\).
 Use \(\pi=n^{-1+\rho}\) and choose \(c\) large enough that
 \(A\alpha/[c(1-\delta)^2]<\rho\). Choose
@@ -456,43 +454,12 @@ leaves \(5\times5\) and \(5\times6\). The latter would require
 row degrees \(4,4,2,2,2\), attaining equality in the first pair
 count with no pair counted twice. The two four-element
 neighborhoods share at least two of the six columns, a contradiction.
-For \(r=5\) at budget 20 the dimensions are \(6\times6\),
-\(6\times7\), \(6\times8\), \(7\times7\). There are eight possible
-dimensions for \((r,m)=(6,27)\), and four, seven, ten, and
-fourteen for \((r,m)=(7,32),(7,33),(7,34),(7,35)\), respectively.
-
-The enumeration represents each observation support by its Boolean
-row masks. At rank four it directly tries all sorted multisets of
-five masks. In the larger cases it enumerates nonincreasing sequences
-of row degrees, then builds the masks row by row. Columns identical
-on the current
-prefix are interchangeable, so the next row need only choose an
-initial segment of each class of identical prefixes. The generator
-keeps rows with pairwise intersecting neighborhoods and discards
-prefixes for which the remaining row degrees and column slots
-cannot meet the degree or pair requirements. At full depth it
-chooses canonical representatives under row and column relabeling.
-For ranks six and seven, a support is discarded as soon as the
-opposite-status constraints in item~4 are inconsistent. For ranks
-four and five the same test is applied to the canonical supports.
-These constraints are edges of a graph on observations. They
-are consistent exactly when that graph is bipartite, in which
-case a choice of one flip per component generates all admissible
-sign patterns.
-
-The rank-seven streaming generator uses the lexicographically
-greatest row-major word among the degree-ordered row relabelings
-and all column relabelings. Prefix tests discard a word only if a
-permutation with a strictly greater prefix has been exhibited.
-At a complete word the comparison explores all equal-degree row
-choices that can match the prefix, with columns ordered inside
-the indistinguishable classes. This criterion compares actual
-row and column permutations, and therefore one representative
-per orbit is sufficient. Archive shards partition row-degree
-sequence indices so that the terminal enumeration visits all
-assigned sequences. The \archive{proofs/01-q4-small.md}{archived
-finite proofs} document the rank-specific generators, tests and
-sharding rules.
+The admissible dimensions, support generators, canonical forms and
+shard boundaries are specified in Appendix~\ref{app:supports}. The
+opposite-status constraints in item~4 form a graph on the observations
+and are consistent exactly when this graph is bipartite. A choice
+of one flip per connected component then parametrizes all admissible
+sign assignments, as detailed in Appendix~\ref{app:signs}.
 
 \subsection{Certificates for arbitrary observed values}
 
@@ -513,6 +480,15 @@ components have disjoint vertices, so the implementations combine
 into a single outer product for the color. This realizes its
 assigned observations, including any zeros.
 
+The search chooses an uncolored vertex with many forbidden colors
+and uncolored neighbors. It tries each available used color and,
+if capacity remains, one unused color. Unused color names are
+interchangeable, so this is an exhaustive search for the stated
+coloring. The verifier rebuilds each color's rectangle from its
+endpoints, checks the induced observation set against the color,
+and checks that every observed edge has an endpoint of degree one
+in that rectangle.
+
 The second type uses only the positive/zero status of observations.
 It consists of at most \(r\) rectangles, each avoiding observed
 zeros, such that each observed positive entry belongs to exactly
@@ -526,6 +502,21 @@ one outer product. Set unused coordinates to zero. The sum realizes
 every observed positive entry once and leaves all observed zeros at
 zero. This construction holds for arbitrary positive real values
 having the specified sign pattern.
+
+The forest search tries all nonempty row sets and all nonempty
+subsets of the columns with no observed zero in those rows. It
+retains rectangles whose observed positive edges form a nonempty
+forest, keeping one representative for each distinct edge set.
+With \(L\) the remaining positive edges, take the first edge of
+\(L\) in the indexing order and try each retained edge set that
+contains it and is contained in \(L\). Recur after subtracting
+that set and decreasing the remaining rectangle budget by one.
+The search accepts when \(L\) is empty and fails when a nonempty
+\(L\) meets a zero budget or every choice fails. Any exact partition
+must choose one of these sets for the first remaining edge. Thus
+induction on the budget proves completeness of this search. A
+separate check rebuilds the selected observation sets and verifies
+their zero exclusions, acyclicity and disjoint union.
 
 The symbol-dependent part of the search also uses the following
 reductions.
@@ -558,25 +549,21 @@ reductions.
       source entries to zero. In each positive target column,
       use one eligible unobserved entry to absorb the remaining
       required value divided by the common coefficient. All
-      constraints are then met by using the other \(r\) rows as
-      the \(r\) generator rows. An all-zero target can use the
-      zero combination. The construction also applies with
-      rows and columns interchanged.
+      constraints are then met by using the other rows as the
+      \(r\) generators. A target with no positive observation
+      can use the zero combination. The construction also
+      applies with rows and columns interchanged.
 \end{enumerate}
 
-The finite checks try the support colorings first when available.
-They enumerate the sign assignments that escape the applicable
-reductions. For ranks six and seven the pivot and merge predicates
-depend only on signs and degrees. The rank-seven Boolean propagation
-also enforces failure of the source-row construction in every
-applicable row and column. The signs of all cells are fixed by
-the component flips described above. In a branch of the
-propagation, one keeps a reduction-blocking assignment only if
-it can still satisfy the necessary constraints. Each unresolved
-variable has both choices explored. A complete surviving assignment
-is handled by a forest certificate. The checker rebuilds each
-rectangle, checks its observed positive edges and zero exclusions,
-and tests its forest property and the exact partition of positives.
+The finite checks use support coloring at ranks six and seven.
+The rank-four search checks forest partitions for all admissible
+signs, and the rank-five search first tests proportional merges.
+At rank six the symbol-dependent tests are proportional merges and
+unobserved pivots with at most \(20\) residual observations. At
+rank seven the corresponding pivot budget is \(27\). For \(34\) and
+\(35\) observations the Boolean search imposes failure of these
+constructions and of the source-row construction. Appendix~\ref{app:signs}
+gives the precise tests for every branch and terminal assignment.
 
 \subsection{Results of the finite checks}
 
@@ -615,55 +602,51 @@ Rank & Observation budget & Support orbits & Terminal forest cases\\
 
 At rank seven, the budgets through 33 are covered entirely by
 support colorings. At budget 34 the coloring stage leaves 13,892
-orbits, and the sign constraints leave one terminal assignment.
-At budget 35 the corresponding figures are 1,099,467 and 23,651.
-The main budget-35 replay treats 21,881 assignments with at least
-15 positives. The companion replay enumerates and checks all 1,770
-remaining assignments with at most 14 positives. These two
-computations together supply the rank-seven lower bound.
+orbits, and the sign constraints leave one terminal assignment,
+whose certificate appears in Appendix~\ref{app:example}. At
+budget 35 the coloring stage leaves 1,099,467 orbits, and the
+sign constraints leave 23,651 terminal assignments. They are
+partitioned by their positive counts into 21,881 assignments with
+at least 15 positives and 1,770 with at most 14. Both groups are
+checked for forest certificates. This completes the rank-seven
+lower bound.
 Each lower bound pairs with~\eqref{eq:tri} to give the stated
 exact value, completing Theorem~\ref{thm:small}.
 
-\section{Verification and open thresholds}\label{sec:replay}
+\section{Verification}\label{sec:replay}
 
-The source code, existing logs, mathematical reductions, and
-replay instructions are in the \archive{REPRODUCE.md}{companion archive}
-at commit \texttt{85be6839926e0b1eec27618f212fba5f1f9d1f49}.
-Its restore script verifies the file hashes and reconstructs the
-source layout. The rank-four through rank-seven runs rebuild their
-shape lists from the stated enumeration rules. They use Python 3.10
-or newer and a C++17 compiler named \texttt{g++} on the search path.
-The large rank-seven runs consume substantially more time and
-scratch space than the smaller ranks.
-
-From the root of the pinned checkout, run the following in a fresh
-working directory.
+The supplementary \texttt{verification} directory contains the executable
+generators and checkers described below. They rebuild the finite case
+lists and search for certificates from source. The inputs are the
+rank and observation budgets in Table~\ref{tab:finite}, with the
+dimensions and shard indices derived in Appendix~\ref{app:supports}.
+To reproduce the runs, enter the \texttt{verification} directory and use
+Python 3.10 or newer and GCC or Clang with C++17, the GNU population
+count intrinsics and \texttt{\_\_uint128\_t}. Set \texttt{CXX} to select
+the compiler if needed. The budget-35 run uses the most computation
+and scratch space.
 \begin{verbatim}
-python3 research/open-problems-2026-11/nmf_completion/restore.py \
-    --out /tmp/nmf-q4-replay
-cd /tmp/nmf-q4-replay
-python3 verify_threshold4.py
-python3 verify_threshold5.py
-python3 verify_threshold6.py
-python3 verify_rank7_lower.py
-python3 verify_rank7_33.py
-python3 run_rank7verified.py 34 --workers 2 --out /tmp/rank7-m34
-python3 run_rank7verified.py 35 --workers 2 --out /tmp/rank7-m35
-python3 verify_rank7_small.py /tmp/rank7-m35 /tmp/rank7-low --workers 2
+unset PYTHONOPTIMIZE
+run_tmp=$(mktemp -d)
+python3 -B verify_threshold4.py
+python3 -B verify_threshold5.py
+python3 -B verify_threshold6.py
+python3 -B verify_rank7_lower.py
+python3 -B verify_rank7_33.py
+python3 -B run_rank7verified.py 34 --workers 2 --out "$run_tmp/m34"
+python3 -B run_rank7verified.py 35 --workers 2 --out "$run_tmp/m35"
+python3 -B verify_rank7_small.py "$run_tmp/m35" "$run_tmp/low" --workers 2
 \end{verbatim}
-At budget 35 the first run reports 23,651 complete sign assignments,
-of which 21,881 reach its final forest checker. The companion run
-reports \texttt{[23651, 1770, 1770, 0]} for the complete,
-low-positive, certified and unresolved counts. The archive reports
-additional independently implemented checks of samples of support
-canonicalization and Boolean branches. The exhaustive generators
-and terminal certificate checks are the computational inputs to the
-finite theorem.
+The low-positive pass uses the uncolored support streams generated by
+the budget-35 command. It checks the expected shard set, repeats the
+same Boolean search and verifies for each shard that the high- and
+low-positive counts add to the complete count. Its final counts are
+\texttt{[23651, 1770, 1770, 0]} for complete, low-positive, certified
+and unresolved assignments. The included README describes the
+plain-text stage interfaces.
 
-The archive also records the bounds \(42\le K(8)\le44\) and
-\(48\le K(9)\le54\). The two exact values, the first \(r\)
-of strict inequality in~\eqref{eq:tri}, and the existence and value
-of a limit for \(K(r)\ln r/r^2\) are left open here.
+\appendix
+\input{enumeration}
 
 \begin{thebibliography}{9}
 \bibitem{ABLP}

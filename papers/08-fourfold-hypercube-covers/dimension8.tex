@@ -1,0 +1,292 @@
+\section{Dimension eight}\label{sec:eight}
+
+Suppose thirteen maximal planes form a four-cover of
+the eight-cube. There is no cut by the result in
+Section~\ref{sec:seven}. The general parity screens of
+Section~\ref{sec:jet} exclude \(b=1,3\), and
+Theorem~\ref{thm:four-even} excludes \(b=4\). The remaining
+branches use the complete census of maximal eight-dimensional
+traces.
+
+\subsection{The eight-dimensional census}\label{subsec:eight-census}
+
+The bound for each primitive numerator, including the augmented
+one, is \(D_7=32\) by Section~\ref{sec:census}. A common divisor
+of the nine numerators must divide \(d\) at any Boolean hit.
+Hence the numerators have greatest common divisor one.
+If a numerator is zero, delete its label. The trace has full
+rank exactly when the seven-dimensional trace of the remaining
+labels has full rank. In a chart omitting a different label,
+the zero-coefficient coordinate is free, which proves this
+equivalence. Reinsert zero into each of the 5,235 orbits
+of Section~\ref{sec:seven} for this part of the census.
+
+For the nonzero case, sort the magnitudes
+\(1\le w_1\le\cdots\le w_9\le32\). Individual changes of sign
+of the coefficients induce coordinate sign changes of the
+vectors orthogonal to the augmented normal. Therefore the rank
+of the full set of orthogonal sign vectors depends only on
+the magnitudes. Consider those vectors for the positive
+magnitudes with final sign \(-1\), since negating a whole
+sign vector preserves its span. Their first eight sign entries
+are \(\mathbf1-2v\) for all Boolean vectors \(v\) with
+\[
+ \sum_{i=1}^8 w_i v_i=t,\qquad
+ t=\frac{\sum_{i=1}^8 w_i-w_9}{2}.
+\]
+There is at most one such vector if \(t\le0\), and none
+if \(t\) is not an integer. For \(t>0\) the map
+\(v\mapsto (\sum_{i=1}^8 w_i v_i)\mathbf1/t-2v\)
+is invertible, with eigenvalues \(-2\) and \(w_9/t\).
+Thus rank eight for the sign vectors is equivalent to rank
+eight for the Boolean \(v\)'s. For a signed normal whose
+coefficient sum is nonzero, the sign-vector test detects
+maximality. Indeed the linear map that subtracts each sign
+from the reference sign projects onto the ordinary Boolean
+trace up to scaling and an overall choice of sign. Its
+kernel is the all-ones line, which intersects the normal's
+orthogonal complement only at zero.
+
+The magnitude enumeration tests all half-sum rows and their rank
+modulo \(127>D_8=76\). This rank-eight test is exact, since a
+nonzero Boolean minor of order eight has absolute value at most
+76. There are 3,287 primitive nonzero magnitude patterns of
+full rank. For each block of equal magnitudes, select its number
+of negative signs, keeping the signed patterns of positive
+sum \(2d\). Compute the four layer counts by exact subset sums
+and the number of labeled traces by the multinomial orbit size.
+After removing the cut there are 428,449 orbits, representing
+\(82{,}974{,}313{,}665\) labeled traces. An independent enumeration
+uses a different subset-sum method and tests the rank modulo
+257. The command
+\path{verification/dimension8/replay_eight_census.py} regenerates
+and compares each orbit, including its denominator and layer
+counts. See \path{verification/dimension8/CENSUS.md} for details.
+
+\subsection{All odd denominators}\label{subsec:eight-odd}
+
+The eligibility code is \([13,8,\ge4]\). The parity-check
+columns in \(\FF_2^5\) form a set of distinct nonzero points
+with no three summing to zero. By Section~\ref{sec:seven}, they
+lie in an affine four-space, from which three points are missing.
+The affine group is transitive on sets of three distinct points,
+so there is one code model. It has 55 weight-four words. Fix
+eight binary parameters \(y\) for the codewords and write
+\(\lambda_r\) for the thirteen coordinate forms. For each \(r\)
+let \(H_r\) consist of the weight-four parameters with
+\(\lambda_r(y)=1\). Each such point must hit row \(r\).
+The nine physical characters form an affine basis \(S\) of
+the parameter dual, up to common translation. No pair of
+characters in \(S\) has difference \(\lambda_r\), as explained
+in Section~\ref{sec:reductions}.
+
+The only odd-denominator types above area 70 in the census
+are the area-96 type \((-1,1,1,1)\) and the two area-80 types
+\((-1,-1,1,1,1,1)\) and \((1,1,1,1,1,1)/3\), with unused
+labels having coefficient zero. The odd supports are the four
+or six displayed labels, and their sum as binary forms must
+equal \(\lambda_r\). In each case there are fixed signs
+on the support such that the sum of the signed characters
+balances on \(H_r\). For a putative four-label support,
+translate it to \(\{0,a,b,c\}\). Enumerate \(a,b\) and set
+\(c=\lambda_r+a+b\). Test independence and the forbidden pair
+differences. Fix the sign of the \(0\)-character to be positive
+and test the eight sign assignments on the other three.
+Every row gives zero such supports. Thus all planes of
+area greater than 70 have area 80, and at least eleven are
+needed because \(4\cdot255=1020\) and
+\(80h+70(13-h)=910+10h\).
+
+Generate all possible six-label supports by translating
+and sorting them as \(\{0,a,b,c,d,e\}\). Given signs on the
+labels, the number of negative signed-character values on
+the first triple plus that on the second must be three
+at each \(y\in H_r\). Enumerate the signed triples, with
+the sign at \(0\) fixed to be positive. Match the two triples
+by the complementary lists of these counts and by
+the condition \(a+b+c+d+e=\lambda_r\). Retain independent
+supports with no forbidden pair difference, and for each
+retain only the canonical translation choosing a label
+as zero. The generator gives 4,332 translated supports
+for one row and 2,878 for each of the other twelve.
+The stabilizer of the three omitted code positions induces
+parameter actions on the supports and permutes the rows.
+Quotienting the 38,868 row-marked supports by this group
+leaves 130 seed representatives.
+
+For each seed, extend its five independent nonzero characters
+by three further characters independent modulo their span.
+Enumerate the added characters in increasing order and apply
+the forbidden pair-difference test. A row can have area 80
+only if its form is the sum of a six-label subset of the full basis.
+Each form has a unique even-subset representation in an
+affine basis, so count six-subsets by testing the complements
+of all three-subsets. Of the 43,848,808 rooted completions,
+40,435 allow at least eleven six-label supports. For each
+such completion and row, test the character matrix
+\(\bigl((-1)^{\phi(y)}\bigr)_{y\in H_r,\phi\in S}\).
+A nonzero real normal is necessary, so any nonzero
+order-nine minor excludes the completion. The replay
+\path{verification/dimension8/odd/replay.sh} generates the
+seeds and completions and finds such a minor for every
+completion over both \(\FF_3\) and \(\FF_{1009}\).
+
+\subsection{Two even denominators}\label{subsec:eight-two}
+
+For \(b=2\), the same parity-check construction as in
+Section~\ref{sec:seven-two} now gives a \([11,8,\ge2]\) binary
+code. The eleven column multiplicities, two even forms linked
+by~\eqref{eq:pair}, and the same orbit reductions give 120
+models. Write \(V=\FF_2^8\) for the parameter space and \(H_r\)
+for the tight parameter sets. The eight ordinary physical
+coordinate forms, after putting the reference label at zero,
+give a linear isomorphism \(\Phi\colon V\to\FF_2^8\).
+Pull back coordinatewise multiplication from the target to a
+bilinear operation \(u*v\) on \(V\), so \(u*u=u\).
+For the standard basis \(e_i\) of \(V\), put
+\(P_{ij}=e_i*e_j\) for \(i<j\). There are 224 unknown
+binary coordinates in these vectors.
+
+For each odd plane multiply its integral equation by an odd
+unit modulo four so that \(d_r\equiv1\pmod 4\), and for
+each even plane write \(d_r\equiv2\delta_r\pmod4\).
+An ordinary coordinate form \(\phi\) has the binary lift
+\[
+ \phi(y)\equiv \sum_i\phi_i y_i-
+   2\sum_{i<j}\phi_i\phi_jy_i y_j\pmod4.
+\]
+Since the odd numerator support sums to \(\lambda_r\), a
+necessary equation at each \(y\in H_r\) is
+\begin{equation}\label{eq:mod4}
+ u_r\cdot y+\sum_{i<j}\lambda_r(P_{ij})y_i y_j
+ =\frac{d_r-\sum_i\lambda_{ri}y_i}{2}\pmod2,
+\end{equation}
+for some row-specific linear form \(u_r\). The numerator on
+the right is even by eligibility. All \(r\) share
+the same \(P_{ij}\). This is a binary linear system after
+ordinary integer division on the right.
+
+For an even row with odd-support form \(L\), restrict the
+alternating form \(B_L(u,v)=L(u*v)\) to \(\ker L\).
+Its 21 entries in a basis are affine-linear functions of
+the unknowns in~\eqref{eq:mod4}. In the physical chart
+omitting a label in its support of size \(s\), the active
+part is the ordinary dot product on the even-parity subspace
+of \(s-1\) bits. Since \(s-1\) is odd, this form is
+nondegenerate there, with rank \(s-2\). The other
+physical coordinate directions are its radical.
+After eliminating the row-specific forms and requiring
+positive rank for both even rows, the only possible bit pair
+in every model is \(\delta_1=\delta_2=1\).
+Sorting the ranks within each pair gives
+\((4,4),(4,6),(6,6)\) in \(17,30,73\) models. In each model
+the equations determine both alternating forms.
+
+To reconstruct candidate physical labels, choose an even row
+with larger rank, omit one label of its support, and let
+\(R\) be the radical of \(B_L\) on \(\ker L\).
+In the symplectic space \(R^\perp/\langle L\rangle\)
+the images of the \(s-1\) remaining active forms have
+pairwise symplectic product one. Indeed, in the even-parity
+coordinate representation the dual to the \(i\)-th coordinate
+evaluation is \(\mathbf1+e_i\). Enumerate all cliques of \(s-1\)
+such images, lift each element to \(R^\perp\), and retain the
+lifts whose sum is \(L\). The external forms extend the
+result to a basis of \(V^*\). This generates every actual
+physical basis after the permitted choice of reference label.
+
+For each basis check the row-by-row modulus-four conditions,
+exclude any two-label odd support, and check the second
+alternating form on its full kernel. Then apply the census
+area caps, which are 70 and 80 for odd support of size eight
+and six. Size four has cap 64 except for the equal-magnitude
+types \((-1,1,1,1)\) and \((1,1,1,1)/2\), each with area 96.
+Assign the upper bound of 96 only if one placement of the
+appropriate signs balances on the whole of \(H_r\).
+Across all 120 models, the enumeration has \(6{,}897{,}120\)
+rooted bases passing the form and support tests and zero with
+an area bound as large as \(4\cdot255=1020\).
+A second elimination agrees on all 240 alternating forms.
+The corresponding search reconstructs the two physical supports
+separately before combining them and checks \(6{,}895{,}841\)
+rooted bases, again with zero reaching the area threshold.
+Both enumerations are run by
+\path{verification/dimension8/two/replay.py}.
+
+\subsection{Capacity bounds for five or more even denominators}
+\label{subsec:eight-five}
+
+On the smaller-side layers \(k=1,2,3,4\) give each
+partition weight \(W_k\), with \(W=(75,15,7,3)\).
+The total four-cover demand is \(4\sum_{k=1}^4\binom9k W_k
+=8724\). The census gives the single-plane caps 816 for odd
+denominators and 480 for even denominators. For \(b\ge6\)
+the supply is at most \(7\cdot816+6\cdot480=8592\).
+
+For \(b=5\) the census gives a capacity proof independent
+of the general exclusion in Theorem~\ref{thm:five-even}.
+The available total deficit from the parity caps is
+\(8\cdot816+5\cdot480-8724=204\).
+Every odd plane must have weight at least \(816-204=612\),
+and every even plane weight at least \(480-204=276\).
+The census gives 13 odd orbits meeting the threshold, all with
+\(d=1\), and 880 even orbits, with denominators two and four
+in counts 696 and 184. The largest weight of a plane of
+denominator four is 336. Each such plane incurs a deficit
+of at least 144, so at most one can occur. If all five
+even planes have denominator two, exactly five rows achieve
+maximum positive height, which Lemma~\ref{lem:top-height}
+excludes.
+
+Suppose therefore that there is one denominator-four plane
+and four denominator-two planes. Write \(L_*\) for the
+higher mask and \(L_1,\ldots,L_4\) for the four lower masks.
+Multiplying~\eqref{eq:bad-jet} by \(16\) and reducing modulo
+two gives \(L_*e_2(L_1,\ldots,L_4)=0\), since the only terms
+of valuation \(-4\) take the higher form and two lower forms.
+Thus \(e_2(L_1,\ldots,L_4)=0\). At every input the
+four-mask word therefore has weight zero, one, or four.
+If weight four occurs, adding it to any unit word would
+give weight three. If weight four never occurs, at most one
+unit word can occur because the sum of two different units
+has weight two. Since each form is nonzero, all nonzero
+words must have weight four. The four masks are the same
+form and have a common augmented support \(L\) of size
+\(s\in\{4,6,8\}\).
+
+The deficit left after the denominator-four plane is at most
+60. Each odd plane must reach weight 756 and each
+denominator-two plane must reach 420. The census has no
+odd weight in \([756,768)\), so use 768 for the odd threshold.
+Represent a partition by its smaller side \(A\) and refine
+its layer to \((k,t)=(|A|,|A\cap L|)\).
+For all \(1\le k\le4\), \(0\le t\le k\), that layer requires
+\(4\binom{s}{t}\binom{9-s}{k-t}\) incidences. Order the fourteen
+pairs first by \(k\), then by \(t\), to define the weight vectors
+\begin{align*}
+ W^{(4)}&=(81,86,14,5,18,9,6,6,13,16,7,4,11,6),\\
+ W^{(6)}&=(2,1,2,0,0,1,0,0,1,0,1,1,1,0),\\
+ W^{(8)}&=(0,0,0,0,0,0,0,0,0,0,0,0,1,0).
+\end{align*}
+Compute the colored layer profiles from the integer hit equations
+for each retained orbit and every relative position of \(L\).
+For the denominator-two group require its odd support to be
+exactly \(L\). Taking maximum scalar products separately
+in the three groups gives the following bounds.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(s\) & Odd & Denom.\ 2 & Denom.\ 4 & Supply & Demand\\
+\midrule
+4 & 927 & 528 & 411 & 9939 & 9940\\
+6 & 56 & 30 & 30 & 598 & 600\\
+8 & 21 & 0 & 18 & 186 & 224\\
+\bottomrule
+\end{tabular}
+\end{center}
+Supply is eight times the odd cap, four times the
+denominator-two cap, plus the denominator-four cap. The
+replay \path{verification/dimension8/five/replay.sh} takes
+the \path{high-mass.tsv} table generated by the census with
+\path{--output-dir} and recomputes the three strict inequalities.
+This excludes \(b=5\) and proves \(f(8,4)=14\).

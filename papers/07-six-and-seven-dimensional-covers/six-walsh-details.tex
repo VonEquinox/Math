@@ -1,0 +1,554 @@
+\section{The eightfold lower bound}\label{app:eightfold}
+
+Enlarge the hypothetical 20 planes to maximal traces. A cut must
+occur since \(20\cdot24<8\cdot63\). A repeated cut leaves at most
+18 planes in dimension five, fewer than \(\lceil8H_5\rceil=19\).
+For every partition into \(b\ge2\) blocks, discard the graph if
+more than \(20-\lceil8H_{b-1}\rceil\) of its cuts are internal to
+blocks. Enumerating the \(2^{21}\) simple graphs on seven labels
+up to their permutations and applying these tests, the individual
+point capacities, and the total incidence bound gives 681 orbits.
+At each graph fix the cuts and use the full noncut catalogue.
+Use the harmonic bound on every quotient to discard any
+individual candidate whose restriction cannot supply the weight
+needed when all other remaining slots attain weight one.
+
+Let \(h=20-|E(G)|\), and let \(d_v\) be the residual demand at
+point \(v\), clipped at zero. The capacity test with a nonnegative
+integer price \(y\) compares \(y\cdot d\) to \(h\max_H y\cdot h_H\).
+Branching over the noncut columns with this test closes 566 of
+the 681 graph roots within a limit of 600 nodes per root. The other
+115 roots are reconsidered from their initial candidate sets.
+For each such graph, split the columns by the signature of their
+hit counts on \(L_1,L_2,L_3\). Enumerate all signature counts
+\(m_t\ge0\) with \(\sum_t m_t=h\), sufficient capacity on each
+layer, and aggregate weight deficit at most \(60\cdot20-8\cdot147=24\).
+A separate score maximum in each class gives the bound
+\(\sum_t m_t\max_{H\text{ in }t}y\cdot h_H\). This test also
+applies with one column fixed, giving 2969 frequency branches.
+
+For a fixed frequency branch, let \(E_\ell\) be its total hits
+on layer \(L_\ell\) minus \(\sum_{v\in L_\ell}d_v\). A necessary
+condition for any nonnegative integer function \(\varphi\) is
+\begin{equation}\label{eq:eight-tests}
+ \left(\sum_t m_t\{\langle\varphi,h_H\rangle:H\text{ in }t\}\right)
+ \ \cap\ \left(\langle\varphi,d\rangle+
+       \sum_{\ell=1}^3 E_\ell\{\varphi(v):v\in L_\ell\}\right)
+ \ne\varnothing .
+\end{equation}
+Here \(mX\) is the sum of \(m\) copies of the score set \(X\),
+with repetition. The right side permits all distributions of the
+layer surplus. The 588 test functions are the following.
+
+\begin{itemize}
+\item For each of the 63 nonempty even label subsets \(J\) and
+  each of the seven nonempty unions \(L\) of the three layers,
+  take \(\varphi([S])=\one_{[S]\in L}\one_{|J\cap S|\text{ odd}}\).
+\item For each of the 21 pairs \(ij\), put \(\varphi=0\) on points
+  separating the pair. On the other points merge \(i,j\) and
+  let \(\ell'\) be the smaller-side size on the six quotient labels.
+  Use each of \((9,6,4),(12,3,2),(1,1,1),(3,2,1),
+  (1,0,0),(0,1,0),(0,0,1)\) as the three values indexed by
+  \(\ell'\).
+\end{itemize}
+
+Each function has score at most 90 on any noncut column, by
+summing its values over the Cramer catalogue. No feasible common
+sum exceeds \(20\cdot90<2048\). Bitsets compute the sums by
+shifting for each allowed value and taking their union. All
+values are nonnegative, so discarding indices at least 2048
+cannot remove a feasible common sum. Test \eqref{eq:eight-tests}
+also with individual columns fixed and, for a selected subset
+of columns, with its usage fixed at each possible count. The
+successive tests leave 2771 and then 1590 frequency branches.
+
+\paragraph{Integer interval certificate.}
+For each admissible column introduce its nonnegative integer
+multiplicity \(x_j\), initially at most \(m_{t(j)}\). The system
+has rows \(l_i\le\sum_j A_{ij}x_j\le u_i\) for exact group
+counts and pointwise demand with upper bounds \(d_v+E_{\ell(v)}\).
+Additional interval rows can record capacities proved by the
+preceding tests. Propagate by computing the row minimum and
+maximum on the current box \(L_j\le x_j\le U_j\), then solving
+for one variable at a time with the other terms at their
+extrema. An inconsistent interval closes a node. An equality
+row can also be checked modulo two. For a stronger bound,
+choose a positive integer \(Q\) and nonnegative integers \(p_i,n_i\)
+on rows with finite lower and upper bounds, respectively, and put
+\(\rho_j=Q-\sum_i A_{ij}(p_i-n_i)\). Then
+\begin{equation}\label{eq:interval-price}
+ Q\sum_jx_j\ge
+    \sum_i(p_i l_i-n_i u_i)+\sum_j\min(\rho_j L_j,\rho_j U_j).
+\end{equation}
+Indeed subtract the row contributions with coefficients
+\(p_i-n_i\) from \(Q\sum_jx_j\), and use the lesser endpoint
+contribution for each remaining variable. A right side strictly
+greater than \(Qh\) closes the node. The same bound can be applied
+with an interval endpoint changed to test its exclusion.
+All numerators, products, and comparisons are integers. A complete
+certificate is a branch tree whose children partition the parent
+integer box by an integer expression \(\le a\) and \(\ge a+1\),
+with leaves closed by a verified interval contradiction, modular
+contradiction, strict inequality \eqref{eq:interval-price}, or
+direct substitution of all fixed multiplicities. A search stopped
+at a node limit leaves that node open for the next stage.
+
+The two longest branches have graph \(K_{2,5}\). In one,
+fix the whole multiset of the two \(2+2+1\) planes. In the other,
+fix the single \(4+1\) plane. The automorphism group of the graph
+partitions the \(\binom{106}{2}\) and \(42\) labelled choices
+into 77 and 4 orbits, respectively. Of these, 51 and 4 pass the
+moment tests, and all 55 close by integer interval search. The
+other 1588 branches close in two passes, with 1550 and 38
+closures. This exhausts the 1590 branches and proves that
+\(f(6,8)>20\).
+
+\section{The tenfold lower bounds}\label{app:tenfold}
+
+\subsection{Five-dimensional tenfold coverage}
+
+A 23-plane cover would have scaled budget \(60\cdot23-1370=10\).
+Since \(10/60<1/5\), all traces have weight one. In the six-label
+quotient their indicators are \(h_b([S])=\one_{b(S)=|S|-1}\)
+with \(\sum b_i=4\). The 126 columns have types
+\(A=(4),B=(3,1),C=(2,2),D=(2,1,1),E=(1,1,1,1)\).
+Enumerate every surplus multiset on the 31 nonzero points of
+scaled weight exactly ten (layer weights 12, 3, 2) and take its
+least image under the 720 label permutations. There are 42
+orbits. For each let \(g=10\one_{Q_5^*}+e\). The coefficients
+on the full set of six labels are \(-5,0,-10,0,0\) for the
+five types. Thus enumerate all labelled choices of \(A,C\)
+with \(5N_A+10N_C=-\widehat g([6])\).
+
+Index degree four by the complementary pair \(ij\) and write
+\(-4w_{ij}\) for the target after subtracting the chosen
+\(A,C\). Each \(w_{ij}\) must be a nonnegative integer. Let
+\(s_i\) be the number of type \(B\) columns with their 1 at \(i\),
+\(t_{ij}\) the number supported on \(ij\), and \(d_{ij}\) the
+number of type \(D\) columns whose two 1's are at \(ij\). Summing
+\(h_b\) against the characters gives
+\[
+ w_{ij}=s_i+s_j+t_{ij}+3d_{ij},\qquad \sum_i s_i=\sum_{ij}t_{ij}.
+\]
+Choose all nonnegative \(s_i\le\min_{j\ne i}w_{ij}\). On each
+edge, exhaust the solutions of \(t_{ij}+3d_{ij}=w_{ij}-s_i-s_j\)
+with the required sum of \(t_{ij}\). The total number of planes
+and the order-zero coefficient determine the remaining number
+of type \(E\) and give a further test. Exhaust orientations of
+\(t_{ij}\) with the prescribed \(s_i\), and each of the four
+positions of the 2 in a type \(D\) with fixed 1's. For each
+such choice, the degree-two residual (selected sum minus target)
+must be divisible by 16 at each pair. A type \(E\) column has
+coefficient \(-16\) at the pair of its two zero positions and
+zero at other pairs. Its exact multiplicity is therefore the
+residual divided by 16 at that pair. Require all these
+multiplicities nonnegative, the correct total count, and the
+original point incidences. There are 227 choices of \(A,C\)
+with admissible \(w\) and 76 degree-four allocations before
+orientations and the order-zero check, with no solution.
+
+For a 24-plane cover, take the union of the following two lists.
+Each six-digit \(b\) denotes \(\sum_{i=1}^5(1-b_i)x_i=1\).
+The first list covers each nonzero vertex at least four times,
+and the second at least six times, by substitution.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{}}
+\texttt{400000 101110 101101 101011 100111 040000 011110 011101}\\
+\texttt{011011 010111}\\[3pt]
+\texttt{211000 121000 101110 101101 101011 100210 100102 100021}\\
+\texttt{011110 011101 011011 010210 010102 010021}
+\end{tabular}
+\end{center}
+Hence \(f(5,10)=24\).
+
+\subsection{Nonunit columns in dimension six}
+
+For a 25-plane candidate the scaled budget is 30. The maximal
+catalogue bounds every nonunit weight by 48, so at most two can
+occur. To check two, fix the sorted first row and enumerate the
+second under the first row's stabilizer, including repetition.
+The combined deficit condition leaves 778 coloured representatives.
+For a single nonunit check each catalogue orbit of weight 30
+through 44. In either case let \(H\) be the sum of the exact
+incidence columns fixed in this way, and let \(F_i\) be the
+sixth-order coefficients of \(10\one_{Q_6^*}+e-H\). Enumerate
+point surplus of weight \(30-\sum_{h\in H}(60-w_{60}(h))\),
+where \(w_{60}\) is the scaled weight and the sum counts the
+fixed columns with multiplicity. The two sixth-order tests are
+\[
+ 30A+35B+10N_{41}+20N_{221}=-\sum_i F_i,\qquad
+ F_i+2a_i^*\equiv-4A-5B\pmod {10}.
+\]
+In generating the surplus, a fixed singleton and pair multiset
+gives \(F_i=b_i'+2t_i\), with \(b_i'\) computed by treating all
+triple contributions initially as \(-1\). For all allowed
+\(A,B,a_i^*\), enumerate the seven residue classes of \(t_i\)
+with \(0\le t_i\le q\) and \(\sum t_i=3q\). For each such
+vector enumerate all triple multisets by fixing, in one step,
+all triples incident to a label of least positive remaining
+degree and recursing on the rest. Take orbits only under the
+stabilizer of the already fixed rows and surplus pattern.
+The pair-contraction parity test \eqref{eq:pair-parity} below
+also applies with \(1+d+L\) replaced by \(10+d+L\) and with the
+fixed column contribution added on the right. At \(ij\) this
+contribution is \(60\) times the harmonic weight of \(H\) on
+the quotient, reduced modulo two. It is computed by restricting
+the fixed columns themselves.
+Apply the second-order switches, \eqref{eq:quartic}, and the
+second-order span test to this residual target. The two-nonunit
+case yields 23 high-order allocations and no complete degree-four
+allocation in 49 lower-order nodes. The 33 single-row families
+of weights 30 through 44 yield 2351 high-order allocations and
+no complete degree-four allocation in 2609 nodes.
+
+Thus, besides unit columns, at most one column from the following
+five types is allowed. The coefficients are normalized augmented
+normals, and the weights have been multiplied by 60.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Weight & Normals\\
+\midrule
+45 & \((-2,-1,0,1,1,1,2)\), \((-1,-1,-1,1,1,1,2)\)\\
+46 & \((-3,-2,1,1,1,1,3)\)\\
+48 & \((-3,-1,1,1,1,1,2)\), \((-2,-2,1,1,1,1,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 441 unit noncut columns and 1505 labelled columns
+from these five types. A repeated cut would leave at most 23
+planes in dimension five, so the cut graph is simple.
+
+\subsection{Sparse graphs and recovery of the surplus}\label{app:sparse}
+
+At most three cuts cannot meet the total point demand. For
+\(4\le p\le9\), let \(\mathcal L\) be the multiset of noncuts
+with fewer than 24 hits. The other \(h=25-p-|\mathcal L|\)
+noncuts can only be the two 24-hit rows of Appendix~\ref{app:fourfold}.
+They contribute \(-24,+24\), respectively, just at the degree-four
+character on their four nonzero coefficient positions. If \(z\)
+are positive, the total surplus and deficit bound are
+\[
+ E=8p-30-\sum_{H\in\mathcal L}(24-|H|),\qquad
+ 30z+\sum_{H\in\mathcal L}(60-w_{60}(H))\le30.
+\]
+The cuts and both 24-hit rows have zero degree-six coefficients.
+Let \(A,B,C\) be the surplus totals by layer, and let
+\(a_i,b_{ij},c_T\) be the individual multiplicities for singletons,
+pairs and triples. Write \(b_i,c_i\) for degrees and \(c_{ij}\)
+for triple codegrees. Define
+\[
+ h_0=B-A-C,\qquad s_i=10+\sum_{H\in\mathcal L}\widehat H([7]\setminus i),
+ \qquad u_T=10+\sum_{H\in\mathcal L}\widehat H(T^c),\quad |T|=3.
+\]
+Choose \(A,B,C\ge0\) with sum \(E\) and require the two sums of
+coefficients, \(\sum_i s_i=-5A+3B-C\) and
+\(\sum_T u_T+24(2z-h)=-5A-5B+3C\). The individual equations are
+\begin{align}
+ s_i &=h_0+2(a_i-b_i+c_i), \label{eq:sparse-six}\\
+ \sum_{ij\subset T}(b_{ij}-c_{ij})+2c_T
+   &\equiv r_T \pmod6,
+   &r_T&=\frac{u_T+2h_0-\sum_{i\in T}s_i}{4}. \label{eq:sparse-four}
+\end{align}
+To see the second equation, expand
+\((-1)^{|S\cap T^c|}=(-1)^{|S|}\prod_{i\in T}(1-2\one_{i\in S})\).
+The terms of order zero and one sum to \(\sum_{i\in T}s_i-2h_0\).
+The degree-four contribution of the 24-hit columns changes
+\(u_T\) only by a multiple of 24, giving the modulus 6.
+Each \(r_T\) must be integral. Sum \eqref{eq:sparse-four} over
+triples containing a vertex or an edge to obtain
+\begin{align*}
+ b_i&\equiv\sum_{T\ni i}r_T-B\pmod3,\\
+ c_{ij}&\equiv b_i+b_j-2c_i-2c_j-\sum_{T\supset ij}r_T\pmod3.
+\end{align*}
+Enumerate all nonnegative \(b_i\le B\) with these residues and sum
+\(2B\), all \(a_i\) with sum \(A\), and then recover \(c_i\) from
+\eqref{eq:sparse-six}. For each pair choose all compatible
+\(c_{ij}\) between \(\max(0,c_i+c_j-C)\) and \(\min(c_i,c_j)\),
+requiring \(\sum_{j\ne i}c_{ij}=2c_i\). Decompose this codegree
+multigraph into triangles with multiplicity, by choosing a
+positive edge and exhausting distributions of its residual count
+over the triangles containing it. To recover \(b_{ij}\), fix a
+pivot label and enumerate the incident edge counts of total
+\(b_i\). Equation \eqref{eq:sparse-four} for the pivot triangles
+determines all other edge counts modulo six. Enumerate their
+nonnegative lifts with the prescribed degrees and recheck every
+triple. Finally if \(d_T=(\widehat e(T^c)-u_T)/24\), require
+all \(d_T\) integral, \(\sum_T d_T=2z-h\) and
+\(\sum_T\max(d_T,0)\le z\). These are the conditions for assigning
+the positive and negative columns to support positions.
+
+To generate \(\mathcal L\), take every multiset of low signatures
+consistent with the two budgets and the layer capacities, then
+exhaust the labelled columns by successive stabilizers of the
+chosen prefix. In each prefix count tests recompute the actual
+character sums. The four- through seven-cut cases have no
+endpoint meeting the degree and codegree bounds. At eight cuts,
+\(530\,964\,386\) fixed-label prefixes give 106 spectra after
+reducing the degrees, then 737 codegree matrices and 70 triple
+multisets. At nine cuts, using the five nonunit types above,
+\(916\,915\,371\) fixed-label prefixes give 7417 spectra, 21,163
+degree systems, \(2\,151\,924\) codegree matrices, and 25,794
+triple multisets. Neither case permits the terminal surplus.
+
+\subsection{At least ten cuts}
+
+Use all simple seven-label graphs with \(10\le p\le21\), taking
+one representative per orbit. The requirement at each point
+\([S]\) is \(\max(0,10-\#\{ij\in E(G):|S\cap\{i,j\}|=1\})\).
+At the root enumerate the 11 noncut normal types with total
+multiplicity \(25-p\) and at most one nonunit. At depth \(r\),
+fix the first \(r\) labels. A column class is determined by its
+type and its coefficients at those labels. Split each class
+according to the next coefficient and enumerate every weak
+composition of its count among the subclasses. The row classes
+are determined by smaller-side size and intersection with the
+fixed labels. Within a column class, every column has the same
+number of hits in each row class by permutation symmetry.
+Require the sum of hits in a row class to meet its aggregated
+demand. If an old row class splits into two with demands
+\(D_0,D_1\) and fixed total hits \(N\), constrain its first child
+to receive between \(D_0\) and \(N-D_1\). An additional check
+bounds any specified set of points by the sum, over column
+classes, of the maximum hits of a single actual column times
+the class count. Once six labels have been fixed, each row and
+column is distinguished and leaf feasibility means the original
+point demands hold.
+
+For \(p=10,11\), a further bound uses the 42 distinct odd-coefficient
+sets \(J\) of the allowed integer noncuts. Three planes with the
+same \(J\) would supply no hits at the 31 nonzero points where
+\(|S\cap J|\) is even. The catalogue counts bound each cut by 16
+hits there and each other noncut by 12. The remaining 22 planes
+then supply at most \(16p+12(22-p)\le308<310\).
+The completed trees have these sizes.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Cuts & Graph orbits & Nodes\\
+\midrule
+10 & 148 & \(44\,540\,371\)\\
+11 & 148 & \(31\,038\,201\)\\
+12 & 131 & \(31\,466\,833\)\\
+13 & 97 & \(64\,408\,779\)\\
+14--21 & 146 & \(58\,406\,775\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each edge count the graph orbits are disjoint and their sizes
+sum to \(\binom{21}{p}\). All these trees have zero feasible and
+zero unresolved leaves, excluding 25 planes.
+
+\section{The thirteenfold and fifteenfold lower bounds}\label{app:thirteen-fifteen}
+
+\subsection{Surplus enumeration at thirteenfold coverage}
+
+For 32 planes all weights are one, and the surplus has
+\(s=0\), \(q=9-2d\). Write \(p_i,t_i\) for its pair and triple
+degrees. The sixth-order system gives
+\[
+ 30A+35B+10N_{41}+20N_{221}=100-5d,
+\]
+so the common residue condition from \eqref{eq:fi} requires
+\[
+ \min_{0\le r<5}\sum_i((r-t_i+p_i)\bmod5)
+       \le\left\lfloor\frac{100-5d}{30}\right\rfloor,
+\]
+with residues in \(\{0,\ldots,4\}\). Enumerate pair multigraphs
+up to relabelling. For each graph choose the bounded type-5
+counts and the common residue, and enumerate the resulting
+triple degrees \(0\le t_i\le q\) with sum \(3q\). Enumerate the
+actual triple multisets by deciding all triples at a minimum
+positive remaining degree label at once. Quotient only by the
+joint stabilizer of the already selected pair multigraph and
+triple degrees.
+
+For independent orbit counting, let \(C_r(v)\) be the number of
+multisets of \(r\)-subsets of \([7]\) with degree vector \(v\).
+Then \(C_r(0)=1\), and \(C_r(v)=0\) if a component is negative
+or \(\sum_i v_i\) is not divisible by \(r\). Otherwise, at
+\(m=\sum_i v_i/r>0\),
+\begin{equation}\label{eq:degree-count}
+ mC_r(v)=\sum_{|R|=r}\sum_{j\ge1}C_r(v-j\one_R).
+\end{equation}
+This follows by applying \(z\,d/dz\) to
+\(\prod_{|R|=r}(1-z\boldsymbol{x}^{\one_R})^{-1}\) and
+comparing coefficients. Sum \(C_2(p)C_3(t)\) over the degree
+vectors passing the residue test and compare to the sizes of
+the disjoint generated orbits.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(d\)&Surplus orbits&Labelled patterns\\
+\midrule
+0&1102&\(3\,662\,470\)\\
+1&1911&\(6\,737\,325\)\\
+2&1683&\(5\,883\,612\)\\
+3&16&\(16\,940\)\\
+4&1&210\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 4713 surplus orbits only four high-order configurations
+remain after the second-order switches. Equation \eqref{eq:quartic}
+leaves one allocation, which fails the second-order span test.
+
+\subsection{Mixed weights at fifteenfold coverage}
+
+The 37-plane budget is 15 in units of \(1/60\). Enlarge to
+maximal traces. The scaled nonunit weight is at most 48, so
+there can be at most one such column, and its weight must be
+at least 45. The possible rows are precisely the five sorted
+normals of weights \(45,45,46,48,48\) listed in
+Appendix~\ref{app:tenfold}. Fix each in turn and enumerate the
+surplus of scaled weight \(w_{60}-45\) under its stabilizer.
+The orbit counts are \(1,1,8,657,385\), in the order of the
+five normals displayed there. Subtract the fixed trace's
+actual point indicators from the target \(15\one_{Q_6^*}+e\).
+With that residual, the same sixth-order enumeration, switches,
+and fourth-order allocation apply. The five cases produce just
+nine high-order allocations, none with a complete fourth-order
+allocation.
+
+\subsection{Parities on pair contractions}
+
+If all weights equal one, then \(10s+2d+q=15\). The sum of the
+sixth-order equations is
+\[
+ 30A+35B+10N_{41}+20N_{221}=120-5s-5d.
+\]
+For each common residue modulo five the type-5 counts at each
+label are determined by their least nonnegative representatives,
+since \(A\le4\). Write \(e_{ij}\) for the multiplicities of
+surplus pairs, \(T_{ij}\) for the triple codegrees, and \(F\)
+for the edge multigraph that places one edge on the two nonzero
+\(b\)-labels of each \(3+2\) and \(4+1\) column. Write \(L=|F|\),
+and for any multigraph \(J\) set
+\[
+ P(J)_{ij}=J_{ij}+\deg_J(i)+\deg_J(j)\pmod2.
+\]
+Then the pair-contraction constraint is
+\begin{equation}\label{eq:pair-parity}
+ P(F)=(T\bmod2)+P(e)+(1+d+L)K_7 \quad \text{over }\F_2.
+\end{equation}
+Here \(K_7\) is the vector with all edge coordinates equal to 1.
+To derive it, contract \(ij\) and compute 60 times the weighted
+cover on the six quotient labels modulo two. The baseline term
+is \(15\cdot137\equiv1\). The only surviving odd contributions
+of surplus pairs are those disjoint from \(ij\), of parity
+\(d+P(e)_{ij}\). The only odd triple contributions are those
+containing \(ij\), of parity \(T_{ij}\). Surplus singletons
+contribute evenly. For a unit column of original parameter \(b\),
+the restricted indicator is obtained by summing the two
+augmented coefficients \(1-b_i,1-b_j\). Only the \(3+2\) and
+\(4+1\) types contribute an odd weight, exactly when the
+contraction avoids their two nonzero \(b\)-positions. This
+can be checked for all 462 columns by counting hits of
+quotient smaller-side size two, the layer with odd weight 3.
+The parity of the unit-column side is \(L+P(F)_{ij}\).
+
+The image of \(P\) has even degrees, since summing its edge
+values at a vertex gives zero. Enumerate the \(2^{21}\) simple
+edge masks to tabulate the minimum edge count of a preimage,
+with its parity. For fixed \(A,B,s,d\), the count \(L\) is at
+most \(B+(120-5s-5d-30A-35B)/10\) and differs from this bound
+by an even number, because an additional \(2+2+1\) removes
+exactly two \(4+1\)'s. The minimum table and parity provide
+necessary conditions. Fix the coloured singleton when \(s=1\)
+and enumerate the pair multigraph orbits and allowable triple
+degrees as above. The sixth-order test on those degrees can
+also require
+\[
+ \sum_i\max\left(0,\frac{F_i(g)+4A+2a_i^*+5B}{10}\right)\le B .
+\]
+The fractions are integers by the residue test. After the
+common \(-5\) contribution has been included, each \(3+2\)
+column can increase the sixth-order coefficient at only one
+label by 10. The \(4+1\) and \(2+2+1\) columns only decrease it.
+During the triple recursion, only triangles
+within the remaining positive-degree labels can still change
+\(T\). The span of their three-edge vectors over \(\F_2\) bounds
+the reachable parity changes. If its translate by the current
+\(T\) contains no vector allowed by \eqref{eq:pair-parity}, the
+prefix fails. All terminal triples are still tested and
+canonicalized under the appropriate stabilizer.
+
+\subsection{Compressed high-order allocations}
+
+After fixing the \(5,3+2\) columns \(H_0\), use
+\(\ell_i+2u_i=(F_i(H_0)-F_i(g))/10\) for the \(4+1,2+2+1\)
+counts with their 1 at \(i\). For a \(4+1\) arc, its tail is its
+1-position. Let \(m_{ij}\) be the undirected arc multiplicity.
+Given all \(m_{ij}\) and the tail counts \(\ell_i\), its total
+fourth-order contribution on \(R^c\) is
+\(-2\sum_{i\in R}\ell_i-4\sum_{ij\subset R}m_{ij}\). Its
+second-order contribution on \(ij\) is
+\[
+ 2\Big(\sum_k\ell_k-\ell_i-\ell_j\Big)
+ +4\big(\deg_m(i)-\ell_i+\deg_m(j)-\ell_j-m_{ij}\big).
+\]
+These follow by summing the character on the trace of a single
+arc. Both the constant and sixth-order coefficients also
+follow from these counts. Thus testing whether the multigraph
+admits an orientation with these tail counts suffices. One may
+do so by enumerating how many copies of each edge take each
+possible orientation.
+
+A \(2+2+1\) with 1 at \(i\) and its two 2's on pair \(P\)
+contributes zero at \(R^c\) when \(i\notin R\), and 4 when
+\(i\in R\), minus 8 if exactly one endpoint of \(P\) is in
+\(R\setminus\{i\}\). Together with the \(4+1\) contribution and
+the low columns' divisibility by eight, this gives the triangle
+parity equations for \(\beta_{ij}=m_{ij}\bmod2\):
+\[
+ 4\sum_{ij\subset R}\beta_{ij}\equiv
+ \widehat H_0(R^c)-\widehat g(R^c)
+   -2\sum_{i\in R}\ell_i+4\sum_{i\in R}u_i\pmod8.
+\]
+Equivalently use the second-order switches of the main proof.
+For the triangle equations, normalize the bits on a pivot star
+to zero by a switch, read the remaining bits on triangles
+containing the pivot, check the other triangles, and then
+restore all 64 switches.
+
+For a choice of \(\beta\) write \(m_{ij}=\beta_{ij}+2v_{ij}\).
+The right side of the parity equation minus
+\(4\sum_{ij\subset R}\beta_{ij}\), using integer coefficients,
+divided by 8, is a capacity \(K_R\). It must be a nonnegative
+integer. Each additional pair of arcs \(v_{ij}\) consumes one
+unit in every \(R\supset\{i,j\}\). Each \(2+2+1\) choice \((i,P)\)
+consumes one unit at each of the eight triples containing
+\(i\) and exactly one of the two endpoints of \(P\).
+Enumerate the two multiplicity families in nondecreasing
+column order, respecting capacities, tail counts and the
+\(u_i\) counts. Check orientability, then apply
+\eqref{eq:quartic} and the second-order span test to the residual.
+
+The computation gives the following totals after the parity
+and degree filters and grouped high-order allocations. Only one
+fourth-order allocation remains, at \(s=0,d=3\); it passes the
+second-order parity test and fails modulo four.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(s\)&\(d\)&Surplus orbits&High-order cases&Degree-four allocations\\
+\midrule
+1&0&0&0&0\\
+1&1&0&0&0\\
+1&2&2&0&0\\
+0&7&1&0&0\\
+0&6&203&57&0\\
+0&5&1007&2744&0\\
+0&4&101999&10624&0\\
+0&3&103598&93020&1\\
+0&2&888112&572643&0\\
+0&1&373579&144950&0\\
+0&0&880772&1734956&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the generation visits \(93\,389\,177\) labelled
+triple multisets across the fixed degree representatives before
+quotienting by their stabilizers. The lower-order recursion visits \(2\,984\,300\)
+nodes. This closes the pure unit and mixed weight cases.

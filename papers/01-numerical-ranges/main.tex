@@ -231,7 +231,7 @@ their family.
 \end{proof}
 
 \begin{theorem}\label{thm:smooth}
-  The real nilpotent matrix
+  The real nilpotent matrix of order six
   \[
     A_2=
     \begin{pmatrix}
@@ -252,8 +252,12 @@ their family.
   \[
     B=\begin{pmatrix}0&2&1\\0&0&2\\0&0&0\end{pmatrix},
     \qquad
+    J_3=\begin{pmatrix}0&6\\0&0\end{pmatrix},
+    \qquad
     A_2=B\otimes I_2+I_3\otimes J_3.
   \]
+  The diagonal blocks of \(A_2\) are \(J_3\). Its blocks in positions
+  \((1,2),(1,3),(2,3)\) are \(2I_2,I_2,2I_2\), respectively.
   The absolute row sums of \(H_B(t)\) are at most two.
   Since it is Hermitian, \(\|H_B(t)\|_{\mathrm{op}}\leq 2\).
   Its diagonal entries are zero and its upper triangular entries in
@@ -319,8 +323,9 @@ their Section~3 \cite{ChienLiNakazato}.
 \end{corollary}
 
 \begin{proof}
-  Repeat the first disk in Theorem~\ref{thm:triangle} \(k-3\) times
-  and apply Proposition~\ref{prop:disks} to these \(k\) disks.
+  Take the three disks in Theorem~\ref{thm:triangle} and add \(k-3\)
+  copies of the disk centered at \(0\). Apply Proposition~\ref{prop:disks}
+  to these \(k\) disks.
   Their common intersection is the same Reuleaux triangle.
   For the lower bound, \eqref{eq:halfspaces} and
   \(H_A(t+\pi)=-H_A(t)\) imply that each \(z\in\Lambda_k(A)\)
@@ -381,9 +386,10 @@ see Ni\~no-Cort\'es and Vinzant \cite{NinoVinzant}.
   branch is divisible by \(Q\). Otherwise a B\'ezout identity,
   evaluated away from poles, gives a contradiction.
 
-  The monic irreducible \(Q(z,x+d)\) has the branch \(h(t)-d\)
-  and therefore also divides \(P(z,x)\), by the same B\'ezout
-  argument. It is distinct from \(Q\), since translation by \(d\)
+  Since \(P(z,x-d)\) vanishes on the branch of \(h\), it is divisible
+  by \(Q(z,x)\). Translating \(x\) by \(d\) shows that the monic
+  irreducible \(Q(z,x+d)\) divides \(P(z,x)\). It is distinct from
+  \(Q(z,x)\), since translation by \(d\)
   changes the coefficient of the next-to-leading power of \(x\)
   by \((\deg_x Q)d\). Consequently \(2\deg_x Q\leq n\), and
   \(\deg_x Q\leq 2\).
@@ -422,11 +428,6 @@ At compression rank two, the minimum order without any boundary
 regularity requirement lies between four and six. The exclusion of
 orders four and five in Theorem~\ref{thm:smooth-order} requires the
 stated analytic and curvature hypotheses.
-
-\paragraph{Research materials.}
-The \href{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/docs/HIGHER_RANK_NUMERICAL_RANGE_COUNTEREXAMPLES.md}{archived research note}
-records the original constructions. The proofs above use no
-numerical certificates.
 
 \begin{thebibliography}{9}
 \raggedright

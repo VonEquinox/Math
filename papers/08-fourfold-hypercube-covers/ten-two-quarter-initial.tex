@@ -1,0 +1,288 @@
+\begin{lemma}\label{lem:ten-two-quarter-initial}
+Suppose a fourfold cover of the nonorigin Boolean vertices by
+\(n+5\) maximal traces has exactly two rows of height two and five
+or six rows of height one, with all other rows of height zero.
+Let \(U,V\) be the primitive numerators of the height-two rows.
+Then \(\bar U=\bar V=H\) and \(V\equiv U\) or \(-U\pmod4\).
+With five half rows their masks are \(H,H,H,B,H+B\), with
+\(H,B\) independent, and \(V\equiv U\pmod4\).
+With six half rows the masks consist of three equal pairs
+\(A,A,B,B,C,C\), whose nonzero representatives may repeat, or
+they are \(H,H,B,H+B,C,H+C\), with \(H,B,C\) independent.
+In the latter case \(V\equiv U\pmod4\).
+\end{lemma}
+
+\begin{proof}
+Work over \(\mathbb D=\mathbb Z_{(2)}\). Write \(H=\bar U\),
+\(I=\bar V\), and let \(W_i/2\) be the half rows with masks
+\(B_i=\bar W_i\). Each of these masks has even augmented
+support of size at least four by maximality.
+Let \(J\) be the product of the interpolation
+weight, the odd-row factors and the half-row factors. Use
+\eqref{eq:ten-two-high-height-cubic} at \(a=b=2\). The only possible
+nonintegral term in that equation is \(UVJ_1\).
+Its lowest residue is \(HI\sum_i B_i\), so \(\sum_iB_i=0\).
+Write \(K=4J_2\), \(M=8J_3\), \(P=\bar K=E_2(B)\) and
+\(Z=\bar M=E_3(B)\). The first residue is
+\begin{equation}\label{eq:ten-two-quarter-first-residue}
+ (H+I)P=HI(\bar J_1+H+I).
+\end{equation}
+If \(H\ne I\), coprimality of \(H+I\) with \(HI\) gives
+\(P=0\) or \(P=HI\), since \(P\) is quadratic. If \(H=I\),
+the equation gives \(\bar J_1=0\).
+
+For the binary image \(\mathcal C\) of the lower masks, every
+word has even weight. The polarization of \(P\) is the dot
+product on \(\mathcal C\), as follows by expanding the
+polarization of \(E_2\) and using \(\sum_i B_i=0\).
+Also \(Z=\sum_i B_i^3=\mathrm{Sq}(P)\), with
+\(\mathrm{Sq}=\sum_j z_j^2\partial_{z_j}\).
+Newton's identity gives the first equality and the product rule
+gives the second. On every linear form \(L\) this derivation gives
+\(\mathrm{Sq}(L)=L^2\), so the identities hold in any binary
+linear coordinates and after restriction of the masks.
+
+Suppose there are six lower masks and \(P\) uses at most two
+linear forms. A linear section of the lower mask map gives this
+representation of \(P\) on \(\mathcal C\). Their rank
+\(r=\dim\mathcal C\) is at most three.
+If \(P\) has zero polarization, \(\mathcal C\) is self-orthogonal
+in the six-dimensional dot product space and \(r\le3\).
+Otherwise \(P\) has polar rank two and vanishes on its own
+polar radical, the common kernel of the two linear forms on
+\(\mathcal C\). The even-weight ambient space has dimension
+five, with radical spanned by \(\mathbf1=(1,1,1,1,1,1)\).
+Since \(E_2(\mathbf1)=1\), the word \(\mathbf1\) cannot lie in
+\(\mathcal C\). The projection to the four-dimensional
+nondegenerate quotient is then injective, and a four-dimensional
+image would have polar rank four. This proves \(r\le3\) also
+in this case.
+
+Regard the six masks as a multiset of nonzero columns in their
+\(r\)-dimensional span. The set of columns of odd multiplicity
+has even size and zero sum. Size two is impossible for distinct
+columns. Size six would consist of six of the seven nonzero
+columns in rank three, whose sum is the omitted column.
+If the set is empty, the six masks form three pairs and
+\(P=(A+B+C)^2\) for their representatives \(A,B,C\).
+In this case \(P=0\) holds exactly for the three pairs with
+representatives \(A,B,A+B\), where \(A,B\) are independent.
+If the set has size four, the rank is three. The remaining
+three nonzero columns sum to zero and are the nonzero elements
+of a plane \(L_0\). Thus the four odd columns form a coset
+of \(L_0\), and the two additional entries are a repeated mask
+\(D_0\). For a basis \(a,b\) of \(L_0\), the second symmetric
+polynomial of the four coset columns is \(a^2+ab+b^2\), since
+the common coset shift contributes zero. Adding the repeated
+column gives \(P=a^2+ab+b^2+D_0^2\). If \(D_0\notin L_0\),
+this quadratic is nonzero on its polar radical, which is
+impossible for a rank-two quadratic in two linear forms.
+Otherwise choose the basis \(A=D_0,T\) of \(L_0\), and choose
+\(B\) in the coset and \(C=B+T\). The six masks are then
+\(A,A,B,A+B,C,A+C\), with \(A,B,C\) independent, and
+\begin{equation}\label{eq:ten-two-quarter-split-lower}
+ P=T(A+T),\qquad T=B+C .
+\end{equation}
+These cases exhaust the six masks under the two-form condition.
+In particular \eqref{eq:ten-two-quarter-split-lower} is the only
+case in which \(P\) is a product of distinct nonzero linear forms.
+
+Assume \(H\ne I\). On the exact \(U=0\) pivot \(\pi_U\) over
+\(\mathbb D\), use a prime for restriction to \(H=0\), and set
+\(Q_H=\overline{\pi_U U^{[2]}/2}\). For either possible \(P\),
+\(P'=0\), hence \(Z'=0\) by \(\mathrm{Sq}\).
+Thus \(2\pi_U J_2\) and \(4\pi_U J_3\) are integral.
+On the exact pivot the cubic divided by two has only the
+terms from \(VJ_2\) and \(VU^{[2]}\) in the residue. It gives
+\[
+ I'\bigl(Q_H-\overline{2\pi_U J_2}\bigr)=0.
+\]
+Since \(I'\ne0\), the two quadratics agree. The same argument
+applies with \(U,V\) exchanged.
+
+On any of these exact restrictions with \(P'=0\), the expansion
+of the half-row factors gives
+\[
+ \overline{2\pi_U J_2}=\overline{E_2(\pi_U W)/2}.
+\]
+Indeed the contributions of the good product and the physical
+second powers at that scale are even, using \(\sum_i B_i'=0\).
+The restricted binary lower words have weight zero or four
+because they are even and have \(E_2=0\).
+If their image has rank zero, \(E_2(\pi_U W)/2\) has zero
+residue. At rank one exactly four masks equal the same nonzero
+form \(A\) on this pivot. Take one integral lift \(a\) of \(A\)
+for all four masks and zero lifts for the other masks. Write
+each actual lift as its chosen lift plus \(2t_i\).
+The four copies contribute \(\binom42 a^2/2\), and the
+first-order change after dividing by two is
+\(\sum_i B_i'\bar t_i\). This yields
+\(A^2+A\sum_{B_i'=A}\bar t_i\). Both ranks contradict
+Lemma~\ref{lem:physical-polar}, since \(Q_H\) requires at
+least three linear forms. The lower image therefore has rank
+at least two on each separate high pivot. With five half rows,
+any two distinct weight-four words have a weight-two sum, so
+the distinct-mask case requires six half rows.
+
+On \(E=\ker H\cap\ker I\), an invertible two-by-two physical
+minor modulo two permits exact simultaneous elimination over
+\(\mathbb D\). Restricting the two single-pivot identities to
+this common exact space gives \(Q_H|_E=Q_I|_E\), since both
+right sides come from \(2J_2\) on the same space. The difference
+of their polarizations on \(E\) is the dot product on the
+support of \(D=H+I\). On \(\ker D\) this product has rank
+\(|D|-2\) in the augmented chart. Restricting to a hyperplane
+lowers the rank by at most two, so its vanishing on \(E\)
+gives \(|D|\le4\). If \(|D|=4\), the hyperplane \(E\) in
+\(\ker D\) must contain the radical, since its projection
+to the two-dimensional nondegenerate quotient is isotropic.
+All single-label cuts outside \(D\) lie in that radical.
+This would place both \(H\) and \(I\) inside \(D\), disjoint
+because \(D=H+I\). Each has at least four labels by maximality,
+so \(|D|=2\).
+
+If \(P=HI\), the split case \eqref{eq:ten-two-quarter-split-lower}
+shows that the sum \(H+I\) of the two factors is a lower mask
+\(A\). Its size two contradicts maximality. Hence \(P=0\),
+and the six masks are \(A,A,B,B,A+B,A+B\).
+Now \(2J_2\) and \(4J_3\) are integral on the whole space.
+Put \(R=\overline{2J_2}\) and \(\Phi=\overline{4J_3}\).
+The half-row expansion gives
+\[
+ R=\overline{E_2(W)/2},\qquad
+ \Phi=\overline{E_3(W)/2}.
+\]
+For the latter equality the additional terms at this scale
+reduce to a multiple of \(P\) and the sum
+\(\sum_{i\ne j}B_i B_j^2\). The sum is
+\(\sum_i B_i^3=Z=0\) because \(\sum_iB_i=0\).
+Take two integral lifts \(a,b\) of \(A,B\), with \(a+b\)
+as the lift of \(A+B\). For each pair use its common lift as
+the baseline and add twice an integral correction to each row.
+Let \(E_A,E_B,E_{A+B}\) be the binary sums of the corrections
+in each pair, and put \(X=E_A+E_{A+B}\), \(Y=E_B+E_{A+B}\).
+For the uncorrected six entries the half of \(E_2\) reduces to
+\((a^2+b^2+(a+b)^2)/2\bmod2=A^2+B^2+AB\).
+The half of \(E_3\) reduces to
+\(\sum_{S\ne T}S^2T=AB(A+B)\), with \(S,T\) in
+\(\{A,B,A+B\}\). The linear correction to these halves
+from the \(i\)-th entry has coefficients \(B_i\) and \(B_i^2\),
+respectively. These are the first and second elementary
+symmetric polynomials with that entry omitted, using the
+vanishing full first and second sums. Consequently
+\begin{equation}\label{eq:ten-two-quarter-dependent-pairs}
+ R=A^2+B^2+AB+AX+BY,\qquad
+ \Phi=AB(A+B)+A^2X+B^2Y .
+\end{equation}
+
+On the exact simultaneous pivot \(U=V=0\), the cubic divided
+by four reads
+\[
+ 4J_3=(U^{[2]}+V^{[2]})J_1+2(U^{[3]}+V^{[3]})
+\]
+with all polynomials evaluated after elimination. It follows
+that \(\Phi|_E=0\). Also \(R|_E=Q_H|_E=Q_I|_E\).
+If \(A|_E,B|_E\) have rank two, their squares are relatively
+prime. The equation \(\Phi|_E=0\) in
+\eqref{eq:ten-two-quarter-dependent-pairs} forces
+\(X|_E=B|_E\) and \(Y|_E=A|_E\), since each square would have
+to divide a linear coefficient. Thus
+\(R|_E=(A|_E)^2+(B|_E)^2+(A|_E)(B|_E)\).
+At rank one the same formulas
+give \(\Phi|_E=T(R|_E+T^2)\) for the nonzero generator \(T\),
+by substituting \((T,0),(0,T),(T,T)\) for the two restrictions.
+Thus \(R|_E=T^2\) at rank one and \(R|_E=0\) at rank zero.
+
+Choose \(H\) to have smaller or equal support compared with \(I\).
+Since \(I\setminus H\) has a label, every even selection on the
+support of \(H\) extends to a cut in \(E\), by choosing a label
+outside \(H\) to satisfy \(I=0\). Hence the polarization of
+\(Q_H|_E\) has rank \(|H|-2\): it pulls back the dot product on
+those even selections, and quotienting by the full complement
+removes a radical vector. This rank is at least two. Thus
+\(|H|=4\), and \(A,B\) restrict independently to \(E\). The
+radical on \(E\) is therefore the common kernel of these two
+restricted forms. A singleton cut outside \(H\cup I\) belongs
+to the radical, so \(A,B,A+B\) are supported in \(H\cup I\).
+If the high supports differ by exchanging one label, their
+union has five labels. Each of \(A,B,A+B\) must then have
+size four, but two unequal four-subsets of five labels have
+symmetric difference of size two.
+
+The remaining possibility is that \(H\) is a four-subset of
+the six-label support of \(I\). The same three lower masks
+each have size four. A size-six mask would have symmetric
+difference of size at most two with another lower mask.
+It follows that on the six labels each of the three nonzero
+values of \((A_p,B_p)\) occurs twice. The cut selecting the two
+labels in \(I\setminus H\) lies in the radical, so the two
+labels give the same value of \((A_p,B_p)\). The other four
+labels form exactly the support of the nonzero linear
+combination of \(A,B\) that vanishes on that value.
+Consequently \(H\in\langle A,B\rangle\), and the lower image
+on the single \(H=0\) pivot has rank one. This contradicts
+the necessary rank of at least two. Therefore \(H=I\).
+
+Since \(H=I\), write \(V=U+2D_1\), \(J_1=2L_1\) and
+\(T=\bar D_1\). Dividing \eqref{eq:ten-two-high-height-cubic}
+at \(a=b=2\) by two and reducing yields
+\begin{equation}\label{eq:ten-two-quarter-common-cubic}
+ 0=\mathrm{Sq}(P)+(H+T)P
+   +H^2\bar L_1+H^3+HT^2+TH^2.
+\end{equation}
+The last three terms are the residue of
+\((UV^{[2]}+VU^{[2]})/2\), using the linearity of the physical
+power substitution in the coefficients. Choose binary coordinates
+beginning with \(x=H\) and write \(P=\alpha x^2+xF+P_0\),
+\(T=tx+T_0\), where \(F,P_0,T_0\) involve only the other
+coordinates. The coefficients of \(x^0,x^1\) in
+\eqref{eq:ten-two-quarter-common-cubic} give
+\[
+ \mathrm{Sq}(P_0)=T_0P_0,\qquad
+ F^2+(1+t)P_0+T_0F+T_0^2=0.
+\]
+On binary points \(\mathrm{Sq}(P_0)=0\) by the homogeneous
+Euler identity in degree two. If \(T_0\ne0\), evaluate at
+a point \(T_0=1\). The first equation gives \(P_0=0\) there,
+and the second would give \(F^2+F+1=0\) in \(\mathbb F_2\).
+Therefore \(T=tH\), or \(V\equiv(1+2t)U\pmod4\)
+coefficientwise. This congruence includes the reference
+coefficient, since the two augmented numerator sums are eight.
+
+Now \(\mathrm{Sq}(P_0)=0\) implies that \(P_0\) is a square,
+since each mixed quadratic monomial gives its own two
+squared-linear monomials under \(\mathrm{Sq}\).
+At \(t=1\) the second equation also gives \(F=0\), so \(P\)
+is a square. At \(t=0\) it gives
+\begin{equation}\label{eq:ten-two-quarter-common-quadratic}
+ P=\alpha H^2+HF+F^2 .
+\end{equation}
+In both cases \(P\) uses at most two linear forms. If \(P\)
+has distinct linear factors, then \(t=0\), \(F\ne0\), and
+\(\alpha=0\). Indeed \(H,F\) are then independent, and
+the quadratic with \(\alpha=1\) takes the value one at all
+three nonzero binary pairs, so has no binary linear factor.
+The factors for \(\alpha=0\) have sum \(H\).
+
+With five lower masks the rank is at most four from the zero
+sum. At rank one the five columns would all equal one nonzero
+form, giving a nonzero sum.
+In rank two all three nonzero column multiplicities are odd,
+so the masks are \(A,A,A,B,A+B\) and \(P=B(A+B)\).
+In rank three five distinct nonzero columns could not sum
+to zero, since their two omitted nonzero columns would have
+nonzero sum. Removing a repeated pair thus leaves the three
+nonzero elements of a plane, and the repeated mask \(D_0\)
+is independent of that plane. In this case
+\(P=A^2+AB+B^2+D_0^2\) for a basis \(A,B\) of the plane.
+It has polar rank two and a nonzero value on the radical,
+so requires three linear forms. Rank four would give the
+whole even five-bit space, on which the dot product has
+rank four. Only \(P=B(A+B)\) is possible. Its factor sum
+is \(A=H\), and \(t=0\), as asserted.
+
+With six lower masks the classification above applies. The
+case of three pairs allows any repetitions in the representatives.
+In the split case \eqref{eq:ten-two-quarter-split-lower},
+the factor sum is again \(A=H\) and \(t=0\).
+\end{proof}

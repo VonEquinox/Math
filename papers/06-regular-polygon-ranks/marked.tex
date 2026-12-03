@@ -1,0 +1,515 @@
+\section{Exact marked-grid algorithms}\label{app:grid}
+
+\subsection{Marked selectors and genuine rows}
+
+A source cycle of length \(L\) consists of the oriented facets
+\(F_i\) and ridges \(F_{i-1}\cap F_i\). In the section orientation
+form \(R_i=[10]\setminus F_i\), \(C_i=F_{i-1}\cap F_i\).
+In the opposite orientation use
+\(R'_i=C_{i+1}\), \(C'_i=R_i\). In the free-mark tests select
+every increasing \(m\)-subset of the \(L\) positions on either
+orientation. Keep the \(m\) column masks. Use the incident
+row mask between two selected positions only if they were
+consecutive in the original cycle, including wraparound.
+An ignored row receives a separate symbol and contributes no
+arithmetic equations. The conditional tests on the vertex figure
+itself preserve each original source and keep only its polar
+orientation. Cyclic shifts, reflections with the row shift
+\(i\mapsto-i-1\) when \(j\mapsto-j\), and permutations of the
+latent labels can identify equivalent full support systems.
+These operations preserve the real constraints. Any additional
+geometric condition on a specific source is applied before
+discarding literal backlinks.
+
+At 35 marks one can use the following smaller exhaustive scheme.
+A full length-35 source contributes two orientations. For a
+length-36 source, choose one corner to omit and try three
+options. If the limiting polygon has only 35 corners, select
+approximating corners and approximating edge midpoints in
+alternating order as in Section~\ref{sec:geometry}. Exactly
+one incident row was omitted with the corner, on either its
+preceding or following side. Retain the other row as the
+new chord. If the limiting polygon has an unknown 36th corner,
+omit that corner and both its incident rows. Mark the inserted
+artificial closing row as ignored. These options again include
+one valid selection, because convergence of a supporting line
+through an edge midpoint and of two distinct limiting corners
+fixes the correct limiting chord. The count is
+\(2\cdot1{,}066+2\cdot42\cdot36\cdot3=11{,}204\).
+
+\subsection{Generating the concurrence conditions}
+
+For every pair of genuine rows and every pair of columns, list
+the determinant condition if the four cells are off the
+incidence zeros and have the same singleton mask. On the conic
+this says that three distinct chords are concurrent. If two
+chords share an endpoint and the other misses it, this fails
+immediately, since a line meets the conic in at most two points.
+When all three have a common endpoint the determinant adds no
+constraint. For the two supporting sides and the column chord
+of four positive cells, the latter case cannot occur: neither
+column index may be an endpoint of either row. Use the six
+distinct endpoints for the remaining tests.
+
+For odd \(N\) three such chords must be parallel. Here is a
+short cyclotomic proof of the fact used at \(N=59,61,63\).
+If they meet at a finite point \(w\), their ends on the unit
+circle are paired by \(T(z)=(w-z)/(1-\overline w z)\), because
+their chord through \(a,b\) satisfies \(w+ab\overline w=a+b\).
+Then \(|w|\ne1\), so \(T\) is a nondegenerate M\"obius map.
+Its coefficients may be taken in \(\mathbb Q(\zeta_N)\),
+by interpolating the correspondence at any three input roots.
+Apply the automorphism \(\sigma:\zeta_N\mapsto\zeta_N^2\).
+At all six input roots \(T(z)^2=T^\sigma(z^2)\). Clearing
+denominators gives degree at most four, so this is
+an identity. Therefore \(T(-z)^2=T(z)^2\). The unique zero
+and unique pole of \(T\) are each fixed by \(z\mapsto-z\);
+they are \(0,\infty\) in some order. Since \(T(0)\) is finite,
+this forces \(w=0\) and \(T(z)=-z\), impossible on the odd
+grid. Concurrence at infinity is parallelism. The parallel
+condition is \(a+b\equiv c+d\equiv e+f\bmod N\) on the
+endpoint indices of the three chords. The table includes
+every such six-endpoint matching after cyclic-index
+normalization by translation of the least endpoint to zero.
+The front for 59 and 61 may also reject impossible side
+directions. At most two distinct supporting sides have the
+same unoriented direction. Two different forced pairs of
+parallel supporting sides interleave, and any parallel chord
+joins the two boundary chains between these sides. These
+facts follow by ordering the outward normals of the sides;
+the two normals of a parallel-side pair are antipodal.
+The unwrapped endpoint sums of such sides differ by exactly
+\(N\), so the difference is at least twice the intervening
+number of positions in each direction.
+
+The general chord table, used also for an independent check
+at 63, is generated as follows. For a primitive \(N\)th root
+\(u\) in a prime field, enumerate all \(\binom N2\) chord
+vectors \(L_{ab}=(-u^a-u^b,1,u^{a+b})\) in coordinates
+\((1,z,z^{-1})\). The lines are distinct because they are
+the monic quadratics with unordered root pairs \(\{u^a,u^b\}\).
+For each pair of different lines, form their cross product
+and normalize its first nonzero coordinate to one. In
+each resulting point bucket take every triple of lines
+with six distinct endpoints. A characteristic-zero
+determinant identity reduces to zero under this map, so
+no actual triple is missed. Rotate the least endpoint to
+zero, keep the matching of the six sorted endpoint ranks,
+and remove duplicates. For each candidate compute the
+determinant with \(\zeta_N\) replaced by an indeterminate
+and reduce the integer polynomial by \(\Phi_N\).
+Keep exactly those with zero remainder. In particular the
+precomputed records are stated as exact chord relations,
+with arithmetic independent of an actual factorization.
+The tables use the following field and root choices.
+\[
+\begin{array}{@{}r|rr@{}}
+ N & p & u\\ \midrule
+ 58&1{,}000{,}037&668{,}900\\
+ 60&1{,}000{,}081&860{,}013\\
+ 62&109{,}000{,}403&8{,}221{,}012\\
+ 63&90{,}000{,}667&31{,}764{,}090\\
+ 64&110{,}000{,}833&95{,}103{,}220
+\end{array}
+\]
+
+\subsection{Exact angular propagation}
+
+The integer coordinates are \(x_i=i+y_i\) with
+\(0=y_0\le y_1\le\cdots\le y_{m-1}\le N-m\).
+For a concurrence with ordered logical endpoints \(a_j\)
+and one matching row \(b_j\) of the chord table, where
+\(b_0=0\), its possible endpoint offsets are
+\[
+             y_{a_j}=b_j-(a_j-a_0)+h,\qquad 0\le j<6 .
+\]
+Keep every integer \(h\) for which these values are in
+\([0,N-m]\), nondecreasing, and zero at \(a_0=0\) if that
+index occurs. This completely enumerates the relation on
+the six variables. Filter tuples against the current
+domains, then intersect each variable domain with the
+projection of the remaining relation; also intersect with
+the nondecreasing order constraints. Propagate to a fixed
+point. If a relevant domain has several values, split it
+into two nonempty disjoint parts and recurse on both parts.
+An empty relation, empty domain, or failure in both children
+certifies impossibility. The join reports any exhausted
+computation budget as unresolved and keeps that case in the
+cover. In a proper-polar computation the surviving IDs
+are expanded to all their original selectors and source
+types before grouping the literal full support masks.
+
+A cheaper preliminary condition keeps instead the possible
+differences on each ordered endpoint pair. For every
+six-variable relation, intersect each of its 15 pair domains
+with the differences attained at that pair in the current
+local table. Repeat, using \(y_k-y_i=(y_j-y_i)+(y_k-y_j)\)
+to refine pair domains, or just the triangle bounds on
+extrema. A contradiction is a certificate even if the full
+six-variable join has not been attempted. A surviving
+preliminary test passes to the full join or a stronger bound
+check. The local three-face version, needed for several
+\(58\)-grid inputs, is in Appendix~\ref{app:local58}.
+
+\subsection{Private mass, typed expressions, and refutation}\label{app:typed}
+
+For row \(i\) genuine and column \(j\) distinct from its
+endpoints set \(B_{ij}=(z_j-z_i)(z_j-z_{i+1})\) for
+\(z_a=\zeta_N^{x_a}\). All formulas below are covariant under
+the independent row and column factors taking \(S\) to \(B\).
+For each latent label \(t\) make the bipartite graph whose
+edges are the genuine off-incidence cells with mask \(\{t\}\).
+In a connected component, each simple row-to-column path
+\((e_1,\ldots,e_{2s+1})\) gives
+\[
+             A^t_{ij}
+             =\frac{\prod_{r=0}^{s}B_{e_{2r+1}}}
+                    {\prod_{r=1}^{s}B_{e_{2r}}}.
+\]
+The checker can take the path returned by a breadth-first
+search. If every label in the mask of a positive cell has a
+path, subtract \(B_{ij}\) from the sum of the inferred masses.
+Divide by \(B_{ij}\), expand each bracket, reorder its endpoints
+with its sign, and clear the common denominator. With only
+private paths the output is an integer sum of signed bracket
+monomials. The same rule includes a private \(2\times2\)
+equation as a difference of two paths or a concurrence.
+
+For longer deductions the independent type verifier derives a
+tag \((i,j,T)\) and a scope of mark indices for each node of
+a straight-line expression. The tag means
+\(\sum_{t\in T}A^t_{ij}\). Its input \(B_{ij}\) is permitted
+only at a genuine off-incidence cell and is tagged with its
+full mask. Subtraction requires two tags on the same cell with
+the subtracted subset contained in the first. The difference
+gets the set-difference tag. A division node has two numerator
+tags \((i,k,\{t\})\), \((h,j,\{t\})\); its denominator
+must have tag \((h,k,\{t\})\) and the entire (genuine, positive)
+cell mask there must be \(\{t\}\). It is then the nonzero
+private slack \(B_{hk}\). The result has tag \((i,j,\{t\})\)
+by the rank-one identity. The scope is the union of the
+scopes of the operands, with \(B_{ij}\) using \(i,i+1,j\).
+A proposed equality is accepted only for identical tags
+and the declared common scope equal to their union.
+The generator can choose any sound subset of these identities
+and may omit apparent tautologies. The type verifier itself
+does no numerical inference.
+
+In an accepted equation replace \(\zeta_N\) by an element of
+order \(N\) in a verified prime field. Every bracket in a
+denominator is between distinct marks, so remains nonzero.
+After clearing the denominators, the equation is a polynomial
+identity at the physical grid values and the homomorphism
+sends it to zero. Consequently any modular failure rules out
+the assignment. Several primitive embeddings may be imposed
+conjunctively. Each equation is homogeneous under rotation of
+its scoped marks because both sides transform by the same row
+and column factors. A local test on scope \(I=(i_0,\ldots,i_{s-1})\)
+can therefore enumerate the offsets relative to \(y_{i_0}\).
+Start with all monotone tuples \(0=u_0\le\cdots\le u_{s-1}\le
+N-m\). Evaluate the equation at \(z_{i_j}=u^{i_j+u_j}\),
+where \(u\) now denotes the chosen primitive field element.
+Restrict tuples by the available pair-difference domains on
+that scope. For an equation bundle, use one common relative
+frame for all equations whose scopes lie inside \(I\).
+Intersect the pair domains with the extrema or attainable
+differences of its passing tuples, close the difference
+bounds by the triangle relations, and repeat or split a
+finite pair domain if useful. Origins of distinct scopes
+are independent in this relaxation. Every genuine solution
+projects to a tuple in each local test. Failure of one scope,
+or a closed finite branching tree of these failures, excludes
+the full support system. Only actual explicit contradictions
+are credited. The complete ledgers verify that every ID is
+either refuted at its listed step or passed on to the next,
+with none left at the terminal step.
+
+\subsection{Terminal accounting for 59 and 61--64}
+
+At 59 the \(4,010,794\) oriented selectors give 1,282
+angular systems after the direction tests. The angular
+solver retains 695 systems and 23,646 source selectors
+leading to 15,840 complete masks. The equations-only ledger
+refutes 15,267 by private paths, then all 573 others by
+verified typed expressions, without an interval inequality
+at this last stage. The field of order 709 with root 20
+provides primitive 59th-root evaluations.
+
+At 61 and 62 the source lengths 34, 35 and 36 occur
+22,266, 1,066 and 42 times. The number of selectors in both
+orientations is \(2(22{,}266+35\cdot1{,}066+
+42\binom{36}{2})=172{,}072\). The angular systems and their
+backlinks reduce as follows.
+\[
+\begin{array}{@{}r|rrrr@{}}
+ N &\text{Joint systems}&\text{Pass}&\text{Selectors}&\text{Full masks}\\
+ \midrule
+ 61&63&42&402&210\\
+ 62&79{,}835&138&870&521
+\end{array}
+\]
+The private equations use the field and root pairs
+\((367,7)\) and \((311,11)\), including eight coprime
+powers of the indicated roots. All 210 cases at \(61\)
+fail at scopes at most eight. At \(62\), 519 of 521 fail
+there, and the other two fail at a single mixed cell using
+scope eleven and scope nine, respectively.
+
+At \(63,64\) the angular conjunctions from the 11,204
+selectors reduce to 4,361 distinct systems under dihedral
+identification. Keep all literal source backlinks.
+One system passes at \(63\), two at \(64\).
+Every surviving source has the same full mask up to the
+listed orientations and relabeling. For example, in one
+orientation the two private paths for cell \((33,8)\)
+give the following mixed equation, with \([a,b]=z_b-z_a\).
+\[
+1=
+\frac{[7,34][8,32]}{[7,32][8,34]}+
+\frac{[32,33][32,34][8,10][8,11]}
+     {[10,32][11,32][8,33][8,34]} .
+\]
+After the exact angular test on the first six required
+anchors, the four grid-orientation combinations have
+respectively \(0,572,150,683\) feasible anchor tuples, in
+order \(63\) then \(64\). For the first combination this
+already contradicts feasibility. In the second, the cell
+equation at \((33,8)\) rejects all 162,162 extended local
+tuples. In the third, the one at \((8,34)\) rejects all
+33,684. In the last, \((33,8)\) keeps 18 of 192,984,
+and \((33,10)\) rejects all 302 extensions of these.
+All the tuples are assignments to the union of the named
+anchor positions and the marks in each tested equation,
+using the same angular ordering and relative-offset conditions.
+
+\section{Local figure tests on the 58-grid}\label{app:local58}
+
+\subsection{Extra equations from simple three-faces}
+
+Work in the polar of the simplicial five-dimensional figure. It
+is simple. A pair of its facet labels \(D\) with nonempty
+intersection defines a simple three-face. In the proper
+orientation, a globally exposed corner with five-label mask
+\(F_i\supset D\) projects to a corner of this three-face's
+shadow. The order of these known projected corners is inherited
+from the global cyclic order. Two known vertices are adjacent
+in the three-face precisely when their masks intersect in
+four labels. If adjacent vertices are nonconsecutive in the
+known three-face order, their connecting edge cannot project to
+a boundary edge. A known exposed corner has exactly two polygon
+edges upstairs that project along its two outgoing shadow sides.
+Its third edge is therefore determined when one off-boundary
+edge is identified. A second such edge is impossible. Thus a
+candidate adjacent pair consecutive among the known three-face
+vertices is a certified boundary edge if an endpoint already
+has an identified off-boundary edge. A pair consecutive in
+the global cycle is a certified edge as well. This does not
+require that every corner of the three-face projection occur
+in the global cycle.
+
+For such an edge between \(F_i,F_h\), its support row within
+the three-face uses the two label coordinates
+\((F_i\cap F_h)\setminus D\). To see this, write the slack
+embedding of the simple three-face using the facet slacks inherited
+from the simple polar. The edge is the common zero set of
+these two nonnegative coordinates in the three-face. The
+supporting form of its projected edge restricts to a
+nonnegative combination of the defining facet slacks of the
+edge, since it belongs to their normal cone. Thus at a three-face
+column with incident labels \(F_j\) the allowed labels in
+the cell are \(((F_i\cap F_h)\setminus D)\setminus F_j\).
+A private rectangle on two such edges and two columns forces
+the same three-chord concurrence as in Appendix~\ref{app:grid}.
+Use only relations whose six distinct endpoints all survive
+the selector. The required inequalities and identities
+persist by convergence of their marked normalized chord data.
+
+For the preliminary test at \(m\) marks, store a bitset of
+integer physical differences \(x_j-x_i\) for each
+\(0\le i<j<m\), initially \(j-i,\ldots,j-i+58-m\).
+For one six-endpoint concurrence, retain the exact matching
+rows whose six cyclic physical gaps dominate the corresponding
+cyclic gaps of the six marked positions. Intersect all 15
+pair sets with the differences in those retained rows. If a
+set is empty the selector is rejected. Shortest-path closure
+of the corresponding upper and lower bounds gives another
+test. Intersect the pair sets with the resulting bounds
+and for every triple \(i<j<k\) require at least one
+\(a\in D_{ij},b\in D_{jk},c\in D_{ik}\) with \(a+b=c\).
+None of these steps omits a simultaneous solution. This gives
+the preliminary marked sieve used below. For the 77
+36-facet figures with a missing-edge triangle, the rank-three
+sign enumeration gives 337 cycles with at least 31 positions
+and 678 proper-polar selectors of 31 marks. There are 652
+pair-domain contradictions and 26 contradictions in the
+shortest-path bounds. No other source survives.
+
+\subsection{The exceptional low-facet figures}
+
+At 32 marks a figure needs at least 32 facets. By
+Dehn--Sommerville its facet count is even. A 32-facet
+5-polytope with ten vertices has five missing graph edges.
+If it lacks a universal vertex, these pairs form a perfect
+matching. All its facets must be the \(2^5\) transversals,
+and its boundary is crosspolytopal. In the universal case
+the pointed flip catalogue at \(F=32\) has 3,860 types.
+Only four pass the independent contraction screen at
+threshold 32. Their complete sign joins give 896 cycles
+of length 32. The \(1,792\) selections in both orientations
+give 179 angular systems, of which three pass. Their
+proper-polar backlinks give five distinct full masks.
+Private path or rectangle equations reject all five.
+
+For the separate crosspolytopal possibility, write the
+opposite pairs as \((0,1),(2,3),\ldots,(8,9)\) and the
+distinguished vertex as \(x\). The 32 facets through \(x\)
+are its cones over transversals. Generate its antistar
+from the pulling triangulation of the five-dimensional
+crosspolytope, by the seven-label flip rule of
+Appendix~\ref{app:pointed}. It suffices to explore the
+abstract moves with \(|X|=2,3,4,5\). The pairing group
+permutes the five pairs and reverses their elements,
+of order \(5!\,2^5\). Taking complete lists modulo this
+group gives 545 pointed types. One may also enumerate
+all 1,021,305 labelled fillings without symmetry.
+
+A complete-graph ambient can have at most one such
+figure. Suppose \(i,j\) both have crosspolytopal links.
+The opposite mate of \(j\) in \(\operatorname{link}(i)\)
+equals the opposite mate of \(i\) in
+\(\operatorname{link}(j)\), since either description says
+that the triple \(ijk\) is missing. The common edge
+link determines a crosspolytopal pairing on the
+remaining eight labels. The two stars then contain every
+facet of the join of the boundary of triangle \(ijk\)
+with that crosspolytope boundary. This join is a closed
+subcomplex of the ambient boundary of the same dimension.
+Every ridge already has both facets there, so connectivity
+of the ambient facet graph makes it the entire boundary.
+The opposite pairs give missing graph edges, contrary
+to completeness.
+
+The 34-facet figure exclusion at 32 marks is independent
+of the 32-facet one. Its four missing edges imply a
+universal vertex. Starting with all 11,096 catalogue
+entries, the contraction screen keeps 7,138 and the
+joined sign cycles number 31,922. The angular join on
+both orientations tests 11,728 systems, of which 101 pass
+without any budget stop. Their proper-polar selectors
+give 1,481 full masks. Private mass fails for 1,480
+and a verified typed identity excludes the other one.
+For any complete-graph ambient with a cross vertex \(x\)
+set \(c_x=32\) and \(c_i=\min\{f_i,31\}\) if \(i\ne x\)
+and \(f_i\le34\), or \(c_i=32\) otherwise. These are
+necessary upper bounds on \(q_i\) by the preceding tests.
+An omitted-facet set has \(t=F-58\) distinct six-facets
+and vertex degrees \(m_i=f_i-q_i\). On the full
+545-type list keep each complete graph and enumerate
+all choices \(q_i=c_i-e_i\) with \(e_i\ge0\),
+\(\sum e_i=\sum c_i-348\), and \(0\le m_i\le t\).
+Ten types have such profiles, in facet counts
+64, 66 and 67 with multiplicities one, seven and two.
+Try each omission profile by branching on inclusion of
+each allowed facet, subtracting its label incidences
+from the remaining required degrees. Prune if a degree
+is negative, exceeds the available degree, or the
+remaining cardinality is impossible. All profiles fail.
+An independent check starts from the 177 profiles,
+discards facets containing a vertex with \(m_i=0\) or
+missing a vertex with \(m_i=t\), then checks
+\[
+ \sum_i w_i m_i\ \le\
+ \text{sum of the \(t\) largest values of }\sum_{i\in F}w_i
+ \text{ over admissible }F .
+\]
+One profile has fewer than \(t\) admissible facets,
+162 fail with indicator vectors \(w\), and the last
+14 fail with one of six integral vectors in
+\(\{-3,-1,0,1,3\}^{11}\). This excludes the cross vertex.
+
+\subsection{The 36-, 38- and 40-facet strata}
+
+The 36-facet test at 32 marks starts with 26,548
+pointed-catalogue shapes, with at least one universal
+vertex because only three graph edges are missing.
+Its 26,529 contraction survivors give 115,239 cycles
+and 1,191,239 proper selectors. The enriched pair
+sieve gives 2,685 selectors. Of the 345 exact joint
+systems, 303 are inconsistent and 42 pass. The 382
+surviving selectors give 75 full masks. Private mass
+excludes 72 and verified typed identities exclude two.
+For the last, finite regeneration checks that the
+full mask has precisely one literal backlink, on a
+full 32-cycle with no marked position omitted.
+This last condition allows the following additional
+three-face equations at that source.
+
+In each simple three-face, certify the boundary
+neighbors \(p_i,n_i\) and the off-boundary neighbor
+\(j\) of a marked corner \(i\) by the adjacency
+rules above. Use only when the relevant four points
+are distinct and marked. Along a projected side
+let \(D_i\) be the difference of the upper and
+lower affine face-height forms. It vanishes on
+the side \(i n_i\). At \(i\) the jump \(D_i-D_{p_i}\)
+vanishes on the chord \(ij\). If the partner \(j\)
+also has both its boundary neighbors certified, the
+same two affine height branches change in opposite
+directions there:
+\(D_i-D_{p_i}=-(D_j-D_{p_j})\).
+When \(D_i=c_i(z-z_i)(z-z_{n_i})\) in the conic
+coordinates, evaluating the change at \(z_j\) gives
+\[
+  \frac{c_i}{c_{p_i}}
+   =\frac{z_{p_i}-z_j}{z_{n_i}-z_j},\qquad
+  \frac{c_{p_j}}{c_{p_i}}
+   =-\frac{c_i/c_{p_i}-1}{c_j/c_{p_j}-1}.
+\]
+The second formula is used only for two certified
+partners. At prelimit vertices use actual normalized
+chord lines. The ratios have finite nonzero limits
+since the marked endpoints stay distinct. Normalize
+one coefficient in each connected component of the
+ratio graph before taking the limit. Equivalently,
+take the absolute values of ratios, giving
+\[
+ \frac{\ell(p_i,j)}{\ell(n_i,j)},\qquad
+ \frac{\ell(p_i,n_i)\ell(n_j,i)}
+      {\ell(n_i,j)\ell(p_j,n_j)} ,
+\]
+where \(\ell\) is chord length. Products along
+closed walks equal one by cancellation. Also use
+same-label private slack cycles when present.
+Square the product equations so a physical gap \(d\)
+contributes \((1-z^d)(1-z^{-d})\) at a primitive
+58th root \(z\). The finite test evaluates these
+identities in three split prime fields, with exact
+pair-domain propagation started from blank bounds.
+It uses all 51 scopes of at most eight positions
+that it generates, with no skipped table, and
+produces an empty search in 39 nodes.
+
+In the 38-facet stratum, the 65,541 source figures
+yield 471,723 cycles and 4,233,075 marked
+selectors of 32 positions. The three-face and
+private rectangle sieve leaves 2,568. The 1,272
+joint systems leave 153, with 333 selectors and
+205 full masks. Private mass rejects 197, and
+typed identities reject the remaining eight.
+Consequently only 40- and 42-facet figures may
+carry 32 marks at this stage.
+
+The 40-facet stratum at 32 marks starts with
+133,881 complete source shapes. The 1,313,791
+cycles and 9,221,543 selectors reduce to 17,394
+preliminary survivors. Of 7,710 angular systems
+1,505 pass, giving 3,995 selectors and 2,720
+distinct full masks. Ten contiguous source cohorts,
+including the last shorter cohort, give a total of
+2,749 representatives before deduplication across
+cohorts. Their union is checked against the 2,720
+complete masks. In the per-cohort ledger, private
+mass rejects 2,515, typed scope at most eight
+rejects 233, and one remaining class fails at scope
+nine after fresh difference bounds from its own
+equations. Every class thus has a certified failure.

@@ -1,0 +1,91 @@
+\subparagraph{Six half rows in pairs.}
+Let the half rows be \(W_i/2,F_i-W_i/2\), \(1\le i\le3\),
+where the \(F_i\) are integral and \(A_i=\bar W_i\).
+The two higher rows have numerators \(U,V\) at height two
+and common mask \(H\). Write \(J\) for the interpolation
+product without the two higher rows. Put
+\(K_2=4J_2\), \(Z=4J_3\), \(f_i=\bar F_i\), and
+\(S=\sum_i A_i\). Here \(J_1\) is even,
+\(\bar K_2=S^2\), and \(Z\) is integral, since
+the six masks have \(E_3=0\).
+
+First suppose \(V\equiv-U\pmod4\). The high pair sum
+\(F_0=(U+V)/4\) is integral. For a pair with sum \(F\)
+and first row \(B/2^e\), the change from replacing the pair
+by its sum in the product is
+\(2^{-e}B(s)(F(s)-2^{-e}B(s))\).
+In degree three at most one pair contributes such a
+change. Thus the high-pair contribution after clearing
+by \(16\) is
+\[
+ (4F_0U-U^2)J_1-2UU^{[2]}
+       +4(F_0U^{[2]}+F_0^{[2]}U).
+\]
+The three lower corrections have a factor \(4\), and the
+product with all pairs replaced by their sums has a factor
+\(16\). Dividing by two modulo two therefore gives
+\(\overline{J_1/2}=H\). Now take a coefficient on three
+distinct physical coordinates, divide by four and reduce.
+The lower corrections at this digit are squares times linear
+forms and have no such coefficient. The only surviving
+coefficient comes from \(-U^2 J_1\), where
+\(J_1=2U\bmod4\). It is \(H_iH_jH_k\) on those three
+coordinates. It can be one, since the support of \(H\)
+has at least four physical labels and we may put another
+label at the reference. This contradicts the cubic identity.
+
+Next write \(V=U+4D\). In the exact two-row cubic
+\eqref{eq:ten-two-high-height-cubic} with \(a=b=2\),
+reduction modulo eight gives
+\[
+ 0\equiv 4Z-2UK_2-4DK_2+U^2J_1+2UU^{[2]}
+              +4(UD^{[2]}+DU^{[2]})\pmod8 .
+\]
+Dividing by two modulo two gives
+\(HS^2=H^2(\overline{J_1/2}+H)\). Hence
+\(S=\epsilon H\), \(\epsilon\in\{0,1\}\), and we can write
+\(K_2=\epsilon U^2+2R\) and
+\(J_1=2(1-\epsilon)U+4L\) with \(R,L\) integral.
+Set \(B_U=(U^{[2]}+U^2)/2\), which is integral.
+Substitution into the same equation, followed by division
+by four and reduction, gives
+\begin{equation}\label{eq:ten-paired-quarter-transverse}
+ \bar Z=H(\bar R+\bar B_U+\bar D^2)
+       +H^2\bigl(\bar L+(1+\epsilon)\bar D+\epsilon H\bigr).
+\end{equation}
+Folding just the three lower pairs also gives
+\(\bar Z=\sum_i A_i^2 f_i\). Indeed the contribution of
+the \(i\)-th pair at this digit is \(A_i^2\) times
+the residue of the linear product omitting its pair sum,
+which is \(f_i\) since \(J_1\) is even.
+
+Choose binary coordinates starting with \(x=H\). Put
+\(A_i=a_i+\alpha_i x\), \(f_i=b_i+\beta_i x\), where
+\(a_i,b_i\) involve the other coordinates. By
+\eqref{eq:ten-paired-quarter-transverse}, \(H\) divides
+\(\bar Z\). Thus \(\sum_i a_i^2 b_i=0\), and the restriction
+of \(\bar Z/H\) to \(H=0\) is the square
+\(\sum_i\beta_i a_i^2\). Also \(\sum_i a_i=0\).
+At rank two the \(a_i\) are \(a,b,a+b\), and coprimality
+of \(a^2,b^2\) gives \(b_1=b_2=b_3\). At rank one the
+two nonzero \(a_i\) agree, and their \(b_i\) agree. In all
+cases \(\sum_i a_i b_i=0\).
+
+The degree-two folded product gives
+\(K_2\equiv-\sum_iW_i^2+2\sum_iF_i W_i\pmod4\).
+On the exact pivot \(U=0\), the restriction of \(\bar R\)
+therefore reduces to \(\sum_i (\pi W_i)^2/2\bmod2\).
+The latter depends only on the \(a_i\), since changing a
+lift by an even linear form changes its square by a
+multiple of four. Its value at rank two is \(a^2+b^2+ab\),
+at rank one a square, and at rank zero zero.
+Divide \eqref{eq:ten-paired-quarter-transverse} by \(H\),
+then restrict. Since \(\bar B_U|_{H=0}\) is the pivot
+quadratic, its polar form equals that of \(\bar R|_{H=0}\).
+It is nonzero, so the rank-two case holds and the polar
+rank is two. The physical support therefore has \(|H|=4\).
+Every singleton outside \(H\) is in the physical radical,
+and hence is annihilated by \(a,b\). All three \(A_i\)
+are supported on the four labels of \(H\). Each must have
+at least four labels, so each equals \(H\). This would give
+rank zero on \(H=0\) and is a contradiction.

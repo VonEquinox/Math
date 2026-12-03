@@ -1,0 +1,495 @@
+% Proof archive: clifton4/portal/proofs/卷18.md, anchors
+% p-bd945b322b0d90bb and p-47a0e39117d9d0a2.
+\paragraph{The initial equal-height comparison for two masks.}
+Suppose the four high rows have height \(e\ge2\). By
+Lemma~\ref{lem:top-height}, their masks are paired. In the case
+of two distinct masks, write them as \(A,A,B,B\), with primitive
+representatives \(U_1,U_2\) for the pairs of height \(e\), and
+pair sums \(F_1,F_2\). The two half rows have sum \(F_3=N/2\),
+one has numerator \(M\), and we set \(T=\bar N\), \(W=\bar M\)
+and \(p=\bar J_1\). Set \(E_i=J_1-\sum_{\ell\ne i} F_\ell\).
+All forms here use the original physical coordinates.
+
+For a pair of height \(q\), with first row \(U/2^q\) and sum \(F\),
+the degree-three contribution of the product of its two rows,
+after clearing by \(2^{2q}\), is
+\[
+ (2^q FU-U^2)E_i-2UU^{[2]}+2^q(FU^{[2]}+F^{[2]}U).
+\]
+Indeed, the full pair product is
+\(1-F(s)+(U(s)/2^q)(F(s)-U(s)/2^q)\). In degree three,
+at most one pair supplies the last term. The full cubic cleared
+by \(2^{2e}\) is therefore the sum of the two displayed high
+contributions, \(2^{2e-2}\) times the low one, and
+\(2^{2e}P_F\), where \(P_F=[J\prod_i(1-F_i(s))]_3\).
+The low contribution and \(2^{2e}P_F\) are even, since the
+three sums have heights at most \(e-1,e-1,1\). If either
+\(E_1,E_2\) has positive height, their largest-height parts
+in the cleared identity would be \(A^2\) and \(B^2\) times
+linear forms. The terms \(2^e F_i U_i E_i\) have smaller
+height because \(2^e F_i\) is even. Coprimality of the squares
+precludes cancellation. Thus \(E_1,E_2\) are integral, and
+the same comparison modulo two shows that both are even.
+In particular \(F_1+F_3,F_2+F_3\) are integral, of residue
+\(p\), and \(E_3\) is integral of residue \(p+T\).
+
+Write \(A_1=A,A_2=B\) and \(j_i=\overline{E_i/2}\) for
+\(i=1,2\). Division of the cleared identity by two gives
+\[
+ A^2(j_1+A)+B^2(j_2+B)
+   =\mathbf1_{e=2}\bigl(T(A^2+B^2)+T^2(A+B)+T^3\bigr)
+   \quad\text{over }\FF_2 .
+\]
+The first two terms on the right are the physical cross
+powers of the high pair sums, and \(T^3\) is the ordinary
+three-sum product from \(P_F\). If \(e\ge3\) or \(T=0\),
+this gives \(j_i=A_i\). Take the coefficient of three distinct
+physical variables in the cleared identity, divide it by four,
+and reduce modulo two. The only contribution in this case
+is from \(-2\sum_i U_i^3\). In fact the parts of \(E_i-2U_i\)
+are divisible by four and multiply a square, while every
+physical power uses at most two distinct variables in its
+cubic product. The low pair contributes only a square times
+a linear form when \(e=2,T=0\).
+Writing \(v_r=(A_r,B_r)\) for the mask column at label \(r\),
+we get \(\sum_i (v_r)_i(v_t)_i(v_u)_i=0\) on all distinct
+labels \(r,t,u\); the reference may be chosen outside them.
+For any two labels sharing an odd coordinate \(i\), the
+combination of \(A,B\) with coefficient vector \(v_r\odot v_t\)
+is the vector supported exactly on \(\{r,t\}\). Extend the
+linear functional reading its coefficient \(i\) to the
+physical label space. Its coordinate values at \(r,t\)
+must differ. Any three labels in the support of \(A_i\)
+contradict this, so \(e=2\) and \(T\ne0\).
+
+Reduce the last displayed identity on \(A=B=0\). Then
+\(T=s_1 A+s_2 B\) for a nonzero \(s\in\FF_2^2\).
+Writing \(D=A+B\), coefficient comparison gives
+\(j_i=A_i+T+s_i(D+T)\). For two-bit columns \(x,y,z\)
+put \(t(x)=s\cdot x\), and interpret each \(j_i(x)\) by
+the preceding formula. Define the symmetric trilinear form
+\[
+ \mathcal T(x,y,z)
+  =\sum_{i=1}^2
+     (x_i y_i j_i(z)+y_i z_i j_i(x)+z_i x_i j_i(y))
+    +t(x)t(y)t(z).
+\]
+On three distinct labels its value is the corresponding minor
+of the three rows \(T,W,p\). To see this, again divide the
+squarefree coefficient by four. The terms \(-U_i^2 E_i\)
+give the cyclic sums. The ordinary product in \(4P_F\) gives
+the \(T^3\) term through \(-N^3/2\), with all other terms
+having even squarefree coefficient. The sum of the
+\(F_i U_i E_i\) terms has residue \(T\sum_i A_i j_i
+=T(A^2+B^2+T^2)\) and gives none. The low pair reduces to
+\((TW+W^2)(p+T)+TW^2+T^2W\), whose squarefree coefficients
+are those of \(TWp\).
+
+For a repeated column \(\mathcal T(x,x,z)=x^{\mathsf T}M_s z\),
+where \(M_s=I+\mathbf1s^{\mathsf T}+s\mathbf1^{\mathsf T}\).
+Thus the trilinear relation on all physical inputs is the
+minor identity plus the three cyclic repeated-label corrections
+\(C(x\odot y)^{\mathsf T}M_s C(z)\), with \(C=(A,B)\).
+The relation follows on coordinate vectors, including two equal
+and three equal ones, and hence extends by trilinearity.
+For \(x,y\in H=\ker A\cap\ker B\) it gives
+\[
+ C(x\odot y)^{\mathsf T}M_s C(z)
+   = T(z)(W(x)p(y)+W(y)p(x)).
+\]
+If \(s\) is a unit, \(M_s\) is the all-ones matrix and
+\(D,T\) are independent. If \(s=(1,1)\), then \(M_s=I\)
+and \(T=D\). Both cases give \(D(x\odot y)=0\) on \(H\).
+The rank of this form on \(\ker D\) is
+\(|\operatorname{supp}D|-2\), and restriction to \(H\)
+can lower rank by at most two. If \(|\operatorname{supp}D|=4\),
+the isotropic hyperplane \(H\) contains the radical on
+\(\ker D\). Choosing the reference within \(D\) then gives
+\(A=B=0\) on all labels outside \(D\). The two masks would
+be disjoint subsets of these four labels and could not each
+have size at least four. Therefore \(D\) has two labels.
+
+To exclude \(T=D\), take a label \(d\) of \(D\) and two
+distinct common odd labels \(r,t\) of \(A,B\). In this
+case \(M_s=I\); since \(v_r=v_t=(1,1)\), the value of
+\(\mathcal T(v_d,v_r,v_t)\) is one. The two colors
+\((W_r,p_r)\) and \((W_t,p_t)\) thus have determinant one.
+There are at most three common odd labels, and at least
+three are needed because both high masks have size at
+least four and their difference has size two. The three
+colors are the three nonzero two-bit vectors. At a
+label outside the high supports, comparison with \(d\)
+and each common label gives color zero. Both low masks
+\(W,W+D\) would then be supported on the same five labels
+and have size four. Since toggling \(D\) preserves this
+size, each would contain all three common labels. This
+contradicts the common color \((0,1)\).
+
+Interchange the high pairs if necessary to take \(T=A\).
+For a unit \(s\), the identity on the two-bit basis shows
+\(\mathcal T(x,y,z)=(x_1+x_2)(y_1+y_2)(z_1+z_2)\).
+As \(D\) has two
+physical labels, all distinct-label minors of \(T,W,p\)
+vanish. Both \(W,W+A\) have size at least four, so \(A,W\)
+are independent and \(p\in\langle A,W\rangle\).
+In fact \(A,D,W\) are independent, since a low mask in
+\(\langle A,D\rangle\) would make one of \(W,W+A\)
+zero or a two-label mask. Finally \(j_1=B,\ j_2=A+B\).
+This gives the two initial congruences for the different-mask
+double pivot below.
+
+% The original partial mixed-height reductions are in the same volume,
+% anchors p-96128a2b6df9fc72 and p-1d93ddbafbdd7400.
+\paragraph{The first comparison for unequal high rows.}
+The leading triples give the profile \((a,b,c,c,1,1)\),
+with \(a\ge b>c\ge2\). Indeed, if the third height is
+strictly above the fourth, one triple is unique. If a
+single row is highest and two or three lie at the next
+height, the second symmetric form of those rows' masks
+would vanish. An image of two or three nonzero masks
+cannot have all its words of weight at most one.
+In the remaining profile the lowest two high masks
+must agree, say at \(C\).
+
+Write the high rows as \(X=U/2^a,Y=V/2^b,Z,S\).
+Let \(L_1,L_2\) be the half rows, \(T=L_1+L_2\),
+\(F=X+Y,G=Z+S\). Let
+\(M=J(1-Z(s))(1-S(s))(1-L_1(s))(1-L_2(s))\).
+Replacing the two low factors temporarily by \(1-T(s)\)
+changes only the second and third parts in the cubic.
+The terms to be added to the one-factor expressions are
+\[
+ \Delta M_2=L_1L_2,\qquad
+ \Delta M_3=L_1L_2(J_1-G)+L_1L_2^{[2]}+L_2L_1^{[2]} .
+\]
+Their heights are at most \(2,c+1\), respectively. Thus
+\(M_1\) has height at most \(c-1\), the \(2c\) part of
+\(M_2\) is \(C^2\), and the \(2c+1\) part of \(M_3\)
+is \(\overline{2T}\,C^2\). On the exact \(U=0\) plane,
+the cubic reads
+\begin{equation}\label{eq:ten-two-upper-slice}
+ Y(X^{[2]}-M_2)=(X^{[2]}+Y^{[2]})M_1
+                  +2(X^{[3]}+Y^{[3]})-M_3 .
+\end{equation}
+We use \(Q_{\bar U}=\overline{(U^{[2]}|_{U=0})/2}\)
+for the physical curvature. Lemma~\ref{lem:physical-polar}
+makes it irreducible, since a factorization would express
+it in two linear forms.
+If the top masks differ, choose \(X\) to have mask
+different from \(C\). Then \(Y\) retains its full height,
+say \(v>c\), on the slice. The difference in parentheses
+has height \(\max(\operatorname{ht}X-1,2c)\): in a tie
+its two residues are \(Q_{\bar U}\) and a square, with
+different polarizations. The left side strictly exceeds
+all terms on the right. Consequently both upper masks
+are \(A\).
+
+If \(A\ne C\), pair the two upper rows and the two
+middle rows and clear the cubic by \(2^{a+b}\).
+The unpaired part is
+\([J(1-F(s))(1-G(s))(1-L_1(s))(1-L_2(s))]_3\),
+of height at most \(a+c\). The two pair multipliers
+are \(M_1\) and \(J_1-F-T\), and their numerators
+have reductions \(A^2,C^2\), with the latter pair
+carrying \(2^{a+b-2c}\). Coprimality, first at every
+negative valuation and then modulo two, gives
+\[
+ M_1\in 2\mathbb D[z],\qquad
+ 2^{a+b-2c}(F+T)\in 2\mathbb D[z].
+\]
+Here the upper cross-power terms cancel modulo two
+because their masks agree, and the middle cross powers
+carry the clearing factor. If \(a>b\), this implies
+\(b\ge2c+1\).
+
+Use a physical odd pivot of \(U\) to write \(Y=mX+B_0\),
+with \(\nu_2(m)=a-b\). If \(a\ge2c+2\),
+\eqref{eq:ten-two-upper-slice} gives \(B_0\) integral:
+its left factor \(X^{[2]}-M_2\) has height \(a-1\),
+also an upper bound on the right. If \(a=b=2c+1\),
+the same equation allows a half-integral \(B_0\) only
+if its nonzero residue times \(Q_A+C^2\) equals
+\(\overline{2T}\,C^2\) on the pivot. The quadratic
+is coprime to \(C\), because \(Q_A\) is irreducible.
+It cannot divide the remaining linear factor. Thus
+\(B_0\) is integral in this case as well.
+Take the first physical derivative of
+\eqref{eq:six-affine-high} before restricting to \(U=0\),
+using \(M\) here as its auxiliary series and \(B_0\)
+as its residual. The only nonintegral terms are
+\(2mX^{[2]}\) and \(-(1+m)M_2\). The pure residual cubic
+has global height at most \(2c+1\) and its derivative
+brings \(2^a\). The derivative of the multiplier of
+\(X^{[2]}\) also brings \(2^a\). The first of the two
+terms has height \(b-2>0\) with residue \(Q_A\), and
+the second has a square as its leading form whenever
+it reaches that height. This excludes these cases.
+
+In the remaining \(A\ne C\) case, \(a=b\le2c\).
+Equation~\eqref{eq:ten-two-upper-slice} now gives
+\(B_0+T\) integral on the pivot, by comparing height
+\(2c+1\). Adjust \(m\) by a multiple of \(2^{a-1}\)
+if needed to make \(B_0+T\) integral globally.
+The pure residual cubic has height at most \(2c\):
+the top ordinary term is the middle product \(ZS\)
+times the integral \(J_1-B_0-T\); the mixed physical
+powers of the middle pair cancel at height \(2c\).
+The two true half rows give additional terms of height
+at most three here. Thus the pure cubic has residue
+at height \(2c\) equal to \(C^2\) times a linear form.
+Its derivative has height at most \(2c-a\le a-2\)
+and at equality still has a square residue, by
+differentiating the top binary expression.
+The \(B_0^{[2]}\) derivative term can meet height \(a-2\)
+only at \(a=3\), where it also has a square residue.
+Every other term apart from \(2mX^{[2]}\) and
+\(-(1+m)M_2\) is below height \(a-2\): \(B_0 M_1\)
+is integral, the multiplier derivative brings
+\(2^{a-1}\), and \(\partial_X X^{[2]}=2z_j\) at
+the pivot label \(j\). Hence the nonzero polarization
+of \(Q_A\) is again impossible. This proves \(A=C\).
+
+For a single physical pivot \(j\) of \(U\), write the
+four high rows as \(k_iX+D_i\) with \(k_1=1,D_1=0\).
+Choose the coefficients \(k_i\) as the exact ratios
+on coordinate \(j\), so each \(D_i\) omits that coordinate.
+Let \(I=J(1-L_1(s))(1-L_2(s))\),
+\(\sigma=\sum k_i\), \(\eta_i=\sigma-k_i\),
+\(\theta_{i\ell}=\sigma-k_i-k_\ell\), and
+\(R=[I\prod_i(1-D_i(s))]_3\).
+The constant and first physical coefficients at \(U=0\) are
+\begin{align}
+ 0={}& B_2X^{[2]}-2\sigma X^{[3]}+R,\label{eq:ten-mixed-zero}\\
+ 0={}& 2e_2(k)X^{[2]}-\sigma I_2
+         +\sum_i\eta_i(D_i I_1+D_i^{[2]})
+         -\sum_{i<\ell}\theta_{i\ell}D_iD_\ell
+         +\partial_X(B_2X^{[2]}-2\sigma X^{[3]}+R),
+          \label{eq:ten-mixed-one}\\
+ & B_2=\sum_i\eta_iD_i-\sigma I_1.\notag
+\end{align}
+All evaluations are on the exact slice after differentiating
+in the direction \((2^a/U_j)e_j\). These identities follow
+by collecting the powers of \(X\) in \eqref{eq:bad-jet}.
+In particular \(\partial_X R\) acts only on \(I\), and
+\(I_1,I_2,I_3\) have heights at most \(1,2,2\).
+
+If \(a>b\), then \(\sigma\) and all \(\eta_i,\theta_{i\ell}\)
+on the nonmain residuals are odd. Also
+\(\nu_2(e_2(k))=a-b\).
+Suppose the largest residual height is \(u\ge2\).
+The masks at that height sum to zero. Otherwise
+\(B_2X^{[2]}\) has height \(a-1+u\), and can only
+be balanced by the product of all three residuals.
+If any of them is at most half-integral, \(R\) has
+height at most \(u+c<a-1+u\). With all three higher,
+its leading pure product cannot be divisible by the
+irreducible \(Q_A\). Consequently the \(2u\) term of the
+ordinary pair contribution in \eqref{eq:ten-mixed-one}
+is a nonzero quadratic in at most two forms: a square
+for two highest residuals, and \(r^2+rs+s^2\) for three.
+Only \(2e_2(k)X^{[2]}\), of height \(b-2\), could
+balance it. The derivative of \(R\) has height at
+most \(\max(2+u,1+2u)-a\); the other derivative
+terms lose at least one digit from the multiplier.
+The two leading quadratics cannot agree by
+Lemma~\ref{lem:physical-polar}.
+
+If all residuals are at most half-integral, the
+residual cubic has height at most three. If \(a\ge5\),
+\eqref{eq:ten-mixed-zero} makes \(B_2\) integral and
+then forces \(Q_A\) to divide
+\(\left.\sum_{j\in\operatorname{supp}A}z_j^3\right|_{A=0}\).
+This is impossible by the cubic obstruction used
+after \eqref{eq:six-affine-high}. At \(a=4>b=3>c=2\)
+the same equation first makes \(B_2\) integral.
+Write \(r_1,\ldots,r_5\) for the half residues of the
+three nonmain residuals and the two half rows, allowing
+zeros. The residue of \(2B_2\) is \(\sum r_i=0\).
+Comparing height two in \eqref{eq:ten-mixed-one} also
+gives \(e_2(r_i)=0\), since its curvature has height one.
+The binary image then has only weights zero and four,
+with at most one nonzero word: two different weight-four
+words in length five sum to weight two. Hence
+\(e_3(r_i)=0\), \(R\) has height at most two, and the
+same cubic obstruction applies at height three.
+We have proved \(a=b\) and a common mask for all four
+higher rows.
+
+\paragraph{Completion of the unequal-height comparison.}
+Now \(a=b>c\), \(t=a-c\), and
+\(k=(1,m,2^t u,2^t v)\) with \(m,u,v\) odd.
+Write \(D=(0,B_0,Z',S')\), so \(G|_{U=0}=Z'+S'\),
+and put \(\alpha=1+m\), \(\ell=\nu_2(\alpha)\ge1\).
+The paired cubic in the full physical space gives
+\begin{equation}\label{eq:ten-mixed-pair-bound}
+ \operatorname{ht}(G+T)
+ \le \max(0,\operatorname{ht}(F)-2t).
+\end{equation}
+Indeed, after clearing by \(2^{2a}\), the upper
+pair product times \(J_1-G-T\) has primitive
+quadratic \(UV\). The middle product has the extra
+factor \(2^{2t}\) and multiplier \(J_1-F-T\).
+The common masks give \(\operatorname{ht} F\le a-1\)
+and \(\operatorname{ht} G\le c-1\). The pure grouped
+cubic has height at most \(a+c-1\),
+including the true two-low terms, and all physical
+cross powers are integral after clearing. This gives
+\eqref{eq:ten-mixed-pair-bound} by comparing any
+nonintegral leading term. If such a term attains
+the bound, it has the residue of the scaled form
+\(F\), since both primitive products reduce to \(A^2\).
+
+We first treat \(a\ge5\), so the curvature in
+\eqref{eq:ten-mixed-one} has height \(a-2\ge3\).
+Here \(\sigma\) is even, \(\eta_2\) is odd, and the
+other \(\eta_i\) are even. The ordinary products
+\(B_0Z',B_0S'\) have odd coefficients and \(Z'S'\)
+has coefficient \(-\alpha\).
+If all three residuals have height at least two,
+their product is the leading term of \(R\).
+Above height \(a-2\) it could only cancel a multiple
+of \(Q_A\) in \eqref{eq:ten-mixed-zero}, and at or
+below \(a-2\) the first derivative could not balance
+the curvature. If \(B_0\) and exactly one of \(Z',S'\)
+are high, their product is the unique highest ordinary
+term in the first derivative and again cannot balance
+\(Q_A\). If only \(B_0\) is high, \(B_2X^{[2]}\) has
+height \(a-1+\operatorname{ht}(B_0)\), above the
+remaining terms. Hence \(B_0\) is at most half-integral.
+If just one of \(Z',S'\) has height at least two,
+the first derivative at height \(a-2\) could only
+give its linear residue times a linear form, since
+the coefficient of its physical square is even.
+With no such residual it cannot reach that height.
+Thus \(g=\operatorname{ht} Z'\) and \(h=\operatorname{ht} S'\)
+satisfy \(2\le h\le g\le c-1\) after interchange.
+In these comparisons the derivative of \(R\) has
+height at most \(\max(2+r,1+r+s)-a\), where \(r,s\)
+are the two largest residual heights, and
+\(\partial_X X^{[2]}\) has a factor two. Neither
+affects the indicated leading layers.
+
+If \(B_0+T\) is nonintegral on the slice, the leading
+term of \(R\) has height \(g+h+1\) and has three
+linear factors, from \(Z'S'(B_0+T)\).
+The same comparison of the zero and first coefficients
+excludes it, according as \(g+h+1\) is above \(a-2\)
+or not. With \(D_0=B_0+T\) integral on the slice,
+the residual cubic has height at most \(g+h\).
+This includes the terms from the two actual half
+rows, whose correction has height at most \(g+2\).
+Write \(E_i=\eta_i J_1-\theta_{2i}D_0\) for \(i=3,4\).
+These are integral and have the same residue modulo
+two. The potentially leading terms of the first
+derivative besides its curvature are
+\[
+ -\alpha Z'S'-mT(Z'+S')+E_3Z'+E_4S'
+          +\eta_3(Z')^{[2]}+\eta_4(S')^{[2]}.
+\]
+Here the remaining terms have height at most two
+or strictly below \(a-2\); in particular
+\(\partial_X R\) has height at most \(1+2(c-1)-a<a-2\).
+Since \(F=\alpha X+B_0\), \eqref{eq:ten-mixed-pair-bound}
+now gives
+\[
+ \operatorname{ht}(Z'+S')\le \max(1,c-t-\ell).
+\]
+With \(t\ge2\), or with \(t=1,\ell\ge2\), only
+\(-\alpha Z'S'\) can reach the curvature height.
+For the \(E_i\) terms use \(E_3\equiv E_4\bmod2\)
+and write their sum as \(E_3(Z'+S')+(E_4-E_3)S'\).
+A single product of linear forms cannot balance \(Q_A\).
+For \(t=1,\ell=1\), both \(-\alpha Z'S'\) and
+\(-mT(Z'+S')\) must reach height \(c-1\) exactly.
+This requires \(g+h=c\), \(g=c-2\), \(h=2\), and
+\(\operatorname{ht}(T|_{U=0})=1\). If \(c\ge5\),
+the two terms share the leading factor of \(Z'\),
+contradicting irreducibility. If \(c=4\), both
+\(\eta_3,\eta_4\) are divisible by four. The only
+half residue of \(B_2\) then comes from \(B_0\),
+which has the nonzero half residue of \(T\).
+Thus \(B_2 X^{[2]}\) has height five, exceeding
+the bound \(g+h=4\) for \(R\) and the height of
+the physical cubic. This completes \(a\ge5\).
+
+For \(c=2,\ a=3,4\), equation
+\eqref{eq:ten-mixed-pair-bound} makes \(G+T\) integral.
+On \(U=0\) all four lower rows are at most half-integral,
+and their half residues have the form
+\(z,z+L,w,w+L\), where \(L=\overline{2T}|_{A=0}\).
+Write \(\lambda=z+w\). Then the residues of
+\(4M_2,8M_3\) are
+\(E=\lambda^2+\lambda L+L^2\) and
+\(\lambda L(\lambda+L)\); the physical lifts have
+smaller height at these comparisons.
+For \(a=4\), \eqref{eq:ten-two-upper-slice} makes \(B_0\)
+integral, since \(X^{[2]}\) has height three and
+\(M_2,M_3\) have heights at most two and three.
+The first derivative in \eqref{eq:six-affine-high}
+then has height-two curvature and all other terms have
+height at most one. The pure residual cubic has global
+height at most five, so its derivative brings that bound
+down to one.
+For \(a=3\), \eqref{eq:ten-two-upper-slice} first
+gives \(B_0\) at most half-integral, because \(Q_A\ne E\).
+A nonzero half residue \(r\) would require
+\(r(Q_A+E)=\lambda L(\lambda+L)\).
+For dependent \(\lambda,L\) the right side vanishes.
+For independent \(\lambda,L\), cancel one of the three
+linear factors to see that \(Q_A\) is a square.
+Hence \(B_0\) is integral. The derivative at height
+one now gives \(Q_A=\overline{(1+m)/2}\,E+L^2\).
+In addition to \(E\), the surviving ordinary term is
+the derivative of the lower rows' third symmetric form. The two
+quarter slopes are twice odd and the half slopes are
+divisible by four. The two contributing pair sums give
+\((z+(z+L))(w+(w+L))=L^2\). Derivatives on physical
+squares introduce an extra two and the good derivatives
+bring eight. The displayed quadratic is either a square
+or \(\lambda(\lambda+L)\), again impossible.
+
+Finally, take \(a=4,\ c=3\).
+Equation~\eqref{eq:ten-mixed-pair-bound} gives \(\operatorname{ht}(G+T)\le1\).
+On \(U=0\), the two middle residues are simultaneously
+of height two with the same leading form \(z\), or
+are both at most half-integral. In the first case
+\(M_2\) has height four, with residue \(z^2\), and
+\(M_3\) has height at most five. In the second case
+their heights are at most two and three.
+Equation~\eqref{eq:ten-two-upper-slice} therefore gives
+\(\operatorname{ht}B_0\le1\). In the bound for \(G+T\)
+any half residue must be \(A\), from
+\(F=(1+m)X+B_0\). Thus \(M_1\) and the second physical
+lift of \(G+T\) are integral on the pivot.
+
+If the middle residues have height two, the pure
+residual cubic in \eqref{eq:six-affine-high} at
+height five is \(z^2(\overline{2B_0}+L)\), with
+\(L=\overline{2T}|_{A=0}\). All other terms lie below
+height five, giving \(B_0+T\) integral on the pivot.
+At height four the pure residual cubic has the form
+\(z^2\) times a linear form. Terms with one middle
+and two low factors combine through their sum \(G\)
+of height at most one. The middle physical cross
+power is \(Z^{[2]}(G-2Z)+ZG^{[2]}\), of height at
+most three on the pivot. Thus at height four
+\(LQ_A\) must be \(z^2\) times a linear form, so
+\(L=0\) and \(B_0,T\) and their second lifts are
+integral there. In the first derivative the height-two
+curvature can then only meet a square from \(M_2\).
+Indeed a derivative on a middle linear factor brings
+two, one on its square brings four, and one on \(T\)
+brings eight. The two-low correction to the pure
+cubic has global height at most four and differentiates
+to an integral term. These estimates bound the residual
+derivative by height one.
+If the middle residuals are at most half-integral,
+\eqref{eq:ten-mixed-zero} forces \(B_0\) integral
+since otherwise \(B_2X^{[2]}\) has height four
+and \(R\) has height at most three. In
+\eqref{eq:ten-mixed-one} every term but the
+curvature now has height at most one, using the
+even coefficients \(\sigma,\eta_3,\eta_4,\theta_{34}\)
+on terms with the half residues. This finishes
+all the small endpoints and excludes unequal
+heights among the four higher rows.

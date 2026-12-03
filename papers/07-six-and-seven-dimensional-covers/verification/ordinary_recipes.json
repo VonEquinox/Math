@@ -1,0 +1,1230 @@
+{
+  "archive_revision": "85be6839926e0b1eec27618f212fba5f1f9d1f49",
+  "recipes": [
+    {
+      "step": 1,
+      "graph": 220332033,
+      "source": "astra_max_plane/seven19_first_six_graph_replay.py",
+      "args": [
+        "@work/graph-220332033"
+      ]
+    },
+    {
+      "step": 2,
+      "graph": 220334080,
+      "source": "astra_max_plane/seven19_degree_four_replay.py",
+      "args": [
+        "broom",
+        "@work/graph-220334080"
+      ]
+    },
+    {
+      "step": 3,
+      "graph": 220336128,
+      "source": "astra_max_plane/seven19_six_star_replay.py",
+      "args": [
+        "@work/graph-220336128"
+      ]
+    },
+    {
+      "step": 4,
+      "graph": 186781712,
+      "proof": "analytic in graph-details.tex"
+    },
+    {
+      "step": 5,
+      "graph": 119670816,
+      "proof": "analytic in graph-details.tex"
+    },
+    {
+      "step": 6,
+      "graph": 220333088,
+      "source": "astra_max_plane/seven19_degree_four_replay.py",
+      "args": [
+        "fork",
+        "@work/graph-220333088"
+      ]
+    },
+    {
+      "step": 7,
+      "graph": 206963744,
+      "source": "astra_max_plane/seven19_eight_branch_replay.py",
+      "args": [
+        "206963744",
+        "@archive/astra_max_plane/certificate_examples/seven19_p8_206963744",
+        "@work/graph-206963744"
+      ]
+    },
+    {
+      "step": 8,
+      "graph": 210636832,
+      "source": "astra_max_plane/seven19_eight_branch_replay.py",
+      "args": [
+        "210636832",
+        "@archive/astra_max_plane/certificate_examples/seven19_p8_210636832",
+        "@work/graph-210636832"
+      ]
+    },
+    {
+      "step": 9,
+      "graph": 186779664,
+      "source": "astra_max_plane/seven19_adaptive_first.py",
+      "args": [
+        "replay",
+        "186779664",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp7_186779664",
+        "@work/graph-186779664",
+        "-",
+        "5"
+      ]
+    },
+    {
+      "step": 10,
+      "graph": 206598208,
+      "source": "astra_max_plane/seven19_adaptive_eight.py",
+      "args": [
+        "replay",
+        "206598208",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp8_206598208",
+        "@work/graph-206598208",
+        "3"
+      ]
+    },
+    {
+      "step": 11,
+      "graph": 55644224,
+      "source": "astra_max_plane/seven19_adaptive_first.py",
+      "args": [
+        "replay",
+        "55644224",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp7_55644224",
+        "@work/graph-55644224",
+        "-",
+        "6"
+      ]
+    },
+    {
+      "step": 12,
+      "graph": 149491728,
+      "source": "astra_max_plane/seven19_adaptive_eight.py",
+      "args": [
+        "replay",
+        "149491728",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp8_149491728",
+        "@work/graph-149491728",
+        "2"
+      ]
+    },
+    {
+      "step": 13,
+      "graph": 220266497,
+      "source": "astra_max_plane/seven19_adaptive_first.py",
+      "args": [
+        "replay",
+        "220266497",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp6_220266497",
+        "@work/graph-220266497",
+        "-",
+        "4"
+      ]
+    },
+    {
+      "step": 14,
+      "graph": 218662944,
+      "source": "astra_max_plane/seven19_adaptive_first.py",
+      "args": [
+        "replay",
+        "218662944",
+        "@archive/astra_max_plane/certificate_examples/seven19_adp7_218662944",
+        "@work/graph-218662944",
+        "-",
+        "5"
+      ]
+    },
+    {
+      "step": 15,
+      "graph": 43126848,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "43126848",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g43126848",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-43126848",
+        "3",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 16,
+      "graph": 174198792,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "174198792",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g174198792",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-174198792",
+        "3",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 17,
+      "graph": 5675008,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "5675008",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g5675008",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-5675008",
+        "2",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 18,
+      "graph": 86116384,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "86116384",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g86116384",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen51.json",
+        "@work/graph-86116384",
+        "2",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen51.json"
+    },
+    {
+      "step": 19,
+      "graph": 220268560,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "220268560",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g220268560",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen51.json",
+        "@work/graph-220268560",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen51.json"
+    },
+    {
+      "step": 20,
+      "graph": 220268544,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "220268544",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g220268544",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen51.json",
+        "@work/graph-220268544",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen51.json"
+    },
+    {
+      "step": 21,
+      "graph": 178388993,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "178388993",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g178388993",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen48.json",
+        "@work/graph-178388993",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen48.json"
+    },
+    {
+      "step": 22,
+      "graph": 57671810,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "57671810",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g57671810",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-57671810",
+        "4",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 23,
+      "graph": 206966784,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "206966784",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g206966784",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-206966784",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 24,
+      "graph": 219218448,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "219218448",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g219218448",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-219218448",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 25,
+      "graph": 211944456,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "211944456",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g211944456",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-211944456",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 26,
+      "graph": 220218400,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "220218400",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g220218400",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-220218400",
+        "4",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 27,
+      "graph": 873568,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "873568",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_873568",
+        "@work/graph-873568",
+        "7"
+      ]
+    },
+    {
+      "step": 28,
+      "graph": 57671808,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "57671808",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g57671808j",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen44.json",
+        "@work/graph-57671808",
+        "5",
+        "joint"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen44.json"
+    },
+    {
+      "step": 29,
+      "graph": 186778624,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "186778624",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g186778624m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen41.json",
+        "@work/graph-186778624",
+        "4",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen41.json"
+    },
+    {
+      "step": 30,
+      "graph": 111175744,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "111175744",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_111175744",
+        "@work/graph-111175744",
+        "7"
+      ]
+    },
+    {
+      "step": 31,
+      "graph": 206966786,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "206966786",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_206966786",
+        "@work/graph-206966786",
+        "7"
+      ]
+    },
+    {
+      "step": 32,
+      "graph": 184844289,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "184844289",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g184844289",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-184844289",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 33,
+      "graph": 220235776,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "220235776",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g220235776m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen41.json",
+        "@work/graph-220235776",
+        "6",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen41.json"
+    },
+    {
+      "step": 34,
+      "graph": 119605256,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "119605256",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g119605256p",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-119605256",
+        "4",
+        "puremax"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 35,
+      "graph": 218702337,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "218702337",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_218702337",
+        "@work/graph-218702337",
+        "7"
+      ]
+    },
+    {
+      "step": 36,
+      "graph": 44468288,
+      "source": "astra_max_plane/seven19_hull_eight.py",
+      "args": [
+        "replay",
+        "44468288",
+        "@archive/astra_max_plane/certificate_examples/seven19_hull8_44468288",
+        "@work/graph-44468288",
+        "7"
+      ]
+    },
+    {
+      "step": 37,
+      "graph": 206962689,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "206962689",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g206962689",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-206962689",
+        "5",
+        "wedge"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 38,
+      "graph": 207685640,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "207685640",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g207685640m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-207685640",
+        "4",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 39,
+      "graph": 184854592,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "184854592",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_184854592",
+        "@work/graph-184854592",
+        "7"
+      ]
+    },
+    {
+      "step": 40,
+      "graph": 185729552,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "185729552",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g185729552p",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-185729552",
+        "5",
+        "puremax"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 41,
+      "graph": 185405440,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "185405440",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g185405440m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-185405440",
+        "4",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 42,
+      "graph": 15400961,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "15400961",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g15400961m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen56.json",
+        "@work/graph-15400961",
+        "5",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json"
+    },
+    {
+      "step": 43,
+      "graph": 110244352,
+      "source": "astra_max_plane/seven19_hull_eight.py",
+      "args": [
+        "replay",
+        "110244352",
+        "@archive/astra_max_plane/certificate_examples/seven19_hull8_110244352",
+        "@work/graph-110244352",
+        "7"
+      ]
+    },
+    {
+      "step": 44,
+      "graph": 118884354,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "118884354",
+        "@archive/astra_max_plane/certificate_examples/seven19_triple_tree/118884354",
+        "@work/graph-118884354",
+        "7",
+        "3"
+      ]
+    },
+    {
+      "step": 45,
+      "graph": 186679297,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "186679297",
+        "@archive/astra_max_plane/certificate_examples/seven19_triple_tree/186679297",
+        "@work/graph-186679297",
+        "7",
+        "3"
+      ]
+    },
+    {
+      "step": 46,
+      "graph": 110235648,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "110235648",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g110235648m",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen51.json",
+        "@work/graph-110235648",
+        "4",
+        "multi"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen51.json"
+    },
+    {
+      "step": 47,
+      "graph": 210634754,
+      "source": "astra_max_plane/seven19_mass_eight.py",
+      "args": [
+        "replay",
+        "210634754",
+        "@archive/astra_max_plane/certificate_examples/seven19_mass8_210634754",
+        "@work/graph-210634754",
+        "7"
+      ]
+    },
+    {
+      "step": 48,
+      "graph": 172363780,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "172363780",
+        "@archive/astra_max_plane/certificate_examples/seven19_triple_tree/172363780",
+        "@work/graph-172363780",
+        "7",
+        "3"
+      ]
+    },
+    {
+      "step": 49,
+      "graph": 219218944,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "219218944",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g219218944hv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen26.json",
+        "@work/graph-219218944",
+        "7",
+        "hullpure"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen26.json"
+    },
+    {
+      "step": 50,
+      "graph": 218693633,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "218693633",
+        "@archive/astra_max_plane/certificate_examples/seven19_five_hull/218693633",
+        "@work/graph-218693633",
+        "7",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "step": 51,
+      "graph": 52560928,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "52560928",
+        "@archive/astra_max_plane/certificate_examples/seven19_five_hull/52560928",
+        "@work/graph-52560928",
+        "7",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "step": 52,
+      "graph": 219169796,
+      "source": "astra_max_plane/seven19_promotion_tree.py",
+      "args": [
+        "replay",
+        "219169796",
+        "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/g219169796hv",
+        "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen26.json",
+        "@work/graph-219169796",
+        "7",
+        "hullpure"
+      ],
+      "snapshot": "astra_max_plane/certificate_examples/seven19_promotion/frozen26.json"
+    },
+    {
+      "step": 53,
+      "graph": 15400960,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "15400960",
+        "@archive/astra_max_plane/certificate_examples/seven19_saturated_exchange/15400960",
+        "@work/graph-15400960",
+        "7",
+        "3",
+        "0",
+        "1",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "step": 54,
+      "graph": 206598145,
+      "source": "astra_max_plane/seven19_last_eight_replay.py",
+      "args": [
+        "@work/graph-206598145"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_c6_exact_tail/2",
+        "astra_max_plane/certificate_examples/seven19_satex_C6_ge8"
+      ]
+    },
+    {
+      "step": 55,
+      "graph": 185205252,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "185205252",
+        "@archive/astra_max_plane/certificate_examples/seven19_saturated_exchange/185205252",
+        "@work/graph-185205252",
+        "7",
+        "3",
+        "0",
+        "1",
+        "2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "step": 56,
+      "graph": 174195200,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "174195200",
+        "@archive/astra_max_plane/certificate_examples/seven19_signed_loss/174195200",
+        "@work/graph-174195200",
+        "7",
+        "3",
+        "0",
+        "1",
+        "2",
+        "1",
+        "1",
+        "8"
+      ]
+    },
+    {
+      "step": 57,
+      "graph": 206962816,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "206962816",
+        "@archive/astra_max_plane/certificate_examples/seven19_saturated_exchange/206962816",
+        "@work/graph-206962816",
+        "7",
+        "3",
+        "0",
+        "1",
+        "2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "step": 58,
+      "graph": 153158672,
+      "source": "astra_max_plane/seven19_triple_tree.py",
+      "args": [
+        "replay",
+        "153158672",
+        "@archive/astra_max_plane/certificate_examples/seven19_saturated_exchange/153158672",
+        "@work/graph-153158672",
+        "7",
+        "3",
+        "0",
+        "1",
+        "2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "step": 59,
+      "graph": 50628672,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-50628672",
+        "50628672"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/50628672"
+      ]
+    },
+    {
+      "step": 60,
+      "graph": 201916936,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-201916936",
+        "201916936"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_signed_loss/201916936"
+      ]
+    },
+    {
+      "step": 61,
+      "graph": 206578176,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-206578176",
+        "206578176"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/206578176"
+      ]
+    },
+    {
+      "step": 62,
+      "graph": 206962688,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-206962688",
+        "206962688"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/206962688"
+      ]
+    },
+    {
+      "step": 63,
+      "graph": 211845632,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-211845632",
+        "211845632"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_complete_no8/211845632"
+      ]
+    },
+    {
+      "step": 64,
+      "graph": 218400768,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-218400768",
+        "218400768"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_complete_no8/218400768"
+      ]
+    },
+    {
+      "step": 65,
+      "graph": 111480832,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-111480832",
+        "111480832"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/111480832"
+      ]
+    },
+    {
+      "step": 66,
+      "graph": 184844420,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-184844420",
+        "184844420"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/184844420"
+      ]
+    },
+    {
+      "step": 67,
+      "graph": 206598144,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-206598144",
+        "206598144"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/206598144"
+      ]
+    },
+    {
+      "step": 68,
+      "graph": 206700808,
+      "source": "astra_max_plane/seven19_final_ten_replay.py",
+      "args": [
+        "@work/graph-206700808",
+        "206700808"
+      ],
+      "data": [
+        "astra_max_plane/certificate_examples/seven19_saturated_exchange/206700808"
+      ]
+    }
+  ],
+  "wedge_gate": {
+    "after_step": 31,
+    "source": "astra_max_plane/seven19_all_wedges.py",
+    "args": [
+      "replay",
+      "@archive/astra_max_plane/verification_logs/frozen_atlas83.tsv",
+      "@archive/astra_max_plane/certificate_examples/seven19_promotion/frozen37.json",
+      "@archive/astra_max_plane/certificate_examples/seven19_wedges37",
+      "@work/before-pure-normal-form",
+      "1"
+    ]
+  },
+  "inputs": {
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen0.json": {
+      "type": "file",
+      "sha256": "bc711bfe3cfd600ccc7a3d8acc161f5ddd52604e60594d709c7d9baa89cc536f"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen37.json": {
+      "type": "file",
+      "sha256": "cdcfba61d114ba64ccf6c43c50527e34dae56d0df689e69b3601704877bd5a9c"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen10.json": {
+      "type": "file",
+      "sha256": "37aa1ef2cabadac2911ea555e2f2dac3195af762d12154bc2e5612ea940b30a1"
+    },
+    "astra_max_plane/seven19_first_six_graph_replay.py": {
+      "type": "file",
+      "sha256": "9a2380f34319342a8da41ae947e800e826925caed748820ad30ac36c1527fe6e"
+    },
+    "astra_max_plane/seven19_degree_four_replay.py": {
+      "type": "file",
+      "sha256": "a6c7bc07811b336547aa154c88d873e4660f22db367de272a6a66c6110b44a7c"
+    },
+    "astra_max_plane/seven19_six_star_replay.py": {
+      "type": "file",
+      "sha256": "dac07a3042cfc4de3e12863fee29bde94bb133f480b05ad19764c2a76c35f72a"
+    },
+    "astra_max_plane/seven19_eight_branch_replay.py": {
+      "type": "file",
+      "sha256": "373a4644b4cef969ed3877c163d3d559113a32c5771dade4fb8bb1ffb989317d"
+    },
+    "astra_max_plane/certificate_examples/seven19_p8_206963744": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_p8_210636832": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_adaptive_first.py": {
+      "type": "file",
+      "sha256": "2e7f9bd1854dd96d39ebb32fbe8535d38b069afc624387c056c5ec201ea9b3d9"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp7_186779664": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_adaptive_eight.py": {
+      "type": "file",
+      "sha256": "4cd7b74dcbcc47fbbd4819662009c531a82dba764c25cb049628fa912c39b3bc"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp8_206598208": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp7_55644224": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp8_149491728": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp6_220266497": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_adp7_218662944": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_promotion_tree.py": {
+      "type": "file",
+      "sha256": "56a1e63557fc584d83398de8cb2b207619c507869eebc87fdd8f83beb7b78c9a"
+    },
+    "astra_max_plane/verification_logs/frozen_atlas83.tsv": {
+      "type": "file",
+      "sha256": "ca5b1a20a7c76364182a998e2de2a64bc4df299a554f4f25357039d4b9038c36"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g43126848": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen56.json": {
+      "type": "file",
+      "sha256": "debbb5c48bc691d96de6c66f6ad28b98d1eba67a722ec85aace0c81d46f8f44b"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g174198792": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g5675008": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g86116384": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen51.json": {
+      "type": "file",
+      "sha256": "33c366b87f0bca7b71c3d1cdb26d2adf8ec5e1788b81df3d1cb726ea902b81ec"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g220268560": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g220268544": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g178388993": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen48.json": {
+      "type": "file",
+      "sha256": "421eabbab01a4ed48acc5089ba232fc611943e5942629f71db335a1aef21b0ec"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g57671810": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g206966784": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g219218448": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g211944456": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g220218400": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_mass_eight.py": {
+      "type": "file",
+      "sha256": "b3a1a3758b97f11fd0569dbc5aad6b4a4e09616b70b383c8dc83766d697d4247"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_873568": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g57671808j": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen44.json": {
+      "type": "file",
+      "sha256": "dd93fb79ccd6811bfa9b289c123a807fece79c87e38b4a805f6dd413e907e9c0"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g186778624m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen41.json": {
+      "type": "file",
+      "sha256": "030990d9bbc42f6b6bebc3e54deac57f80c3c90fb42ac7e2748dc19bff748ac2"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_111175744": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_206966786": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g184844289": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g220235776m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g119605256p": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_218702337": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_hull_eight.py": {
+      "type": "file",
+      "sha256": "9be41c39841a646067101d198d285a15d97b73d219bd723113a6fa8027c64c95"
+    },
+    "astra_max_plane/certificate_examples/seven19_hull8_44468288": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g206962689": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g207685640m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_184854592": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g185729552p": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g185405440m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g15400961m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_hull8_110244352": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_triple_tree.py": {
+      "type": "file",
+      "sha256": "0ce36050dc5a49d7ec2dd21ab67584d1e51de4918fbd337c82edee839157e05f"
+    },
+    "astra_max_plane/certificate_examples/seven19_triple_tree/118884354": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_triple_tree/186679297": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g110235648m": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_mass8_210634754": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_triple_tree/172363780": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g219218944hv": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/frozen26.json": {
+      "type": "file",
+      "sha256": "b070bd2a7c1ab646b76540e9cf26e2e00a667d400d616dd643dca4eef7e77abb"
+    },
+    "astra_max_plane/certificate_examples/seven19_five_hull/218693633": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_five_hull/52560928": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_promotion/g219169796hv": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/15400960": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_last_eight_replay.py": {
+      "type": "file",
+      "sha256": "7383eddef86e4dafc40f173c1d82547514f2d0a9e5d5330e2ad9fe0c0bf01517"
+    },
+    "astra_max_plane/certificate_examples/seven19_c6_exact_tail/2": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_satex_C6_ge8": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/185205252": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_signed_loss/174195200": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/206962816": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/153158672": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_final_ten_replay.py": {
+      "type": "file",
+      "sha256": "c5a2f878828cc67030ca5107415112576e31bc346de143280f6f7aa959ec2e1e"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/50628672": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_signed_loss/201916936": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/206578176": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/206962688": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_complete_no8/211845632": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_complete_no8/218400768": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/111480832": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/184844420": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/206598144": {
+      "type": "directory"
+    },
+    "astra_max_plane/certificate_examples/seven19_saturated_exchange/206700808": {
+      "type": "directory"
+    },
+    "astra_max_plane/seven19_all_wedges.py": {
+      "type": "file",
+      "sha256": "2ad29e7292c736ad8c619309974d9e217e3ceb80c00c24177583e1e250690910"
+    },
+    "astra_max_plane/certificate_examples/seven19_wedges37": {
+      "type": "directory"
+    }
+  }
+}

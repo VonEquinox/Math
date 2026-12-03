@@ -1,0 +1,193 @@
+\paragraph{Four equal top heights and two masks.}
+Let \(X,Y,Z,S\) have height \(e\), with paired masks \(A,C\),
+\(A\ne C\). The fifth row \(T\) has height \(d<e\) and mask
+\(L\). Write \(F=X+Y,G=Z+S\), and write the higher numerators
+as \(U,V,W,N\). The paired cubic is
+\begin{align*}
+0={}&UV(J_1-G-T)+U^{[2]}V+UV^{[2]}\\
+ &+WN(J_1-F-T)+W^{[2]}N+WN^{[2]}
+   +2^{2e}[J(1-T(s))(1-F(s))(1-G(s))]_3 .
+\end{align*}
+Initially \(F,G\) have height at most \(e-1\).
+If either height were above \(d\), the leading coefficients
+would be the distinct squares \(A^2,C^2\) times linear
+forms, and could not cancel. The ordinary product in the
+last term has height at most \(\operatorname{ht}F+
+\operatorname{ht}G+d-2e\), strictly below the largest
+height of the two brackets in this situation. Then the same
+comparison at height \(d\) forces \(F,G\) both to have
+leading form \(L\). Write \(h_0=3d-2e\).
+If \(h_0<0\), \(F+T\) and \(G+T\) are integral and
+both reduce to \(\bar J_1\), since the cross powers of each
+higher pair cancel modulo two. If \(h_0\ge0\), the
+coefficient comparison at that height gives
+\[
+ A^2 g+C^2 f=L^3,\qquad
+ f=\overline{2^{h_0}(F+T-J_1)},\quad
+ g=\overline{2^{h_0}(G+T-J_1)} .
+\]
+The two linear multiples have height at most \(h_0\) before
+scaling, by the coprimality of \(A^2\) and \(C^2\).
+The equation gives \(L=\alpha A+\beta C\) and then
+\(g=\alpha L,\ f=\beta L\), with \(\alpha,\beta\in\FF_2\).
+
+Take two physical pivots on \(X,Z\), whose primitive forms
+have independent masks. Write \(\pi\) for exact restriction
+to both zero planes and put \(t=e-d\). The five rows are
+\(a_i=c_iX+k_iZ+R_i\), with \(R=(0,B,0,P,V_0)\)
+free of both pivot coordinates. Their slope vectors have
+\[
+ c\equiv(1,-1,0,0,0),\qquad
+ k\equiv(0,0,1,-1,0)\pmod{2^t},
+\]
+since \(F,G,T\) have height at most \(d\).
+Put \(E_c=e_2(c),E_k=e_2(k)\), both odd, and
+\(I=(\sum c)(\sum k)-\sum c_i k_i\), divisible by \(2^t\).
+The leading physical curvatures of \(\pi X^{[2]}\) and
+\(\pi Z^{[2]}\), at height \(e-1\), both have nonzero
+polarization. The same support argument as for two upper
+and three equal lower rows applies to either mask on
+\(\ker A\cap\ker C\).
+
+In either physical direction replacing a pivot value by
+that value plus \(h\), compare the coefficient of \(h^2\).
+Both directions have coordinates divisible by \(2^e\).
+For slope vector \(D=c,k\) the ordinary products give
+\[
+ \sum_{i=2,4,5}e_2(D_{-i})R_i
+     =e_2(D)\pi J_1+2J_D,\qquad J_D\in\mathbb D[\zeta]_1.
+\]
+The other terms are even: the product of the residual
+with \(a_j(w^{[2]})\) acquires at least \(2^{e-d}\),
+the mixed physical square terms have a factor two,
+and a derivative on \(J\) carries \(2^e\) and a linear
+factor of height at most \(d\) or a square of height
+at most \(e-1\). The pure third-power second coefficients
+also carry \(2^e\). The coefficient columns of \(B,P\)
+give an invertible \(2\times2\) minor modulo two.
+Consequently
+\[
+ B=b_0 V_0+B_0,\qquad P=p_0V_0+P_0,
+ \qquad B_0\equiv P_0\equiv\pi J_1\bmod2,
+\]
+where \(b_0,p_0\) are odd constants and \(B_0,P_0\)
+integral linear forms.
+
+Put \(u=\max(0,\operatorname{ht}V_0)\le d\).
+The two first coefficients, after collecting the pure
+residual powers, have the exact form
+\begin{align*}
+0={}&2E_c\pi X^{[2]}+I\pi Z^{[2]}
+      +\gamma_X V_0^2+\delta_X V_0^{[2]}+M_X,\\
+0={}&I\pi X^{[2]}+2E_k\pi Z^{[2]}
+      +\gamma_Z V_0^2+\delta_Z V_0^{[2]}+M_Z .
+\end{align*}
+Here the four displayed residual multipliers are integral
+constants and \(M_X,M_Z\) have height at most
+\(\max(0,u-1)\). For the first equation the ordinary
+two-residual contribution is
+\[
+ B(P+V_0)+(1+c_2)PV_0+c_4BV_0+c_5BP .
+\]
+The last three multipliers are even. Removing the exact
+\(V_0^2\) coefficient and adding the first-degree good
+contribution leaves the coefficient \(P_0+\pi J_1=0\bmod2\)
+in the \(V_0\)-linear cross term. The second equation is
+the same with the pairs interchanged. A derivative on a
+physical square brings a factor two and multiplies at most
+one residual, while a derivative on \(J\) brings \(2^e\)
+and multiplies at most two residuals. These give the
+stated bounds on \(M_X,M_Z\).
+
+If \(e\ge d+2\), the first curvature term has height
+\(e-2\ge d\). The mixed curvature has height at most
+\(d-1\), so only a square can compete with the nonzero
+polarization at the leading height. Hence \(e=d+1\).
+The endpoint \(e=2,d=1\) is treated with the quarter
+rows below. Here \(e\ge3\), \(d\ge2\).
+Now \(h_0=d-2\ge0\) and \(L=\alpha A+\beta C\), so
+\(u\le d-1=e-2\).
+The layer-\(d\) agreement of \(F,G,T\) forces
+\(1+c_2+c_5,c_4+c_5,k_2+k_5,1+k_4+k_5\) to be multiples
+of four, while \(c_5\equiv2\alpha,k_5\equiv2\beta\bmod4\).
+Thus \(I\equiv2(\alpha+\beta)\bmod4\).
+If \(4\mid I\), the first equation again has only squares
+competing with its first curvature at height \(e-2\).
+After possibly swapping \(A,C\), take \(L=A\).
+The slopes modulo four are
+\[
+ c=(1,1,0,2,2),\qquad k=(0,0,1,3,0).
+\]
+They give \(E_c\equiv1,E_k\equiv3,I\equiv2\bmod4\)
+and \(\nu_2(4E_cE_k-I^2)=3\).
+For \(e\ge4\), multiply the first derivative by \(2E_k\)
+and subtract \(I\) times the second. The surviving curvature
+has height \(e-4\). If \(u\le e-3\), the error terms
+are strictly lower and the only competing terms are squares
+at the leading height. Thus \(u=e-2\ge2\).
+The original cubic on the double pivot plane has
+the unique highest term \(BPV_0\) of height \(3u\).
+The terms containing physical squares are at most
+\(e-1+u<3u\). This leaves \(e=3,d=2\).
+
+At \(e=3,d=2\) the earlier pair congruences read
+\(F+T\equiv J_1+\beta L,\ G+T\equiv J_1+\alpha L\bmod2\),
+with both sums integral. The masks \(A,C\) and hence \(L\)
+vanish on \(K\), since a whole pair cannot be ineligible
+there. If the lower value is nonintegral at a nonzero
+kernel point, all four higher rows must hit, inconsistent
+with \(F+T\) integral. Once it is integral, a nonintegral
+higher value forces a second such value in the same pair,
+also impossible. Thus all five values are integral on \(K\).
+The two sum congruences and at least four odd bits force
+the four higher rows to hit and the lower row to be even
+on \(K\setminus\{0\}\).
+
+Let \(k_0=\dim K\). Each character block has higher mass
+\(q=2^{1-k_0}\) and lower mass \(t_0\). For \(k_0\ge3\),
+the scalar cubic in the four equal masses and the fifth
+mass has \(E_3=4q^3+6q^2t_0\),
+\(E_2=6q^2+4qt_0\), and \(E_1=4q+t_0\).
+Since \(2q+t_0\) is integral, \(E_2\) then has valuation
+\(1+2\nu_2(q)\). The bound
+\(\nu_2(E_3)\ge\min(0,\nu_2(E_1),\nu_2(E_2))\)
+gives \(B_*=t_0+(2/3)q\) integral. Hence \((4/3)q\)
+is integral and \(k_0\le3\).
+If \(k_0=3\), use a nonreference block with \(q=1/4\).
+Its masks \(A,C,L\) are zero, so
+\(J_1\equiv 2q+t_0=B_*+1/3\bmod2\) on the block.
+The scalar cubic, multiplied by sixteen, has modulo four
+\[
+ (10/3)J_1-6B_*+20/3=0.
+\]
+This follows by substituting \(t_0=B_*-1/6\) in the
+symmetric functions and using the scalar cubic
+\(-E_3+(J_1+2)E_2-(J_2+J_1+2)E_1+J_3=0\).
+It instead gives \(J_1\equiv B_*\bmod2\).
+
+It remains that \(k_0\le2\), with the joint \((A,C)=(0,0)\)
+subcode of codimension \(k_0+2\). If \(L=A+C\), all three
+nonzero syndromes need weight at least three, giving total
+at least nine in any check-column basis. In the \(10,01\)
+syndromes the lower row is nonintegral and one pair
+ineligible, and the other pair has nonintegral sum by
+the integral sum with the lower row. In the \(11\) syndrome
+only the lower row is eligible. The three nonzero vectors
+of a binary two-dimensional subspace have total weight at
+most \(2(k_0+2)\le8\), a contradiction.
+If \(L=A\), syndrome \(11\) needs four, and hence \(k_0=2\).
+There are four unit groups of check columns and all other
+check columns are zero. Every good row in a unit group
+hits some whole \(11\) fiber. Any single-block cut has
+higher mass \(1/2\), so its good word has nonempty
+support \(J_*\). By Fourier inversion all its positions
+are zero check columns. Syndrome \(10\) requires at least
+three good rows, while \(01\) requires at least one.
+They are complementary in the basis, so \(01\) has a
+unit representative. Add a position in \(J_*\) to make a
+weight-two \(01\) word. Only the two \(A\) rows and the
+lower row are eligible, and their sum \(F+T\) is even
+on this whole fiber because \(J_1\) and \(L\) are even
+there. Therefore at most two of them hit, and both good
+rows must hit on the full fiber. This contradicts the odd
+block mass of the selected row in \(J_*\).

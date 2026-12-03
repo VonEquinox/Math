@@ -1,0 +1,227 @@
+\begin{lemma}\label{lem:ten-two-high-heights}
+Suppose a fourfold cover of the nonorigin Boolean vertices by
+\(n+5\) maximal traces has five or six rows of height one and
+exactly two rows of height at least two. Then both higher rows
+have height two.
+\end{lemma}
+
+\begin{proof}
+Work over \(\mathbb D=\mathbb Z_{(2)}\). Write the higher rows
+as \(U/2^a,V/2^b\), with \(a\ge b\ge2\), and the half rows as
+\(W_i/2\). Put \(H=\bar U\), \(I=\bar V\) and \(B_i=\bar W_i\).
+A bar denotes reduction modulo two. For this proof \(J\) is
+the product of the interpolation weight, the odd-row factors
+and the half-row factors. Write \(J_j\) for its homogeneous
+part of degree \(j\). Expanding the two higher factors in
+\eqref{eq:jet} gives the exact identity
+\begin{equation}\label{eq:ten-two-high-height-cubic}
+\begin{split}
+0={}&2^{a+b}J_3-(2^bU+2^aV)J_2-(2^bU^{[2]}+2^aV^{[2]})J_1\\
+ &-2^{b+1}U^{[3]}-2^{a+1}V^{[3]}
+   +UVJ_1+UV^{[2]}+VU^{[2]} .
+\end{split}
+\end{equation}
+The strict highest denominator in the original cubic comes
+from both higher rows and one half row. Thus
+\(HI\sum_i B_i=0\) and \(\sum_i B_i=0\). It follows that
+\(J_1,K=4J_2,M=8J_3\) are integral. Their residues are denoted
+\(F=\bar J_1\), \(P=\bar K=E_2(B)\) and \(Z=\bar M=E_3(B)\).
+
+Use an exact odd physical pivot for \(U=0\), denoting the
+substitution by \(\pi\). A prime on a residue denotes restriction
+to \(H=0\). Put \(Q=\overline{\pi U^{[2]}/2}\) and
+\(C=\overline{\pi U^{[3]}}\). Lemma~\ref{lem:physical-polar}
+gives nonzero polarization of \(Q\) and shows that \(Q\) needs
+at least three linear forms. In particular \(Q\) is neither a
+square nor a product of two linear forms. The cubic \(C\) is
+zero as a function on the binary points. It is a nonzero
+formal polynomial: after elimination of the odd pivot, its
+restriction to two remaining odd variables is \(xy(x+y)\).
+Such variables exist because the augmented odd support has
+at least four labels. If \(C=QL\) for linear \(L\), then
+\(L\ne0\) and \(Q=0\) on \(L=1\), a contradiction. More
+generally \(Q\) cannot be constant on any half-space \(L=1\).
+Indeed write \(Q=q(y)+Lr(y)+dL^2\) in coordinates starting
+with \(L\). Constancy of its Boolean values at \(L=1\) forces
+\(q=r^2\) by the uniqueness of the squarefree Boolean form.
+Then \(Q\) depends only on \(L,r\).
+
+The condition \(\sum_i B_i=0\) also holds on every quotient
+used below. With this condition the polarization of \(E_2(B)\)
+is the dot product of the corresponding binary words, and
+\(E_3(B)=\sum_i B_i^3\). The coefficients of the cubics and
+squared-linear monomials in the latter sum are the self- and
+mutual dot products of the basis words. Thus \(P'=0\)
+implies \(Z'=0\), and \(Z'=0\) implies zero polarization of
+\(P'\). The same statements hold after imposing two masks.
+
+\emph{A higher row partnered with a quarter row.}
+Let \(b=2\) and \(a>2\). The unrestricted equation
+\eqref{eq:ten-two-high-height-cubic} modulo two gives
+\(P=I(F+H+I)\). On the exact \(U=0\) pivot, division by two
+and reduction give
+\[
+ I'Q=\mathbf1_{\{a=3\}}I'P'.
+\]
+If \(I'\ne0\), this makes \(Q\) zero or a product of two
+linear forms. Therefore \(I=H\) and \(P=HF\). The lower
+code on the pivot has \(P'=Z'=0\), so \(\pi J_2\) has height
+at most one and \(\pi J_3\) has height at most two.
+Write \(\pi V=2D_1\); also \(\pi U^{[2]}=2\widetilde Q\).
+In the pivot equation divided by four, only
+\(\bar D_1 Q\) can survive modulo two. In particular the
+coefficient of \(J_3\) is \(2^a\), and the \(VJ_2\) term
+is divisible by two because \(\pi V\) is even. Thus
+\(\pi V\) is divisible by four. With \(c\) the ratio of the
+physical pivot coefficients, \(c\) is odd and
+\(V=cU+4D\) for an integral form \(D\).
+
+For \(a\ge4\), dividing the exact pivot equation by eight
+now gives \(C=Q\overline{\pi(D-J_1)}\). The terms involving
+\(J_3,J_2,V^{[2]},V^{[3]}\) are even at this scale by the
+bounds just obtained. This excludes every \(a\ge4\).
+When \(a=3\), put \(c_0=1+2c\) and
+\[
+ S=\tfrac12\left(K-\frac{c}{c_0}UJ_1\right).
+\]
+The relation \(P=HF\) proves that \(S\) is integral. Read
+\eqref{eq:ten-two-high-height-cubic} modulo four on the
+whole space. Substitution of \(V=cU+4D\) leaves
+\[
+ 0\equiv-c_0UK+cU^2J_1+2cU U^{[2]}\pmod4 .
+\]
+Thus division by two and cancellation of the primitive
+factor \(U\) give \(\bar S=H^2\). Only now impose the exact
+pivot. We get \(T=\overline{2\pi J_2}=\overline{\pi S}=0\).
+The pivot equation divided by eight becomes
+\begin{equation}\label{eq:ten-two-high-mixed-pivot}
+ \overline{4\pi J_3}=C+QL,\qquad L=\overline{\pi(J_1-D)}.
+\end{equation}
+Indeed the \(VJ_2\) term is now even at this scale, and
+\(\pi V^{[2]}\) is even. This use of the whole-space
+congruence provides the condition \(T=0\) on the pivot.
+
+From the half-row product, \(T=\overline{E_2(\pi W)/2}\)
+and \(\overline{4\pi J_3}=\overline{E_3(\pi W)/2}\).
+In these reductions the first-digit terms vanish by
+\(\sum B_i'=P'=Z'=0\); the physical cross sum is
+\(\sum_{i\ne j}B_i'(B_j')^2=0\) for the same reason.
+Each nonzero lower word on the pivot has weight four, since
+it has even weight, vanishing second symmetric bit, and
+length at most six. At such a binary point, write
+\(\pi W_i(x)=B_i'(x)+2t_i\). Then
+\[
+ T(x)=1+\sum_{B_i'(x)=1}\bar t_i=0,
+ \qquad \overline{4\pi J_3}(x)=\sum_{B_i'(x)=1}\bar t_i=1.
+\]
+For a zero lower word the cubic value is zero. If the
+lower image has rank at least two, take two points giving
+independent images and their sum. In \eqref{eq:ten-two-high-mixed-pivot}
+the left side is one at all three points and \(C\) is zero,
+forcing a linear form \(L\) to be one at all three. At rank
+one let \(A\) be the nonzero linear generator of the lower
+word values. As functions the left side is \(A\), so
+\(\ker L\subseteq\ker A\) and \(L=A\). This makes \(Q\)
+constant on \(A=1\), impossible. At rank zero all \(\pi W_i\)
+are even as polynomials, and \(E_3(\pi W)/2\) reduces to zero
+coefficientwise. Then \(C=QL\), again impossible. This
+excludes the boundary \((3,2)\).
+
+\emph{Two rows of height at least three.}
+Now \(b\ge3\). The unrestricted first digit of
+\eqref{eq:ten-two-high-height-cubic} gives \(F=H+I\).
+Suppose first that \(a\ge4\). On the exact \(U=0\) pivot,
+move all terms except the factor with \(V\) to the right:
+\begin{equation}\label{eq:ten-two-high-deep-pivot}
+\begin{split}
+ (\pi V)\bigl(\pi U^{[2]}-2^a\pi J_2\bigr)
+={}&-2^{a+b}\pi J_3
+ +(2^b\pi U^{[2]}+2^a\pi V^{[2]})\pi J_1\\
+ &+2^{b+1}\pi U^{[3]}+2^{a+1}\pi V^{[3]}.
+\end{split}
+\end{equation}
+The bracket has valuation exactly one, since its half has
+nonzero residue \(Q\). Reducing the right side modulo four
+first gives \(\pi V\) even and \(I=H\). Hence \(J_1\) and
+\(\pi V^{[2]}\) are both even. The right side is now divisible
+by \(2^{b+1}\), so additivity of coefficient valuation gives
+\(V=cU+2^bD\) with \(c\) an odd pivot ratio and \(D\)
+integral.
+
+If \(a>b\), division of \eqref{eq:ten-two-high-deep-pivot}
+by \(2^{b+1}\) leaves, modulo two, only
+\(d' Q\), \(C\), and the possible contribution of
+\(2^{a-1}\pi J_3\). The last is even for \(a\ge5\), giving
+the forbidden \(C=Qd'\), where \(d'\) denotes
+\(\overline{\pi D}\). For \((a,b)=(4,3)\) use the whole
+space before making the pivot. Substitute \(V=cU+8D\)
+in \eqref{eq:ten-two-high-height-cubic}, divide by two
+and reduce. Its terms are exactly
+\[
+ 0=HP+H^2\overline{J_1/2}+H^3 .
+\]
+Thus \(P'=0\) and \(Z'=0\), and \(\pi J_3\) has height at
+most two. Consequently \(2^{a-1}\pi J_3\) is even here as
+well, giving the same contradiction.
+
+If \(a=b\ge4\), substitute \(V=cU+2^aD\) instead in the
+whole-space equation and read modulo eight. The term
+\(2^a(U+V)J_2\) is divisible by eight because \(U+V\)
+is even and \(4J_2\) integral. All terms vanish apart from
+\(cU^2J_1+2cUU^{[2]}\). Cancel \(cU\), which has unit
+coefficient content, to obtain \(UJ_1+2U^{[2]}=0\bmod8\).
+On the true pivot this makes \(\pi U^{[2]}\) divisible
+by four, contrary to the nonzero \(Q\).
+
+It remains to exclude \((a,b)=(3,3)\). If \(H\ne I\), the
+single pivot at \(U=0\), followed by division by two, gives
+\(I'(Q-P')=0\). Hence \(Q=P'\). The masks \(H,I\) are
+independent, so a unit two-by-two physical minor permits both
+exact pivots simultaneously. On their common binary kernel
+\(E=\ker H\cap\ker I\), the polarization of \(Q\) is
+nonzero. If \(I\) has a label outside \(H\), the extra
+constraint can be satisfied there, preserving the rank of
+the dot product on the even selections in \(H\). The
+all-ones vector is in the radical, so passing to cuts
+modulo complement preserves this rank. If the support of
+\(I\) is contained in that of \(H\), the latter has
+size at least six, and one restriction lowers rank at most
+by two from \(|H|-2\). In either case the rank is at least
+two. But on the simultaneous exact pivot,
+\eqref{eq:ten-two-high-height-cubic} divided by eight gives
+\[
+ 8J_3=(U^{[2]}+V^{[2]})J_1+2(U^{[3]}+V^{[3]}),
+\]
+with all terms evaluated there. The right side is even.
+It follows that \(Z|_E=0\) and that \(P|_E\) has zero
+polarization, a contradiction to \(Q=P'\).
+
+Finally let \(H=I\) at \((3,3)\), so \(J_1=2L_0\) is
+even. Write \(V=U+2W\) and \(w=\bar W\). Division of the
+whole-space identity by two and reduction give
+\[
+ 0=H^2\bar L_0+H^3+Hw^2+wH^2.
+\]
+In particular \(H\mid w^2\), so \(w\) is a scalar multiple
+of \(H\). We may write \(V=cU+4D\) with \(c\) odd and
+\(D\) integral. Set \(t=(1+c)/2\) and \(d'=\overline{\pi D}\).
+The next whole-space comparison is
+\[
+ 0\equiv -4tUK+cU^2J_1+2cUU^{[2]}
+            +4(UD^{[2]}+DU^{[2]})\pmod8.
+\]
+In the last term replace \(U^{[2]}\) by \(U^2\) modulo two.
+The resulting congruence is divisible by the primitive \(U\).
+Cancel it and then take the true pivot to get
+\(Q=\bar t P'+(d')^2\). The nonzero polarization of \(Q\)
+makes \(\bar t=1\). Now divide the original exact pivot
+identity by eight. Its only mod-two terms are
+\[
+ Z'=d'(P'+Q)=(d')^3.
+\]
+Every lower word has even weight, so \(E_3(B')\) has zero
+value at every binary point. Therefore \(d'=0\), \(Z'=0\),
+and \(Q=P'\). As above, \(Z'=0\) forces zero polarization
+of \(P'\). This is the final contradiction. The two higher
+heights must both equal two.
+\end{proof}

@@ -1,0 +1,152 @@
+{
+  "title": "All-real Boolean sevenfold cover in dimension seven",
+  "answer": {
+    "n": 7,
+    "k": 7,
+    "size": 20,
+    "type": "finite computer-assisted"
+  },
+  "nodes": {
+    "f1_to_f6_lower": {
+      "deps": [],
+      "scope": "dimension reductions, established independently"
+    },
+    "six_true_triangle": {
+      "deps": [
+        "f1_to_f6_lower"
+      ],
+      "scope": "fresh historical 474-root complete audit; this run all ledger and final six"
+    },
+    "six_genuine_seven_cuts": {
+      "deps": [
+        "f1_to_f6_lower"
+      ],
+      "scope": "established double-generated 4271 high frequency strata; fresh all terminals and wedges"
+    },
+    "five_17_full_response": {
+      "deps": [
+        "f1_to_f6_lower",
+        "six_true_triangle"
+      ],
+      "scope": "complete old tight types, fresh 384 marked 46080 single-lift templates, cycle residual 3392 strata"
+    },
+    "four_15_16_graph_atlas": {
+      "deps": [
+        "f1_to_f6_lower"
+      ],
+      "scope": "fresh positive lower-dimensional native graph atlas and independent full replay"
+    },
+    "lubell_and_noncut_normal_form": {
+      "deps": [],
+      "scope": "arbitrary real nonempty and nonmaximal traces, preserve true count, possible standard wedge"
+    },
+    "cramer_geometry": {
+      "deps": [
+        "lubell_and_noncut_normal_form"
+      ],
+      "scope": "complete real maximal 7D 5235 integer coefficient orbits plus separate wedge"
+    },
+    "raw_girth": {
+      "deps": [
+        "f1_to_f6_lower",
+        "six_true_triangle"
+      ],
+      "scope": "no repeated true cut or three/four-cycle; at most ten genuine cuts"
+    },
+    "lowcuts_0_through_4": {
+      "deps": [
+        "cramer_geometry",
+        "raw_girth",
+        "six_genuine_seven_cuts"
+      ],
+      "scope": "all fresh strict, no wedge ban"
+    },
+    "highcuts_9_10": {
+      "deps": [
+        "cramer_geometry",
+        "raw_girth"
+      ],
+      "scope": "fresh 7 graph integer runs"
+    },
+    "outsiders_7_8": {
+      "deps": [
+        "cramer_geometry",
+        "raw_girth",
+        "six_genuine_seven_cuts"
+      ],
+      "scope": "4 hand double-stars and 4 fresh whole integer graphs"
+    },
+    "all_five_cut": {
+      "deps": [
+        "cramer_geometry",
+        "raw_girth",
+        "six_genuine_seven_cuts",
+        "five_17_full_response",
+        "four_15_16_graph_atlas"
+      ],
+      "scope": "all fifteen exact historical proofs; extra fresh section status separated"
+    },
+    "first31_of_68": {
+      "deps": [
+        "cramer_geometry",
+        "raw_girth",
+        "lowcuts_0_through_4",
+        "highcuts_9_10",
+        "outsiders_7_8",
+        "all_five_cut",
+        "five_17_full_response"
+      ],
+      "scope": "earlier completed graphs; modes keep wedges or allow original arbitrary traces"
+    },
+    "no_wedges_remaining": {
+      "deps": [
+        "first31_of_68",
+        "cramer_geometry"
+      ],
+      "scope": "independently replayed all 214 normal-form physical wedges in 30 graphs"
+    },
+    "earlier_pure_maximal_graphs": {
+      "deps": [
+        "no_wedges_remaining",
+        "four_15_16_graph_atlas",
+        "five_17_full_response",
+        "highcuts_9_10"
+      ],
+      "scope": "monotone actual cut additions and all earlier ordinary/pure price graphs through frozen10, apart from the separately recorded last eight"
+    },
+    "last_eight_two_slices": {
+      "deps": [
+        "earlier_pure_maximal_graphs",
+        "five_17_full_response",
+        "highcuts_9_10"
+      ],
+      "scope": "exact seven vs at least eight in the fixed five-dimensional marked C6 quotient"
+    },
+    "final_ten_real_6_7": {
+      "deps": [
+        "last_eight_two_slices",
+        "earlier_pure_maximal_graphs"
+      ],
+      "scope": "15293 exact integers; no full four-fold credits required; ad=4 only after final eight closure"
+    },
+    "original_upper_witness": {
+      "deps": [],
+      "scope": "explicit integer normals checked on all 128 native points"
+    },
+    "final_f7_7": {
+      "deps": [
+        "lowcuts_0_through_4",
+        "highcuts_9_10",
+        "outsiders_7_8",
+        "all_five_cut",
+        "first31_of_68",
+        "no_wedges_remaining",
+        "earlier_pure_maximal_graphs",
+        "last_eight_two_slices",
+        "final_ten_real_6_7",
+        "original_upper_witness"
+      ],
+      "scope": "all applicable 83 labelled orbit representatives covered, no unresolved graph"
+    }
+  }
+}

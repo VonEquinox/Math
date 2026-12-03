@@ -1,0 +1,345 @@
+\subsubsection*{Four equal high rows with a common mask}
+
+Let the height be \(e\ge2\), the leading mask \(A\), and the
+sum of the two half rows \(T\). Write the four high rows as
+\(c_iX+D_i\), where \(X=U/2^e\), \(c_i\) are odd, \(c_1=1\),
+and \(D_1=0\). The first projective agreement through \(t\)
+binary digits gives \(\operatorname{ht}D_i\le f=e-t\).
+Here \(\operatorname{ht}\) is the negative coefficient valuation,
+bounded above by zero for an integral form. Unless \(f\le1\),
+take \(t\) maximal. One can adjust a \(c_i\) by a multiple of
+\(2^t\) to make \(E_3(c)=0\) exactly: the initial cubic implies
+divisibility by \(2^t\), and the slope in that \(c_i\) is the
+sum of the three odd pair products. Then
+\(s_0=\sum c_i\) is a multiple of eight and \(C_2=E_2(c)\)
+has valuation one. For the good and half factors let \(I_j\)
+be the homogeneous terms of their product with the interpolation
+weight. In the cubic expansion in \(X\) the physical terms are
+\[
+ 2C_2 XX^{[2]}
+ +\left(s_0\sum D_i-\sum c_iD_i-s_0I_1\right) X^{[2]}
+ -2s_0 X^{[3]} .
+\]
+The remaining terms are \(X^2\) times a linear form, \(X\)
+times a quadratic of height at most \(2f\), and the cubic with
+the four residual rows \(D_i\). A unit physical pivot permits
+differentiation with respect to \(X\). On the exact \(U=0\)
+slice the derivative of \(2C_2 XX^{[2]}\) has height \(e-3\)
+by the nonzero physical polarization. The other derivatives
+have heights at most \(2f\), giving \(e-3\le2f\) for \(f\ge2\).
+
+At the first projective split, every high row has a partner
+in its class. Otherwise on its pivot the three other residual
+rows give a product of three height-\(f\) linear forms. The
+only term that can meet its height has the irreducible physical
+quadratic as a factor. The same argument applied to the two
+cross-class residuals shows that the partner residual plus
+\(T\) is integral. Thus the rows can be written
+\[
+ X,\ cX-T+d,\ Y=bX+Z,\ c'Y-T+d',
+\]
+with integral \(d,d'\), odd \(b,c,c'\), and \(Z\) of exact
+height \(f\) on the first pivot. Denote its primitive residue
+there by \(P\). If \(t\ge2\), the pivot cubic coefficient of
+\(X^{[2]}\) has a \(Z\)-term with coefficient
+\((1+c')s-b(1+(c')^2)\), where \(s=1+c+b(1+c')\).
+Its valuation is one. Thus the physical term has height
+\(2f+t-2\), while the rest has height at most \(2f\).
+For \(t>2\) this is impossible, and for \(t=2\) the two
+terms at that height have residues \(P Q_A\) and \(P^2L\)
+for a linear \(L\), forcing a linear factor of \(Q_A\).
+
+When \(t=1\) and \(f\ge2\), take the sublattice in which
+the \(U\) coordinate is doubled and retain an independent
+coordinate for \(2^f Z\). The scaled \(X,Y\) on it have
+independent leading variables \(x,y\). Put \(m=x+y\).
+Their scaled physical second lifts are \(Q,Q+m^2\),
+with \(Q\) independent of the doubled direction, and
+\(Q|_{x=0}\) the true pivot curvature. The two pair sums
+on this sublattice have height at most one by comparing
+\(x^2y,xy^2\) in the cubic. Folding the pairs and reading
+their independent square terms first makes the exterior
+linear coefficients even. The next digit is
+\[
+ x^2d_1+y^2d_2+(x+y)Q+ym^2=0 \qquad(f\ge3).
+\]
+The \(d_i\) here are their halves modulo two. For \(f=2\)
+there is an additional \(L m^2+L^2m+L^3\), where \(L\) is
+the residue of \(2T\). At \(x=y=0\) this forces \(L=0\)
+or \(m\). Comparing coefficients of \(x z_j z_k\) with
+\(z_j,z_k\) outside the two named coordinates now forces
+\(Q|_{m=0}=0\) in both cases, again contradicting irreducibility.
+
+For the near-line case \(f\le1\) the cubic makes
+\(\sum D_i,\sum c_iD_i\) integral. On the pivot the derivative
+terms other than the curvature have height at most one, so
+\(e\le4\). At \(e=4\), the three nonmain residual masks on the
+pivot are \(u,v,u+v\). Put \(E=u^2+uv+v^2\), \(L=\overline{2T}\)
+on the pivot, and \(M\in\{0,u,v,u+v\}\). The highest slice term
+and the first transverse derivative give the two equations
+\[
+ uv(u+v)+LE=Q_A(L+M),\qquad Q_A=E+M^2+L(L+M).
+\]
+In computing them the extra product of the two actual half
+rows enters only through terms of height at most two on the
+pivot and through the integral derivative term \(-s_0a_5a_6\).
+If \(L=0\), the quadratic depends on at most two linear
+forms. Otherwise elimination gives
+\(L^3=uv(u+v)+ME+M^3\), either zero or the product of three
+different linear factors. Both are impossible. Thus \(e=2\)
+or \(3\), and at \(e=3\) the projective classes agree modulo four.
+
+At \(e=2,3\), write \(W,Z_0\) for the two low masks. The
+exact pivot cubic forces \(W+Z_0=\tau A\), \(\tau=0,1\), and
+at the last digit the projective classes either all agree
+or occur in two equal pairs. For the comparison, the three
+high residual masks on the pivot can be written \(p_0,q_0,p_0+q_0\).
+The first pivot equation is
+\[
+ p_0q_0(p_0+q_0)
+=(W'+Z_0')(p_0^2+p_0q_0+q_0^2).
+\]
+If \(W'+Z_0'\ne0\), this requires \(p_0=q_0=0\).
+At \(e=2\) it would then require the quadratic to be zero
+on \(W'+Z_0'=1\): a noninteger high value there would give
+exactly five half-height scalar rows. The first two digits of
+their scalar cubic exclude five. A quadratic vanishing on
+that affine half is a function of at most two linear forms.
+At \(e=3\) after absorbing the now integral residuals, the
+next equation is
+\((W'+Z_0')Q_A=W'Z_0'(L'+W'+Z_0')\) with \(L'\) linear.
+Its alternatives force \(Q_A=0\) or a product of linear forms.
+Hence \(W'+Z_0'=0\). In particular the three high residual
+types above must either all be zero or repeat one nonzero type.
+
+\paragraph{Full projective agreement.}
+Let \(K=\ker G\), \(k=\dim K\). Then \(A=0\) on \(K\),
+and all high rows are integral on \(K\), since a nonintegral
+one makes all four miss. Their four parities have even total
+and, modulo the all-ones word, form a linear map of rank
+\(r\le2\). Write \(K_0\) for its kernel, of dimension \(s=k-r\).
+On each nonzero \(K_0\)-coset both low rows actually hit
+every point. On \(K_0\setminus\{0\}\) all four high parities
+are one. By Fourier inversion \(s\le e+1\), with every one
+of the \(2^s\) blocks nonempty and of odd \(A\)-mass at
+equality. In dimension ten, \(s=4\) is impossible since
+there are only eleven labels.
+
+Two scalar tests will be used. If a character block has
+four high masses \(1/4\) and an integral low sum, the
+ordinary third symmetric term \(4(1/4)^3=1/16\) is the
+unique term of height four in the scalar cubic; all other
+terms have height at most three. For four high block
+masses \(1/2\) and integral low masses of equal parity,
+the scalar cubic is impossible if the good parity on the
+block is zero. Indeed the first three coefficients of
+\((1-s(z)/2)^4\) are \(-2,-1/2,-3/2\), so the integral
+factor's first coefficient must be odd. These scalar tests
+apply to actual block cuts, after fixing a reference outside
+the block or taking the complementary cut.
+
+If \(r=2\), the low masses on each \(K_0\)-block are
+even: the three nontrivial Fourier constraints make the
+four finer masses equal, each at most half-integral.
+Then the high four are truly one on \(K_0\setminus\{0\}\).
+At \(s\ge3\) a three-dimensional subspace gives the first
+scalar test. If \(r=1\), the two finer low masses are equal
+on each \(K_0\)-block, so the total is integral. When
+\(\tau=1\), this makes every such \(A\)-mass even. In
+particular \(s\le e\), since equality \(s=e+1\) in the
+Fourier bound would force odd mass. When \(\tau=0\) the
+two low parities agree on \(K_0\), since the integral low
+difference is zero on a whole coset and hence even on
+every coarse block. They give a linear bit there. If
+\(s\ge4\), a three-dimensional subspace in its kernel
+again gives the first scalar test. Thus in all cases \(k\le4\).
+
+If \(W\ne A\), the exact pivot equation multiplied by
+four has only \(w^2p'\) remaining in the residue, where
+\(w=W|_{\ker A}\) and \(p\) is the total good parity.
+Here the high sum is integral with residue in \(\langle A\rangle\),
+and the two low physical cross terms cancel. It follows that
+\(p=0\) or \(A\). For \(\tau=1\), the deep \(A=1\)
+word needs at least three good hits. At \(k=3\) its
+weight cannot be even and at most three. If odd, all good
+positions are in tight three-column words. Their planes
+miss every block cut, making the block cube \(K\) itself.
+Six remaining planes cannot four-cover its three-cube.
+So \(k=4\). At \(r=2\) the two-dimensional \(K_0\) gives
+high block masses \(1/2\), both low masses even, and
+\(p(C)=0\), excluded by the second scalar test.
+At \(r=1\), \(s=3\) already excludes \(e=2\).
+For \(e=3\) the true low difference \(D=U/2+I\) with
+\(I\) integral vanishes on \(t+K_0\), \(P(t)=1\) for
+the quotient bit \(P\). On \(K_0\),
+\(D(x)=2D(t\cap x)\) is even, since the high \(U\) is
+divisible by eight throughout \(K\). Its second and third
+Boolean differences imply \(U(x\cap y)\) divisible by
+four and \(U(x\cap y\cap z)\) even on \(K\).
+Take a two-dimensional kernel of the common low parity
+in \(K_0\). Its blocks have high mass \(1/2\) and
+\(D(C)=2D(C\cap t)\) even by the three-intersection
+identity, again impossible. At \(r=0,k=4\) the
+sixteen-block obstruction already applies.
+
+For \(\tau=0,W\ne A\), \(W\) vanishes on \(K\).
+If not, then \(r=0\), since a nonzero quotient coset
+would otherwise force both low rows to hit with their
+common mask. Every deep \(A=1\) word could be lifted
+with \(W=1\), giving \(k\ge4\), impossible when \(r=0\).
+Now the joint \(A=W=1\) word needs four good hits
+and has check codimension \(k+1\). Thus \(k\ge3\).
+At \(k=3\) one has \(p=0\) and the tight four-column
+words force the same block-cube contradiction.
+At \(k=4\), \(r=2\) gives the second scalar test as above.
+At \(r=1\) the low difference is globally integral and
+vanishes on a whole \(K_0\)-coset, so the same \(1/2\)
+mass calculation applies. At \(r=0\) there are too
+many blocks. For \(W=A\), necessarily \(\tau=0\). The
+deep \(A=1\) word forces \(k=4\) and all nonzero check
+columns are unit types. The sum of the good masks in
+each nonzero type is \(A\); those good planes hit on
+full cosets, so \(A\) is even on each block. Both low
+parities become linear on \(K\). If \(r=2\), they
+cannot both be one on three nonzero cosets. If \(r=1\),
+they vanish on the three-dimensional \(K_0\), giving
+high masses \(1/4\) with both low masses integral.
+The \(r=0\) case is already impossible.
+
+\paragraph{Two projective pairs at height three.}
+The two split residual rows have the same nonzero
+mask \(P\) on the pivot. Put \(w=W|_{\ker A}\). The
+halved pair computation, retaining the physical lift
+of \(U\), gives
+\[
+ P Q_A=P^2 L+w^2 p' .
+\]
+Here \(P,w\) must be independent, or \(Q_A\) has a
+linear factor. Thus \(p'=P\) and \(Q_A=PL+w^2\).
+The polarization has rank two, forcing \(A\) to have
+four labels. Moreover \(P,L\) vanish on its radical,
+so \(p=P\) or \(P+A\) is a two-label mask and both
+it and its complement in \(A\) vanish on \(K\).
+Consequently \(A=P=p=0\) on each actual \(K\)-block.
+On those blocks the leading height-three bit disappears
+and the high rows have height at most two, with common
+quarter bit \(Q_A(C)=W(C)\). The two low rows have
+that same half bit. On \(K\) the four high values
+are integral, since a noninteger value loses all four,
+and in particular \(W=0\) on \(K\). Their parities again give a quotient
+rank \(r\le2\). With the height bound two on block
+masses the Fourier bound is \(s\le3\), and \(s=3\)
+requires \(W\) odd on each \(K_0\)-block. At \(r=1\)
+the low masses on these blocks are integral, forcing
+\(s\le2\). At \(r=2\) the low masses are even, and
+\(s\ge2\) gives the second scalar test since \(p(C)=0\).
+Thus \(k\le3\).
+
+If \(\tau=1\), the \(A=1\) deep syndrome gives \(k=3\).
+All nonzero check types give tight words and their good
+planes are even on the blocks. Any free good unit has
+\(A=0,p=P=1\): if \(W=1\) there, both half rows
+miss and only one high pair can contain integral rows,
+contradicting coverage with that one good unit. Thus
+all block words, which have only free positions, have
+\(W=0\). If \(\tau=0\), the joint \(A=W=1\)
+deep word makes \(k=3\) by codimension four. Its four
+nonzero check types give the same block argument, with
+free good units having \(A=W=0\) by definition.
+In both cases both low parities on \(K\) are now linear.
+At \(r=0\) the sharp \(s=3\) budget wrongly requires
+odd \(W\) on each block. At \(r=2\) the linear parities
+cannot cover three nonzero cosets. At \(r=1\) they
+vanish on \(K_0\); the four high rows hit its three
+nonzero points giving block masses \(1/2\). The low
+difference of fine block masses is integral and zero
+on the other full \(K_0\)-coset, so it is even on
+coarse blocks. The second scalar test again applies.
+
+\paragraph{Two projective pairs at height two.}
+Choose the representatives \(X=U/4,Y=V/4\) with
+\(V=U+2P_*\), \(P=\bar P_*\) independent of \(A\).
+The pair sums are \(F_1=\tau U/2+d_1\),
+\(F_2=\tau V/2+d_2\), and \(J_L=\tau U/2+d_3\)
+with integral \(d_i\), \(\overline{F_1+F_2}=\tau A\).
+On the exact \(U=0\) pivot put \(f=\bar F_1=\bar F_2\),
+\(z=\bar J_L\), \(w=W|_{\ker A}\).
+The lifted second terms of \(X,Y,M/2\), multiplied
+by two then reduced, are \(Q_A,Q_A+P^2,w^2\).
+The same terms of \(F_2,J_L\) without that multiplier
+are \(\tau Q_A+f^2,\tau Q_A+z^2\). Write \(b_2=p'+f+z\),
+\(b_3=p'\) for the two exterior first residues. Then
+the first square test is \(P^2b_2+w^2b_3=0\), and the
+next digit is
+\[
+\begin{split}
+0={}&\Delta+fP b_2+zw b_3+P(Q_A+P^2)+w^3
+       +fP^2+zw^2\\
+ &+(\tau Q_A+f^2)P+(\tau Q_A+z^2)w ,
+\end{split}
+\]
+where \(\Delta\) is the reduction of
+\((P_*^2E_2+M^2E_3)/2\) after the pivot.
+When \(P,w\) are independent, comparison of the
+full cubic modulo \(A^2\) gives \(p=0\).
+Hence \(f=z\) and the last identity is
+\[
+ DQ_A=P^2E+w^2H+(P+w)f^2,\qquad
+ D=P\text{ if }\tau=0,\quad D=w\text{ if }\tau=1.
+\]
+Reducing modulo \(D\) first puts \(f\) in
+\(\langle P,w\rangle\). Division by \(D\) then gives
+\(Q_A=DE'+B^2\), where \(B\) is the other independent
+form, and the square is required by irreducibility.
+Thus \(D\) is a two-label subset of the four-label
+support \(A\), modulo complement in \(A\).
+If \(\tau=1\) the two low masks would be those two
+complementary pairs, impossible for maximal traces.
+When \(w=P\), the displayed comparison instead
+simplifies to \(PQ_A=P^2E\), impossible. For \(w=0\),
+\(W=A,\tau=0\), and \(Q_A=P(E+P+f)+f^2\), again
+forcing a four-label \(A\) with a two-label \(P\).
+
+It remains to treat \(P\) a two-label subset of \(A\),
+\(\tau=0\). On every block of a subspace of
+\(\ker(A,P)\), the high rows have height at most
+one, with common half bit \(W(C)\) when \(W\ne A\),
+since \(U(C)/2\bmod2=Q_A(C)=W(C)\). For \(W=A\)
+both low block masses are already integral. On every
+\(P=1\) coset in \(K\), at most one high pair has
+integral values; both low rows must hit.
+If \(W\ne A\), this first gives \(W|_K=0\), since
+at \(A=P=0,W=1\) all six rows miss too.
+If \(P|_K\ne0\), every \(W=1\) good word can be lifted
+with all bad rows missing, so \(k\ge4\).
+On \(K\cap\ker P\) the two low rows have integral block
+masses by the full-coset hits, which makes all six
+bad parities linear there. Counting their hits gives
+\(4(2^{k-1}-1)\le6\cdot 2^{k-2}\), so \(k\le3\).
+If \(P|_K=0\), the preceding quotient-rank calculation
+with height one gives \(k\le3\): rank zero by the
+sharp block bound, rank one because the low masses
+are integral, and rank two by the second scalar test
+on a two-dimensional \(K_0\) if \(s\ge2\).
+The joint \(A=W=1\) word then forces \(k=3\). Its
+tight four-column words force all good planes to miss
+the block cube, a contradiction.
+
+If \(W=A\), the deep \(A=1\) weight requires \(k\ge4\).
+At \(P|_K=0\) both low bits are linear on \(K\);
+the same rank calculation gives \(k\le3\) since two
+linear bits cannot hit all three nonzero cosets, and at
+rank one vanish on \(K_0\). At \(P|_K\ne0\), the low
+row difference is integral and vanishes across the
+other coset of \(K_1=K\cap\ker P\). Both low bits
+are thus the same linear bit on \(K_1\), whose kernel
+has dimension at least \(k-2\). The high rows hit
+every nonzero point of that kernel, so the height-one
+bound gives \(k\le4\). Thus \(k=4\). The check-column
+types for \(A=1\) give tight four-column words whose
+four column groups each have sum \(A\). Their good
+planes are even on all \(K\)-blocks, making \(A\)
+even there too. As a result both low bits are linear
+on the whole \(K\) and vanish on the three-space
+\(K_1\). True fourfold hits there force masses \(1/4\)
+on its blocks, contrary to the height-one bound.
