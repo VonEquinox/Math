@@ -1,0 +1,14 @@
+# 论文草稿
+
+这里收录从本仓库研究档案整理出的英文数学论文。每篇附可编译的 LaTeX 源码和 PDF，正文注明所用文献以及计算证明的复验入口。原始材料固定在[研究快照 `85be683`](https://github.com/VonEquinox/Math/tree/85be6839926e0b1eec27618f212fba5f1f9d1f49)。
+
+这些稿件由 AI 辅助整理，供数学审阅。作者署名待定，稿件未经过同行评审。
+
+| 论文 | 主结果 | 文件 |
+| --- | --- | --- |
+| 01 高阶数值域 | 两个等宽非圆盘的显式矩阵构造，以及跨压缩秩的推广 | [PDF](01-numerical-ranges/01-numerical-ranges.pdf) · [LaTeX](01-numerical-ranges/main.tex) |
+| 02 精细矩形覆盖 | 正多边形松弛矩阵的精细矩形覆盖数严格小于非负秩的显式反例 | [PDF](02-refined-rectangle-coverings/02-refined-rectangle-coverings.pdf) · [LaTeX](02-refined-rectangle-coverings/main.tex) |
+| 03 删点网格 | \(7\times7\) 直线网格删除一个交点后，37 重消失的最低次数为 259 | [PDF](03-fat-point-grids/03-fat-point-grids.pdf) · [LaTeX](03-fat-point-grids/main.tex) · [C++ 复验](03-fat-point-grids/verify.cpp) |
+| 04 非负矩阵补全 | 普适补全阈值的渐近阶，以及低秩阈值的精确计算 | [PDF](04-nonnegative-completion/04-nonnegative-completion.pdf) · [LaTeX](04-nonnegative-completion/main.tex) |
+
+在各篇目录中用 TeX Live 的 `pdflatex` 运行 `pdflatex -halt-on-error main.tex` 两次以生成 PDF 并解析交叉引用。

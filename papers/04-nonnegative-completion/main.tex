@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Universal observation thresholds for nonnegative matrix completion}}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\archivebase}{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/nmf_completion}
+\newcommand{\archive}[2]{\href{\archivebase/#1}{#2}}
+
+\title{Universal observation thresholds for nonnegative matrix completion}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(K(r)\) be the largest number of entries that may be specified
+arbitrarily in a finite partial nonnegative matrix while guaranteeing a
+completion of nonnegative rank at most \(r\). We prove
+\(K(r)=\Theta(r^2/\ln r)\). More precisely, the lower and upper limits of
+\(K(r)\ln r/r^2\) lie between \((\ln 2)^2/2\) and \((\ln 2)^2\).
+The guarantee uses random row colorings and an ordered deletion of
+heavily observed columns. The obstruction uses sparse partial binary
+matrices whose specified ones cannot be covered by \(r\) rectangles
+avoiding the specified zeros. We also obtain the exact values
+\(K(1),\ldots,K(7)=2,5,9,14,20,27,35\). The first three have short
+direct proofs, and the remaining four use exhaustive enumeration with
+certificates valid for arbitrary real values of the specified positive
+entries.
+\end{abstract}
+
+\section{The universal completion problem}\label{sec:intro}
+
+A partial matrix \(M\) consists of an observation set \(E\subseteq [u]\times[v]\)
+and a nonnegative real value \(M_{ij}\) at each \((i,j)\in E\).
+Write \(E=E_0\mathbin{\dot\cup}E_+\), where \(E_0\) contains the
+observed zeros and \(E_+\) the observed positive entries. Every
+unobserved entry may be any nonnegative real number. Let \(q_+(M)\) be
+the minimum number of nonnegative outer products whose sum agrees with
+\(M\) on \(E\). Equivalently, \(q_+(M)\) is the minimum nonnegative
+rank of a completion. For each positive integer \(r\), put
+\[
+ K(r)=\max\{m\in\mathbb Z_{\ge 0}:q_+(M)\le r
+       \text{ for every finite }M\text{ with }|E|\le m\}.
+\]
+This is the observation guarantee in Question~4 of Kubjas and
+Mets\"alampi~\cite{KM}. Their work studies low-rank completions by
+combining value constraints and the geometry of nonnegative
+factorization. McTigue and Quinlan~\cite{MQ} study a related universal
+counting problem for ordinary rank over a field.
+
+The standard triangular construction gives
+\begin{equation}\label{eq:tri}
+ K(r)\le \binom{r+2}{2}-1.
+\end{equation}
+Indeed, specify the diagonal of an \((r+1)\times(r+1)\) matrix to be
+one and every entry above it to be zero. Each completion is lower
+triangular with determinant one. Its ordinary rank, hence its
+nonnegative rank, is at least \(r+1\).
+
+\begin{theorem}\label{thm:main}
+Let \(A=(\ln 2)^2\). Then
+\[
+ \frac A2
+ \;\le\; \liminf_{r\to\infty}\frac{K(r)\ln r}{r^2}
+ \;\le\; \limsup_{r\to\infty}\frac{K(r)\ln r}{r^2}
+ \;\le\; A .
+\]
+The upper bound follows already from observations taking values in
+\(\{0,1\}\).
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+For \(1\le r\le 7\) the bound~\eqref{eq:tri} is attained:
+\[
+\begin{array}{c|rrrrrrr}
+r &1&2&3&4&5&6&7\\ \hline
+K(r)&2&5&9&14&20&27&35.
+\end{array}
+\]
+The proofs for \(r=4,5,6,7\) are computer-assisted.
+\end{theorem}
+
+In particular, the finite sequence in Theorem~\ref{thm:small} eventually
+departs from the quadratic expression in~\eqref{eq:tri}. The
+asymptotic lower bound in Theorem~\ref{thm:main} is a constructive guarantee
+for arbitrary nonnegative observations. Its order of growth can also
+be obtained from the \(O(D\ln D)\) bipartite broadcast schedule of
+Alon, Bar-Noy, Linial and Peleg~\cite{ABLP}, also stated in
+\cite[Theorem~4.2]{Alon}, after serving high-degree observation
+vertices individually. The proof below gives
+an explicit estimate with a leading constant. For the upper bound we
+work with partially specified binary matrices. Random rectangle covers
+of fully specified binary matrices have been studied by Pourmoradnasseri
+and Theis~\cite{PT}.
+
+\section{A uniform guarantee by row colorings}\label{sec:lower}
+
+Order the column observation degrees \(d_1\ge d_2\ge\cdots\) and extend
+the sequence by zeros. For any integer \(h\ge0\), remove the first
+\(h\) columns or all columns if fewer are present. Each removed column
+can eventually be supplied by an outer product supported on that
+column. The maximum residual degree is \(D=d_{h+1}\).
+
+\begin{lemma}\label{lem:color}
+Suppose \(D>0\). For any integer \(L\ge1\), with
+\(b=\lceil D/\ln 2\rceil\), a partial matrix with \(m\) observations
+satisfies
+\begin{equation}\label{eq:color}
+ q_+(M)\le h+bL+\lfloor m/2^L\rfloor.
+\end{equation}
+If \(D=0\), then \(q_+(M)\le h\).
+\end{lemma}
+
+\begin{proof}
+Assign an independent uniform color in \([b]\) to each row, in each
+of \(L\) rounds. In a residual column of degree \(d\le D\), a specified
+row is the only observed row of its color with probability
+\[
+ (1-1/b)^{d-1}\ge \exp\bigl(-(D-1)/(b-1)\bigr)\ge \tfrac12.
+\]
+Here \(\ln(1-1/b)=-\ln(1+1/(b-1))\ge-1/(b-1)\), and the choice
+of \(b\) gives \(D-1\le (b-1)\ln 2\). The probability that some
+specified row of that column has no round with a private color is at
+most \(d2^{-L}\). Thus there is a choice of the colorings
+with at most \(\lfloor m/2^L\rfloor\) residual columns that contain such
+a failure.
+
+Use an outer product for each pair of a round and a color, with its
+row vector equal to the indicator of the color class. In each
+successful column choose one private pair for each specified row and
+assign the column coefficient of that pair the observed value.
+The other column coefficients are zero. Each chosen pair meets
+exactly its assigned observation in that column. Set all coefficients
+of these outer products to zero in the failed and removed columns.
+Serve each of those columns with its own outer product. The resulting
+matrix agrees with every observation.
+\end{proof}
+
+To prove the lower bound in Theorem~\ref{thm:main}, fix
+\(0<\varepsilon<A/2\) and assume
+\(m\le (A/2-\varepsilon)r^2/\ln r\). Put
+\[
+ L=\lceil\log_2 r\rceil,\qquad
+ t=r-L-\lfloor m/2^L\rfloor.
+\]
+Then \(t=(1-o(1))r\). If some integer \(0\le h<t\) satisfies
+\[
+ h+\frac{L}{\ln 2}d_{h+1}\le t ,
+\]
+Lemma~\ref{lem:color} and \(b\le D/\ln 2+1\) give \(q_+(M)\le r\).
+The case \(D=0\) gives the same conclusion. Otherwise summing the
+strict reverse inequalities over \(h=0,\ldots,t-1\) yields
+\[
+ m\ge \sum_{j=1}^t d_j>
+   \frac{\ln 2}{L}\frac{t(t+1)}{2}
+   =\bigl(A/2-o(1)\bigr)\frac{r^2}{\ln r}.
+\]
+This contradicts the assumed bound for all sufficiently large \(r\).
+
+\section{Sparse binary obstructions}\label{sec:upper}
+
+Call a rectangle \(R\times C\) \emph{admissible} if it avoids \(E_0\).
+For binary observations the positive support of each nonnegative outer
+product is such a rectangle, and these rectangles must cover \(E_+\).
+The following proof constructs an observation pattern for which this
+covering is impossible with \(r\) rectangles. This use of the support
+condition requires only necessity for a nonnegative factorization.
+
+\subsection{Reduction to short sides}
+
+Fix \(0<\alpha<1\) and \(c>A\alpha\). Set \(n=\lceil r/\alpha\rceil\)
+and take \(r\to\infty\). Independently at each cell of an \(n\times n\)
+matrix, specify zero with probability \(z=c/\ln n\), specify one with
+probability \(\pi=(\ln n)^{-2}\), and leave the cell unobserved with
+the remaining probability. Let \(k=\lceil C_0(\ln n)^2\rceil\) with
+\(C_0>2/c\). The probability of any admissible \(k\times k\)
+rectangle is at most
+\[
+ \binom{n}{k}^{2}(1-z)^{k^2}
+ \le \exp(2k\ln n-zk^2)
+ =o(1).
+\]
+In the complement of this event, every admissible rectangle has at
+least one side of size less than \(k\). Specify a \emph{template} by
+listing one short side of each of up to \(r\) rectangles, together
+with its orientation (row set or column set). The other side of
+each rectangle is free to depend on the observations. Counting
+ordered templates and allowing blank positions, there are at most
+\[
+ \left(1+2\sum_{a=1}^k\binom na\right)^r
+     =\exp\bigl(O(n(\ln n)^3)\bigr)
+\]
+templates.
+
+\subsection{Many cells have small blocking costs}
+
+Choose a constant \(\delta>0\) so small that
+\(\alpha<1-\delta\) and \(A\alpha/[c(1-\delta)^2]<1\). Fix a template
+with \(r_R\) row sides and \(r_C\) column sides, where
+\(r_R+r_C\le r\le\alpha n\). On each side discard indices that
+belong to more than \(k/\delta\) of its sets and remove those indices
+from the sets. There are at most \(\delta n\) discarded indices on
+each side, since all the sets together on either side have total
+size at most \(rk\). On the row side exclude as target rows those
+that form a singleton set after this removal. There are \(s_R\)
+distinct such rows. Use the analogous convention on the column side.
+Consequently at least \((1-\delta)n-s_R\) rows are still eligible
+as targets. For a target row \(i\) define
+\[
+ W_i=\sum_{\substack{S\ni i\\ |S|\ge2}}
+       -\ln\!\left(1-(1-z)^{|S|-1}\right),
+\]
+where the sum runs over the row sets after removal, with
+multiplicity. Define \(W'_j\) for the column side in the same way.
+
+\begin{lemma}\label{lem:cost}
+For \(z\to0\), uniformly over integers \(s\ge2\),
+\[
+ zs\left[-\ln\!\left(1-(1-z)^{s-1}\right)\right]\le A+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+With \(x=z(s-1)\ge z\), let \(f(x)=-\ln(1-e^{-x})\).
+The left-hand side is at most \((x+z)f(x)\).
+The maximum of \(xf(x)\) for \(x>0\) is \(A\). To see this,
+write it as \(\ln u\ln(1-u)\) with \(u=e^{-x}\).
+The sign of its derivative in \(u\) is that of
+\((1-u)\ln(1-u)-u\ln u\). This last function is strictly concave
+and zero at the endpoints of \([0,1/2]\), so the product
+increases up to \(u=1/2\) and symmetry gives the maximum.
+Finally \(zf(x)\le zf(z)=o(1)\).
+\end{proof}
+
+At least \(s_R\) row sets are consumed by the distinct singletons,
+so the sum of all target-row costs is at most
+\((A+o(1))(r_R-s_R)/z\). Dividing by at least
+\((1-\delta)n-s_R\) bounds the mean by
+\[
+ \frac{A+o(1)}{z}\,
+ \frac{r_R-s_R}{(1-\delta)n-s_R}
+ \le \frac{A+o(1)}{z}\,\frac{r_R}{(1-\delta)n},
+\]
+using \(r_R\le\alpha n<(1-\delta)n\).
+By Markov's inequality there are \(\Omega(n)\) eligible rows
+\(i\) with
+\[
+ W_i\le \frac{(A+o(1))r_R}{zn(1-\delta)^2}.
+\]
+When the mean is zero every eligible row satisfies this inequality.
+The constants implicit in the number of rows are uniform over
+templates because \((1-\delta)n-s_R\ge (1-\delta-\alpha)n\).
+The corresponding argument supplies \(\Omega(n)\) columns with
+\(W'_j\le (A+o(1))r_C/[zn(1-\delta)^2]\).
+All these index choices depend only on the template.
+
+\subsection{A simultaneous obstruction for every template}
+
+At any intersection \((i,j)\) of the chosen rows and columns,
+consider the event that the cell is a specified one and both of the
+following conditions hold.
+\begin{enumerate}
+\item Every remaining row set \(S\) containing \(i\) has a
+      specified zero in \((S\setminus\{i\})\times\{j\}\).
+\item Every remaining column set \(T\) containing \(j\) has a
+      specified zero in \(\{i\}\times(T\setminus\{j\})\).
+\end{enumerate}
+Such a cell is uncovered for any admissible choice of rectangles
+with the given template. For instance, an original row set
+that contains \(i\) still contains it after the removal step, and
+its zero witness also belongs to the original row set.
+
+The row-set witness events are increasing functions of independent
+zero indicators on column \(j\). Their intersection has probability at
+least \(e^{-W_i}\) by Harris's inequality~\cite{Harris}.
+The column-set events give \(e^{-W'_j}\), and the two batches
+use disjoint cells. Both are independent of the target observation.
+Consequently each candidate has probability at least
+\[
+ \pi e^{-W_i-W'_j}
+ \ge \pi n^{-\eta}
+\]
+for any fixed \(\eta\) with
+\(A\alpha/[c(1-\delta)^2]<\eta<1\), once \(n\) is sufficiently large.
+
+Each candidate event uses at most
+\(B=1+2k^2/\delta\) input cells, including the target cell.
+Conversely, an input cell \((a,b)\) can be used only for itself,
+for targets in column \(b\) sharing a remaining row set with \(a\),
+or for targets in row \(a\) sharing a remaining column set with \(b\).
+There are at most \(B\) such candidates since every remaining
+index belongs to at most \(k/\delta\) sets and each set has at most
+\(k\) elements. The graph on candidate events joining two whose input
+cells intersect therefore has maximum degree at most \(B^2\).
+Greedily choose \(\Omega(n^2/B^2)\) events with disjoint inputs.
+These events are mutually independent. The probability that no
+candidate obstructs the fixed template is at most
+\[
+\exp\bigl(-\Omega(\pi n^{2-\eta}/B^2)\bigr)
+  =\exp\bigl(-\Omega(n^{2-\eta}/(\ln n)^{10})\bigr).
+\]
+Since \(2-\eta>1\), a union bound over all templates still gives
+failure probability \(o(1)\). Together with the short-side reduction,
+this proves that with probability \(1-o(1)\), no collection of
+at most \(r\) admissible rectangles covers the specified ones.
+
+The number of observations is binomial with mean
+\((z+\pi)n^2=(c+o(1))n^2/\ln n\) and variance at most its mean.
+Thus an instance with at most \((c+o(1))n^2/\ln n\) observations and
+with \(q_+(M)>r\) exists for all sufficiently large \(r\).
+Since \(n/r\to1/\alpha\) and \(\ln n/\ln r\to1\), this gives
+\[
+ \limsup_{r\to\infty}\frac{K(r)\ln r}{r^2}\le \frac{c}{\alpha^2}.
+\]
+Let \(c\downarrow A\alpha\), then let \(\alpha\uparrow1\).
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}
+For each fixed \(\varepsilon>0\) and all sufficiently large \(r\),
+there exists a partial binary matrix with nonnegative completion rank
+greater than \(r\), with \(O_\varepsilon(r^2/\ln r)\) specified zeros
+and \(O_\varepsilon(r^{1+\varepsilon})\) specified ones.
+\end{corollary}
+
+\begin{proof}
+In the preceding proof fix \(\alpha=1/2\), fix
+\(0<\delta<1-\alpha\), and put
+\(\rho=\min(\varepsilon,1/2)\).
+Use \(\pi=n^{-1+\rho}\) and choose \(c\) large enough that
+\(A\alpha/[c(1-\delta)^2]<\rho\). Choose
+\(\eta\) strictly between that ratio and \(\rho\).
+The exponent in the union bound is now of order at least
+\(n^{1+\rho-\eta}/(\ln n)^8\). It still dominates the logarithm
+of the number of templates. Concentration of each binomial count
+gives the two asserted observation bounds on an instance with the
+required obstruction.
+\end{proof}
+
+\section{Exact thresholds through rank seven}\label{sec:finite}
+
+\subsection{The first three ranks}
+
+For at most two observations, a single outer product suffices.
+If the observations share a row or a column, use an outer product
+supported on that row or column. Otherwise give the two observed
+rows coefficient one and use the two specified values as coefficients
+in their respective columns. This proves \(K(1)=2\) by~\eqref{eq:tri}.
+
+The following coloring construction will also be useful. The
+\emph{row intersection graph} has an edge between rows sharing
+an observation column. If it is \(r\)-colorable, assign each
+row the unit vector corresponding to its color. The within-column
+color coefficients are then unambiguously set to the observed values
+because the observed rows in any column form a clique.
+The same construction applies to the column intersection graph.
+One may also pay one outer product for an entire row or column and
+use a lower-rank completion for the residual observations.
+
+For at most five observations, a row or column with at least three
+observations can be served by one outer product, leaving at most
+two observations. Otherwise the bipartite observation graph has
+maximum degree two, so its nontrivial components are paths or
+even cycles. The only possible cycle has length four.
+The row intersection graph is therefore a disjoint union of paths
+and isolated vertices, and is two-colorable.
+Together with~\eqref{eq:tri} this proves \(K(2)=5\).
+
+Now suppose at most nine entries are specified. A row or column of
+degree at least four can be served with one outer product, leaving
+at most five observations. If either side has at most three active
+indices, the unit vectors on that side suffice. We may thus assume
+both sides have at least four indices and have maximum degree
+three. The row intersection graph has at most seven edges:
+distributing at most nine observations over at least four positive
+column degrees, each at most three, gives
+\(\sum_j\binom{d_j}{2}\le7\). The column intersection graph has the
+same bound. If either graph is not three-colorable, a smallest
+induced subgraph failing three-colorability has minimum degree
+at least three. It has at most four vertices by the seven-edge
+bound and must be \(K_4\).
+
+Assume both graphs contain a \(K_4\). Among the four rows of the
+first clique, each column can meet at most three, and the six row
+pairs must all occur in some column. There can be at most two
+columns meeting three of these rows, since three such columns and
+a fourth active column would use at least ten observations. With
+no triple, the six pairs require twelve observations. With one
+triple, the three pairs omitted by that triple must each appear
+as a separate column of degree two, using all nine observations.
+Up to relabeling, the pattern is
+\((0,i),(i,0),(i,i)\) for \(i=1,2,3\). Two outer products serve
+row \(0\) and column \(0\) separately, and one serves the three
+disjoint remaining entries. With two triples, they must be distinct
+and the pair still missing joins their two distinct elements.
+The two triples, that pair, and a fourth column of degree one
+account for all nine observations. No row belongs to all three
+of the first column neighborhoods, so the fourth column cannot
+intersect all three. This rules out a \(K_4\) in the column
+intersection graph in this case. The upper bound~\eqref{eq:tri}
+now gives \(K(3)=9\).
+
+\subsection{Reducing the remaining cases to finite supports}
+
+We use the bound \(K(r-1)\) from the previous rank. For an
+observation budget \(m\), choose a hypothetical counterexample with
+at most \(m\) observations having the smallest total number of
+active rows and columns. Each side has at least \(r+1\) active
+indices. The following reductions concern the bipartite graph with
+an edge for every observation, including an observed zero.
+
+\begin{enumerate}
+\item All degrees are at most \(D=m-K(r-1)-1\).
+      A larger-degree row or column can be served by one outer
+      product and leaves at most \(K(r-1)\) observations.
+\item The neighborhoods of every two rows intersect, and the same
+      holds for every two columns. Disjoint observation
+      neighborhoods on one side can be merged. A completion
+      of the merged instance extends by duplicating the corresponding
+      row or column factor.
+\item All degrees are at least two. A degree-one row would have
+      its sole neighbor in the intersection with every other row
+      neighborhood. The corresponding column would have degree
+      at least \(r+1>D\) in all the cases under consideration.
+\item If two rows share exactly one observation column, the
+      shared entries have opposite zero/positive statuses.
+      If both are zero, merge the rows. If both are positive,
+      merge after dividing one of the rows by the ratio of the
+      two entries. The unmerged factor is recovered by rescaling.
+      The same rule holds for pairs of columns.
+\end{enumerate}
+
+If the two sides have sizes \(p\le q\), then
+\[
+ \binom q2\le\sum_{i=1}^p\binom{d_i}{2},
+ \qquad
+ \binom p2\le\sum_{j=1}^q\binom{e_j}{2},
+\]
+where \(d_i\) and \(e_j\) are the respective degrees. These
+inequalities count pairs with a common neighbor. To bound each
+right-hand side, start all degrees at two and allocate the remaining
+observations by increasing one degree to \(D\) before increasing
+the next. The increasing increments of \(\binom d2\) establish
+this bound. Together with
+\(r+1\le p\le q\le\lfloor m/2\rfloor\), this gives a short list of
+candidate dimensions for each budget. For \(r=4\) and \(m=14\) it
+leaves \(5\times5\) and \(5\times6\). The latter would require
+row degrees \(4,4,2,2,2\), attaining equality in the first pair
+count with no pair counted twice. The two four-element
+neighborhoods share at least two of the six columns, a contradiction.
+For \(r=5\) at budget 20 the dimensions are \(6\times6\),
+\(6\times7\), \(6\times8\), \(7\times7\). There are eight possible
+dimensions for \((r,m)=(6,27)\), and four, seven, ten, and
+fourteen for \((r,m)=(7,32),(7,33),(7,34),(7,35)\), respectively.
+
+The enumeration represents each observation support by its Boolean
+row masks. At rank four it directly tries all sorted multisets of
+five masks. In the larger cases it enumerates nonincreasing sequences
+of row degrees, then builds the masks row by row. Columns identical
+on the current
+prefix are interchangeable, so the next row need only choose an
+initial segment of each class of identical prefixes. The generator
+keeps rows with pairwise intersecting neighborhoods and discards
+prefixes for which the remaining row degrees and column slots
+cannot meet the degree or pair requirements. At full depth it
+chooses canonical representatives under row and column relabeling.
+For ranks six and seven, a support is discarded as soon as the
+opposite-status constraints in item~4 are inconsistent. For ranks
+four and five the same test is applied to the canonical supports.
+These constraints are edges of a graph on observations. They
+are consistent exactly when that graph is bipartite, in which
+case a choice of one flip per component generates all admissible
+sign patterns.
+
+The rank-seven streaming generator uses the lexicographically
+greatest row-major word among the degree-ordered row relabelings
+and all column relabelings. Prefix tests discard a word only if a
+permutation with a strictly greater prefix has been exhibited.
+At a complete word the comparison explores all equal-degree row
+choices that can match the prefix, with columns ordered inside
+the indistinguishable classes. This criterion compares actual
+row and column permutations, and therefore one representative
+per orbit is sufficient. Archive shards partition row-degree
+sequence indices so that the terminal enumeration visits all
+assigned sequences. The \archive{proofs/01-q4-small.md}{archived
+finite proofs} document the rank-specific generators, tests and
+sharding rules.
+
+\subsection{Certificates for arbitrary observed values}
+
+The enumeration uses two types of exact rectangle certificates.
+The first depends only on the observation support. Color the
+observed cells with at most \(r\) colors, forbidding equal colors
+for cells \((i,j),(a,b)\) with \(i\ne a\), \(j\ne b\), if either
+cross cell \((i,b)\) or \((a,j)\) is observed. For a single color
+the product of its row and column sets contains exactly the
+observations of that color. Indeed, another observed cell in the
+rectangle would be a cross cell of two cells in the color.
+The observed bipartite graph inside this rectangle is a
+disjoint union of stars, since a simple path of three edges
+would forbid the same color at its first and last edges.
+Each star is implemented by setting its center coefficient to one
+and setting its leaf coefficients to the observed values. The
+components have disjoint vertices, so the implementations combine
+into a single outer product for the color. This realizes its
+assigned observations, including any zeros.
+
+The second type uses only the positive/zero status of observations.
+It consists of at most \(r\) rectangles, each avoiding observed
+zeros, such that each observed positive entry belongs to exactly
+one rectangle and the positive observation edges in each rectangle
+form a forest. For every tree, give any root coefficient one.
+Successively divide each prescribed edge value by the coefficient
+at its known end to assign the other end a positive coefficient.
+The forest property makes each assignment consistent. Taking the
+row and column coefficients together over the components produces
+one outer product. Set unused coordinates to zero. The sum realizes
+every observed positive entry once and leaves all observed zeros at
+zero. This construction holds for arbitrary positive real values
+having the specified sign pattern.
+
+The symbol-dependent part of the search also uses the following
+reductions.
+\begin{enumerate}
+\item \emph{Proportional merge.} If two rows agree on the
+      zero/positive status of every common observation and have
+      at most one common positive observation, they can be
+      merged after a positive rescaling, as in item~4 above.
+\item \emph{An unobserved pivot.} If \((i,j)\) is unobserved,
+      give it a large positive value \(T\) in one outer product.
+      In row \(i\) and column \(j\) this product takes the desired
+      values, with unobserved arm entries set to zero. Its
+      contribution at a cross entry \((a,b)\) is the product of
+      the arm entries \((a,j)\) and \((i,b)\) divided by \(T\).
+      The operation is available when no observed cross zero is
+      opposed by two positive observed arm entries, and deleting
+      row \(i\) and column \(j\) leaves at most \(K(r-1)\)
+      observations. Take \(T\) large enough that each observed
+      positive cross entry has a nonnegative residual. The
+      previous-rank guarantee supplies the residual and one
+      adds the pivot product back.
+\item \emph{A row supplied by the other rows.} If there are
+      \(r+1\) rows, fix one of them as the target. A source row
+      is eligible if it has no observed positive entry at any
+      target zero. Suppose every positive observation of the
+      target has an unobserved cell in some eligible source
+      in the same column. Complete the target as a positive
+      linear combination of eligible sources with a common
+      sufficiently small coefficient. Set the other unobserved
+      source entries to zero. In each positive target column,
+      use one eligible unobserved entry to absorb the remaining
+      required value divided by the common coefficient. All
+      constraints are then met by using the other \(r\) rows as
+      the \(r\) generator rows. An all-zero target can use the
+      zero combination. The construction also applies with
+      rows and columns interchanged.
+\end{enumerate}
+
+The finite checks try the support colorings first when available.
+They enumerate the sign assignments that escape the applicable
+reductions. For ranks six and seven the pivot and merge predicates
+depend only on signs and degrees. The rank-seven Boolean propagation
+also enforces failure of the source-row construction in every
+applicable row and column. The signs of all cells are fixed by
+the component flips described above. In a branch of the
+propagation, one keeps a reduction-blocking assignment only if
+it can still satisfy the necessary constraints. Each unresolved
+variable has both choices explored. A complete surviving assignment
+is handled by a forest certificate. The checker rebuilds each
+rectangle, checks its observed positive edges and zero exclusions,
+and tests its forest property and the exact partition of positives.
+
+\subsection{Results of the finite checks}
+
+Table~\ref{tab:finite} gives the support and terminal counts. In the
+rank-four calculation, there are 1,275 row-sorted masks and 23
+orbits before the sign consistency test. At rank five there are
+1,447 support orbits in \(6\times6\) and 69 in \(6\times7\)
+before the same test. The other two dimensions are empty. The
+7,060 sign assignments at the terminal stage are the cases left
+after proportional merges. At rank six, in the default replay
+the coloring stage leaves 2,814 support orbits, all of size
+\(7\times7\). Their 109,121,408 sign assignments consist of
+108,014,809 merges, 986,558 pivots, and 120,041 forest certificates.
+
+\begin{table}[htbp]
+\centering
+\caption{Support orbits with consistent forced signs and verified
+terminal forest certificates. Each row has zero unresolved cases.
+The budgets 33, 34 and 35 are enumerated at equality, after coverage
+of the smaller budgets.}
+\label{tab:finite}
+\begin{tabular}{rrrr}
+\toprule
+Rank & Observation budget & Support orbits & Terminal forest cases\\
+\midrule
+4 & at most 14 & 8 & 52\\
+5 & at most 20 & 675 & 7,060\\
+6 & at most 27 & 171,977 & 120,041\\
+7 & at most 32 & 178 & 0\\
+7 & 33 & 1,301,531 & 0\\
+7 & 34 & 20,024,257 & 1\\
+7 & 35 & 92,573,609 & 23,651\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At rank seven, the budgets through 33 are covered entirely by
+support colorings. At budget 34 the coloring stage leaves 13,892
+orbits, and the sign constraints leave one terminal assignment.
+At budget 35 the corresponding figures are 1,099,467 and 23,651.
+The main budget-35 replay treats 21,881 assignments with at least
+15 positives. The companion replay enumerates and checks all 1,770
+remaining assignments with at most 14 positives. These two
+computations together supply the rank-seven lower bound.
+Each lower bound pairs with~\eqref{eq:tri} to give the stated
+exact value, completing Theorem~\ref{thm:small}.
+
+\section{Verification and open thresholds}\label{sec:replay}
+
+The source code, existing logs, mathematical reductions, and
+replay instructions are in the \archive{REPRODUCE.md}{companion archive}
+at commit \texttt{85be6839926e0b1eec27618f212fba5f1f9d1f49}.
+Its restore script verifies the file hashes and reconstructs the
+source layout. The rank-four through rank-seven runs rebuild their
+shape lists from the stated enumeration rules. They use Python 3.10
+or newer and a C++17 compiler named \texttt{g++} on the search path.
+The large rank-seven runs consume substantially more time and
+scratch space than the smaller ranks.
+
+From the root of the pinned checkout, run the following in a fresh
+working directory.
+\begin{verbatim}
+python3 research/open-problems-2026-11/nmf_completion/restore.py \
+    --out /tmp/nmf-q4-replay
+cd /tmp/nmf-q4-replay
+python3 verify_threshold4.py
+python3 verify_threshold5.py
+python3 verify_threshold6.py
+python3 verify_rank7_lower.py
+python3 verify_rank7_33.py
+python3 run_rank7verified.py 34 --workers 2 --out /tmp/rank7-m34
+python3 run_rank7verified.py 35 --workers 2 --out /tmp/rank7-m35
+python3 verify_rank7_small.py /tmp/rank7-m35 /tmp/rank7-low --workers 2
+\end{verbatim}
+At budget 35 the first run reports 23,651 complete sign assignments,
+of which 21,881 reach its final forest checker. The companion run
+reports \texttt{[23651, 1770, 1770, 0]} for the complete,
+low-positive, certified and unresolved counts. The archive reports
+additional independently implemented checks of samples of support
+canonicalization and Boolean branches. The exhaustive generators
+and terminal certificate checks are the computational inputs to the
+finite theorem.
+
+The archive also records the bounds \(42\le K(8)\le44\) and
+\(48\le K(9)\le54\). The two exact values, the first \(r\)
+of strict inequality in~\eqref{eq:tri}, and the existence and value
+of a limit for \(K(r)\ln r/r^2\) are left open here.
+
+\begin{thebibliography}{9}
+\bibitem{ABLP}
+N. Alon, A. Bar-Noy, N. Linial, and D. Peleg,
+\emph{Single round simulation on radio networks},
+J. Algorithms \textbf{13} (1992), 188--210.
+\href{https://doi.org/10.1016/0196-6774(92)90015-5}{DOI}.
+
+\bibitem{Alon}
+N. Alon, \emph{Probabilistic methods in coloring and decomposition problems},
+Discrete Math. \textbf{127} (1994), 31--46.
+\href{https://doi.org/10.1016/0012-365X(92)00465-4}{DOI}.
+\href{https://www.math.tau.ac.il/~nogaa/PDFS/japan.pdf}{Author manuscript}.
+
+\bibitem{Harris}
+T. E. Harris, \emph{A lower bound for the critical probability in a
+certain percolation process}, Proc. Cambridge Philos. Soc.
+\textbf{56} (1960), 13--20.
+\href{https://doi.org/10.1017/S0305004100034241}{DOI}.
+
+\bibitem{KM}
+K. Kubjas and L. Mets\"alampi,
+\emph{Geometry of low nonnegative rank matrix completion},
+Linear Algebra Appl. \textbf{744} (2026), 82--116.
+\href{https://doi.org/10.1016/j.laa.2026.04.032}{DOI}.
+
+\bibitem{MQ}
+J. McTigue and R. Quinlan,
+\emph{Partial matrices whose completions have ranks bounded below},
+Linear Algebra Appl. \textbf{435} (2011), 2259--2271.
+\href{https://doi.org/10.1016/j.laa.2011.04.012}{DOI}.
+
+\bibitem{PT}
+M. Pourmoradnasseri and D. O. Theis,
+\emph{The rectangle covering number of random Boolean matrices},
+Electron. J. Combin. \textbf{24} (2017), Paper 2.37.
+\href{https://doi.org/10.37236/5576}{DOI}.
+\end{thebibliography}
+
+\end{document}

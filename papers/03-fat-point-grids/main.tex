@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+
+\title{A seven-by-seven counterexample to\\ the Guardo--Van Tuyl grid conjecture}
+\author{}
+\date{December 2026}
+\hypersetup{pdftitle={A seven-by-seven counterexample to the Guardo--Van Tuyl grid conjecture}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Guardo and Van Tuyl conjectured that deleting a point from an \(a\times a\)
+line grid of multiplicity \(m\) lowers its initial degree below \(am\) as
+soon as \(m>(a-1)^2\). We exhibit a rational \(7\times 7\) grid for which,
+after one point is deleted, the initial degree at multiplicity \(37\) is
+still \(259\). Two univariate residue identities reduce the lower bound
+to a specified \(666\times 666\) minor whose determinant is \(223\)
+modulo \(251\). A residue dimension count gives an upper bound of \(265\)
+at multiplicity \(38\) for every reduced seven-by-seven line grid with one
+point deleted. Consequently the last multiplicity with initial degree
+\(7m\) is \(37\) for general seven-by-seven line grids.
+\end{abstract}
+
+\section{Initial degrees on punctured grids}
+
+Take two ordered families of \(a\ge 2\) projective lines over \(\C\).
+Suppose their cross intersections are \(a^2\) distinct points and let
+\(X\subset\PP^2\) denote this grid. For \(P\in X\) and \(m\ge 1\), let
+\(Y_m(X,P)\) be the subscheme with ideal
+\[
+I(Y_m(X,P))=\bigcap_{Q\in X\setminus\{P\}}I(Q)^m.
+\]
+Write \(\alpha_{X,P}(m)\) for its initial degree, the least degree of a
+nonzero homogeneous form in this ideal. The multiplicity at \(P\) is
+unrestricted. The product of the lines in either family, raised to the
+\(m\)-th power, gives \(\alpha_{X,P}(m)\le am\).
+
+Guardo and Van Tuyl studied how the initial degree changes when one fat
+point is removed from a complete intersection. Their
+Proposition~2.4 implies \(\alpha_{X,P}(m)<am\) for
+\(m>a^2-a-1\), including the split case. For line grids their
+Conjecture~2.5(1) predicts that \(\alpha_{X,P}(m)=am\) exactly when
+\(m\le (a-1)^2\) \cite[pp.~262--263]{GVT}.
+
+\begin{theorem}\label{thm:main}
+Let \(S=\{0,1,2,3,4,5,6\}\) and \(T=\{0,1,2,3,4,5,7\}\).
+On the grid \(X=S\times T\) in the affine chart of \(\PP^2\),
+with \(P=(0,0)\), one has
+\[
+\alpha_{X,P}(37)=259 .
+\]
+For \(X\) in a nonempty Zariski-open subset of the space of pairs of
+ordered seven-line families, simultaneously for every \(P\in X\),
+\[
+\alpha_{X,P}(m)=7m \quad\Longleftrightarrow\quad m\le 37 .
+\]
+For every reduced \(7\times 7\) line grid and every \(P\in X\), the
+space of degree-\(265\) forms in \(I(Y_{38}(X,P))\) has dimension
+at least \(13\).
+\end{theorem}
+
+Thus the threshold \(36\) predicted by Conjecture~2.5(1) fails even
+for general line families. The proof concerns the split case of the
+conjecture. Conjecture~2.5(2) concerns curves defined by two irreducible
+forms and prescribes a different threshold.
+
+\begin{lemma}[Full-grid lower bound]\label{lem:full}
+If a polynomial of degree at most \(am-1\) has multiplicity at least
+\(m\) at every point of a reduced \(a\times a\) line grid, it is zero.
+\end{lemma}
+
+\begin{proof}
+Work in an affine chart containing the grid. On each line of the first
+family, the restriction of the polynomial has \(a\) distinct roots of
+multiplicity at least \(m\), so the restriction is identically zero.
+The polynomial is divisible by the product of the \(a\) lines. At every
+grid point exactly one of those lines passes through the point, so the
+quotient has multiplicity at least \(m-1\) there and its degree is at
+most \(a(m-1)-1\). Repeating this step \(m\) times forces the starting
+polynomial to be zero.
+\end{proof}
+
+\section{The Cartesian lower bound}
+
+Set \(a=7\), \(m=37\) and \(h=m-1=36\). Use
+\[
+F(x)=x\prod_{r\in S\setminus\{0\}}(1-x/r),\qquad
+G(y)=y\prod_{r\in T\setminus\{0\}}(1-y/r)
+\]
+and denote their formal inverses at zero by \(b(s)\) and \(c(t)\),
+respectively. Suppose that \(f\in\C[x,y]\) has degree at most \(am-1\)
+and satisfies the required multiplicities away from the origin.
+Its transformed jet at the deleted point is
+\begin{equation}
+W(s,t)\equiv
+\frac{f(b(s),c(t))}{F'(b(s))G'(c(t))}
+\pmod{(s,t)^m}.
+\label{eq:W}
+\end{equation}
+For a formal series \(B\), write \([B]_h\) for its homogeneous part
+of degree \(h\).
+
+\begin{lemma}\label{lem:cartesian}
+The jet in \eqref{eq:W} satisfies
+\begin{equation}
+[W]_h=0,\qquad [Wb(s)^u c(t)^v]_h=0
+ \quad(1\le u+v\le 5,\ u,v\ge0).
+\label{eq:constraints}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(i,j\ge0\) with \(i+j=h\) and \(u,v\ge0\) with \(u+v\le a-2\).
+Sum the iterated local residues of
+\[
+\frac{f(x,y)x^u y^v\,dx\,dy}{F(x)^{i+1}G(y)^{j+1}}
+\]
+over all grid points. For a monomial \(x^k y^\ell\) in the numerator,
+the sum factors into sums of finite univariate residues. The \(x\)-sum
+vanishes for \(k<a(i+1)-1\), by partial fractions or the residue at
+infinity. The \(y\)-sum vanishes for \(\ell<a(j+1)-1\). Their product
+can therefore contribute only if \(k+\ell\ge a(m+1)-2\), while
+\(\deg(fx^uy^v)\le a(m+1)-3\). Hence the sum is zero.
+
+At every grid point, \(s=F(x)\) and \(t=G(y)\) are local parameters
+and the residue is the coefficient of \(s^it^j\) after changing
+variables and dividing the numerator by the Jacobian. The prescribed
+multiplicities make this coefficient zero away from \(P\).
+At \(P\) it is \([s^it^j]Wb(s)^uc(t)^v\), which must also vanish.
+Taking all \(i+j=h\) gives \eqref{eq:constraints}.
+\end{proof}
+
+\subsection{The modular determinant}\label{sec:minor}
+
+There are \(\binom{37}{2}=666\) coefficients of \(W\) below degree
+\(h\). Index them lexicographically by \((e,w)\) for the coefficient
+of \(s^w t^{e-w}\), where \(0\le w\le e<h\).
+For each \((u,v)\) of positive total degree at most \(5\), the
+factor \(b(s)^u c(t)^v\) is divisible by \(s^ut^v\). Hence the
+equations in \eqref{eq:constraints} that can be nonzero are
+indexed by \((u,v,i)\), where \(u\le i\le h-v\). Use lexicographic
+row order. There are
+\[
+\sum_{r=1}^5(r+1)(37-r)=670
+\]
+rows. The entry at row \((u,v,i)\) and column \((e,w)\) is
+\begin{equation}
+A_{(u,v,i),(e,w)}
+   =[s^{i-w}t^{h-i-e+w}]\,b(s)^u c(t)^v .
+\label{eq:matrix}
+\end{equation}
+A coefficient with a negative exponent is zero. The determinant
+of the first \(666\) rows, in the specified order, is \(223\) in
+\(\FF_{251}\).
+
+Here is the calculation used in the accompanying \texttt{verify.cpp}.
+In \(\FF_{251}[s,t]/(s,t)^{37}\), start the inverse of the
+map \((x,y)\mapsto(F(x),G(y))\) at \((s,t)\). For \(d=2,\ldots,36\),
+evaluate both generators on the current pair and subtract the
+degree-\(d\) residual from the corresponding coordinate of the pair.
+The linear part is the identity. A degree-\(d\) correction thus
+changes the generator outputs by the same correction through degree
+\(d\), which proves the induction. Recompose both generators through
+degree \(36\), expand \eqref{eq:matrix}, and apply Gaussian elimination
+to the square minor over \(\FF_{251}\), tracking row signs.
+Univariate Lagrange inversion also gives a direct way to obtain the
+entries. For \(1\le u\le q\le 36\),
+\begin{equation}
+  [s^q]b(s)^u
+  =\frac{u}{q}[x^{q-u}]
+     \prod_{r\in S\setminus\{0\}}(1-x/r)^{-q},
+\label{eq:lagrange}
+\end{equation}
+and the formula for \(c(t)\) uses \(T\).
+
+The generator coefficients lie in the localization of \(\mathbb Z\)
+at \(251\), and the normalized linear terms are units there.
+Consequently formal inversion commutes with reduction modulo \(251\)
+through all needed degrees. The nonzero modular minor gives a
+nonzero rational determinant and therefore full column rank over
+\(\C\). The jet \(W\) is zero by \eqref{eq:constraints}. Inverting
+the local change of coordinates in \eqref{eq:W} gives multiplicity
+at least \(37\) also at \(P\). Lemma~\ref{lem:full}
+now gives \(f=0\). The form \(F^{37}\), homogenized to degree \(259\),
+gives the matching upper bound.
+
+\subsection{Openness in the line parameters}\label{sec:openness}
+
+Use the coefficient matrix of all Taylor coefficients of total degree
+less than \(37\) at the \(48\) retained points, acting on polynomials of
+degree at most \(258\). Its entries are rational functions of the
+line parameters on the open chart where the intersections are finite
+and distinct. It has full column rank at the Cartesian example.
+Thus the rank is full on a nonempty Zariski-open set for the designated
+omitted intersection. Relabelling the lines gives one such open set for
+each of the \(49\) choices of omitted intersection. The parameter
+space is irreducible, so their intersection is again nonempty.
+
+\section{A dimension bound for any reduced line grid}
+
+For a general argument valid for every reduced \(a\times a\) line
+grid, choose an affine chart containing all the intersections. Take
+coordinates with \(P=(0,0)\) and with the two lines through \(P\)
+given by \(x=0\) and \(y=0\). The generators now have the form
+\[
+F=xU(x,y),\qquad G=yV(x,y),\qquad U(0,0)=V(0,0)=1.
+\]
+The Jacobian \(J=\det(\partial(F,G)/\partial(x,y))\) is nonzero at
+every grid point, since the two families meet transversely there.
+Near each \(Q\in X\), write \(x_Q(s,t),y_Q(s,t)\) for the unique
+local inverses in the parameters \(s=F,t=G\), with constant terms
+equal to the coordinates of \(Q\).
+
+\begin{lemma}[Residue characterization of the full jet image]
+\label{lem:jet-image}
+The collection of order-\(<m\) jets \(f_Q\) at \(Q\in X\) comes
+from a polynomial of degree at most \(am-1\) if and only if
+\begin{equation}
+ \sum_{Q\in X}[s^it^j]\,
+ \frac{f_Q(x_Q,y_Q)x_Q^u y_Q^v}{J(x_Q,y_Q)}=0
+ \qquad
+ \left(\substack{i+j=m-1,\ \ u+v\le a-2\\i,j,u,v\ge 0}\right).
+\label{eq:sum}
+\end{equation}
+Here each \(f_Q\) is interpreted in the local coordinates at \(Q\).
+\end{lemma}
+
+\begin{proof}
+The rational two-form \(f x^u y^v\,dx\wedge dy/(F^{i+1}G^{j+1})\)
+has no extra pole at infinity. Its numerator polynomial has degree
+at most \(a(m+1)-3\) and its denominator has degree \(a(m+1)\).
+The global residue theorem applied to the two pole divisors gives
+zero for the sum of the local residues \cite{GH}.
+In parameters \(s,t\) the residue is precisely the coefficient in
+\eqref{eq:sum}. This proves necessity.
+
+To prove independence of the \(m\binom{a}{2}\) conditions, suppose
+there is a linear relation among them. Fix \(i',j'\) with
+\(i'+j'=m-1\) and test the relation on jets of \(F^{i'}G^{j'}B\),
+where \(B\) is an arbitrary polynomial. Terms with
+\((i,j)\ne(i',j')\) vanish because they extract a different
+coefficient of the same total degree. For the remaining terms, the
+relation reads
+\[
+0=\sum_{Q\in X}\frac{B(Q)H(Q)}{J(Q)}
+\]
+where \(H\) is a linear combination of the monomials \(x^u y^v\)
+with \(u+v\le a-2\). A linear function separating the finitely many
+grid points, followed by univariate interpolation, gives arbitrary
+values for \(B\) on \(X\). Therefore \(H\) vanishes on \(X\),
+and its degree forces \(H=0\) by Lemma~\ref{lem:full} with
+\(m=1\). This proves independence for each \(i',j'\).
+
+The map from degree-\(\le am-1\) polynomials to the unrestricted
+jets is injective by Lemma~\ref{lem:full}. The codimension of its
+image is
+\[
+a^2\binom{m+1}{2}-\binom{am+1}{2}=m\binom a2.
+\]
+This equals the number of independent conditions, proving
+sufficiency.
+\end{proof}
+
+\begin{proposition}\label{prop:dimension}
+For \(m\ge \max(1,a-2)\) and any \(P\in X\),
+\begin{equation}
+\dim I(Y_m(X,P))_{am-1}\ \ge\
+\binom{m}{2}-\left(\binom{a}{2}-1\right)m+2\binom{a}{3}.
+\label{eq:bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set the jets at \(Q\ne P\) to zero in Lemma~\ref{lem:jet-image}.
+At \(P\), let \(x_P,y_P\) denote the local inverse and let
+\(W=f_P(x_P,y_P)/J(x_P,y_P)\). This change of the unknown jet
+is invertible. The equations for \((u,v)=(0,0)\) give
+\([W]_{m-1}=0\), leaving \(\binom m2\) unknown coefficients.
+Since \(F=xU\) and \(G=yV\) with \(U,V\) units at \(P\), the
+inverse coordinates are divisible by \(s\) and \(t\), respectively.
+Thus \(x_P^u y_P^v\) is divisible by \(s^ut^v\).
+For each \((u,v)\) with \(1\le u+v\le a-2\), this leaves at
+most \(m-u-v\) further equations. The sum of these bounds is
+\[
+\sum_{r=1}^{a-2}(r+1)(m-r)
+=\left(\binom{a}{2}-1\right)m-2\binom{a}{3}.
+\]
+Lemma~\ref{lem:jet-image} identifies the solutions with the
+required degree-\(\le am-1\) polynomials, and homogenization to
+degree \(am-1\) preserves their dimension. This gives
+\eqref{eq:bound}.
+\end{proof}
+
+For \(a=7\) and \(m=38\), the bound is \(703-690=13\), so
+\(\alpha_{X,P}(38)\le 265\) for every such grid. Multiplying a form
+by one family product raises its multiplicity at all grid points
+by at least one and its degree by \(a\). Any saving below \(am\)
+therefore persists at all later multiplicities. Equality at \(37\)
+rules out a saving at every earlier multiplicity. Combined
+with the open condition from Section~\ref{sec:openness}, this proves
+Theorem~\ref{thm:main}.
+
+\section{A second certificate and verification}
+
+One can also take both line families with no parallel pair and no
+three concurrent lines. Include \(x=0\) in the first family and
+\(y=0\) in the second. Give the remaining lines equations
+\(1+cx+dy=0\) with respective \((c,d)\) lists
+\[
+\begin{aligned}
+&(212,189),\ (110,44),\ (87,49),\ (179,98),\ (98,18),\ (1,138),\\
+&(91,215),\ (5,227),\ (122,173),\ (131,82),\ (208,150),\ (35,17).
+\end{aligned}
+\]
+Modulo \(251\), the affine determinant of the normals of every
+pair and the homogeneous determinant of the coefficients of every
+triple are nonzero. The conditions \eqref{eq:sum} for this grid
+give the same matrix formula \eqref{eq:matrix} with
+\(b(s)^u c(t)^v\) replaced by \(x_P(s,t)^u y_P(s,t)^v\).
+The first \(666\) rows have determinant \(225\) modulo \(251\)
+by the same exact series reversion. This gives another explicit
+threshold-\(37\) example for the designated \(P\).
+
+To regenerate both minors from their defining coordinates, build
+the companion program with a C++17 compiler and run it.
+\begin{verbatim}
+c++ -O2 -std=c++17 verify.cpp -o verify
+./verify
+\end{verbatim}
+The two output lines give the residues \(223\) and \(225\), in
+that order. The program checks the inverse identities coefficient
+by coefficient before forming the two residue matrices.
+The archived derivation includes implementations using
+Lagrange coefficients and a formal residue change of variables
+to produce the matrices by separate arithmetic routes \cite{archive}.
+
+\begin{thebibliography}{9}
+\bibitem{GH}
+P.~Griffiths and J.~Harris,
+\emph{Residues and zero-cycles on algebraic varieties},
+Ann.\ of Math.\ (2) \textbf{108} (1978), no.~3, 461--505.
+\href{https://doi.org/10.2307/1971184}{doi:10.2307/1971184}.
+
+\bibitem{GVT}
+E.~Guardo and A.~Van Tuyl,
+\emph{Some results on fat points whose support is a complete
+intersection minus a point},
+in \emph{Projective Varieties with Unexpected Properties},
+De Gruyter, Berlin and New York, 2005, pp.~257--266.
+\href{https://doi.org/10.1515/9783110199703.257}{doi:10.1515/9783110199703.257}.
+
+\bibitem{archive}
+\emph{Line grid calculations and reproducibility notes},
+research archive, November 2026,
+\href{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/research/open-problems-2026-11/max_plane/derivations/GUARDO_VAN_TUYL_COUNTEREXAMPLE_ZH.md}{derivation and source index}.
+\end{thebibliography}
+
+\end{document}

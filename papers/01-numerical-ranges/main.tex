@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={Constant-width higher-rank numerical ranges need not be disks}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rank}{rank}
+
+\title{Constant-width higher-rank numerical ranges\\need not be disks}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two explicit matrices of order six that disprove the conjecture of
+Chien, Li, and Nakazato that a constant-width higher-rank numerical range is
+a disk. The rank-three numerical range of the first matrix is a Reuleaux
+triangle. The second matrix is real and nilpotent, and its rank-two
+numerical range has constant width and a real-analytic boundary of positive
+curvature. A sufficient support-function criterion based on the middle
+eigenvalue of an odd-order Hermitian pencil yields the smooth example.
+An algebraic obstruction shows that order six is minimal for a non-disk
+example with real-analytic boundary of positive curvature.
+For each compression rank \(k\geq 3\) a Reuleaux triangle occurs at the
+smallest possible order, \(2k\). The same smooth example occurs at order
+\(2k+2\) for every \(k\geq 2\).
+\end{abstract}
+
+\section{Introduction}
+
+For \(A\in M_n(\C)\) and \(1\leq k\leq n\), the rank-\(k\) numerical
+range is
+\[
+  \Lambda_k(A)=
+  \bigl\{z\in\C : PAP=zP
+     \text{ for some } P=P^*=P^2,\ \rank P=k\bigr\}.
+\]
+The projections are complex orthogonal projections, including when \(A\)
+has real entries. For a nonempty compact convex set \(K\subseteq\C\), its
+support function and directional width are
+\[
+  h_K(t)=\max_{z\in K}\operatorname{Re}(e^{-it}z),
+  \qquad
+  w_K(t)=h_K(t)+h_K(t+\pi).
+\]
+Chien, Li, and Nakazato conjectured that a higher-rank numerical range has
+constant width if and only if it is a circular disk
+\cite[Section~1]{ChienLiNakazato}. We consider positive width. The
+rank-one case is the classical numerical range. Jiang's preprint
+\cite{Jiang} addresses that case.
+
+Write
+\[
+  H_A(t)=\tfrac12(e^{-it}A+e^{it}A^*),
+\]
+and order the eigenvalues of a Hermitian matrix as
+\(\lambda_1\geq\cdots\geq\lambda_n\), counting multiplicities. By
+Li and Sze \cite[Theorem~2.2]{LiSze},
+\begin{equation}\label{eq:halfspaces}
+  \Lambda_k(A)=
+  \bigcap_{0\leq t<2\pi}
+  \bigl\{z\in\C:\operatorname{Re}(e^{-it}z)\leq
+     \lambda_k(H_A(t))\bigr\}.
+\end{equation}
+In particular, when the range is nonempty its support function is
+pointwise bounded above by \(\lambda_k(H_A(t))\). Equality can fail at
+compression rank greater than one. Indeed, Chien, Li, and Nakazato
+\cite[Section~3]{ChienLiNakazato} exhibited a rank-two numerical range
+with a constant spectral gap
+\(\lambda_2(H_A(t))-\lambda_{n-1}(H_A(t))\) and varying geometric width.
+Our first construction uses the same family of matrices at compression
+rank three. For the second construction we verify the support-function
+identity directly to establish constant geometric width.
+
+\section{A Reuleaux triangle at compression rank three}
+
+\begin{proposition}\label{prop:disks}
+  Let \(D_j=\{z\in\C:|z-c_j|\leq r_j\}\), \(1\leq j\leq m\), be
+  closed disks with \(r_j>0\) and nonempty common intersection. Set
+  \[
+    B(c_j,r_j)=
+      \begin{pmatrix}c_j&2r_j\\0&c_j\end{pmatrix},
+    \qquad
+    A=\bigoplus_{j=1}^m B(c_j,r_j).
+  \]
+  Then \(\Lambda_m(A)=\bigcap_{j=1}^m D_j\).
+\end{proposition}
+
+\begin{proof}
+  Fix \(t\), and write \(a_j(t)=\operatorname{Re}(e^{-it}c_j)\).
+  The eigenvalues of the Hermitian pencil of the \(j\)th block are
+  \(a_j(t)\pm r_j\). Choose \(z_0\in\bigcap_j D_j\). The projection
+  of \(z_0\) in direction \(e^{it}\) gives
+  \[
+    \max_j\bigl(a_j(t)-r_j\bigr)
+    \leq \operatorname{Re}(e^{-it}z_0)
+    \leq \min_j\bigl(a_j(t)+r_j\bigr).
+  \]
+  The \(m\) upper endpoints therefore give the \(m\) largest eigenvalues,
+  with ties allowed, and \(\lambda_m(H_A(t))=\min_j(a_j(t)+r_j)\).
+  By \eqref{eq:halfspaces}, \(z\in\Lambda_m(A)\) if and only if
+  \(\operatorname{Re}(e^{-it}(z-c_j))\leq r_j\) for all \(t\) and \(j\).
+  Maximizing over \(t\) yields the asserted disk intersection.
+\end{proof}
+
+\begin{theorem}\label{thm:triangle}
+  With \(\omega=e^{i\pi/3}\), let
+  \[
+    A_3=B(0,1)\oplus B(1,1)\oplus B(\omega,1).
+  \]
+  Then \(\Lambda_3(A_3)=\{z: |z|\leq 1,\ |z-1|\leq 1,\
+  |z-\omega|\leq 1\}\). It is a Reuleaux triangle of width one.
+\end{theorem}
+
+\begin{proof}
+  The three centers have pairwise distance one, so each belongs to the
+  intersection \(K\). Proposition~\ref{prop:disks} gives
+  \(\Lambda_3(A_3)=K\). To compute the width, regard \(\C\) as
+  \(\R^2\). For any vertex \(a\) of the equilateral triangle of centers,
+  let \(b,c\) be the other two vertices. If the unit vector \(u\) lies
+  in the cone spanned by \(a-b\) and \(a-c\), then \(a\) maximizes
+  \(u\cdot z\) on \(K\). Indeed \(a-b\) and \(a-c\) are outward normals
+  to the disks centered at \(b\) and \(c\) at \(a\), respectively.
+
+  The two unit vectors spanning the cone make an angle \(\pi/3\).
+  Consequently \(u\cdot(a-b)\) and \(u\cdot(a-c)\) are at least
+  \(1/2\), so that
+  \[
+    |a-u-b|^2=2-2u\cdot(a-b)\leq 1,\qquad
+    |a-u-c|^2=2-2u\cdot(a-c)\leq 1.
+  \]
+  The point \(a-u\) also lies in the disk centered at \(a\) and attains
+  its minimum in direction \(u\). Thus \(a-u\in K\), and the width
+  of \(K\) in direction \(u\) is one. The three vertex cones and their
+  negatives cover all directions. Each vertex cone gives a set of
+  supporting normals at \(a\) with positive angular length, so \(K\)
+  cannot be a disk.
+\end{proof}
+
+To compare the matrix with \cite[Eq.~(3.1)]{ChienLiNakazato}, put
+\(\zeta=e^{2\pi i/3}\). The authors' family has blocks
+\(B(1,r), B(\zeta,r), B(\zeta^2,r)\). At \(r=\sqrt{3}\), subtract the
+identity and multiply by \((\zeta-1)^{-1}\). The new diagonal entries
+in the blocks are \(0,1,\zeta+1=\omega\), and the new superdiagonal
+entry in each block has modulus two. The same diagonal unitary
+conjugation in every block makes that entry equal to two. The matrix
+in Theorem~\ref{thm:triangle} is therefore a normalized member of
+their family.
+
+\section{A smooth example at compression rank two}
+
+\begin{lemma}\label{lem:support}
+  Suppose \(h\) is a \(2\pi\)-periodic \(C^2\) function and
+  \(\rho(t)=h(t)+h''(t)>0\) for all \(t\).
+  Put \(u(t)=(\cos t,\sin t)\). The intersection
+  \[
+    K=\bigcap_{0\leq t<2\pi}\{z\in\R^2:u(t)\cdot z\leq h(t)\}
+  \]
+  is a convex body with support function \(h\).
+  Its boundary is parametrized by
+  \(\gamma(t)=h(t)u(t)+h'(t)u'(t)\).
+  When \(h\) is real analytic, the boundary is real analytic and its
+  curvature at \(\gamma(t)\) is \(1/\rho(t)\).
+\end{lemma}
+
+\begin{proof}
+  Since \(u''=-u\), the derivative of \(\gamma\) is \(\rho(t)u'(t)\).
+  Fix \(s\). Then
+  \[
+    \frac{d}{dt}\bigl(u(s)\cdot\gamma(t)\bigr)
+        =\rho(t)\sin(s-t).
+  \]
+  The derivative is positive for \(s-\pi<t<s\) and negative for
+  \(s<t<s+\pi\). This gives a unique maximum, modulo \(2\pi\), at
+  \(t=s\), with value \(h(s)\). The convex hull of the curve has
+  support function \(h\) and hence equals \(K\), by separation of
+  points from compact convex sets. The hull has nonempty interior
+  because the derivative of the curve points in all tangent
+  directions. Every supporting line has a unique contact point,
+  so the image is the entire boundary and the body is strictly
+  convex. Uniqueness of the maximizing parameter gives injectivity
+  modulo \(2\pi\). For real-analytic \(h\), the parametrization is
+  real analytic and regular. The unit tangent is \(u'(t)\), whose
+  angle increases at unit speed in \(t\). The arc length increases
+  at speed \(\rho(t)\), giving the curvature formula.
+\end{proof}
+
+\begin{proposition}\label{prop:shift}
+  Let \(B\in M_{2m-1}(\C)\), and suppose its middle eigenvalue
+  \(f(t)=\lambda_m(H_B(t))\) is real analytic in \(t\).
+  If
+  \[
+    R>\max\left\{
+       \max_t\|H_B(t)\|_{\mathrm{op}},\
+       -\min_t\bigl(f(t)+f''(t)\bigr)
+    \right\},
+  \]
+  set \(J_R=\left(\begin{smallmatrix}0&2R\\0&0\end{smallmatrix}\right)\)
+  and \(A=B\otimes I_2+I_{2m-1}\otimes J_R\). Then
+  \(\Lambda_m(A)\) has support function \(R+f\), constant width \(2R\),
+  and real-analytic boundary of positive curvature. It is a disk
+  precisely when \(f(t)=a\cos t+b\sin t\) for real \(a,b\).
+\end{proposition}
+
+\begin{proof}
+  The eigenvalues of \(H_{J_R}(t)\) are \(R\) and \(-R\), so the
+  eigenvalues of the Hermitian Kronecker sum \(H_A(t)\) are
+  \(\lambda_j(H_B(t))\pm R\), \(1\leq j\leq 2m-1\). The two
+  groups are strictly separated by the norm bound on \(R\).
+  Thus the \(m\)th largest eigenvalue is \(h=R+f\).
+  The second bound on \(R\) gives \(h+h''>0\). By
+  Lemma~\ref{lem:support} and \eqref{eq:halfspaces}, \(h\) is the
+  support function of \(\Lambda_m(A)\) and its boundary has the
+  asserted regularity. The equality \(H_B(t+\pi)=-H_B(t)\) implies
+  \(f(t+\pi)=-f(t)\), since negation preserves the middle position
+  of a list of \(2m-1\) eigenvalues. Therefore \(h(t)+h(t+\pi)=2R\).
+  A disk of width \(2R\) has support function
+  \(R+a\cos t+b\sin t\), where \((a,b)\) is its center.
+  Conversely this function determines that disk.
+\end{proof}
+
+\begin{theorem}\label{thm:smooth}
+  The real nilpotent matrix
+  \[
+    A_2=
+    \begin{pmatrix}
+      0&6&2&0&1&0\\
+      0&0&0&2&0&1\\
+      0&0&0&6&2&0\\
+      0&0&0&0&0&2\\
+      0&0&0&0&0&6\\
+      0&0&0&0&0&0
+    \end{pmatrix}
+  \]
+  has a strictly convex rank-two numerical range of constant width six
+  and real-analytic boundary of positive curvature. This range is not a disk.
+\end{theorem}
+
+\begin{proof}
+  Take
+  \[
+    B=\begin{pmatrix}0&2&1\\0&0&2\\0&0&0\end{pmatrix},
+    \qquad
+    A_2=B\otimes I_2+I_3\otimes J_3.
+  \]
+  The absolute row sums of \(H_B(t)\) are at most two.
+  Since it is Hermitian, \(\|H_B(t)\|_{\mathrm{op}}\leq 2\).
+  Its diagonal entries are zero and its upper triangular entries in
+  positions \((1,2),(2,3),(1,3)\) are \(e^{-it},e^{-it},e^{-it}/2\),
+  respectively. Expanding the determinant gives
+  \begin{equation}\label{eq:cubic}
+    \det(xI_3-H_B(t))=x^3-\tfrac94 x-\cos t.
+  \end{equation}
+  The right side is strictly decreasing on \([-1/2,1/2]\),
+  where its endpoint values are \(1-\cos t\) and \(-1-\cos t\).
+  The root in this interval is simple. Because the cubic tends to
+  \(-\infty\) at the left and \(+\infty\) at the right, the other
+  two roots lie on opposite sides of it. The middle eigenvalue
+  \(f(t)=\lambda_2(H_B(t))\) is therefore the unique root in
+  \([-1/2,1/2]\), and is real analytic by the implicit function
+  theorem.
+
+  Differentiation gives
+  \[
+    (3f^2-\tfrac94)f'=-\sin t,\qquad
+    (3f^2-\tfrac94)f''=-\cos t-6f(f')^2.
+  \]
+  Since \(|3f^2-\tfrac94|\geq\tfrac32\), we have
+  \(|f'|\leq \tfrac23\) and
+  \[
+    |f''|\leq\frac{1+3(2/3)^2}{3/2}=\frac{14}{9}.
+  \]
+  In particular \(3+f+f''\geq 3-\tfrac12-\tfrac{14}{9}
+  =\tfrac{17}{18}>0\), so Proposition~\ref{prop:shift} applies
+  with \(m=2\) and \(R=3\).
+
+  By \eqref{eq:cubic}, \(f(0)=-1/2\) and \(f(\pi/2)=0\).
+  If \(\Lambda_2(A_2)\) were a disk, the criterion in
+  Proposition~\ref{prop:shift} would therefore give
+  \(f(t)=-\tfrac12\cos t\). At \(t=\pi/3\) this would give
+  \(f(t)=-1/4\), whereas
+  \[
+    (-\tfrac14)^3-\tfrac94(-\tfrac14)-\tfrac12=\tfrac{3}{64}.
+  \]
+  This contradicts the root equation.
+\end{proof}
+
+\section{Compression rank and matrix order}
+
+For \(k\geq2\), set
+\[
+  C_k=A_2\oplus \bigoplus_{j=1}^{k-2} J_6
+       \in M_{2k+2}(\R).
+\]
+The extra blocks contribute \(k-2\) copies each of \(6\) and
+\(-6\) to \(H_{C_k}(t)\). The eigenvalues of \(H_{A_2}(t)\)
+lie in \([-5,5]\), by the Kronecker sum in
+Theorem~\ref{thm:smooth}. Hence
+\(\lambda_k(H_{C_k}(t))=\lambda_2(H_{A_2}(t))\) at every
+\(t\), and \eqref{eq:halfspaces} gives
+\(\Lambda_k(C_k)=\Lambda_2(A_2)\). Chien, Li, and Nakazato
+used the same rank-raising operation in the remark following
+their Section~3 \cite{ChienLiNakazato}.
+
+\begin{corollary}\label{cor:order}
+  For each \(k\geq3\), the smallest order of a matrix whose rank-\(k\)
+  numerical range has positive constant width and is not a disk is \(2k\).
+\end{corollary}
+
+\begin{proof}
+  Repeat the first disk in Theorem~\ref{thm:triangle} \(k-3\) times
+  and apply Proposition~\ref{prop:disks} to these \(k\) disks.
+  Their common intersection is the same Reuleaux triangle.
+  For the lower bound, \eqref{eq:halfspaces} and
+  \(H_A(t+\pi)=-H_A(t)\) imply that each \(z\in\Lambda_k(A)\)
+  satisfies
+  \[
+    \lambda_{n+1-k}(H_A(t))
+       \leq \operatorname{Re}(e^{-it}z)
+       \leq \lambda_k(H_A(t)).
+  \]
+  If \(n<2k\), then \(n+1-k\leq k\), so the left eigenvalue is at
+  least the right one. A nonempty range then has zero width in
+  every direction.
+\end{proof}
+
+\section{Minimum order for an analytic boundary}
+
+We use the characteristic polynomial of the pencil to exclude smaller
+examples with positive boundary curvature. For the broader connection
+between this polynomial and the geometry of higher-rank numerical ranges,
+see Ni\~no-Cort\'es and Vinzant \cite{NinoVinzant}.
+
+\begin{theorem}\label{thm:smooth-order}
+  Let \(A\in M_n(\C)\) with \(n\leq 5\). If \(\Lambda_k(A)\) has positive
+  constant width and real-analytic boundary of everywhere positive
+  curvature, then it is a disk. Consequently order six is minimal
+  for a non-disk example with these boundary properties.
+\end{theorem}
+
+\begin{proof}
+  Write \(h(t)\) for the support function and \(d>0\) for the width.
+  Each direction has a unique support point, since positive curvature
+  rules out boundary segments. The outward unit normal is analytic
+  in a local analytic boundary parameter, and its derivative has
+  nonzero magnitude because the curvature is positive. The analytic
+  inverse function theorem, applied to the normal angle, shows that
+  \(h\) is real analytic.
+
+  Fix a support point in direction \(e^{it}\). At least one inequality of
+  \eqref{eq:halfspaces} is tight there. Otherwise compactness of the
+  direction circle and continuity would give a uniformly positive slack,
+  placing the point in the interior. Any tight inequality gives a
+  supporting line, whose outward unit normal must be \(e^{it}\) by
+  smoothness. It follows that \(h(t)=\lambda_k(H_A(t))\).
+  Applying this to the opposite direction gives
+  \(h(t)-d=\lambda_{n+1-k}(H_A(t))\).
+
+  For \(z\ne 0\), put
+  \[
+    P(z,x)=\det\!\left(xI_n-\tfrac12(z^{-1}A+zA^*)\right).
+  \]
+  At \(z=e^{it}\) the polynomial has both \(h(t)\) and \(h(t)-d\)
+  as roots. Factor \(P\) into monic irreducibles over \(\C(z)\).
+  Each factor has coefficients in \(\C[z,z^{-1}]\) by the monic
+  form of Gauss's lemma. Evaluating at \((e^{it},h(t))\) gives a
+  product of analytic functions that vanishes identically. Thus some
+  irreducible factor \(Q(z,x)\) vanishes on this branch for every \(t\).
+  Any polynomial over \(\C(z)\) vanishing on an open arc of that
+  branch is divisible by \(Q\). Otherwise a B\'ezout identity,
+  evaluated away from poles, gives a contradiction.
+
+  The monic irreducible \(Q(z,x+d)\) has the branch \(h(t)-d\)
+  and therefore also divides \(P(z,x)\), by the same B\'ezout
+  argument. It is distinct from \(Q\), since translation by \(d\)
+  changes the coefficient of the next-to-leading power of \(x\)
+  by \((\deg_x Q)d\). Consequently \(2\deg_x Q\leq n\), and
+  \(\deg_x Q\leq 2\).
+
+  Every root of \(Q(z,\cdot)\) has modulus at most
+  \(\tfrac12\lVert A\rVert_{\mathrm{op}}(|z|+|z|^{-1})\), the
+  operator-norm bound for the pencil at each complex \(z\ne 0\).
+  Hence the coefficient of \(x^{\deg_x Q-j}\) has Laurent
+  exponents between \(-j\) and \(j\), by the elementary symmetric
+  root formula and the growth bounds at zero and infinity.
+  If \(Q\) is linear, its root \(h(t)\) is a real Laurent
+  trigonometric polynomial of degree at most one. The equation
+  \(h(t)+h(t+\pi)=d\) fixes its constant term as \(d/2\), so it is
+  the support function of a disk of radius \(d/2\).
+
+  Suppose \(Q(z,x)=x^2-s(z)x+p(z)\). The relation
+  \(h(t+\pi)=d-h(t)\) means that \(Q(-z,d-x)\) vanishes on the
+  branch of \(h\). It is monic and quadratic, so it equals
+  \(Q(z,x)\). In particular \(s(-z)=2d-s(z)\), and the
+  discriminant \(D=s^2-4p\) is even in \(z\). The Laurent
+  degree bound and reality on the unit circle give
+  \[
+    D(z)=a z^2+b+\overline a z^{-2},
+    \qquad a\in\C,\quad b\in\R.
+  \]
+  On the unit circle \(D(e^{it})=(2h(t)-s(e^{it}))^2\).
+  The real continuous function \(2h(t)-s(e^{it})\) changes
+  sign under \(t\mapsto t+\pi\), so \(D\) has minimum zero on the
+  circle. Therefore \(b=2|a|\). Taking \(\alpha^2=a\) gives
+  \(D=(\alpha z+\overline\alpha z^{-1})^2\), including when \(a=0\).
+  This contradicts the irreducibility of the quadratic \(Q\).
+  The order-six example is Theorem~\ref{thm:smooth}.
+\end{proof}
+
+At compression rank two, the minimum order without any boundary
+regularity requirement lies between four and six. The exclusion of
+orders four and five in Theorem~\ref{thm:smooth-order} requires the
+stated analytic and curvature hypotheses.
+
+\paragraph{Research materials.}
+The \href{https://github.com/VonEquinox/Math/blob/85be6839926e0b1eec27618f212fba5f1f9d1f49/docs/HIGHER_RANK_NUMERICAL_RANGE_COUNTEREXAMPLES.md}{archived research note}
+records the original constructions. The proofs above use no
+numerical certificates.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ChienLiNakazato}
+M.-T. Chien, C.-K. Li, and H. Nakazato,
+\emph{The diameter and width of higher rank numerical ranges},
+Linear Multilinear Algebra \textbf{69} (2021), no.~5, 871--887,
+\href{https://doi.org/10.1080/03081087.2019.1710105}{doi:10.1080/03081087.2019.1710105}.
+
+\bibitem{LiSze}
+C.-K. Li and N.-S. Sze,
+\emph{Canonical forms, higher rank numerical ranges, totally isotropic
+subspaces, and matrix equations},
+Proc. Amer. Math. Soc. \textbf{136} (2008), no.~9, 3013--3023,
+\href{https://doi.org/10.1090/S0002-9939-08-09536-1}{doi:10.1090/S0002-9939-08-09536-1}.
+
+\bibitem{Jiang}
+M. Jiang,
+\emph{A proof of the constant-width numerical range conjecture},
+preprint (2026), \href{https://arxiv.org/abs/2611.13461v2}{arXiv:2611.13461v2}.
+
+\bibitem{NinoVinzant}
+J. Ni\~no-Cort\'es and C. Vinzant,
+\emph{The convex algebraic geometry of higher-rank numerical ranges},
+J. Symbolic Comput. \textbf{132} (2026), 102457,
+\href{https://doi.org/10.1016/j.jsc.2025.102457}{doi:10.1016/j.jsc.2025.102457}.
+\end{thebibliography}
+
+\end{document}

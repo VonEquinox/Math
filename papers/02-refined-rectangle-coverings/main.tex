@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RRCB}{\operatorname{RRCB}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+
+\title{Refined rectangle coverings of polygon slack matrices}
+\author{}
+\date{December 2026}
+\hypersetup{pdftitle={Refined rectangle coverings of polygon slack matrices}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Engel, Kalinowski and Schymura conjectured that the refined rectangle
+covering number of a regular polygon slack matrix equals its nonnegative
+rank. We construct explicit counterexamples using a constant-weight Gray
+cycle and evaluations over finite fields. For the regular polygon with
+\(\binom{200}{100}\) vertices, a family of 290 rectangles covers every
+positive entry at least twice, while the nonnegative rank is at least 291.
+We also show that for every \(n\)-gon and every fixed positive integer
+\(t\), a family of \(\log_2 n+O_t(\log\log n)\) rectangles covers every
+positive slack entry at least \(t\) times. In particular, refined rectangle
+covering has leading coefficient one in \(\log_2 n\), whereas the
+geometric lower bound for nonnegative rank has a strictly larger
+coefficient.
+\end{abstract}
+
+\section{The refinement and the separation}
+
+For a nonnegative matrix \(S\), the nonnegative rank \(\rank_+(S)\) is the
+smallest \(r\) for which \(S=UV\) with \(U,V\) nonnegative and inner
+dimension \(r\). A support rectangle is a Cartesian product of a row set
+and a column set contained in the set of positive entries of \(S\).
+The refined rectangle covering number \(\RRCB(S)\) is the smallest size
+of an indexed family of support rectangles that covers every positive
+entry and satisfies the following condition. If
+\begin{equation}\label{eq:diagnostic}
+ S_{i_1 j_1}S_{i_2 j_2}>S_{i_1 j_2}S_{i_2 j_1},
+\end{equation}
+then at least two indices of the rectangle family meet
+\(\{(i_1,j_1),(i_2,j_2)\}\). Repetitions count according to their indices,
+as in Definition~4 and Example~1 of \cite{EKS}. The refinement originated
+in work of Oelze, Vandaele and Weltge \cite{OVW}. It is a lower bound on
+nonnegative rank. Indeed, an \(r\)-term nonnegative rank-one
+decomposition gives \(r\) support rectangles. If only one of them meets
+the two entries on the left of \eqref{eq:diagnostic}, the corresponding
+rank-one term gives both entries in full. The product of its two cross
+entries equals the product on the left. Nonnegativity of all other terms
+then contradicts \eqref{eq:diagnostic}.
+
+Let \(P\) be a convex polygon with \(n\) vertices and \(n\) edges, and let
+\(S(P)\) have rows indexed by edges and columns indexed by vertices.
+The zero entries of each row are exactly the two endpoints of its
+edge. Thus the positive support depends only on the cyclic ordering.
+In particular, a family covering each positive entry at least twice is
+a refined cover for every slack matrix of a polygon with that ordering.
+This follows because both entries on the left of \eqref{eq:diagnostic}
+are positive. Yannakakis's factorization theorem identifies the
+nonnegative rank of \(S(P)\) with the linear extension complexity of
+\(P\) \cite{Yannakakis}. Engel, Kalinowski and Schymura proposed the
+equality \(\RRCB(S(P))=\rank_+(S(P))\) for regular polygons
+\cite[Conjecture~1]{EKS}, following the evidence discussed in
+\cite{VGG}.
+
+\begin{samepage}
+\begin{theorem}\label{thm:finite}
+For every convex polygon with \(n\) vertices at any of the sizes below,
+its slack matrix satisfies the stated bounds. In particular, each row
+gives a counterexample for a regular \(n\)-gon.
+\[
+\begin{array}{@{}rrr@{}}
+\toprule
+n & \text{Upper bound on }\RRCB(S(P))
+  & \text{Lower bound on }\rank_+(S(P))\\
+\midrule
+\binom{200}{100} & 290 & 291\\
+\binom{206}{103} & 296 & 299\\
+\binom{256}{128} & 366 & 371\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+\end{samepage}
+
+\begin{theorem}\label{thm:asymptotic}
+For every \(n\ge 3\) and fixed positive integer \(t\), the positive
+entries of an \(n\)-gon slack matrix can be covered at least \(t\)
+times by an indexed family of \(\log_2 n+O_t(\log\log n)\) support
+rectangles. In particular,
+\[
+ \RRCB(S(P))=\log_2 n+O(\log\log n).
+\]
+Writing \(\varphi=(1+\sqrt{5})/2\), every \(n\)-gon satisfies
+\(\rank_+(S(P))\ge \log_\varphi(n/2)\). The refined covering number
+is therefore strictly smaller than the nonnegative rank for every
+sufficiently large \(n\) and every \(n\)-gon.
+\end{theorem}
+
+The geometric lower bound in Theorem~\ref{thm:asymptotic} uses the
+upper bound theorem, as in Goucha, Gouveia and Silva \cite[Section~2]{GGS}.
+We give the short estimate needed for the comparison. Their
+homogeneous Boolean factorizations impose cardinality constraints on
+the support labels \cite[Section~3]{GGS}. Our extra rectangles can
+have arbitrary row and column supports.
+
+\section{Explicit double covers}\label{sec:finite}
+
+\subsection{Cyclic labeling and coordinate rectangles}
+
+Write \([m]=\{1,\ldots,m\}\). For \(0\le k\le m\), let
+\(G(m,k)\) be the following ordering of the \(k\)-subsets of \([m]\).
+For \(k=0\) or \(k=m\) there is one set. Otherwise, concatenate
+\(G(m-1,k)\) with the reversal of \(G(m-1,k-1)\) after adjoining
+\(m\) to every set in the latter list. For \(0<k<m\) its first and
+last sets are \([k]\) and \([k-1]\cup\{m\}\), respectively. To see
+that consecutive sets differ by one exchange, use induction within
+each of the two blocks. At their interface, the last sets before
+reversal in \(G(m-1,k)\) and \(G(m-1,k-1)\) are nested. For
+\(1<k<m-1\) they are \([k-1]\cup\{m-1\}\) and
+\([k-2]\cup\{m-1\}\). For \(k=1\) the smaller set is empty, and for
+\(k=m-1\) the larger set is all of \([m-1]\). Adjoining \(m\) to
+the smaller set produces one exchange. The two endpoints of
+\(G(m,k)\) differ by exchanging \(k\) with \(m\), so the ordering
+also works cyclically.
+
+For \(n=\binom{m}{k}\), label the vertices of the polygon in that cyclic
+order. Write \(AB\) for the row of the edge with adjacent vertex labels
+\(A,B\), and \(C\) for a vertex column. For each \(x\in[m]\), take the
+rectangle with row set \(\{AB:x\notin A\cup B\}\) and column set
+\(\{C:x\in C\}\). These are support rectangles and they cover the
+entry \((AB,C)\) exactly \(|C\setminus(A\cup B)|\) times. Since \(A\)
+and \(B\) differ by one exchange, any entry covered fewer than
+twice satisfies
+\begin{equation}\label{eq:close}
+ |C\setminus A|\le 2,\qquad |C\setminus B|\le 2.
+\end{equation}
+
+\subsection{Finite-field correction}
+
+Choose an odd prime \(p>m\). Give every set \(C\) the color
+\[
+ \kappa(C)=\left(\sum_{x\in C}x,\ \sum_{x\in C}x^2\right)\in\F_p^2 .
+\]
+Two distinct sets of the same cardinality that differ by at most
+two exchanges have different colors. To prove this, delete the common
+elements. If just one element remains in each, equality of the first
+sum determines that element. If two remain, the first and second
+power sums determine the sum \(s\) and product \(u\) of the two
+elements, using \(2u=s^2-\sum x^2\). Thus the two elements are the
+unordered roots of \(X^2-sX+u\). The root residues determine the
+original labels since \(p>m\). For a positive entry in
+\eqref{eq:close}, the color of \(C\) consequently differs from both
+endpoint colors.
+
+Choose a prime power \(q\) and an integer \(d\ge 0\) with
+\(p^2\le q^{d+1}\) and \(2d+2\le q+1\). Assign a distinct polynomial
+\(f_\gamma\in\F_q[X]\) of degree at most \(d\) to each color
+\(\gamma\). One explicit assignment uses the base-\(q\) digits of
+\(a+pb\), where \(a,b\in\{0,\ldots,p-1\}\) are the coordinates of
+\(\gamma\), and a fixed bijection from the digits to \(\F_q\).
+At a finite \(u\in\F_q\), evaluate \(f_\gamma(u)\) in the usual way.
+At \(u=\infty\), define the value as the coefficient of \(X^d\).
+Two distinct polynomials agree at most \(d\) times on the projective
+line \(\F_q\cup\{\infty\}\). If they agree at infinity, their
+nonzero difference has degree at most \(d-1\). This accounts for the
+point at infinity as well as its possible finite roots.
+
+Fix \(2d+2\) projective evaluation points. At every such point \(u\)
+and for every \(a\in\F_q\), form the rectangle with column set
+\(\{C:f_{\kappa(C)}(u)=a\}\) and row set
+\[
+ \{AB:f_{\kappa(A)}(u)\ne a,\ f_{\kappa(B)}(u)\ne a\}.
+\]
+Each rectangle avoids both zero entries of every admitted row.
+At most \(d\) of the chosen points give the same value for \(C\)
+and \(A\), and at most \(d\) give the same value for \(C\) and \(B\).
+At the remaining two or more points, the rectangle for the value
+of \(C\) covers the entry. Thus every positive entry left with
+multiplicity less than two by the coordinate rectangles now has
+multiplicity at least two. The total number used is at most
+\(m+(2d+2)q\).
+
+For \(m=200,206\) use \(k=m/2\), \(p=211\), \(q=9\), \(d=4\), and all
+ten projective points. An explicit model for the field is
+\(\F_9=\F_3[z]/(z^2+1)\). For \(m=256\) take \(k=128\),
+\(p=257\), \(q=11\), \(d=4\), and the ten finite points
+\(0,1,\ldots,9\). The inequalities \(211^2<9^5\) and \(257^2<11^5\)
+ensure the injections. The respective rectangle counts are 290,
+296 and 366. Empty rectangles can be discarded.
+
+\section{The nonnegative rank lower bounds}\label{sec:lower}
+
+Translate \(P\) so that the origin is in its interior and normalize the
+facet inequalities to \(y_i^\mathsf{T}x\le 1\). Write \(v_j\) for the
+vertices. The normalized slack is \(S_{ij}=1-y_i^\mathsf{T}v_j\).
+Positive row rescaling preserves both quantities in
+Theorem~\ref{thm:finite}. The polar \(P^\circ\) has vertices \(y_i\)
+and inequalities \(v_j^\mathsf{T}y\le 1\), so \(S^\mathsf{T}\)
+is its normalized slack matrix.
+
+\begin{lemma}\label{lem:dimension}
+If \(\rank_+(S(P))=r\), either \(P\) or \(P^\circ\) is an affine image
+of a bounded polytope with at most \(r\) facets and dimension at most
+\(\lfloor(r+1)/2\rfloor\).
+\end{lemma}
+
+\begin{proof}
+Choose a factorization \(S=UV\) of width \(r\). Minimality allows
+all columns of \(U\) and rows of \(V\) to be taken nonzero. There is a
+strictly positive convex combination of the \(y_i\) equal to zero.
+Indeed, combine their average \(b\) with \(-\epsilon b\in P^\circ\)
+for sufficiently small \(\epsilon>0\), and express the second point
+as a convex combination of the \(y_i\). If \(\lambda\) is the resulting
+positive coefficient vector, then
+\(\lambda^\mathsf{T}S=\mathbf 1^\mathsf{T}\). Hence
+\(w^\mathsf{T}=\lambda^\mathsf{T}U>0\) and \(w^\mathsf{T}z=1\)
+on the affine hull \(E\) of the columns of \(V\). The polytope
+\[
+ Q=E\cap\mathbb R^r_{\ge 0}
+\]
+is bounded, has at most \(r\) facets, and has dimension at most
+\(\rank(V)-1\). The map \(z\mapsto Uz\) sends \(Q\) into the nonnegative
+part of the affine hull of the columns of \(S\). This part is the
+affine slack embedding of \(P\), since the \(v_j\) affinely span the
+plane and \(1-y_i^\mathsf{T}x\ge 0\) for every \(i\) is precisely
+membership in \(P\). The image contains all columns of \(S\), so it
+equals that embedding by convexity.
+
+Apply the argument to \(S^\mathsf{T}=V^\mathsf{T}U^\mathsf{T}\) to get
+a bounded lift of \(P^\circ\) of dimension at most \(\rank(U)-1\).
+Both vertex sets affinely span the plane, and the expression
+\(S_{ij}=1-y_i^\mathsf{T}v_j\) consequently gives \(\rank(S)=3\).
+Sylvester's inequality gives \(\rank(U)+\rank(V)\le r+3\).
+Taking the smaller of the two dimension bounds proves the claim.
+\end{proof}
+
+The use of polarity to choose the smaller factor span has an
+analogue for positive semidefinite lifts in
+\cite[Proposition~5.1]{Bhardwaj}.
+
+By polarity and McMullen's upper bound theorem \cite{McMullen},
+the number of vertices of a \(d\)-dimensional polytope with \(R\)
+facets is at most the number of facets of a cyclic \(d\)-polytope
+with \(R\) vertices. The latter number is
+\begin{align}
+ M(R,2j)&=\binom{R-j}{j}+\binom{R-j-1}{j-1},\label{eq:ubt-even}\\
+ M(R,2j+1)&=2\binom{R-j-1}{j}.\label{eq:ubt-odd}
+\end{align}
+For fixed dimension these bounds are nondecreasing in \(R\).
+An affine image of a bounded polytope has no more vertices than
+the polytope itself. The polar of an \(n\)-gon also has \(n\)
+vertices. It follows from Lemma~\ref{lem:dimension} that
+\begin{equation}\label{eq:necessary}
+ \rank_+(S(P))\le R
+ \quad\Longrightarrow\quad
+ n\le\max_{2\le d\le\lfloor(R+1)/2\rfloor}M(R,d).
+\end{equation}
+The exact comparisons for the three examples are
+\[
+\begin{array}{@{}rrrr@{}}
+\toprule
+n & R & \text{Maximizing }d & \text{Maximum}\\
+\midrule
+\binom{200}{100} & 290 & 145 & 2\binom{217}{72}\\
+\binom{206}{103} & 298 & 149 & 2\binom{223}{74}\\
+\binom{256}{128} & 370 & 185 & 2\binom{277}{92}\\
+\bottomrule
+\end{array}
+\]
+In each row the maximum is strictly less than \(n\). The
+following Python fragment checks both assertions using integers.
+\begin{verbatim}
+from math import comb
+
+def vertices(facets, dimension):
+    j, odd = divmod(dimension, 2)
+    if odd:
+        return 2 * comb(facets - j - 1, j)
+    return comb(facets - j, j) + comb(facets - j - 1, j - 1)
+
+for m, facets, at in [(200, 290, 145), (206, 298, 149), (256, 370, 185)]:
+    cap = max(vertices(facets, d) for d in range(2, (facets + 1)//2 + 1))
+    assert cap == vertices(facets, at)
+    assert cap < comb(m, m//2)
+\end{verbatim}
+This proves the rank lower bounds in Theorem~\ref{thm:finite}.
+
+For the asymptotic estimate, use
+\(\sum_{j\ge 0}\binom{R-j}{j}=F_{R+1}\), where \(F_1=F_2=1\)
+are the initial Fibonacci numbers and terms outside their binomial
+range are zero. The identity follows from Pascal's identity and the
+Fibonacci recurrence. The first term in \eqref{eq:ubt-even} is
+at most \(F_{R+1}\) and the second at most \(F_{R-1}\).
+Half the odd bound \eqref{eq:ubt-odd} is at most \(F_R\).
+Thus \(M(R,d)\le 2F_{R+1}\le 2\varphi^R\) in every dimension
+used in \eqref{eq:necessary}. With
+\(R=\rank_+(S(P))\) this gives the asserted
+\(\log_\varphi(n/2)\) bound.
+
+\section{Covers for arbitrary polygon sizes}
+
+Fix multiplicity \(t\ge 1\) and choose the least \(m\) with
+\(\binom m{\lfloor m/2\rfloor}\ge n\). Put \(k=\lfloor m/2\rfloor\)
+and take the first \(n\) labels from \(G(m,k)\). Use the coordinate
+rectangles of Section~\ref{sec:finite} only on the nonclosing edges.
+If such an edge is \(AB\) and its positive entry at \(C\) is covered
+fewer than \(t\) times, then
+\[
+ 1\le |C\setminus A|,\ |C\setminus B|\le \min(k,t).
+\]
+Both lower bounds follow because \(C\) is distinct from the two
+endpoints, and each upper bound follows because the two endpoints
+differ by one exchange.
+
+Take a prime \(m<p<2m\), available by Bertrand's postulate, and
+color a label \(C\) by its first \(\min(k,t)\) power sums in \(\F_p\).
+If two labels of exchange distance \(h\le\min(k,t)\) share their
+color, cancel their common elements. Newton's identities convert the
+first \(h\) power sums into the coefficients of the monic root
+polynomial of the remaining \(h\) elements, since \(1,\ldots,h\)
+are invertible in \(\F_p\). Equality of the root polynomials would
+give equality of the remaining label sets. Thus a positive entry
+of low multiplicity has a color distinct from both endpoint colors.
+The number of available colors is \(L=p^{\min(k,t)}\).
+
+For a subset \(X\) of the colors, take all columns whose color is
+in \(X\) and all nonclosing rows whose two endpoint colors are both
+outside \(X\). This gives a support rectangle. For an ordered color
+triple \((c,a,b)\) with \(c\ne a,b\), choose \(X\) by including each
+color independently with probability \(1/3\). The probability of
+including \(c\) and excluding \(a,b\) is at least \(4/27\), even when
+the two endpoint colors are equal. Choose
+\[
+ q_0=\left\lceil \frac{27}{4}\max\{2t,24\ln L+8\}\right\rceil
+\]
+such subsets independently. For each compatible triple, the number
+of successes has mean \(\mu\ge\max\{2t,24\ln L+8\}\).
+For a binomial count \(Z\), the lower-tail estimate
+\(\Pr[Z\le\mu/2]\le\exp(-\mu/8)\), obtained by applying Markov's
+inequality to the exponential of the negative count, bounds the
+probability of fewer than \(t\) successes by \(e^{-1}L^{-3}\).
+A union bound over at most \(L^3\) triples gives one family that
+succeeds for all of them. Its rectangles cover every remaining
+positive entry in a nonclosing row at least \(t\) times. For the
+closing edge, add \(t\) copies of the rectangle formed by that row
+and all of its positive columns.
+
+The resulting bound is \(m+q_0+t\). Since
+\(\binom m{\lfloor m/2\rfloor}\) is between \(2^m/(m+1)\) and
+\(2^m\), minimality of \(m\) gives
+\(m=\log_2 n+O(\log\log n)\). Also \(\ln L=O_t(\ln m)\), so
+\(q_0+t=O_t(\log\log n)\). To see the matching lower bound for
+\(\RRCB\), observe that the \(n\) positive row supports are
+distinct. In any rectangle cover, the list of rectangle indices
+containing a row determines its support by the union of the
+corresponding column sets. A cover with \(r\) rectangles thus has
+at most \(2^r\) distinct row supports. Hence
+\(\RRCB(S(P))\ge\lceil\log_2 n\rceil\).
+Taking \(t=2\) proves Theorem~\ref{thm:asymptotic}, since
+\(\log_\varphi(n/2)=(\log_2 n-1)/\log_2\varphi\) and
+\(\log_2\varphi<1\).
+
+\section*{Reproducibility}
+
+The rectangle families are given by index formulas, which apply
+without storing the slack matrix or its vertex label list. The
+proof and integer check above use the supporting materials in a
+\href{https://github.com/VonEquinox/Math/tree/85be6839926e0b1eec27618f212fba5f1f9d1f49}{pinned repository snapshot}.
+From that snapshot, running
+\texttt{python3 code/verify\_rrcb\_rank\_balance.py}
+verifies the vertex-cap comparisons for \(m=200,206\).
+The script \texttt{verify\_rrcb\_counterexample.py}
+inside
+\texttt{artifacts/regular-polygon-RRCB-counterexample.zip}
+checks the field arithmetic and the original lower bounds for the
+\(m=206,256\) examples. The displayed Python fragment checks the
+stronger \(m=256\) comparison as well.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Bhardwaj}
+A.~Bhardwaj,
+\emph{Rank-sensitive vertex bounds for semidefinite lifts},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.04498v2}{arXiv:2610.04498v2}.
+
+\bibitem{EKS}
+T.~Engel, T.~Kalinowski, and M.~Schymura,
+\emph{Computing lower bounds on the non-negative rank via SAT solvers},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.11950v1}{arXiv:2610.11950v1}.
+
+\bibitem{GGS}
+A.~P.~Goucha, J.~Gouveia, and P.~M.~Silva,
+\emph{On ranks of regular polygons},
+\href{https://arxiv.org/abs/1610.09868v2}{arXiv:1610.09868v2} (2016).
+
+\bibitem{McMullen}
+P.~McMullen,
+\emph{The maximum numbers of faces of a convex polytope},
+Mathematika \textbf{17} (1970), 179--184.
+
+\bibitem{OVW}
+M.~Oelze, A.~Vandaele, and S.~Weltge,
+\emph{Computing the extension complexities of all 4-dimensional
+\(0/1\)-polytopes},
+\href{https://arxiv.org/abs/1406.4895}{arXiv:1406.4895} (2014).
+
+\bibitem{VGG}
+A.~Vandaele, N.~Gillis, and F.~Glineur,
+\emph{On the linear extension complexity of regular \(n\)-gons},
+Linear Algebra Appl.\ \textbf{521} (2017), 217--239.
+\href{https://arxiv.org/abs/1505.08031}{arXiv:1505.08031}.
+
+\bibitem{Yannakakis}
+M.~Yannakakis,
+\emph{Expressing combinatorial optimization problems by linear programs},
+J.\ Comput.\ Syst.\ Sci.\ \textbf{43} (1991), 441--466.
+\href{https://doi.org/10.1016/0022-0000(91)90024-Y}{DOI}.
+
+\end{thebibliography}
+\end{document}
